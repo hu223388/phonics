@@ -218,6 +218,10 @@ h2{margin:0 0 10px;font-size:clamp(24px,3vw,32px);line-height:1.1}
 .msg{max-width:85%;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .msg p{margin:0;padding:10px 14px;border-radius:18px;background:var(--bg);font-size:17px;line-height:1.5}
 .msg.me{align-self:flex-end;align-items:flex-end}.msg.me p{background:var(--sea2);color:#fff;font-family:var(--en);font-size:20px}
+.hint{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:16px;border:2px dashed var(--sea2);max-width:100%}
+.hint .hl{margin:0;font-size:15px;font-weight:700;color:var(--soft);padding:0;background:none}
+.hint .hfr{margin:0;padding:0;background:none;font:800 21px/1.4 var(--en)}.hint .hfr b{color:var(--coral);border-bottom:3px solid var(--coral);padding:0 4px}
+.hint .hops{display:flex;flex-wrap:wrap;gap:8px}.hint .hop{min-height:48px;padding:6px 14px;border-radius:999px;font-size:18px;font-weight:800}.hint .hop span{font-family:var(--en);margin-left:6px}.hint .hop.on{background:var(--sea2);color:#fff}
 .note{color:var(--soft);font-size:14px;margin:0}
 .sent{font:800 clamp(30px,5.5vw,46px)/1.5 var(--en);text-align:center}
 .sent span{border-radius:10px;padding:0 4px;transition:background .15s}
@@ -664,7 +668,7 @@ body.ingame{padding-bottom:0}body.ingame .tabbar{display:none}
         rec=r;r.lang='en-US';r.interimResults=true;r.continuous=!!opt.long;r.maxAlternatives=1;
         let started=false,ended=false,finalText='',live='',why='';
         /* iPad / iPhone 有時不會送出 onstart 或 onend，這裡自己收尾，畫面才不會卡住 */
-        const finish=reason=>{if(ended)return;ended=true;clearTimeout(t0);clearTimeout(t1);if(rec===r)rec=null;
+        const finish=reason=>{if(ended)return;ended=true;clearTimeout(t0);clearTimeout(t1);if(rec===r)rec=null;setTimeout(()=>{try{r.abort()}catch(e){}},0);
           if(!started){rej(err(reason==='hidden'?'dismissed':reason==='not_granted'?'not_granted':'error'));return}
           const txt=finalText||live.trim();if(txt)emit(F,{text:txt});emit(S,{state:'idle',reason:reason||(why==='aborted'?'hidden':why)})};
         r.__end=finish;
@@ -1714,6 +1718,7 @@ async function sendChat(text){
     const rb=document.createElement('button');rb.className='ghost';rb.textContent='再聽一次說明';rb.onclick=()=>sayMixed(p.textContent);p.parentNode.appendChild(rb);
     if(sy){const b=document.createElement('button');b.className='ghost';b.textContent='聽正確唸法';b.onclick=()=>{hush();say(sy,'en',.85)};p.parentNode.appendChild(b)}
     sayMixed(p.textContent);
+    showHint(p.parentNode,r&&r.hint);
     CHAT.push({who:'me',text},{who:'pet',text:reply});msChatTick();
     if(r&&r.ok){tPet('happy');ding(true);confetti(20)}else tPet('');
   }catch(e){
@@ -1721,6 +1726,24 @@ async function sendChat(text){
     if(e&&e.code==='not_granted'){ask=null;tutorNote()}
   }
   chatBusy=false;
+}
+/* 老師問問題時給的提示：中文選項 + 英文句型，孩子點了再自己說或送出 */
+function showHint(row,H){
+  if(!row||!H||typeof H.frame!=='string'||!H.frame.includes('___')||!Array.isArray(H.opts)||H.opts.length<2)return;
+  const box=document.createElement('div');box.className='hint';
+  const lab=document.createElement('p');lab.className='hl';lab.textContent='想不出來嗎？選一個，再換你說：';
+  const fr=document.createElement('p');fr.className='hfr en';
+  const drawFr=fill=>{fr.textContent='';const [a,b]=H.frame.split('___');fr.append(a||'');const m=document.createElement('b');m.textContent=fill||'___';fr.append(m,b||'')};drawFr('');
+  const ops=document.createElement('div');ops.className='hops';
+  H.opts.slice(0,3).forEach(o=>{if(!o||!o.zh||!o.en)return;
+    const b=document.createElement('button');b.className='ghost hop';b.type='button';
+    b.append(String(o.zh));const e=document.createElement('span');e.textContent=String(o.en);b.append(e);
+    b.onclick=()=>{ops.querySelectorAll('.hop').forEach(x=>x.classList.toggle('on',x===b));drawFr(o.en);
+      const sent=H.frame.replace('___',o.en).replace(/\s+/g,' ').trim();$('#cIn').value=sent;
+      tBub(dict?'換你了！按「說」把這句說出來，或直接按送出。':'換你了！大聲唸一次，再按送出。');hush();say(sent,'en',.85)};
+    ops.appendChild(b)});
+  box.append(lab,fr,ops);row.appendChild(box);
+  const log=$('#cLog');if(log)log.scrollTop=log.scrollHeight;
 }
 function setTab(t){
   $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
@@ -1745,7 +1768,7 @@ $('#sNext').onclick=newSpell;
 $('#sHint').onclick=()=>{const z=zhOf(SP.w);$('#sZh').textContent=z?'意思是：'+z:'這個字的中文還沒有收錄';$('#sZh').hidden=false;$('#sHint').hidden=true;if(z)sayMixed('意思是'+z)};
 $('#sFbHear').onclick=()=>sayMixed($('#sFb').textContent);
 $('#cIdea').onclick=()=>{const all=BOOKCTX?unitOf(BOOKCTX.id).words.map(o=>o.w):Object.values(W).flat();const a=all[Math.random()*all.length|0];let b;do{b=all[Math.random()*all.length|0]}while(b===a);
-  tBub(`造句挑戰：用 ${a} 和 ${b} 寫一個英文句子，寫好按送出，我幫你看！`);tPet('happy');hush();say(`${a}, ${b}`,'en',.8);$('#cIn').focus()};
+  tBub(`造句挑戰：用 ${a} 和 ${b} 寫一個英文句子，寫好按送出，我幫你看！`);tPet('happy');sayMixed(`造句挑戰：用 ${a} 和 ${b} 寫一個英文句子。`);$('#cIn').focus()};
 $('#cForm').addEventListener('submit',e=>{e.preventDefault();sendChat($('#cIn').value)});
 $('#cMic').onclick=()=>{
   if(!dict)return;const btn=$('#cMic');
