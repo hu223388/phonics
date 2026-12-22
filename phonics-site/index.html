@@ -372,6 +372,52 @@ header h1{flex:1 1 auto;font-size:clamp(22px,4vw,40px)}
 .fb u{color:var(--bad);text-decoration:underline 3px}
 @media (max-width:560px){.bkwords{grid-template-columns:repeat(2,1fr)}.bkw b{font-size:19px}.bopt{min-width:0;flex:1 1 40%}}
 .mytx{width:100%;min-height:240px;margin:6px 0 0;padding:12px;border-radius:16px;border:3px solid var(--line);font-size:18px;line-height:1.5;background:var(--bg);color:inherit;resize:vertical;box-sizing:border-box}
+
+/* app-style tabs + today */
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--card);border-top:3px solid var(--line);padding:6px max(2vw,6px) calc(6px + env(safe-area-inset-bottom))}
+.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:70px;border-radius:18px;font-weight:800;font-size:18px;color:var(--soft)}
+.tabbar svg{width:36px;height:36px}
+.tabbar button.on{color:var(--ink);background:var(--bg)}
+.tabbar button.on .ic{color:var(--coral)}
+body.ingame{padding-bottom:0}body.ingame .tabbar{display:none}
+.mschg{align-self:center}
+.hello{display:flex;align-items:center;gap:14px;margin-bottom:14px}.hello .petbox{width:84px;height:84px}
+.hello h2{margin:0;font-size:clamp(26px,5vw,36px)}.hello p{margin:0;color:var(--soft);font-size:18px}
+.hero{width:100%;display:flex;align-items:center;gap:18px;text-align:left;background:var(--coral);color:#fff;border-radius:30px;padding:20px 22px;min-height:150px;box-shadow:0 8px 0 #c4472c;margin-bottom:22px}
+.hero:active{transform:translateY(4px);box-shadow:0 4px 0 #c4472c}
+.hero .hic{flex:none;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}.hero .hic svg{width:64px;height:64px}
+.hero b{display:block;font-size:clamp(30px,6vw,42px);line-height:1.1}
+.hero small{display:block;font-size:18px;opacity:.95;margin-top:4px}
+.msdots{display:flex;gap:8px;margin-top:10px}.msdots i{width:34px;height:10px;border-radius:999px;background:rgba(255,255,255,.35)}.msdots i.ok{background:#fff}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--card);border:3px solid var(--line);border-radius:26px;padding:18px 10px;min-height:170px;box-shadow:0 6px 0 var(--line);font-weight:800;font-size:24px;text-align:center}
+.tile:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.tile .tic{width:84px;height:84px;display:grid;place-items:center}.tile .tic svg{width:100%;height:100%}
+.tiles.sm{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.tiles.sm .tile{min-height:120px;font-size:19px;border-radius:22px}.tiles.sm .tic{width:56px;height:56px}
+.morebar{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;min-height:72px;border-radius:22px;background:var(--sea);color:#fff;font-weight:800;font-size:22px}
+.morebar svg{width:34px;height:34px}
+.mecard{display:flex;align-items:center;gap:16px;background:var(--sea);color:#fff;border-radius:26px;padding:16px 18px;margin-bottom:14px;flex-wrap:wrap}
+.mecard .petbox{width:84px;height:84px}.mecard h2{margin:0;font-size:30px}.mecard p{margin:0;opacity:.9;font-size:18px}
+.mecard .ghost{margin-left:auto;background:rgba(255,255,255,.16);color:#fff;border-color:transparent}
+.mshead{margin-bottom:10px}.mshead small{color:var(--soft);font-weight:700}.mshead h2{margin:2px 0 0;font-size:clamp(28px,6vw,40px)}.mshead p{margin:0;color:var(--soft)}
+.msteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 16px;padding:0;list-style:none}
+.msteps li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:18px;background:var(--card);border:3px solid var(--line);font-weight:800;font-size:16px;text-align:center}
+.msteps li .e{font-size:30px;line-height:1}
+.msteps li.now{border-color:var(--coral);box-shadow:0 4px 0 var(--coral)}
+.msteps li.ok{background:#dff5e8;border-color:var(--ok);color:#16653a}
+.mscard{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.mscard h3{margin:0;font-size:26px;text-align:center}.mscard .tip{text-align:center}
+.mscard .big{min-height:72px;font-size:24px}
+.mscard .bkwords{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.msbig{font-size:64px;text-align:center;line-height:1}
+.msban{background:var(--sun);color:#3b2a00;border-radius:20px;padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:800;font-size:19px}
+.msban .big{margin-left:auto}
+.stage.talk.top{background:var(--sea2);color:#fff;border-color:var(--sea2);margin:12px 0 6px;min-height:96px}
+.stage.talk.top p{color:#e3f6f8}.stage.talk.top .n{background:#fff}
+@media (max-width:560px){.hero{padding:16px;gap:12px;min-height:128px}.hero .hic{width:72px;height:72px}.hero .hic svg{width:48px;height:48px}
+ .tile{min-height:140px;font-size:21px}.tile .tic{width:64px;height:64px}.msteps li{font-size:14px}.msteps li .e{font-size:24px}.tabbar button{font-size:16px;min-height:64px}.tabbar svg{width:32px;height:32px}}
 </style>
 </head>
 <body>
@@ -383,8 +429,36 @@ header h1{flex:1 1 auto;font-size:clamp(22px,4vw,40px)}
 </header>
 
 <main>
+  <!-- TODAY: simple home -->
+  <section id="v-today">
+    <div class="hello"><div class="petbox" id="tdPet"></div><div><h2 id="tdHi"></h2><p id="tdSub"></p></div></div>
+    <button class="hero" id="msGo" data-say="今天的任務"><span class="hic" id="msIc"></span><span><b id="msT">今天的任務</b><small id="msInfo"></small><span class="msdots" id="msDots"></span></span></button>
+    <div class="tiles">
+      <button class="tile" data-go="book" data-say="課本"><span class="tic" id="icBook"></span>課本</button>
+      <button class="tile" data-go="tutor" data-say="跟老師說話"><span class="tic" id="icTeach"></span>跟老師說話</button>
+    </div>
+    <button class="morebar" data-go="me" data-say="更多"><span id="icMore"></span>更多</button>
+  </section>
+
+  <!-- MISSION -->
+  <section id="v-mission" hidden>
+    <div class="mshead" id="msHead"></div>
+    <ol class="msteps" id="msSteps"></ol>
+    <div class="mscard" id="msCard"></div>
+  </section>
+
+  <!-- ME -->
+  <section id="v-me" hidden>
+    <div class="mecard" id="meCard"></div>
+    <h3 class="sub">更多</h3>
+    <div class="tiles sm" id="meMore"></div>
+    <h3 class="sub">設定</h3>
+    <div class="setup" id="meSetup"></div>
+    <div class="setup" id="meVoice"></div>
+  </section>
+
   <!-- HOME: mind map -->
-  <section id="v-home">
+  <section id="v-home" hidden>
     <div class="intro">
       <div><h2>先看開場：為什麼字母要組隊？</h2><p class="lead">英文只有 26 個字母，卻有大約 44 個聲音。按播放，看看字母怎麼「組隊」變出新的音。</p></div>
       <div class="player">
@@ -470,6 +544,7 @@ header h1{flex:1 1 auto;font-size:clamp(22px,4vw,40px)}
 
   <!-- TUTOR -->
   <section id="v-tutor" hidden>
+    <div class="msban" id="msBan" hidden></div>
     <div class="tutor">
       <div class="coach"><div class="petbox" id="tpet"></div><div class="bubble" id="tbub"></div><button class="ghost hearb" id="tbubHear" aria-label="再聽一次說明"><span>聽說明</span></button></div>
       <div class="setup tspd" id="tSpeed"></div>
@@ -503,6 +578,13 @@ header h1{flex:1 1 auto;font-size:clamp(22px,4vw,40px)}
     </div>
   </section>
 </main>
+
+<nav class="tabbar" id="tabbar" aria-label="主選單">
+  <button data-tab="today" data-say="今天"><span class="ic" id="tbToday"></span>今天</button>
+  <button data-tab="book" data-say="課本"><span class="ic" id="tbBook"></span>課本</button>
+  <button data-tab="tutor" data-say="老師"><span class="ic" id="tbTeach"></span>老師</button>
+  <button data-tab="me" data-say="我的"><span class="ic" id="tbMe"></span>我的</button>
+</nav>
 
 <div class="veil" id="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 
@@ -607,7 +689,8 @@ function say(text,lang='en',rate=1){
     setTimeout(res,lang==='en'?900:Math.min(5000,700+text.length*140));
   });
 }
-function hush(){sayTok++;try{synth&&synth.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}}
+let LBL=0;
+function hush(){sayTok++;if(Date.now()<LBL)return;try{synth&&synth.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}}
 let lastSay=Promise.resolve(),sayTok=0;
 function mixSegs(text){
   const out=[];const re=/[A-Za-z](?:[A-Za-z'\- ]*[A-Za-z])?/g;let m,last=0;const t=String(text).replace(/[（(]第 \d 次[^）)]*[）)]/g,'');
@@ -890,15 +973,15 @@ const DIFF={easy:{name:'簡單',n:6,sort:8,opts:2,extra:0,time:0,hearts:5,tip:'�
   normal:{name:'普通',n:8,sort:10,opts:3,extra:2,time:0,hearts:4,tip:'每小關 8 題，剛剛好'},
   hard:{name:'困難',n:10,sort:12,opts:4,extra:3,time:12,hearts:3,tip:'每小關 10 題，選項更多，每題只有 12 秒'}};
 const D=()=>DIFF[prog.diff]||DIFF.normal;
-function renderSetup(){
-  const el=$('#setup');if(!el)return;
+function renderSetup(el){
+  el=el||$('#setup');if(!el)return;
   el.innerHTML=`<h4>${prog.pet?'我的夥伴':'先選一個夥伴陪你闖關！'}</h4>
    <div class="pets">${Object.keys(PETS).map(k=>`<button class="pet ${myPet()===k&&prog.pet?'on':''}" data-p="${k}">${petSVG(k,myPet()===k&&prog.pet?'happy':'')}<b>${PETS[k]}</b></button>`).join('')}</div>
    ${speedSeg()}<h4>難度</h4><div class="seg">${Object.keys(DIFF).map(k=>`<button class="${(prog.diff||'normal')===k?'on':''}" data-d="${k}">${DIFF[k].name}</button>`).join('')}</div>
    <p class="tip">${D().tip}</p>`;
-  el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{prog.pet=b.dataset.p;save();renderSetup();kidChip();ding(true);say(`我是${PETS[prog.pet]}，一起闖關吧！`,'zh')});
-  bindSpeed(el,renderSetup);
-  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{prog.diff=b.dataset.d;save();renderSetup()});
+  el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{prog.pet=b.dataset.p;save();renderSetup(el);kidChip();ding(true);say(`我是${PETS[prog.pet]}，一起闖關吧！`,'zh')});
+  bindSpeed(el,()=>renderSetup(el));
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{prog.diff=b.dataset.d;save();renderSetup(el)});
 }
 const BOSS={id:'boss',name:'大魔王：亂拼怪',desc:'亂拼怪把單字弄亂了！答對就能攻擊它',hp:10};
 const bossOpen=()=>STAGES.every(s=>(prog.stars[s.id]|0)>0);
@@ -1045,6 +1128,7 @@ function soundDiff(t,h){
   return `我聽到 ${h||'別的字'}。再慢慢唸一次 ${t}。`;
 }
 function wordCheck(text,w){
+  w=String(w).toLowerCase();
   const ts=toks(text);if(!ts.length)return{ok:false,empty:true,msg:'我沒聽清楚，靠近一點、大聲一點再說一次！'};
   if(ts.includes(w))return{ok:true};
   const best=ts.slice().sort((a,b)=>lev(a,w)-lev(b,w))[0];
@@ -1201,7 +1285,7 @@ let G=null;
 function startGame(i){
   stopPlay();
   if(!prog.pet){prog.pet='cat'}
-  const boss=i==='boss',talk=i==='talk',sent=SENT_IDS.includes(i),ex=EXTRA[i];
+  const ex=EXTRA[i],boss=i==='boss',talk=i==='talk'||!!(ex&&ex.kind==='t'),sent=SENT_IDS.includes(i);
   const book=!!(ex&&ex.unit);
   G={i:0,stage:i,boss,talk,sent,book,read:i==='sr'||!!(ex&&ex.kind==='r'),good:0,qs:boss?makeBoss():ex?ex.make():STAGES[i].make(),miss:0,busy:false,combo:0,best:0,hp:BOSS.hp,hearts:D().hearts,maxHearts:D().hearts,diff:prog.diff||'normal'};
   show('game');renderBoss('');renderQ();
@@ -1335,12 +1419,13 @@ function finish(){
   if(G.boss){confetti(140);setTimeout(()=>confetti(140),900)}
   say(G.talk?'你好勇敢，大聲唸完了全部的單字！':G.boss?'你打敗了亂拼怪！它變成你的好朋友了！':champ?'恭喜你！第一關全部過關，你是短母音冠軍！':fresh.length?'過關了！你拿到新徽章！':s===3?'你太厲害了！':'過關了！','zh');
   refresh();
+  if(st.mission){msAfterGame(st);return}
   const gi=G.stage,wasBoss=G.boss,bkU=G.book?st.unit:null;
   $('#again').onclick=()=>bkU?bkStart(bkU,EXTRA[gi].kind):startGame(gi);
   $('#seeB').onclick=()=>{G=null;location.hash='badges'};
   if(hasNext)$('#nextStage').onclick=()=>bkU?bkStart(bkU,nxt):startGame(nxt);else $('#toMap').onclick=()=>{location.hash=bkU?'book/'+bkU:'short';route()};
 }
-const gameHome=()=>G&&G.book&&EXTRA[G.stage]?'book/'+EXTRA[G.stage].unit:'short';
+const gameHome=()=>G&&EXTRA[G.stage]&&EXTRA[G.stage].mission?'mission':G&&G.book&&EXTRA[G.stage]?'book/'+EXTRA[G.stage].unit:'short';
 $('#quit').onclick=()=>{hush();clearTimer();talkH=null;try{dict&&dict.stop().catch(()=>{})}catch(e){}const h=gameHome();G=null;location.hash=h;route()};
 
 /* ---------- AI tutor ---------- */
@@ -1420,7 +1505,7 @@ async function sendChat(text){
     const rb=document.createElement('button');rb.className='ghost';rb.textContent='再聽一次說明';rb.onclick=()=>sayMixed(p.textContent);p.parentNode.appendChild(rb);
     if(sy){const b=document.createElement('button');b.className='ghost';b.textContent='聽正確唸法';b.onclick=()=>{hush();say(sy,'en',.85)};p.parentNode.appendChild(b)}
     sayMixed(p.textContent);
-    CHAT.push({who:'me',text},{who:'pet',text:reply});
+    CHAT.push({who:'me',text},{who:'pet',text:reply});msChatTick();
     if(r&&r.ok){tPet('happy');ding(true);confetti(20)}else tPet('');
   }catch(e){
     p.textContent=e&&e.code==='rate_limited'?'老師有點忙，休息一下再試。':e&&e.code==='not_granted'?'AI 老師沒有被允許使用，可以先玩聽寫練習。':'剛剛沒連上，等一下再試一次。';
@@ -1441,7 +1526,8 @@ function initTutor(){
   $('#cStart').innerHTML=(BU?BU.x.map(x=>x[0]).slice(0,4):['I have a cat.','My dog is big.','The sun is hot.','I can run.']).map(x=>`<button class="ghost en" data-x="${x}">${x}</button>`).join('');
   $$('#cStart button').forEach(b=>b.onclick=()=>sendChat(b.dataset.x));
   setTab(BOOKCTX&&BOOKCTX.open==='chat'?'chat':'spell');
-  if(BU){tBub(`我們來練「${BU.t}」！點下面的句子，或用這課的句型自己寫一句。`);sayMixed(`我們來練 ${BU.t}！`)}
+  if(BU){tBub(BOOKCTX.mission?`任務最後一步！用「${BU.t}」的句子跟我說兩句話。`:`我們來練「${BU.t}」！點下面的句子，或用這課的句型自己寫一句。`);sayMixed(BOOKCTX.mission?'任務最後一步，跟我說兩句話！':`我們來練 ${BU.t}！`)}
+  msBanner();
 }
 $$('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 $('#sHear').onclick=()=>{hush();say(SP.w,'en')};$('#sSlow').onclick=()=>{hush();say(SP.w,'en',.6)};
@@ -1953,6 +2039,7 @@ function renderBookUnit(id){
   $('#bkTop').innerHTML='';
   const star=U.pub.star&&U.words.some(o=>o.star);
   $('#bkBody').innerHTML=`<div class="bkhead"><small>${U.pub.name}・${'一二三四五六'[U.g-1]}年級${U.s}・${U.n}</small><h2 class="en">${U.t}</h2><p>${U.zt}　<span class="tip">這課的發音：<b class="en">${U.ph}</b></span></p></div>
+   <button class="stage talk top" id="bkTutor" data-say="跟老師練這課"><span class="n">${petSVG(myPet(),'happy')}</span><span><h4>跟 AI 老師練這課</h4><p>用這課的單字和句型跟老師聊天，寫錯了老師會教你</p></span></button>
    <h3 class="sub">單字 <small>點一下聽</small></h3>
    <div class="bkwords">${U.words.map((o,i)=>`<button class="bkw" data-i="${i}"><b class="en">${o.w}${star&&o.star?'<i>★</i>':''}</b><small>${o.zh}</small></button>`).join('')}</div>
    ${star?'<p class="tip">有 ★ 的是學校課程計畫上列出的字，其他是同主題常用的字，可能和課本不完全一樣。</p>':''}
@@ -1967,7 +2054,7 @@ function renderBookUnit(id){
    <p class="zh" style="margin-top:6px">${U.read.map(r=>r[1]).join('')}</p>
    <h3 class="sub">闖關練習</h3>
    <div class="path">${BK_ACTS.map((a,i)=>{const n=prog.stars[bkSid(id,a.k)]|0;return `<button class="stage" data-a="${a.k}"><span class="n">${i+1}</span><span><h4>${a.name}</h4><p>${a.desc}</p></span><span class="st">${STAR(n>0)}${STAR(n>1)}${STAR(n>2)}</span></button>`}).join('')}
-    <button class="stage talk" id="bkTutor"><span class="n">${petSVG(myPet(),'happy')}</span><span><h4>跟 AI 老師練這課</h4><p>用這課的單字和句型跟夥伴聊天，寫錯了老師會教你</p></span></button></div>
+</div>
    <div class="setup" id="bkSetup"></div>`;
   let tok=0;const stopAll=()=>{tok++;hush();$$('#bkBody .on').forEach(e=>e.classList.remove('on'))};
   $$('.bkw').forEach(b=>b.onclick=()=>{stopAll();const o=U.words[+b.dataset.i];b.classList.add('on');say(o.w,'en').then(()=>sayMixed(o.zh)).then(()=>b.classList.remove('on'))});
@@ -2083,12 +2170,13 @@ function renderMyUnit(id){
   $('#bkTop').innerHTML='';
   const acts=BK_ACTS.filter(a=>MY_ACTS.includes(a.k)&&(a.k==='r'||a.k==='o'?U.pool.length>0:a.k==='d'?U.words.length>=2:fillItems(U).length>0));
   $('#bkBody').innerHTML=`<div class="bkhead"><small>我的課文・只存在這台平板</small><h2>${esc(U.t)}</h2></div>
+   <button class="stage talk top" id="bkTutor" data-say="跟老師練這課"><span class="n">${petSVG(myPet(),'happy')}</span><span><h4>跟 AI 老師練這課</h4><p>用課文的句子跟老師聊天、造句，寫錯了老師會教你</p></span></button>
    <div class="listen" style="justify-content:flex-start"><button class="spk" id="bkRd">${SPK}慢慢唸整課</button><button class="ghost" id="myEdit">修改課文</button></div>
    <div class="bklines" id="bkRead">${U.read.map((r,i)=>`<button class="bkl${U.who[i]?' dl':''}" data-r="${i}">${U.who[i]?`<span class="who en">${esc(U.who[i])}</span>`:''}<span><b class="en">${esc(r[0])}</b>${r[1]?`<small>${esc(r[1])}</small>`:''}</span></button>`).join('')}</div>
    ${U.words.length?`<h3 class="sub">這課的單字 <small>點一下聽</small></h3><div class="bkwords">${U.words.map((o,i)=>`<button class="bkw" data-i="${i}"><b class="en">${esc(o.w)}</b><small>${esc(o.zh||' ')}</small></button>`).join('')}</div>`:''}
    <h3 class="sub">闖關練習</h3>
    <div class="path">${acts.map((a,i)=>{const n=prog.stars[bkSid(id,a.k)]|0;return `<button class="stage" data-a="${a.k}"><span class="n">${i+1}</span><span><h4>${a.name}</h4><p>${a.k==='d'?'聽課文裡的單字，自己拼出來':a.k==='r'?'聽課文的句子，換你大聲唸':a.k==='o'?'把字卡排成課文的句子':'選出課文句子裡少掉的單字'}</p></span><span class="st">${STAR(n>0)}${STAR(n>1)}${STAR(n>2)}</span></button>`}).join('')}
-    <button class="stage talk" id="bkTutor"><span class="n">${petSVG(myPet(),'happy')}</span><span><h4>跟 AI 老師練這課</h4><p>用課文的句子跟夥伴聊天、造句，寫錯了老師會教你</p></span></button></div>
+</div>
    <div class="setup" id="bkSetup"></div>`;
   let tok=0;const stopAll=()=>{tok++;hush();$$('#bkBody .on').forEach(e=>e.classList.remove('on'))};
   const lines=$$('#bkRead .bkl');
@@ -2341,16 +2429,178 @@ function quizEnd(){
   $('#qBoard').onclick=()=>{QB=null;FTAB='board';renderFamily()};
 }
 
+/* ---------- icons for the app-style screens ---------- */
+const ICO={
+ today:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="24" r="11" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>`,
+ book:`<svg viewBox="0 0 48 48"><path d="M6 10c7-2 13-1 18 3v27c-5-4-11-5-18-3z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M42 10c-7-2-13-1-18 3v27c5-4 11-5 18-3z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>`,
+ teach:`<svg viewBox="0 0 48 48"><path d="M8 8h32a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H22l-10 8v-8H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="16" cy="21" r="3" fill="currentColor"/><circle cx="24" cy="21" r="3" fill="currentColor"/><circle cx="32" cy="21" r="3" fill="currentColor"/></svg>`,
+ me:`<svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="4"/><path d="M7 43c2-10 9-15 17-15s15 5 17 15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`,
+ more:`<svg viewBox="0 0 48 48"><rect x="6" y="6" width="15" height="15" rx="4" fill="currentColor"/><rect x="27" y="6" width="15" height="15" rx="4" fill="currentColor"/><rect x="6" y="27" width="15" height="15" rx="4" fill="currentColor"/><rect x="27" y="27" width="15" height="15" rx="4" fill="currentColor"/></svg>`,
+ flag:`<svg viewBox="0 0 64 64"><path d="M14 58V8" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M16 10h34l-8 10 8 10H16z" fill="#ffc93c"/><path d="M27 15l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z" fill="#fff"/></svg>`,
+ bookC:`<svg viewBox="0 0 64 64"><path d="M6 14c9-3 18-2 26 4v36c-8-6-17-7-26-4z" fill="#2f6fe4"/><path d="M58 14c-9-3-18-2-26 4v36c8-6 17-7 26-4z" fill="#5b93f0"/><path d="M12 22c5-1 10 0 14 2M12 30c5-1 10 0 14 2M38 24c4-2 9-3 14-2M38 32c4-2 9-3 14-2" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+ map:`<svg viewBox="0 0 64 64"><path d="M6 14l16-6 20 6 16-6v42l-16 6-20-6-16 6z" fill="#ffc93c"/><path d="M22 8v42M42 14v42" stroke="#d49a00" stroke-width="3"/><path d="M30 30c0-5 8-5 8 0 0 4-4 8-4 8s-4-4-4-8z" fill="#e5482d"/></svg>`,
+ abc:`<svg viewBox="0 0 64 64"><rect x="4" y="10" width="26" height="26" rx="6" fill="#e5482d"/><rect x="34" y="10" width="26" height="26" rx="6" fill="#2f6fe4"/><rect x="19" y="34" width="26" height="26" rx="6" fill="#1f9d57"/><text x="17" y="30" font-size="20" font-weight="800" fill="#fff" text-anchor="middle" font-family="Baloo 2,sans-serif">a</text><text x="47" y="30" font-size="20" font-weight="800" fill="#fff" text-anchor="middle" font-family="Baloo 2,sans-serif">b</text><text x="32" y="54" font-size="20" font-weight="800" fill="#fff" text-anchor="middle" font-family="Baloo 2,sans-serif">c</text></svg>`,
+ game:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#ff6b4a"/><path d="M32 16l5 10 11 1.6-8 7.8 2 11-10-5.3-10 5.3 2-11-8-7.8 11-1.6z" fill="#fff"/></svg>`,
+ family:`<svg viewBox="0 0 64 64"><circle cx="20" cy="20" r="9" fill="#ff8fa8"/><circle cx="44" cy="20" r="9" fill="#5fc28b"/><path d="M4 54c1-12 8-18 16-18s15 6 16 18z" fill="#ff8fa8"/><path d="M28 54c1-12 8-18 16-18s15 6 16 18z" fill="#5fc28b"/></svg>`,
+ badge:`<svg viewBox="0 0 64 64"><path d="M20 38l-6 22 10-5 6 8 4-20M44 38l6 22-10-5-6 8-4-20" fill="#2f6fe4"/><circle cx="32" cy="26" r="20" fill="#e08a00"/><path d="M32 13l4 8 9 1.3-6.5 6.3 1.5 9-8-4.3-8 4.3 1.5-9-6.5-6.3 9-1.3z" fill="#fff"/></svg>`,
+ kids:`<svg viewBox="0 0 64 64"><circle cx="32" cy="20" r="11" fill="#7b5cd6"/><path d="M10 58c2-14 11-21 22-21s20 7 22 21z" fill="#7b5cd6"/><path d="M50 8v14M43 15h14" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/></svg>`};
+const go=h=>{if(location.hash.slice(1)===h)route();else location.hash=h};
+
+/* ---------- spoken labels: first tap reads the button's name ---------- */
+const SAID=new Set();
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-say]');if(!b||prog.btnVoice===false)return;
+  const t=b.dataset.say;if(!t||SAID.has(t))return;SAID.add(t);
+  hush();LBL=Date.now()+1500;sayMixed(t);
+},true);
+
+/* ---------- 今天的任務 ---------- */
+const MS=[{e:'\u{1F442}',n:'聽單字'},{e:'\u{1F5E3}\uFE0F',n:'唸單字'},{e:'\u270F\uFE0F',n:'拼單字'},{e:'\u{1F4AC}',n:'跟老師說'}];
+const dayKey=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+const msUnits=()=>{const s=bkSel(),pub=PUBS[s.p];return pub.u.filter(u=>u.g===s.g&&u.s===s.s).map(u=>u.id)};
+function msPick(after){
+  const units=msUnits(),done=prog.msDone||{};if(!units.length)return null;
+  const from=after?units.indexOf(after)+1:0;
+  for(let k=0;k<units.length;k++){const id=units[(from+k)%units.length];if(!done[id])return id}
+  return units[from%units.length];
+}
+function msState(){
+  let m=prog.today;const units=msUnits();
+  if(!m||!unitOf(m.u)||(m.done&&m.d!==dayKey())||(!m.done&&(m.step|0)===0&&!units.includes(m.u))){
+    const u=msPick(m&&m.u);if(!u)return null;
+    m=prog.today={d:dayKey(),u,step:0,done:false};save();
+  }
+  return m;
+}
+function msWords(U){const ok=U.words.filter(o=>/^[A-Za-z][a-z'-]+$/.test(o.w));return [...shuffle(ok.filter(o=>o.star)),...shuffle(ok.filter(o=>!o.star))].slice(0,5)}
+function msReg(u,k){
+  const U=unitOf(u),sid=`ms_${u}_${k}`;
+  const meta={t:{name:'任務：唸單字',mstep:1,make:()=>{const ws=msWords(U);return ws.length>=2?ws.map(o=>({type:'t',w:o.w})):U.words.slice(0,4).map(o=>({type:'r',s:o.w,zh:o.zh,w:o.w}))}},
+    d:{name:'任務：拼單字',mstep:2,make:()=>bkMake(U,'d').slice(0,5)},
+    r:{name:'任務：唸句子',mstep:3,make:()=>bkMake(U,'r').slice(0,3)}}[k];
+  EXTRA[sid]={id:sid,name:meta.name,desc:'',kind:k,unit:u,mission:true,mstep:meta.mstep,make:meta.make};
+  return sid;
+}
+function msAfterGame(st){
+  const m=prog.today;
+  if(m&&m.u===st.unit&&!m.done){m.step=Math.max(m.step|0,st.mstep+1);save()}
+  const last=m&&m.step>=4;
+  const box=$('#arena .result .listen');
+  if(box)box.innerHTML=`<button class="big" id="msNext" data-say="下一步">${last?'看任務成果 →':'任務下一步 →'}</button><button class="ghost" id="msRest">先休息</button>`;
+  $('#msNext').onclick=()=>{G=null;go('mission')};
+  $('#msRest').onclick=()=>{G=null;go('')};
+}
+function msChatTick(){
+  if(!BOOKCTX||!BOOKCTX.mission)return;BOOKCTX.n=(BOOKCTX.n|0)+1;msBanner();
+  if(BOOKCTX.n===2){ding(true);confetti(30)}
+}
+function msBanner(){
+  const b=$('#msBan');if(!b)return;
+  if(!BOOKCTX||!BOOKCTX.mission){b.hidden=true;return}
+  const n=Math.min(BOOKCTX.n|0,2),ok=n>=2||!ask;
+  b.hidden=false;
+  b.innerHTML=`<span>任務第 4 步：跟老師說 2 句話　${'★'.repeat(n)}${'☆'.repeat(2-n)}</span>${ok?'<button class="big" id="msChatDone" data-say="完成任務">完成任務 →</button>':'<button class="ghost" id="msAlt" data-say="改成唸句子">改成唸句子</button>'}`;
+  if(ok)$('#msChatDone').onclick=()=>{const m=prog.today;if(m&&m.u===BOOKCTX.id&&!m.done){m.step=4;save()}go('mission')};
+  else $('#msAlt').onclick=()=>{hush();const id=BOOKCTX.id;startGame(msReg(id,'r'))};
+}
+function msComplete(m){
+  m.done=true;m.d=dayKey();prog.msDone=prog.msDone||{};prog.msDone[m.u]=m.d;
+  const k='msok_'+m.u;if(!(prog.stars[k]|0)){prog.stars[k]=3;logWeek(prog,3)}
+  prog.msCount=(prog.msCount|0)+1;save();refresh();
+  ding(true);confetti(90);setTimeout(()=>confetti(90),800);
+  say('今天的任務完成了！你好棒！','zh');
+}
+let msTok=0;
+function renderMission(){
+  const m=msState();if(!m){go('');return}
+  const U=unitOf(m.u);if(m.step>=4&&!m.done)msComplete(m);
+  $('#msHead').innerHTML=`<small>${U.pub.name}・${'一二三四五六'[U.g-1]}年級${U.s}・${U.n}</small><h2 class="en">${U.t}</h2><p>${U.zt}</p>`;
+  $('#msSteps').innerHTML=MS.map((x,i)=>`<li class="${m.done||i<m.step?'ok':i===m.step?'now':''}"><span class="e">${m.done||i<m.step?'\u2705':x.e}</span>${x.n}</li>`).join('');
+  const C=$('#msCard');msTok++;const tok=msTok;
+  const stopAll=()=>{msTok++;hush();$$('#msCard .on').forEach(e=>e.classList.remove('on'))};
+  if(m.done){
+    C.innerHTML=`<div class="msbig">\u{1F3C6}</div><h3>今天的任務完成了！</h3>
+      <div class="bigstars">${[0,1,2].map(()=>STAR(true)).join('')}</div>
+      <p class="tip">你聽了、唸了、拼了，還跟老師說了英文，拿到 3 顆星！</p>
+      <button class="big" id="msMore" data-say="再做一課">再做一課</button><button class="ghost" id="msHome">回今天</button>`;
+    $('#msMore').onclick=()=>{const u=msPick(m.u);prog.today={d:dayKey(),u,step:0,done:false};save();renderMission();scrollTo(0,0)};
+    $('#msHome').onclick=()=>go('');
+    return;
+  }
+  if(m.step===0){
+    C.innerHTML=`<h3>先聽這課的單字</h3><p class="tip">按大按鈕，聽英文和中文。也可以點一個字再聽一次。</p>
+      <button class="big" id="msPlay" data-say="聽單字">\u{1F50A} 聽單字</button>
+      <div class="bkwords">${U.words.map((o,i)=>`<button class="bkw" data-i="${i}"><b class="en">${o.w}</b><small>${o.zh}</small></button>`).join('')}</div>
+      <button class="big" id="msDone0" data-say="我聽完了">我聽完了 →</button>
+      <button class="ghost mschg" id="msChg" data-say="換一課">換一課</button>`;
+    const cards=$$('#msCard .bkw');
+    cards.forEach(b=>b.onclick=()=>{stopAll();const o=U.words[+b.dataset.i];b.classList.add('on');say(o.w,'en').then(()=>sayMixed(o.zh)).then(()=>b.classList.remove('on'))});
+    $('#msPlay').onclick=async()=>{stopAll();const t=msTok;
+      for(let i=0;i<U.words.length;i++){if(t!==msTok)return;cards.forEach((e,j)=>e.classList.toggle('on',j===i));cards[i].scrollIntoView&&cards[i].scrollIntoView({block:'nearest',behavior:'smooth'});
+        await say(U.words[i].w,'en');if(t!==msTok)return;await wait(200);await sayMixed(U.words[i].zh,sayTok);await wait(350)}
+      if(t===msTok)cards.forEach(e=>e.classList.remove('on'))};
+    $('#msDone0').onclick=()=>{stopAll();m.step=1;save();renderMission();scrollTo(0,0)};
+    $('#msChg').onclick=()=>{stopAll();const us=msUnits(),u=us[(us.indexOf(m.u)+1)%us.length];prog.today={d:dayKey(),u,step:0,done:false};save();renderMission();scrollTo(0,0)};
+  }else if(m.step===1){
+    C.innerHTML=`<div class="msbig">\u{1F5E3}\uFE0F</div><h3>換你大聲唸！</h3><p class="tip">老師先唸，你再跟著唸。敢說就是真的學會！</p>
+      <button class="big" id="msGo1" data-say="開始唸">開始唸 →</button>`;
+    $('#msGo1').onclick=()=>{stopAll();startGame(msReg(m.u,'t'))};
+  }else if(m.step===2){
+    C.innerHTML=`<div class="msbig">\u270F\uFE0F</div><h3>聽單字，自己拼出來</h3><p class="tip">聽到什麼音，就打什麼字母。</p>
+      <button class="big" id="msGo2" data-say="開始拼">開始拼 →</button>`;
+    $('#msGo2').onclick=()=>{stopAll();startGame(msReg(m.u,'d'))};
+  }else{
+    const can=!!ask;
+    C.innerHTML=`<div class="msbig">\u{1F4AC}</div><h3>${can?'跟老師說 2 句話':'大聲唸 3 個句子'}</h3>
+      <p class="tip">${can?'用這課的句子跟老師說，寫錯了老師會教你。':'這台平板現在叫不到 AI 老師，改成大聲唸這課的句子。'}</p>
+      <button class="big" id="msGo3" data-say="${can?'去找老師':'開始唸'}">${can?'去找老師 →':'開始唸 →'}</button>`;
+    $('#msGo3').onclick=()=>{stopAll();if(can){BOOKCTX={id:m.u,open:'chat',mission:true,n:0};go('tutor')}else{if(unitOf(m.u).pool.length)startGame(msReg(m.u,'r'));else{m.step=4;save();renderMission()}}};
+  }
+}
+function renderToday(){
+  const k=curKid(),m=msState();
+  $('#tdPet').innerHTML=petSVG(myPet(),'happy');
+  $('#tdHi').textContent=`嗨，${k.name}！`;
+  $('#msIc').innerHTML=ICO.flag;$('#icBook').innerHTML=ICO.bookC;$('#icTeach').innerHTML=petSVG(myPet(),'happy');$('#icMore').innerHTML=ICO.more;
+  if(!m){$('#tdSub').textContent='一起來學英文吧！';$('#msInfo').textContent='';$('#msDots').innerHTML='';$('#msGo').onclick=()=>go('book');return}
+  const U=unitOf(m.u);
+  $('#tdSub').textContent=m.done?'今天的任務完成了，你好棒！':'今天一起練一課吧！';
+  $('#msT').textContent=m.done?'再做一課':'今天的任務';
+  $('#msInfo').textContent=m.done?`完成了：${U.t}`:`${U.n}　${U.t}・${U.zt}`;
+  $('#msDots').innerHTML=MS.map((x,i)=>`<i class="${m.done||i<m.step?'ok':''}"></i>`).join('');
+  $('#msGo').onclick=()=>{if(m.done){const u=msPick(m.u);prog.today={d:dayKey(),u,step:0,done:false};save()}go('mission')};
+}
+function renderMe(){
+  const k=curKid(),b=Object.keys(prog.badges||{}).length;
+  $('#meCard').innerHTML=`<div class="petbox">${petSVG(myPet(),'happy')}</div><div><h2 class="kn"></h2><p>${total()} 顆星・${b} 個徽章${prog.msCount?`・完成 ${prog.msCount} 次任務`:''}</p></div><button class="ghost" id="meKids" data-say="換小孩">換小孩</button>`;
+  $('#meCard .kn').textContent=k.name;
+  $('#meKids').onclick=()=>go('kids');
+  const T=[['map','自然發音地圖',ICO.map],['short','短母音闖關',ICO.game],['letters','字母的音',ICO.abc],['family','家庭遊戲區',ICO.family],['badges','我的徽章',ICO.badge],['kids','換小孩',ICO.kids]];
+  $('#meMore').innerHTML=T.map(([h,n,ic])=>`<button class="tile" data-go="${h}" data-say="${n}"><span class="tic">${ic}</span>${n}</button>`).join('');
+  renderSetup($('#meSetup'));
+  const V=$('#meVoice');const rv=()=>{V.innerHTML=`<h4>按鈕第一次點會唸出名字</h4><div class="seg"><button data-v="1" class="${prog.btnVoice===false?'':'on'}">開</button><button data-v="0" class="${prog.btnVoice===false?'on':''}">關</button></div>`;
+    V.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{prog.btnVoice=x.dataset.v==='1';save();rv()})};rv();
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go]');if(!b)return;hush();go(b.dataset.go)});
+$('#tbToday').innerHTML=ICO.today;$('#tbBook').innerHTML=ICO.book;$('#tbTeach').innerHTML=ICO.teach;$('#tbMe').innerHTML=ICO.me;
+$$('#tabbar [data-tab]').forEach(b=>b.onclick=()=>{hush();G=null;BOOKCTX=null;const t=b.dataset.tab;go(t==='today'?'':t)});
+
 /* ---------- views ---------- */
+const TABOF={today:'today',mission:'today',book:'book',tutor:'tutor',me:'me',kids:'me',badges:'me',family:'me',home:'me',letters:'me',short:'me'};
 function show(v){
-  ['home','letters','short','game','badges','tutor','kids','family','book'].forEach(x=>$('#v-'+x).hidden=x!==v);
-  $('#back').hidden=v==='home';
-  $('#ttl').textContent=v==='home'?'自然發音大冒險':v==='letters'?'字母的音':v==='badges'?'我的徽章':v==='tutor'?'AI 老師':v==='kids'?'選小孩':v==='family'?'家庭遊戲區':v==='book'?'課本單字樂園':v==='game'?'闖關中':'第 1 關 短母音';
-  $('#back').textContent=v==='game'?(G&&G.book?'← 這一課':'← 闖關路線'):v==='book'&&location.hash.startsWith('#book/')?'← 選課':v==='tutor'&&BOOKCTX?'← 這一課':'← 地圖';
+  ['today','mission','me','home','letters','short','game','badges','tutor','kids','family','book'].forEach(x=>$('#v-'+x).hidden=x!==v);
+  const h=location.hash.slice(1);
+  const root=v==='today'||v==='me'||(v==='book'&&!h.startsWith('book/'))||(v==='tutor'&&!BOOKCTX);
+  $('#back').hidden=root;
+  $('#ttl').textContent={today:'自然發音大冒險',mission:'今天的任務',me:'我的',home:'自然發音地圖',letters:'字母的音',badges:'我的徽章',tutor:'AI 老師',kids:'選小孩',family:'家庭遊戲區',book:'課本單字樂園',game:'闖關中',short:'第 1 關 短母音'}[v]||'自然發音大冒險';
+  const ms=G&&EXTRA[G.stage]&&EXTRA[G.stage].mission;
+  $('#back').textContent=v==='game'?(ms?'← 任務':G&&G.book?'← 這一課':'← 闖關路線'):v==='book'?'← 選課':v==='tutor'?(BOOKCTX&&BOOKCTX.mission?'← 任務':'← 這一課'):v==='mission'?'← 今天':(v==='short'||v==='letters')?'← 地圖':'← 我的';
+  $$('#tabbar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===TABOF[v]));
+  document.body.classList.toggle('ingame',v==='game');
   scrollTo(0,0);
 }
 $('#toB').onclick=()=>{hush();G=null;location.hash='badges'};
-$('#back').onclick=()=>{hush();if(!$('#v-game').hidden){const h=gameHome();G=null;location.hash=h;route()}else if(location.hash.startsWith('#book/')){location.hash='book'}else if(!$('#v-tutor').hidden&&BOOKCTX){location.hash='book/'+BOOKCTX.id}else{location.hash='';route()}};
+$('#back').onclick=()=>{hush();const h=location.hash.slice(1);if(!$('#v-game').hidden){const t=gameHome();G=null;go(t)}else if(h.startsWith('book/')){go('book')}else if(!$('#v-tutor').hidden&&BOOKCTX){go(BOOKCTX.mission?'mission':'book/'+BOOKCTX.id)}else{go(['short','letters'].includes(h)?'map':['map','kids','badges','family'].includes(h)?'me':'')}};
 function refresh(){$('#total').textContent=total();kidChip();$('#famAv').innerHTML=ROOT.kids.slice(0,3).map(k=>avatar(k.id)).join('');renderBadges();renderMap();renderPath()}
 function route(){
   const h=location.hash.slice(1);
@@ -2364,7 +2614,10 @@ function route(){
   else if(h==='badges'){renderBadges();show('badges')}
   else if(h==='tutor'){show('tutor');initTutor()}
   else if(h==='short'){show('short');LP.render();LP.upd();renderPath()}
-  else{show('home');IP.render();IP.upd();requestAnimationFrame(drawLines)}
+  else if(h==='mission'){show('mission');renderMission()}
+  else if(h==='me'){show('me');renderMe()}
+  else if(h==='map'){show('home');IP.render();IP.upd();requestAnimationFrame(drawLines)}
+  else{show('today');renderToday()}
 }
 addEventListener('hashchange',()=>{G=null;RP=null;QB=null;talkH=null;route()});
 $('#toBook').onclick=()=>{location.hash='book'};$('#toFam').onclick=()=>{location.hash='family'};$('#toFam2').onclick=()=>{location.hash='family'};
