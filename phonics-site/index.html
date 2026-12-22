@@ -471,6 +471,26 @@ body.ingame{padding-bottom:0}body.ingame .tabbar{display:none}
 
 .tksel{font:700 19px/1.2 var(--zh,inherit);padding:10px 14px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
 .mw .alt{color:var(--soft);font-size:16px}.mw .alt b{font-family:var(--en);color:var(--ink);font-size:18px}
+
+/* 學習日期 */
+.lgcal{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:12px 14px;margin:8px 0}
+.lgcal .lgtop{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:8px}
+.lgcal .lgtop b{font-size:20px}.lgcal .lgtop button{min-width:52px}
+.lgsum{font-size:17px;margin:0 0 8px;color:var(--soft)}.lgsum b{color:var(--ink)}
+.lggrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.lggrid .wk{text-align:center;font-size:14px;color:var(--soft);font-weight:700}
+.lggrid button{aspect-ratio:1/1;min-height:40px;border-radius:12px;border:2px solid transparent;background:var(--bg);color:var(--ink);font:700 17px/1 inherit;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.lggrid button i{display:block;width:8px;height:8px;border-radius:50%;background:transparent}
+.lggrid button.l1{background:#e3f5ea;color:#1d2a30}.lggrid button.l1 i{background:#7cc79a}
+.lggrid button.l2{background:#bfe9cf;color:#1d2a30}.lggrid button.l2 i{background:var(--ok)}
+.lggrid button.l3{background:var(--ok);color:#fff}.lggrid button.l3 i{background:#fff}
+.lggrid button.td{border-color:var(--sun)}.lggrid button.sel{border-color:var(--ink)}
+.lggrid .pad{visibility:hidden}
+.lgday{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.lgday h4{margin:0;font-size:20px}.lgday ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px;font-size:17px}
+.lgday .ws{font-family:var(--en);font-size:18px}.lgday .none{color:var(--soft)}
+.mw .dts{color:var(--soft);font-size:15px}
+.flog{margin-top:10px}
 </style>
 </head>
 <body>
@@ -508,6 +528,8 @@ body.ingame{padding-bottom:0}body.ingame .tabbar{display:none}
     <div class="htiles sm" id="meMore"></div>
     <h3 class="sub">家庭帳號</h3>
     <div class="setup" id="meFam"></div>
+    <h3 class="sub">學習日期</h3>
+    <div id="meLog"></div>
     <h3 class="sub">背單字</h3>
     <div id="meMoe"></div>
     <h3 class="sub">設定</h3>
@@ -841,6 +863,40 @@ const totalOf=p=>Object.values(p.stars||{}).reduce((a,b)=>a+(b|0),0)+(p.fam|0);
 const total=()=>totalOf(prog);
 function weekKey(){const d=new Date();const m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return `${m.getFullYear()}-${m.getMonth()+1}-${m.getDate()}`}
 function logWeek(p,n){if(n<=0)return;p.week=p.week||{};const k=weekKey();p.week[k]=(p.week[k]|0)+n;const ks=Object.keys(p.week);if(ks.length>8)ks.sort((a,b)=>new Date(a)-new Date(b)).slice(0,ks.length-8).forEach(x=>delete p.week[x])}
+const LOG_KEEP=400,LOG_GAMES=60;
+const ymdOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const logToday=()=>{let d;try{d=MOE_NOW()}catch(e){d=new Date()}return ymdOf(d)};
+function logDay(p){
+  p=p||prog;const t=logToday();p.log=p.log||{};
+  if(!p.log[t]){p.log[t]={};const ks=Object.keys(p.log).sort();
+    const cut=d=>{const x=new Date(t+'T12:00:00');x.setDate(x.getDate()-d);return ymdOf(x)};
+    const old=cut(LOG_KEEP),og=cut(LOG_GAMES);ks.forEach(k=>{if(k<old)delete p.log[k];else if(k<og&&p.log[k].g)delete p.log[k].g})}
+  return p.log[t];
+}
+function logAdd(k,n){const d=logDay();d[k]=(d[k]|0)+(n==null?1:n)}
+function logQ(){if(!G)return;const q=G.qs[G.i];if(!q||q.logged)return;q.logged=1;const d=logDay();d.q=(d.q|0)+1;if(G.miss===G.m0)d.ok=(d.ok|0)+1}
+function logGame(st,stars){try{let l=($('#gname')&&$('#gname').textContent)||st.name||'';l=l.replace(/・[^・]*$/,'')||l;const d=logDay();d.g=d.g||[];d.g.push([String(l).slice(0,40),G.qs.length,stars|0]);if(d.g.length>12)d.g.splice(0,d.g.length-12)}catch(e){}}
+const logWrap=a=>{if(!a||typeof a.json!=='function')return a;const o=Object.create(a);o.json=function(){logAdd('ai');return a.json.apply(a,arguments)};return o};
+let logAct=0,logFlush=0;
+['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{logAct=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{if(document.hidden||Date.now()-logAct>90000)return;logAdd('s',30);
+  if(Date.now()-logFlush>60000){logFlush=Date.now();try{ROOT.p[ROOT.cur]=prog;localStorage.setItem(KEY2,JSON.stringify(ROOT))}catch(e){}}},30000);
+function mergeLog(a,r){
+  let more=false;a.log=a.log||{};const rl=r.log||{};
+  for(const k in rl){const x=rl[k]||{},y=a.log[k]||(a.log[k]={});
+    for(const f of ['q','ok','ai','s','r','ms'])if((x[f]|0)>(y[f]|0))y[f]=x[f]|0;
+    if(Array.isArray(x.g)&&x.g.length>(Array.isArray(y.g)?y.g.length:0))y.g=x.g.slice(-12)}
+  for(const k in a.log){const x=rl[k],y=a.log[k];if(!x){more=true;continue}
+    for(const f of ['q','ok','ai','s','r','ms'])if((y[f]|0)>(x[f]|0))more=true;
+    if(Array.isArray(y.g)&&y.g.length>(Array.isArray(x.g)?x.g.length:0))more=true}
+  return more;
+}
+function logFit(R){ // the site's store takes at most 150,000 characters per child: trim the oldest log first
+  try{for(const id in (R.p||{})){const p=R.p[id];if(!p||!p.log)continue;let ks=Object.keys(p.log).sort();
+    if(JSON.stringify(p).length<=140000)continue;ks.forEach(k=>delete p.log[k].g);
+    while(ks.length&&JSON.stringify(p).length>140000)delete p.log[ks.shift()]}}catch(e){}
+  return R;
+}
 function mergeProg(a,r){ // into a, returns true if a has something r lacks
   let more=false;r=r||{};
   for(const k in (r.stars||{})){const v=r.stars[k]|0;if(v>(a.stars[k]|0))a.stars[k]=v}
@@ -854,10 +910,11 @@ function mergeProg(a,r){ // into a, returns true if a has something r lacks
   a.week=a.week||{};const rw=r.week||{};for(const k in rw)if((rw[k]|0)>(a.week[k]|0))a.week[k]=rw[k]|0;for(const k in a.week)if((a.week[k]|0)>(rw[k]|0))more=true;
   a.badges=a.badges||{};const rb=r.badges||{};for(const k in rb)a.badges[k]=1;for(const k in a.badges)if(!rb[k])more=true;
   const tries=x=>x?(x.ok|0)+(x.ng|0):-1;
-  a.moe=a.moe||{};const rm=r.moe||{};for(const k in rm)if(tries(rm[k])>tries(a.moe[k]))a.moe[k]=rm[k];for(const k in a.moe)if(tries(a.moe[k])>tries(rm[k]))more=true;
+  a.moe=a.moe||{};const rm=r.moe||{};for(const k in rm){const f=[(a.moe[k]||{}).f,rm[k].f].filter(Boolean).sort()[0];if(tries(rm[k])>tries(a.moe[k]))a.moe[k]=Object.assign({},rm[k]);if(f&&a.moe[k].f!==f){a.moe[k].f=f;if(rm[k].f!==f)more=true}}for(const k in a.moe)if(tries(a.moe[k])>tries(rm[k]))more=true;
   a.msDone=a.msDone||{};const rd=r.msDone||{};for(const k in rd)if(!a.msDone[k])a.msDone[k]=rd[k];for(const k in a.msDone)if(!rd[k])more=true;
   if((r.msCount|0)>(a.msCount|0))a.msCount=r.msCount|0;else if((a.msCount|0)>(r.msCount|0))more=true;
   if(r.today&&!a.today)a.today=r.today;else if(a.today&&!r.today)more=true;
+  if(mergeLog(a,r))more=true;
   if(r.msSrc&&!a.msSrc)a.msSrc=r.msSrc;if(r.moeT&&!a.moeT)a.moeT=r.moeT;if(r.qzL&&!a.qzL)a.qzL=r.qzL;if(r.tkU&&!a.tkU)a.tkU=r.tkU;if(r.wsrc&&!a.wsrc)a.wsrc=r.wsrc;
   return more;
 }
@@ -900,7 +957,7 @@ async function famSync(){
     let push=famDirty;famDirty=false;
     if(g&&g.found){if(famMerge(g.data))push=true;famLocal();refresh();if(!$('#v-kids').hidden)renderKids()}
     else push=true;
-    if(push){await F.put(FAM.h,plain(ROOT),!(g&&g.found));famLastPut=Date.now()}
+    if(push){await F.put(FAM.h,logFit(plain(ROOT)),!(g&&g.found));famLastPut=Date.now()}
     FAM.at=new Date().toISOString();famKeep();famNote='';
     return true;
   }catch(e){
@@ -1518,7 +1575,7 @@ function head(){
   $('#gcount').textContent=`${Math.min(G.i+1,q)} / ${q}`;$('#gbar').style.width=(G.i/q*100)+'%';
 }
 function nextBtn(){$('#arena').insertAdjacentHTML('beforeend','<button class="big" id="goNext">下一題 →</button>');$('#goNext').onclick=next;$('#goNext').focus()}
-function next(){if(!G||G.over)return;moeQ();G.i++;G.busy=false;if(G.boss&&G.i>=G.qs.length)G.qs.push(...makeBoss());if(G.i>=G.qs.length)finish();else renderQ()}
+function next(){if(!G||G.over)return;logQ();moeQ();G.i++;G.busy=false;if(G.boss&&G.i>=G.qs.length)G.qs.push(...makeBoss());if(G.i>=G.qs.length)finish();else renderQ()}
 function win(w){G.busy=true;clearTimer();ding(true);G.combo++;G.best=Math.max(G.best,G.combo);updCombo();setPet('happy');
   if(G.boss){G.hp--;renderBoss('hit');if(G.hp<=0){confetti(60);hush();say(w,'en').then(()=>wait(400)).then(()=>{if(G&&!G.over)finish()});return}}
   const cm={3:'3 連擊！手感來了！',5:'5 連擊！超強！',8:'8 連擊！你是連擊高手！'}[G.combo];
@@ -1619,6 +1676,7 @@ function finish(){
   if(STAGES.every(x=>(prog.stars[x.id]|0)>0)&&grant('champ'))fresh.push('champ');
   if(STAGES.every(x=>(prog.stars[x.id]|0)===3)&&grant('crown'))fresh.push('crown');
   if(SENT_IDS.every(x=>(prog.stars[x]|0)>0)&&grant('sent'))fresh.push('sent');
+  logGame(st,s);
   if(G.moe)moeBadges(fresh);
   if(G.book&&BK_ACTS.every(a=>(prog.stars[bkSid(st.unit,a.k)]|0)>0)&&grant('book'))fresh.push('book');
   save();
@@ -1649,7 +1707,7 @@ $('#quit').onclick=()=>{hush();clearTimer();talkH=null;try{dict&&dict.stop().cat
 
 /* ---------- AI tutor ---------- */
 let ask=null;
-try{SITE.use('tutor').then(s=>{ask=s||null;tutorNote()}).catch(()=>{})}catch(e){}
+try{SITE.use('tutor').then(s=>{ask=s?logWrap(s):null;tutorNote()}).catch(()=>{})}catch(e){}
 const ANIMAL={cat:'小貓咪',dog:'小狗狗',bunny:'小兔子',panda:'小熊貓',hamster:'小倉鼠'};
 function tPet(mood){const b=$('#tpet');if(!b)return;b.innerHTML=petSVG(myPet(),mood);b.className='petbox '+(mood==='happy'?'jump':mood==='sad'?'tilt':'')}
 function tBub(t,m=''){const b=$('#tbub');b.textContent=t;b.className='bubble '+m}
@@ -2600,6 +2658,7 @@ const qzLevel=()=>{const ls=qzLevels();return ls.includes(prog.qzL|0)?prog.qzL|0
 function moeMark(w,ok){
   if(!WB(w))return;prog.moe=prog.moe||{};const r=Object.assign({b:0,ok:0,ng:0},prog.moe[w]||{});
   const t=isoDay(0);
+  if(!((r.ok|0)+(r.ng|0)))r.f=t;else if(r.last!==t)logAdd('r');
   if(ok){if(r.last!==t||!r.b)r.b=Math.min(5,(r.b|0)+1);r.ok=(r.ok|0)+1}else{r.b=1;r.ng=(r.ng|0)+1}
   r.last=t;r.due=isoDay(Math.max(1,MOE_IV[r.b-1]|0));prog.moe[w]=r;save();
 }
@@ -2721,6 +2780,7 @@ function moeWordHTML(o,i){
     ${m.no?`<span class="pos en">#${m.no}</span>`:''}<span class="box ${b>=MOE_OK?'ok':''}">${b?`第 ${b} 格`:'新字'}</span></div>
     <div class="zhl">${esc(m.zh)}<span class="pos en">${esc(m.pos||'')}</span>${m.forms&&m.forms.length?`<span class="pos en">${esc(m.forms.join(', '))}</span>`:''}</div>
     ${m.alt?`<div class="alt">也可以寫：${m.alt.split(' / ').map(x=>`<b>${esc(x)}</b>`).join('、')}${m.show&&m.show!==o.w?`（原表：<span class="en">${esc(m.show)}</span>）`:''}</div>`:''}
+    ${r&&(r.f||r.last)?`<div class="dts">${r.f?`第一次學：${mdOf(r.f)}`:''}${r.f&&r.last&&r.last!==r.f?'・':''}${r.last&&r.last!==r.f?`最近練：${mdOf(r.last)}`:''}</div>`:''}
     ${m.tip?`<div class="tipl"><button class="ghost" data-tip="${i}">聽好記法</button><span>${esc(m.tip)}</span></div>`:''}
     ${fam.length?`<div class="fam">同一家（${esc(m.family)}）：${fam.map(x=>`<b>${esc(x)}</b>`).join('、')}</div>`:''}</div>`;
 }
@@ -2747,6 +2807,49 @@ function renderMoeUnit(id){
   const st=$('#bkSetup');const rs=()=>{st.innerHTML=`<h4>難度</h4><div class="seg" id="bkDiff">${Object.keys(DIFF).map(k=>`<button class="${(prog.diff||'normal')===k?'on':''}" data-df="${k}">${DIFF[k].name}</button>`).join('')}</div>`+speedSeg();
     $$('#bkDiff button').forEach(b=>b.onclick=()=>{prog.diff=b.dataset.df;save();rs()});bindSpeed(st,rs)};rs();
 }
+
+/* ---------- 學習日期 ---------- */
+const WKD='日一二三四五六';
+const dOf=k=>new Date(k+'T12:00:00');
+const mdOf=k=>{const d=dOf(k);return `${d.getMonth()+1}/${d.getDate()}`};
+const dayName=k=>{const d=dOf(k);return `${d.getMonth()+1} 月 ${d.getDate()} 日（${WKD[d.getDay()]}）`};
+const logBusy=x=>!!x&&((x.q|0)+(x.ai|0)+(x.r|0)+(x.ms|0)>0||(x.s|0)>=60||(x.g&&x.g.length));
+const logNew=(p,k)=>Object.keys(p.moe||{}).filter(w=>(p.moe[w]||{}).f===k);
+const logLevel=(p,k)=>{const x=(p.log||{})[k];if(!logBusy(x)&&!logNew(p,k).length)return 0;const m=(x&&x.s|0)/60,q=x?x.q|0:0;return m>=20||q>=40?3:m>=8||q>=15?2:1};
+function logStreak(p){let n=0;const d=dOf(logToday());if(!logLevel(p,ymdOf(d)))d.setDate(d.getDate()-1);while(logLevel(p,ymdOf(d))){n++;d.setDate(d.getDate()-1)}return n}
+function logDayHTML(p,k){
+  const x=(p.log||{})[k]||{},nw=logNew(p,k),min=Math.round((x.s|0)/60);
+  if(!logBusy(x)&&!nw.length)return `<div class="lgday"><h4>${dayName(k)}</h4><p class="none">這天沒有練習的紀錄。</p></div>`;
+  const li=[];
+  if(min)li.push(`練了大約 <b>${min}</b> 分鐘`);
+  if(x.q)li.push(`答了 <b>${x.q}</b> 題，第一次就答對 <b>${x.ok|0}</b> 題`);
+  if(nw.length)li.push(`新學 <b>${nw.length}</b> 個字：<span class="ws">${nw.slice(0,30).map(esc).join(', ')}</span>${nw.length>30?`……還有 ${nw.length-30} 個`:''}`);
+  if(x.r)li.push(`複習了 <b>${x.r}</b> 個字`);
+  if(x.ai)li.push(`跟 AI 老師練了 <b>${x.ai}</b> 次`);
+  if(x.ms)li.push('完成了今天的任務');
+  if(x.g&&x.g.length)li.push('過關：'+x.g.map(g=>`${esc(g[0])}${g[2]?' '+'★'.repeat(Math.min(3,g[2])):''}`).join('、'));
+  return `<div class="lgday"><h4>${dayName(k)}</h4><ul>${li.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+}
+function logCalHTML(p,ym,sel){
+  const [y,m]=ym.split('-').map(Number),first=new Date(y,m-1,1),n=new Date(y,m,0).getDate(),td=logToday();
+  let days=0,secs=0;const cells=[];for(let i=0;i<first.getDay();i++)cells.push('<span class="pad"></span>');
+  for(let d=1;d<=n;d++){const k=ymdOf(new Date(y,m-1,d)),lv=logLevel(p,k);if(lv){days++;secs+=((p.log||{})[k]||{}).s|0}
+    cells.push(`<button data-d="${k}" class="${lv?'l'+lv:''}${k===td?' td':''}${k===sel?' sel':''}" aria-label="${dayName(k)}${lv?' 有練習':''}">${d}<i></i></button>`)}
+  const st=logStreak(p);
+  return `<div class="lgcal"><div class="lgtop"><button class="ghost" data-mv="-1" aria-label="上個月">◀</button><b>${y} 年 ${m} 月</b><button class="ghost" data-mv="1" aria-label="下個月">▶</button></div>
+    <p class="lgsum">這個月練了 <b>${days}</b> 天${secs>=60?`，大約 <b>${Math.round(secs/60)}</b> 分鐘`:''}${st?`。已經連續 <b>${st}</b> 天！`:'。'}</p>
+    <div class="lggrid">${[...WKD].map(w=>`<span class="wk">${w}</span>`).join('')}${cells.join('')}</div></div>`;
+}
+function bindLog(el,p,state,redraw){
+  el.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const [y,m]=state.ym.split('-').map(Number),d=new Date(y,m-1+(+b.dataset.mv),1);state.ym=ymdOf(d).slice(0,7);redraw()});
+  el.querySelectorAll('.lggrid [data-d]').forEach(b=>b.onclick=()=>{state.sel=b.dataset.d;redraw()});
+}
+const LOGST={};
+function renderLogInto(el,p,key,title){
+  const st=LOGST[key]=LOGST[key]||{ym:logToday().slice(0,7),sel:logToday()};
+  const draw=()=>{el.innerHTML=(title||'')+logCalHTML(p,st.ym,st.sel)+logDayHTML(p,st.sel)+'<p class="tip">有顏色的日子是有練習的日子，顏色越深練得越多。點一天看那天學了什麼。</p>';bindLog(el,p,st,draw)};draw();
+}
+function renderMeLog(){const el=$('#meLog');if(el)renderLogInto(el,prog,'me:'+ROOT.cur)}
 function renderMeMoe(){
   const el=$('#meMoe');if(!el)return;
   const ms=(MOE.meta.methods||[]);
@@ -3122,7 +3225,7 @@ function msBanner(){
   else $('#msAlt').onclick=()=>{hush();const id=BOOKCTX.id;startGame(msReg(id,'r'))};
 }
 function msComplete(m){
-  m.done=true;m.d=dayKey();prog.msDone=prog.msDone||{};prog.msDone[m.u]=m.d;
+  m.done=true;m.d=dayKey();logDay().ms=1;prog.msDone=prog.msDone||{};prog.msDone[m.u]=m.d;
   const k='msok_'+m.u;if(!(prog.stars[k]|0)){prog.stars[k]=3;logWeek(prog,3)}
   prog.msCount=(prog.msCount|0)+1;save();refresh();
   ding(true);confetti(90);setTimeout(()=>confetti(90),800);
@@ -3191,7 +3294,8 @@ function renderToday(){
   $('#msGo').onclick=()=>{const m=msState();if(m&&m.done){const u=msPick(m.u);prog.today={d:dayKey(),u,step:0,done:false};save()}go('mission')};
 }
 function renderMe(){
-  renderMeMoe();renderFam();
+  renderMeMoe();
+  renderMeLog();renderFam();
   const k=curKid(),b=Object.keys(prog.badges||{}).length;
   $('#meCard').innerHTML=`<div class="petbox">${petSVG(myPet(),'happy')}</div><div><h2 class="kn"></h2><p>${total()} 顆星・${b} 個徽章${prog.msCount?`・完成 ${prog.msCount} 次任務`:''}</p></div><button class="ghost" id="meKids" data-say="換小孩">換小孩</button>`;
   $('#meCard .kn').textContent=k.name;
@@ -3251,13 +3355,17 @@ function renderFam(view){
   }
   if(view==='parent'){
     const rows=ROOT.kids.map(k=>{const p=ROOT.p[k.id]||blank();const known=Object.values(p.moe||{}).filter(r=>(r.b|0)>=MOE_OK).length;
-      return `<tr><td><span class="fpet">${petSVG(petKey(p.pet),'happy')}</span><b class="fkn"></b></td><td>${p.seen||'—'}</td><td>${known}</td><td>${totalOf(p)}</td><td>${Object.keys(p.badges||{}).length}</td><td><select class="flim" data-k="${k.id}" aria-label="AI 老師每天幾次">${KID_OPTS.map(n=>`<option value="${n}" ${n===kidLimit(k.id)?'selected':''}>${n>=500?'不限':n?n+' 次':'關閉'}</option>`).join('')}</select></td></tr>`}).join('');
+      return `<tr><td><span class="fpet">${petSVG(petKey(p.pet),'happy')}</span><b class="fkn"></b></td><td>${p.seen||'—'}</td><td>${(()=>{let d=0,s=0;const x=dOf(logToday());for(let i=0;i<7;i++){const k=ymdOf(x);if(logLevel(p,k)){d++;s+=((p.log||{})[k]||{}).s|0}x.setDate(x.getDate()-1)}return d?`${d} 天${s>=60?`・${Math.round(s/60)} 分`:''}`:'沒練'})()}</td><td>${known}</td><td>${totalOf(p)}</td><td>${Object.keys(p.badges||{}).length}</td><td><select class="flim" data-k="${k.id}" aria-label="AI 老師每天幾次">${KID_OPTS.map(n=>`<option value="${n}" ${n===kidLimit(k.id)?'selected':''}>${n>=500?'不限':n?n+' 次':'關閉'}</option>`).join('')}</select></td></tr>`}).join('');
     el.innerHTML=`<h4>家長區：${ROOT.kids.length} 個孩子</h4>
-      <div class="ftbl"><table><thead><tr><th>暱稱</th><th>最後練習</th><th>會了的字</th><th>星星</th><th>徽章</th><th>AI 老師每天</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="ftbl"><table><thead><tr><th>暱稱</th><th>最後練習</th><th>這 7 天</th><th>會了的字</th><th>星星</th><th>徽章</th><th>AI 老師每天</th></tr></thead><tbody>${rows}</tbody></table></div>
       <p class="tip" style="margin:6px 0 0">「會了的字」是卡片盒升到第 ${MOE_OK} 格的字。「AI 老師每天」是每個孩子一天最多可以問 AI 老師幾次：「關閉」是不能用，「不限」是不另外限制。用完了其他練習還是可以玩，全家一天最多 300 次。網站上的資料最後存到：${famWhen(FAM.at)}。</p>
       <p class="tip" id="famLimMsg" style="margin:4px 0 0"></p>
+      <div class="flog"><h4>學習日期</h4><div class="seg" id="famLogK"></div><div id="famLog"></div></div>
       <div class="listen" style="justify-content:flex-start"><button class="ghost" id="famBack" type="button">關閉家長區</button></div>`;
     $$('#meFam .fkn').forEach((b,i)=>b.textContent=ROOT.kids[i].name);
+    const lk=$('#famLogK');if(lk){const pick=id=>{LOGST.pk=id;lk.innerHTML=ROOT.kids.map(k=>`<button type="button" data-k="${k.id}" class="${k.id===id?'on':''}"></button>`).join('');
+      lk.querySelectorAll('button').forEach((b,i)=>{b.textContent=ROOT.kids[i].name;b.onclick=()=>pick(b.dataset.k)});renderLogInto($('#famLog'),ROOT.p[id]||blank(),'fam:'+id)};
+      pick(ROOT.kids.some(k=>k.id===LOGST.pk)?LOGST.pk:ROOT.kids[0].id)}
     $$('#meFam .flim').forEach(sel=>sel.onchange=async()=>{ROOT.limits=Object.assign({},ROOT.limits||{},{[sel.dataset.k]:+sel.value});ROOT.limitsAt=new Date().toISOString();famLocal();famDirty=true;
       const m=$('#famLimMsg');m.textContent='儲存中……';const ok=await famSync();const m2=$('#famLimMsg');if(m2)m2.textContent=ok?'改好了，馬上生效。':famNote});
     $('#famBack').onclick=()=>renderFam();return;
