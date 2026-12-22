@@ -442,6 +442,12 @@ body.ingame{padding-bottom:0}body.ingame .tabbar{display:none}
 .slot.wide,.pool .tile.wide{width:auto;min-width:clamp(60px,12vw,88px);aspect-ratio:auto;height:clamp(60px,12vw,88px);padding:0 14px}
 .lookw{min-height:1.2em}
 .msrc{display:flex;justify-content:center;margin:-8px 0 18px}
+
+.ftbl{overflow-x:auto}.ftbl table{width:100%;border-collapse:collapse;font-size:17px}
+.ftbl th,.ftbl td{padding:8px 6px;border-bottom:2px solid var(--line);text-align:left;white-space:nowrap}
+.ftbl td:not(:first-child),.ftbl th:not(:first-child){text-align:center}
+.fpet{display:inline-block;width:34px;height:34px;vertical-align:middle;margin-right:6px}.fpet svg{width:100%;height:100%}
+#famForm input,#famAskF input{font-size:20px}
 </style>
 </head>
 <body>
@@ -477,6 +483,8 @@ body.ingame{padding-bottom:0}body.ingame .tabbar{display:none}
     <div class="mecard" id="meCard"></div>
     <h3 class="sub">更多</h3>
     <div class="htiles sm" id="meMore"></div>
+    <h3 class="sub">家庭帳號</h3>
+    <div class="setup" id="meFam"></div>
     <h3 class="sub">背單字</h3>
     <div id="meMoe"></div>
     <h3 class="sub">設定</h3>
@@ -652,14 +660,29 @@ body.ingame{padding-bottom:0}body.ingame .tabbar{display:none}
     if(!/^https:\/\//i.test(TUTOR))return null;
     return {async call(mode,data){
       const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);let r;
-      try{r=await fetch(TUTOR,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({mode},data)),signal:ctl.signal})}
+      try{r=await fetch(TUTOR,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({mode},data,{who:(window.PHONICS_WHO&&window.PHONICS_WHO())||undefined})),signal:ctl.signal})}
       catch(e){throw err('network')}finally{clearTimeout(t)}
       let j=null;try{j=await r.json()}catch(e){}
-      if(!r.ok)throw err(r.status===429?'rate_limited':r.status===403?'not_granted':(j&&j.error)||'error');
+      if(!r.ok)throw err(j&&j.error==='kid_limit'?'kid_limit':r.status===429?'rate_limited':r.status===403?'not_granted':(j&&j.error)||'error');
       return j||{};
     }};
   }
-  window.SITE={use:async cap=>cap==='dictation'?makeDict():cap==='tutor'?makeTutor():null};
+  async function famCall(payload){
+    if(!/^https:\/\//i.test(TUTOR))throw err('no_url');
+    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);let r;
+    try{r=await fetch(TUTOR,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({mode:'family'},payload)),signal:ctl.signal})}
+    catch(e){throw err('network')}finally{clearTimeout(t)}
+    let j=null;try{j=await r.json()}catch(e){}
+    if(!r.ok)throw err(r.status===404?'not_found':r.status===429?'rate_limited':r.status===413?'too_long':(j&&j.error)||'error');
+    return j||{};
+  }
+  async function famHash(code){
+    const t=new TextEncoder().encode('phonics-family-v1|'+String(code).trim());
+    const b=await crypto.subtle.digest('SHA-256',t);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  }
+  const FAMILY={ready:()=>/^https:\/\//i.test(TUTOR)&&!!(window.crypto&&crypto.subtle),hash:famHash,
+    get:fam=>famCall({op:'get',fam}),put:(fam,data,create)=>famCall({op:'put',fam,data,create:!!create})};
+  window.SITE={use:async cap=>cap==='dictation'?makeDict():cap==='tutor'?makeTutor():null,family:FAMILY};
 })();
 </script>
 <script>
@@ -793,7 +816,66 @@ function mergeProg(a,r){ // into a, returns true if a has something r lacks
   if(r.msSrc&&!a.msSrc)a.msSrc=r.msSrc;if(r.moeT&&!a.moeT)a.moeT=r.moeT;if(r.qzL&&!a.qzL)a.qzL=r.qzL;
   return more;
 }
-/* 網站版：進度只存在這台平板的瀏覽器裡 */
+/* 網站版：進度存在這台平板；設定「家庭密碼」後，也會多存一份在網站上（只有暱稱、夥伴和學習進度） */
+const FAMKEY='phonics-family-v1';
+let FAM=(()=>{try{const f=JSON.parse(localStorage.getItem(FAMKEY)||'null');return f&&/^[0-9a-f]{64}$/.test(f.h)?f:null}catch(e){return null}})();
+let famBusy=false,famDirty=false,famTimer=null,famLastPut=0,famNote='';
+const famDay=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const famKeep=()=>{try{if(FAM)localStorage.setItem(FAMKEY,JSON.stringify(FAM));else localStorage.removeItem(FAMKEY)}catch(e){}};
+function famIsBlank(){return ROOT.kids.length===1&&totalOf(ROOT.p[ROOT.kids[0].id]||{})===0&&!Object.keys((ROOT.p[ROOT.kids[0].id]||{}).moe||{}).length}
+function famMerge(r){
+  if(!r||r.v!==2||!Array.isArray(r.kids))return false;
+  let changed=false;
+  if(famIsBlank()&&r.kids.length){ROOT.kids=[];ROOT.p={};}
+  ROOT.gone=[...new Set([...(ROOT.gone||[]),...(r.gone||[])])];
+  const removed=new Set(ROOT.gone);
+  const before=ROOT.kids.length;ROOT.kids=ROOT.kids.filter(k=>!removed.has(k.id));if(ROOT.kids.length!==before)changed=true;
+  for(const k of r.kids){
+    if(removed.has(k.id))continue;
+    const mine=ROOT.kids.find(x=>x.id===k.id),rp=(r.p||{})[k.id]||{};
+    if(!mine){ROOT.kids.push({id:k.id,name:String(k.name||'孩子').slice(0,12)});ROOT.p[k.id]=Object.assign(blank(),plain(rp));continue}
+    if(mine.name!==k.name)changed=true;
+    if(mergeProg(ROOT.p[k.id],rp))changed=true;
+    const a=ROOT.p[k.id];if(rp.seen&&(!a.seen||rp.seen>a.seen))a.seen=rp.seen;else if(a.seen&&a.seen!==rp.seen)changed=true;
+  }
+  for(const k of ROOT.kids)if(!r.kids.some(x=>x.id===k.id))changed=true;
+  if(r.limitsAt&&r.limitsAt>(ROOT.limitsAt||'')){ROOT.limits=Object.assign({},r.limits||{});ROOT.limitsAt=r.limitsAt}else if(ROOT.limitsAt&&ROOT.limitsAt!==r.limitsAt)changed=true;
+  if(!ROOT.kids.length){const id=newId();ROOT.kids=[{id,name:'孩子 1'}];ROOT.p={[id]:blank()}}
+  if(!ROOT.kids.some(k=>k.id===ROOT.cur))ROOT.cur=ROOT.kids[0].id;
+  prog=ROOT.p[ROOT.cur];
+  return changed;
+}
+function famLocal(){try{localStorage.setItem(KEY2,JSON.stringify(ROOT))}catch(e){}}
+async function famSync(){
+  const F=SITE.family;if(!FAM||!F||!F.ready())return false;
+  if(famBusy){famDirty=true;return false}
+  famBusy=true;
+  try{
+    const g=await F.get(FAM.h);
+    let push=famDirty;famDirty=false;
+    if(g&&g.found){if(famMerge(g.data))push=true;famLocal();refresh();if(!$('#v-kids').hidden)renderKids()}
+    else push=true;
+    if(push){await F.put(FAM.h,plain(ROOT),!(g&&g.found));famLastPut=Date.now()}
+    FAM.at=new Date().toISOString();famKeep();famNote='';
+    return true;
+  }catch(e){
+    famNote=e&&e.code==='rate_limited'?'今天存太多次了，明天會再存。':e&&e.code==='network'?'現在沒有網路，有網路時會再存。':'剛剛沒有存到網站，等一下會再試。';
+    famDirty=true;return false;
+  }finally{famBusy=false;if(!$('#v-me').hidden&&FAMVIEW!=='ask')renderFam(FAMVIEW==='parent'?'parent':undefined)}
+}
+function famSoon(){
+  if(!FAM)return;famDirty=true;clearTimeout(famTimer);
+  const wait=Math.max(15000,60000-(Date.now()-famLastPut));
+  famTimer=setTimeout(()=>famSync(),wait);
+}
+dbDoc={set(){try{const p=ROOT.p[ROOT.cur];if(p)p.seen=famDay()}catch(e){}famSoon();return Promise.resolve()}};
+addEventListener('online',()=>{if(FAM&&famDirty)famSync()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&FAM&&famDirty){clearTimeout(famTimer);famSync()}});
+if(FAM)setTimeout(()=>famSync(),800);
+const DEVKEY='phonics-dev-v1';
+const DEV=(()=>{try{let d=localStorage.getItem(DEVKEY);if(!/^[\w-]{8,40}$/.test(d||'')){d='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem(DEVKEY,d)}return d}catch(e){return 'dnone'}})();
+window.PHONICS_WHO=()=>({fam:FAM?FAM.h:undefined,kid:ROOT.cur,dev:DEV});
+const KID_REST='老師今天休息了，明天再來找我練習喔！其他練習還是可以玩。';
 
 /* ---------- mind map ---------- */
 const NODES=[
@@ -1563,7 +1645,7 @@ async function checkSpell(){
     if(SP.w!==w)return;
     const ex=String(r&&r.explain||'').replace(/[\u3105-\u3129\u02c9\u02ca\u02c7\u02cb\u02d9]/g,'').slice(0,80),tip=String(r&&r.tip||'').slice(0,20);
     show(ex?(ex+(tip&&tip.length<=14?'\n小訣竅：'+tip:'')):localExplain(w,t));
-  }catch(e){if(SP.w===w)show(localExplain(w,t))}
+  }catch(e){if(SP.w===w){show(localExplain(w,t));if(e&&e.code==='kid_limit')tBub(KID_REST)}}
 }
 const CHAT=[];
 function addMsg(who,text,sayTxt){
@@ -1588,7 +1670,7 @@ async function sendChat(text){
     CHAT.push({who:'me',text},{who:'pet',text:reply});msChatTick();
     if(r&&r.ok){tPet('happy');ding(true);confetti(20)}else tPet('');
   }catch(e){
-    p.textContent=e&&e.code==='rate_limited'?'老師有點忙，休息一下再試。':e&&e.code==='not_granted'?'AI 老師沒有被允許使用，可以先玩聽寫練習。':'剛剛沒連上，等一下再試一次。';
+    p.textContent=e&&e.code==='kid_limit'?KID_REST:e&&e.code==='rate_limited'?'老師有點忙，休息一下再試。':e&&e.code==='not_granted'?'AI 老師沒有被允許使用，可以先玩聽寫練習。':'剛剛沒連上，等一下再試一次。';
     if(e&&e.code==='not_granted'){ask=null;tutorNote()}
   }
   chatBusy=false;
@@ -2620,7 +2702,7 @@ function roleSetup(){
       const lines=(r&&Array.isArray(r.lines)?r.lines:[]).slice(0,8).map((l,i)=>[i%2?'B':'A',String(l.en||'').replace(/[^A-Za-z0-9 ,.'!?-]/g,'').slice(0,80),String(l.zh||'').slice(0,40)]).filter(l=>l[1].trim());
       if(lines.length<4)throw new Error('short');
       startRole({t:String(r.title||topic).slice(0,12),a:String(r.a||'A').slice(0,8),b:String(r.b||'B').slice(0,8),lines});
-    }catch(e){$('#rMsg').textContent='AI 老師現在沒辦法出題，先選上面的對話來演吧！';$('#rAI').disabled=false}
+    }catch(e){$('#rMsg').textContent=e&&e.code==='kid_limit'?'老師今天休息了，先選上面的對話來演吧！':'AI 老師現在沒辦法出題，先選上面的對話來演吧！';$('#rAI').disabled=false}
   };
 }
 function startRole(d){RP={d,i:0,pts:{[FP[0]]:0,[FP[1]]:0},who:{A:FP[0],B:FP[1]},tries:0};renderRole()}
@@ -2876,7 +2958,7 @@ function renderToday(){
   $('#msGo').onclick=()=>{const m=msState();if(m&&m.done){const u=msPick(m.u);prog.today={d:dayKey(),u,step:0,done:false};save()}go('mission')};
 }
 function renderMe(){
-  renderMeMoe();
+  renderMeMoe();renderFam();
   const k=curKid(),b=Object.keys(prog.badges||{}).length;
   $('#meCard').innerHTML=`<div class="petbox">${petSVG(myPet(),'happy')}</div><div><h2 class="kn"></h2><p>${total()} 顆星・${b} 個徽章${prog.msCount?`・完成 ${prog.msCount} 次任務`:''}</p></div><button class="ghost" id="meKids" data-say="換小孩">換小孩</button>`;
   $('#meCard .kn').textContent=k.name;
@@ -2890,6 +2972,71 @@ function renderMe(){
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go]');if(!b)return;hush();go(b.dataset.go)});
 $('#tbToday').innerHTML=ICO.today;$('#tbBook').innerHTML=ICO.book;$('#tbTeach').innerHTML=ICO.teach;$('#tbMe').innerHTML=ICO.me;
 $$('#tabbar [data-tab]').forEach(b=>b.onclick=()=>{hush();G=null;BOOKCTX=null;const t=b.dataset.tab;go(t==='today'?'':t)});
+
+/* ---------- 家庭帳號與家長區（網站版） ---------- */
+const KID_OPTS=[0,10,20,30,50,80,100];
+const kidLimit=id=>{const v=(ROOT.limits||{})[id];return Number.isFinite(v)?v:50};
+function famWhen(iso){if(!iso)return '還沒有';const d=new Date(iso);if(isNaN(d))return '還沒有';const p=n=>String(n).padStart(2,'0');return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`}
+let FAMVIEW='';
+function renderFam(view){
+  FAMVIEW=view||'';
+  const el=$('#meFam');if(!el)return;const F=SITE.family;
+  if(!F||!F.ready()){el.innerHTML='<p class="tip" style="margin:0">這個網站還沒設定中繼站，進度只存在這台平板。</p>';return}
+  if(!FAM){
+    el.innerHTML=`<h4>把進度多存一份在網站上</h4>
+      <p class="tip" style="margin:0 0 8px">設定一組家庭密碼，孩子的暱稱、夥伴和學習進度會多存一份在網站上。平板換新或資料被清掉，在新平板輸入同一組密碼就能找回來，每個孩子的平板都可以連同一組。請用暱稱，不要用孩子的全名。</p>
+      <form class="type" id="famForm" style="flex-wrap:wrap"><input id="famCode" type="password" autocomplete="off" maxlength="40" placeholder="家庭密碼，至少 6 個字" aria-label="家庭密碼"></form>
+      <div class="listen" style="justify-content:flex-start"><button class="big" id="famNew" type="button">第一次設定</button><button class="ghost" id="famGet" type="button">用舊密碼找回進度</button></div>
+      <p class="tip" id="famMsg" style="margin:6px 0 0">${famNote}</p>`;
+    const go=async create=>{
+      const code=$('#famCode').value.trim(),msg=$('#famMsg');
+      if(code.length<6){msg.textContent='家庭密碼至少要 6 個字，英文和數字都可以。';return}
+      msg.textContent='連線中……';
+      try{
+        const h=await F.hash(code);const g=await F.get(h);
+        if(!g.found&&!create){msg.textContent='找不到這組家庭密碼，請再確認一次，或按「第一次設定」。';return}
+        FAM={h,at:null};famKeep();
+        const ok=await famSync();
+        if(!ok){msg.textContent=famNote||'剛剛沒有存到網站，等一下再試。';return}
+        sayMixed(g.found?'找回來了！':'家庭密碼設定好了！');
+        if(g.found){refresh();kidChip()}renderMe();
+        const m2=$('#famMsg2');if(m2)m2.textContent=g.found?`找回 ${ROOT.kids.length} 個孩子的進度。`:'設定好了，之後會自動存到網站上。';
+      }catch(e){msg.textContent=e&&e.code==='rate_limited'?'試太多次了，過 10 分鐘再試。':'現在連不上網站，請確認有網路再試一次。'}
+    };
+    $('#famNew').onclick=()=>go(true);$('#famGet').onclick=()=>go(false);
+    $('#famForm').onsubmit=e=>{e.preventDefault();go(false)};
+    return;
+  }
+  if(view==='ask'){
+    el.innerHTML=`<h4>家長區</h4><p class="tip" style="margin:0 0 8px">請輸入家庭密碼。</p>
+      <form class="type" id="famAskF"><input id="famAsk" type="password" autocomplete="off" maxlength="40" placeholder="家庭密碼" aria-label="家庭密碼"><button class="big">打開</button></form>
+      <div class="listen" style="justify-content:flex-start"><button class="ghost" id="famBack" type="button">取消</button></div><p class="tip" id="famMsg" style="margin:6px 0 0"></p>`;
+    $('#famBack').onclick=()=>renderFam();
+    $('#famAskF').onsubmit=async e=>{e.preventDefault();const h=await F.hash($('#famAsk').value);if(h!==FAM.h){$('#famMsg').textContent='密碼不對，再試一次。';return}
+      $('#famMsg').textContent='讀取中……';await famSync();renderFam('parent')};
+    setTimeout(()=>{const i=$('#famAsk');if(i)i.focus()},30);return;
+  }
+  if(view==='parent'){
+    const rows=ROOT.kids.map(k=>{const p=ROOT.p[k.id]||blank();const known=Object.values(p.moe||{}).filter(r=>(r.b|0)>=MOE_OK).length;
+      return `<tr><td><span class="fpet">${petSVG(petKey(p.pet),'happy')}</span><b class="fkn"></b></td><td>${p.seen||'—'}</td><td>${known}</td><td>${totalOf(p)}</td><td>${Object.keys(p.badges||{}).length}</td><td><select class="flim" data-k="${k.id}" aria-label="AI 老師每天幾次">${KID_OPTS.map(n=>`<option value="${n}" ${n===kidLimit(k.id)?'selected':''}>${n?n+' 次':'不用'}</option>`).join('')}</select></td></tr>`}).join('');
+    el.innerHTML=`<h4>家長區：${ROOT.kids.length} 個孩子</h4>
+      <div class="ftbl"><table><thead><tr><th>暱稱</th><th>最後練習</th><th>會了的字</th><th>星星</th><th>徽章</th><th>AI 老師每天</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="tip" style="margin:6px 0 0">「會了的字」是卡片盒升到第 ${MOE_OK} 格的字。「AI 老師每天」是每個孩子一天最多可以問 AI 老師幾次，用完了其他練習還是可以玩，全家一天最多 300 次。網站上的資料最後存到：${famWhen(FAM.at)}。</p>
+      <p class="tip" id="famLimMsg" style="margin:4px 0 0"></p>
+      <div class="listen" style="justify-content:flex-start"><button class="ghost" id="famBack" type="button">關閉家長區</button></div>`;
+    $$('#meFam .fkn').forEach((b,i)=>b.textContent=ROOT.kids[i].name);
+    $$('#meFam .flim').forEach(sel=>sel.onchange=async()=>{ROOT.limits=Object.assign({},ROOT.limits||{},{[sel.dataset.k]:+sel.value});ROOT.limitsAt=new Date().toISOString();famLocal();famDirty=true;
+      const m=$('#famLimMsg');m.textContent='儲存中……';const ok=await famSync();const m2=$('#famLimMsg');if(m2)m2.textContent=ok?'改好了，馬上生效。':famNote});
+    $('#famBack').onclick=()=>renderFam();return;
+  }
+  el.innerHTML=`<h4>已連上家庭帳號</h4>
+    <p class="tip" style="margin:0">進度會自動多存一份在網站上。上次存到網站：${famWhen(FAM.at)}</p>
+    <p class="tip" id="famMsg2" style="margin:4px 0 0">${famNote}</p>
+    <div class="listen" style="justify-content:flex-start;flex-wrap:wrap"><button class="big" id="famNow" type="button">現在存一次</button><button class="ghost" id="famParent" type="button">家長區</button><button class="ghost" id="famOff" type="button">這台平板不再存到網站</button></div>`;
+  $('#famNow').onclick=async()=>{$('#famMsg2').textContent='存檔中……';famDirty=true;const ok=await famSync();const m=$('#famMsg2');if(m)m.textContent=ok?'存好了！':famNote};
+  $('#famParent').onclick=()=>renderFam('ask');
+  $('#famOff').onclick=()=>{if(!confirm('這台平板不再存到網站。孩子的進度還會留在這台平板上，網站上的那一份也不會刪掉。確定嗎？'))return;FAM=null;famKeep();clearTimeout(famTimer);renderFam()};
+}
 
 /* ---------- views ---------- */
 const TABOF={today:'today',mission:'today',book:'book',tutor:'tutor',me:'me',kids:'me',badges:'me',family:'me',home:'me',letters:'me',short:'me'};
