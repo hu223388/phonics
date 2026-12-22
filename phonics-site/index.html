@@ -390,12 +390,12 @@ body.ingame{padding-bottom:0}body.ingame .tabbar{display:none}
 .hero b{display:block;font-size:clamp(30px,6vw,42px);line-height:1.1}
 .hero small{display:block;font-size:18px;opacity:.95;margin-top:4px}
 .msdots{display:flex;gap:8px;margin-top:10px}.msdots i{width:34px;height:10px;border-radius:999px;background:rgba(255,255,255,.35)}.msdots i.ok{background:#fff}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--card);border:3px solid var(--line);border-radius:26px;padding:18px 10px;min-height:170px;box-shadow:0 6px 0 var(--line);font-weight:800;font-size:24px;text-align:center}
-.tile:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
-.tile .tic{width:84px;height:84px;display:grid;place-items:center}.tile .tic svg{width:100%;height:100%}
-.tiles.sm{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
-.tiles.sm .tile{min-height:120px;font-size:19px;border-radius:22px}.tiles.sm .tic{width:56px;height:56px}
+.htiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.htile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--card);border:3px solid var(--line);border-radius:26px;padding:18px 10px;min-height:170px;box-shadow:0 6px 0 var(--line);font-weight:800;font-size:24px;text-align:center}
+.htile:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.htile .tic{width:84px;height:84px;display:grid;place-items:center}.htile .tic svg{width:100%;height:100%}
+.htiles.sm{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.htiles.sm .htile{min-height:120px;font-size:19px;border-radius:22px}.htiles.sm .tic{width:56px;height:56px}
 .morebar{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;min-height:72px;border-radius:22px;background:var(--sea);color:#fff;font-weight:800;font-size:22px}
 .morebar svg{width:34px;height:34px}
 .mecard{display:flex;align-items:center;gap:16px;background:var(--sea);color:#fff;border-radius:26px;padding:16px 18px;margin-bottom:14px;flex-wrap:wrap}
@@ -417,7 +417,7 @@ body.ingame{padding-bottom:0}body.ingame .tabbar{display:none}
 .stage.talk.top{background:var(--sea2);color:#fff;border-color:var(--sea2);margin:12px 0 6px;min-height:96px}
 .stage.talk.top p{color:#e3f6f8}.stage.talk.top .n{background:#fff}
 @media (max-width:560px){.hero{padding:16px;gap:12px;min-height:128px}.hero .hic{width:72px;height:72px}.hero .hic svg{width:48px;height:48px}
- .tile{min-height:140px;font-size:21px}.tile .tic{width:64px;height:64px}.msteps li{font-size:14px}.msteps li .e{font-size:24px}.tabbar button{font-size:16px;min-height:64px}.tabbar svg{width:32px;height:32px}}
+ .htile{min-height:140px;font-size:21px}.htile .tic{width:64px;height:64px}.msteps li{font-size:14px}.msteps li .e{font-size:24px}.tabbar button{font-size:16px;min-height:64px}.tabbar svg{width:32px;height:32px}}
 </style>
 </head>
 <body>
@@ -433,9 +433,9 @@ body.ingame{padding-bottom:0}body.ingame .tabbar{display:none}
   <section id="v-today">
     <div class="hello"><div class="petbox" id="tdPet"></div><div><h2 id="tdHi"></h2><p id="tdSub"></p></div></div>
     <button class="hero" id="msGo" data-say="今天的任務"><span class="hic" id="msIc"></span><span><b id="msT">今天的任務</b><small id="msInfo"></small><span class="msdots" id="msDots"></span></span></button>
-    <div class="tiles">
-      <button class="tile" data-go="book" data-say="課本"><span class="tic" id="icBook"></span>課本</button>
-      <button class="tile" data-go="tutor" data-say="跟老師說話"><span class="tic" id="icTeach"></span>跟老師說話</button>
+    <div class="htiles">
+      <button class="htile" data-go="book" data-say="課本"><span class="tic" id="icBook"></span>課本</button>
+      <button class="htile" data-go="tutor" data-say="跟老師說話"><span class="tic" id="icTeach"></span>跟老師說話</button>
     </div>
     <button class="morebar" data-go="me" data-say="更多"><span id="icMore"></span>更多</button>
   </section>
@@ -451,7 +451,7 @@ body.ingame{padding-bottom:0}body.ingame .tabbar{display:none}
   <section id="v-me" hidden>
     <div class="mecard" id="meCard"></div>
     <h3 class="sub">更多</h3>
-    <div class="tiles sm" id="meMore"></div>
+    <div class="htiles sm" id="meMore"></div>
     <h3 class="sub">設定</h3>
     <div class="setup" id="meSetup"></div>
     <div class="setup" id="meVoice"></div>
@@ -2576,7 +2576,7 @@ function renderMe(){
   $('#meCard .kn').textContent=k.name;
   $('#meKids').onclick=()=>go('kids');
   const T=[['map','自然發音地圖',ICO.map],['short','短母音闖關',ICO.game],['letters','字母的音',ICO.abc],['family','家庭遊戲區',ICO.family],['badges','我的徽章',ICO.badge],['kids','換小孩',ICO.kids]];
-  $('#meMore').innerHTML=T.map(([h,n,ic])=>`<button class="tile" data-go="${h}" data-say="${n}"><span class="tic">${ic}</span>${n}</button>`).join('');
+  $('#meMore').innerHTML=T.map(([h,n,ic])=>`<button class="htile" data-go="${h}" data-say="${n}"><span class="tic">${ic}</span>${n}</button>`).join('');
   renderSetup($('#meSetup'));
   const V=$('#meVoice');const rv=()=>{V.innerHTML=`<h4>按鈕第一次點會唸出名字</h4><div class="seg"><button data-v="1" class="${prog.btnVoice===false?'':'on'}">開</button><button data-v="0" class="${prog.btnVoice===false?'on':''}">關</button></div>`;
     V.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{prog.btnVoice=x.dataset.v==='1';save();rv()})};rv();
