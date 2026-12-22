@@ -181,7 +181,8 @@ h2{margin:0 0 10px;font-size:clamp(24px,3vw,32px);line-height:1.1}
 .cf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall 1.2s ease-in forwards}
 .setup{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 16px;margin-bottom:18px}
 .setup h4{margin:0 0 8px;font-size:18px}.setup h4+.seg{margin-bottom:4px}
-.pets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.pets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:620px){.pets{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pet{background:var(--bg);border:3px solid transparent;border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;min-height:44px}
 .pet svg{width:72px;height:72px}.pet.on{border-color:var(--coral)}
 .seg{display:flex;gap:6px;background:var(--bg);border-radius:999px;padding:4px}
@@ -932,7 +933,7 @@ function makePlayer(o){
   function render(){
     const sl=S[P.s],st=sl.steps[P.k];
     const hi=st.hi||[];
-    const pic=st.pic==='owl'?OWL:(st.pic?PIC[st.pic]:'');
+    const pic=st.pic==='owl'?petSVG(myPet(),'happy'):(st.pic?PIC[st.pic]:'');
     const tiles=(st.tiles||[]).map((c,i)=>{
       const v=isV(c),op=/^[+=]$|^vs$/.test(c);
       const cls=['t',v?'v':'',op?'plus':'',hi.includes(i)?'hi':'',st.sw===i?'sw':'',(st.dim&&hi.length&&!hi.includes(i))||(st.mute||[]).includes(i)?'dim':''].join(' ');
@@ -1000,18 +1001,43 @@ const STAGES=[
 const unlocked=i=>i===0||(prog.stars[STAGES[i-1].id]|0)>0;
 
 /* ---------- companions, difficulty, boss ---------- */
-const PETS={cat:'小咪',dog:'旺旺',owl:'嗚嗚'};
+const PETS={cat:'小咪',dog:'旺旺',bunny:'跳跳',panda:'圓圓',hamster:'糰子'};
+const PET_ALIAS={owl:'bunny'};
+const petKey=k=>PETS[k]?k:PET_ALIAS[k]||'cat';
+for(const id in ROOT.p){const p=ROOT.p[id];if(p&&PET_ALIAS[p.pet])p.pet=PET_ALIAS[p.pet]}
 function petSVG(kind,mood=''){
-  const happy=mood==='happy',sad=mood==='sad';
-  const eyes=(lx,rx,y)=>happy?`<path d="M${lx-6} ${y+2} q6-8 12 0 M${rx-6} ${y+2} q6-8 12 0" stroke="#1d2a30" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
-    :`<circle cx="${lx}" cy="${y}" r="5.5" fill="#1d2a30"/><circle cx="${rx}" cy="${y}" r="5.5" fill="#1d2a30"/><circle cx="${lx+2}" cy="${y-2}" r="1.8" fill="#fff"/><circle cx="${rx+2}" cy="${y-2}" r="1.8" fill="#fff"/>${sad?`<path d="M${lx-8} ${y-11} l12 4 M${rx+8} ${y-11} l-12 4" stroke="#1d2a30" stroke-width="3" stroke-linecap="round"/>`:''}`;
-  const mouth=(y)=>happy?`<path d="M42 ${y} q8 10 16 0" fill="#e0457b" stroke="#1d2a30" stroke-width="2.5"/>`:sad?`<path d="M44 ${y+4} q6-6 12 0" stroke="#1d2a30" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:`<path d="M44 ${y} q3 4 6 0 q3 4 6 0" stroke="#1d2a30" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-  const blush=`<ellipse cx="30" cy="62" rx="6" ry="3.5" fill="#ff8fa8" opacity=".7"/><ellipse cx="70" cy="62" rx="6" ry="3.5" fill="#ff8fa8" opacity=".7"/>`;
-  if(kind==='dog') return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="94" rx="26" ry="4" fill="#000" opacity=".12"/><path d="M22 26 C8 30 8 56 18 62 C24 52 26 40 30 32Z M78 26 C92 30 92 56 82 62 C76 52 74 40 70 32Z" fill="#8a5426"/><ellipse cx="50" cy="52" rx="30" ry="32" fill="#f1d3a0"/><ellipse cx="62" cy="44" rx="10" ry="9" fill="#c98a4b" opacity=".75"/><ellipse cx="50" cy="66" rx="16" ry="12" fill="#fff3dc"/>${eyes(39,61,46)}<ellipse cx="50" cy="58" rx="6" ry="4.5" fill="#1d2a30"/>${mouth(64)}${happy?'<path d="M47 70 q3 9 6 0z" fill="#ff6f8a"/>':''}${blush}</svg>`;
-  if(kind==='owl') return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="58" rx="34" ry="36" fill="#a5672f"/><ellipse cx="50" cy="66" rx="22" ry="24" fill="#f3d6a4"/><path d="M20 30 L30 12 L40 28Z M80 30 L70 12 L60 28Z" fill="#8a5426"/><circle cx="36" cy="42" r="13" fill="#fff"/><circle cx="64" cy="42" r="13" fill="#fff"/>${happy?'<path d="M29 44 q7-9 14 0 M57 44 q7-9 14 0" stroke="#1d2a30" stroke-width="3.5" fill="none" stroke-linecap="round"/>':`<circle cx="38" cy="43" r="6" fill="#1d2a30"/><circle cx="62" cy="43" r="6" fill="#1d2a30"/>`}${sad?'<path d="M26 28 l14 6 M74 28 l-14 6" stroke="#5b3517" stroke-width="3.5" stroke-linecap="round"/>':''}<path d="M45 54 L55 54 L50 63Z" fill="#ffb020"/></svg>`;
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="94" rx="26" ry="4" fill="#000" opacity=".12"/><path d="M20 40 L24 8 L44 26Z M80 40 L76 8 L56 26Z" fill="#f29b38"/><path d="M25 30 L27 16 L37 26Z M75 30 L73 16 L63 26Z" fill="#ffb6c8"/><ellipse cx="50" cy="54" rx="32" ry="30" fill="#f7ac4c"/><path d="M50 24 v10 M42 26 l2 8 M58 26 l-2 8" stroke="#d97a1c" stroke-width="4" stroke-linecap="round"/><ellipse cx="50" cy="66" rx="18" ry="13" fill="#fff3e0"/>${eyes(38,62,50)}<path d="M46 58 h8 l-4 4z" fill="#e0457b"/>${mouth(63)}<path d="M18 58 h14 M18 64 l14 -2 M82 58 h-14 M82 64 l-14 -2" stroke="#8a5426" stroke-width="2" stroke-linecap="round"/>${blush}</svg>`;
+  kind=petKey(kind);const happy=mood==='happy',sad=mood==='sad';
+  const C={cat:{face:'#ffd7a8',iris:'#c8711e'},dog:{face:'#f7e1bd',iris:'#8a5426'},bunny:{face:'#fff5f8',iris:'#e0608c'},panda:{face:'#ffffff',iris:'#4a5a8a'},hamster:{face:'#f6c27f',iris:'#a0582a'}}[kind];
+  const D='#3a2a3a',ey=58,lx=36,rx=64;
+  const eye=x=>happy?`<path d="M${x-7} ${ey+2} Q${x} ${ey-8} ${x+7} ${ey+2}" stroke="${kind==='panda'?'#fff':D}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`
+    :`<ellipse cx="${x}" cy="${ey}" rx="7" ry="8.6" fill="${D}"/><ellipse cx="${x}" cy="${ey+2.6}" rx="5.2" ry="5" fill="${C.iris}"/><circle cx="${x+2.6}" cy="${ey-3.2}" r="2.9" fill="#fff"/><circle cx="${x-2.6}" cy="${ey+3.6}" r="1.4" fill="#fff"/>`;
+  const eyes=eye(lx)+eye(rx)+(sad?`<path d="M${lx-9} ${ey-11} q5 -5 11 -6 M${rx+9} ${ey-11} q-5 -5 -11 -6" stroke="${D}" stroke-width="2.6" stroke-linecap="round"/><path d="M${lx-5} ${ey+10} q-3.5 5.5 0 8 q3.5-2.5 0-8z" fill="#7cc6ff"/>`:'')
+    +(happy?`<path d="M80 36 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6-4 -4-1.6 4-1.6z" fill="#ffc93c"/><path d="M18 40 l1.1 2.8 2.8 1.1 -2.8 1.1 -1.1 2.8 -1.1-2.8 -2.8-1.1 2.8-1.1z" fill="#ffc93c"/>`:'');
+  const blush=`<ellipse cx="25" cy="69" rx="6.5" ry="4" fill="#ff9eb5" opacity=".8"/><ellipse cx="75" cy="69" rx="6.5" ry="4" fill="#ff9eb5" opacity=".8"/><path d="M22 67.5 l1.6 3 M26 67.5 l1.6 3 M72 67.5 l1.6 3 M76 67.5 l1.6 3" stroke="#ff6f91" stroke-width="1.2" stroke-linecap="round"/>`;
+  const cmouth=y=>happy?`<path d="M44 ${y} q6 8 12 0z" fill="#ff7a9c" stroke="${D}" stroke-width="2" stroke-linejoin="round"/>`:sad?`<path d="M45 ${y+3} q5-4 10 0" stroke="${D}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:`<path d="M44 ${y} q3 3.5 6 0 q3 3.5 6 0" stroke="${D}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  const smouth=y=>happy?`<path d="M44 ${y} q6 8 12 0z" fill="#ff7a9c" stroke="${D}" stroke-width="2" stroke-linejoin="round"/>`:sad?`<path d="M45 ${y+3} q5-4 10 0" stroke="${D}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:`<path d="M45 ${y} q5 4.5 10 0" stroke="${D}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  const shadow=`<ellipse cx="50" cy="96" rx="26" ry="3.5" fill="#000" opacity=".12"/>`;
+  const head=(rx=35,ry=31,cy=60,fill=C.face)=>`<ellipse cx="50" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${D}" stroke-width="2.2"/>`;
+  let back='',front='';
+  if(kind==='cat'){
+    back=`<path d="M18 46 L20 14 L44 32Z M82 46 L80 14 L56 32Z" fill="${C.face}" stroke="${D}" stroke-width="2.2" stroke-linejoin="round"/><path d="M23 38 L24 22 L36 32Z M77 38 L76 22 L64 32Z" fill="#ffb3c7"/>`;
+    front=head()+`<path d="M44 31 l2 7 M50 30 v8 M56 31 l-2 7" stroke="#f0a050" stroke-width="3" stroke-linecap="round"/><path d="M10 64 l12 2 M10 71 l12 -1 M90 64 l-12 2 M90 71 l-12 -1" stroke="${D}" stroke-width="1.6" stroke-linecap="round"/><path d="M47.5 64 h5 l-2.5 2.6z" fill="#ff8fa8"/>`+cmouth(67);
+  }else if(kind==='dog'){
+    back='';
+    front=head()+`<path d="M20 36 C6 40 8 66 18 72 C24 62 26 48 30 40Z M80 36 C94 40 92 66 82 72 C76 62 74 48 70 40Z" fill="#c98a4e" stroke="${D}" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="50" cy="66" rx="11" ry="8" fill="#fffaf0"/><ellipse cx="50" cy="63" rx="4.2" ry="3" fill="${D}"/><circle cx="48.6" cy="62" r="1" fill="#fff"/>`+smouth(68);
+  }else if(kind==='bunny'){
+    back=`<path d="M30 40 C20 26 22 4 32 4 C42 4 42 24 40 36Z M70 40 C80 26 78 4 68 4 C58 4 58 24 60 36Z" fill="${C.face}" stroke="${D}" stroke-width="2.2"/><path d="M32 34 C27 24 28 10 32 10 C36 10 37 24 36 32Z M68 34 C73 24 72 10 68 10 C64 10 63 24 64 32Z" fill="#ffc2d4"/>`;
+    front=head(35,30,62)+`<path d="M47.5 65 h5 l-2.5 2.6z" fill="#ff8fa8"/><circle cx="72" cy="36" r="4" fill="#ff9eb5"/><circle cx="67" cy="35" r="4" fill="#ff9eb5"/><circle cx="69.5" cy="35.6" r="2" fill="#ffe3ec"/>`+cmouth(68);
+  }else if(kind==='panda'){
+    back=`<circle cx="22" cy="34" r="11" fill="${D}"/><circle cx="78" cy="34" r="11" fill="${D}"/>`;
+    front=head()+`<ellipse cx="${lx}" cy="${ey+1}" rx="11" ry="12.5" fill="${D}" transform="rotate(-20 ${lx} ${ey})"/><ellipse cx="${rx}" cy="${ey+1}" rx="11" ry="12.5" fill="${D}" transform="rotate(20 ${rx} ${ey})"/><ellipse cx="50" cy="66" rx="3.8" ry="2.7" fill="${D}"/>`+smouth(69);
+  }else{ // hamster
+    back=`<circle cx="24" cy="36" r="9" fill="${C.face}" stroke="${D}" stroke-width="2.2"/><circle cx="76" cy="36" r="9" fill="${C.face}" stroke="${D}" stroke-width="2.2"/><circle cx="24" cy="36" r="4.5" fill="#ffb3c7"/><circle cx="76" cy="36" r="4.5" fill="#ffb3c7"/>`;
+    front=head(37,32,61)+`<ellipse cx="50" cy="74" rx="19" ry="14" fill="#fff3dc"/><path d="M47.5 64 h5 l-2.5 2.6z" fill="#ff8fa8"/><path d="M46 34 q4-5 8 0" stroke="#d98f3e" stroke-width="3" fill="none" stroke-linecap="round"/>`+cmouth(67);
+  }
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${shadow}${back}${front}${eyes}${blush}</svg>`;
 }
-const myPet=()=>PETS[prog.pet]?prog.pet:'cat';
+const myPet=()=>petKey(prog.pet);
 function setPet(mood){const b=$('#petbox');if(!b)return;b.innerHTML=petSVG(myPet(),mood);b.className='petbox '+(mood==='happy'?'jump':mood==='sad'?'tilt':'');
   const bp=$('#bpet');if(bp){bp.innerHTML=petSVG(myPet(),mood);bp.className='bpet '+(mood==='happy'?'jump':mood==='sad'?'tilt':'')}}
 const DIFF={easy:{name:'簡單',n:6,sort:8,opts:2,extra:0,time:0,hearts:5,tip:'每小關 6 題，選項比較少，慢慢來'},
@@ -1485,7 +1511,7 @@ $('#quit').onclick=()=>{hush();clearTimer();talkH=null;try{dict&&dict.stop().cat
 /* ---------- AI tutor ---------- */
 let ask=null;
 try{SITE.use('tutor').then(s=>{ask=s||null;tutorNote()}).catch(()=>{})}catch(e){}
-const ANIMAL={cat:'小貓',dog:'小狗',owl:'貓頭鷹'};
+const ANIMAL={cat:'小貓咪',dog:'小狗狗',bunny:'小兔子',panda:'小熊貓',hamster:'小倉鼠'};
 function tPet(mood){const b=$('#tpet');if(!b)return;b.innerHTML=petSVG(myPet(),mood);b.className='petbox '+(mood==='happy'?'jump':mood==='sad'?'tilt':'')}
 function tBub(t,m=''){const b=$('#tbub');b.textContent=t;b.className='bubble '+m}
 $('#tbubHear').innerHTML=SPK+'<span>聽說明</span>';$('#tbubHear').onclick=()=>sayMixed($('#tbub').textContent);
@@ -2468,9 +2494,9 @@ function renderLook(q,A){
 }
 
 /* ---------- child picker ---------- */
-function kidChip(){const k=curKid();$('#kidAv').innerHTML=petSVG(PETS[prog.pet]?prog.pet:'cat','happy');$('#kidName').textContent=k.name}
+function kidChip(){const k=curKid();$('#kidAv').innerHTML=petSVG(petKey(prog.pet),'happy');$('#kidName').textContent=k.name}
 function renderKids(){
-  $('#kgrid').innerHTML=ROOT.kids.map(k=>{const p=ROOT.p[k.id]||blank();const pet=PETS[p.pet]?p.pet:'cat';const b=Object.keys(p.badges||{}).length;
+  $('#kgrid').innerHTML=ROOT.kids.map(k=>{const p=ROOT.p[k.id]||blank();const pet=petKey(p.pet);const b=Object.keys(p.badges||{}).length;
     return `<div class="kcard ${k.id===ROOT.cur?'on':''}"><button class="kpick" data-k="${k.id}">${petSVG(pet,'happy')}<b class="kn"></b><small>${totalOf(p)} 顆星・${b} 個徽章</small></button><button class="ghost kedit" data-e="${k.id}">編輯</button></div>`}).join('')+
    `<div class="kcard add"><button class="kpick" id="kAdd"><span class="plus">+</span><b>新增孩子</b><small>每個孩子的進度分開記</small></button></div>`;
   $$('#kgrid .kn').forEach((el,i)=>el.textContent=ROOT.kids[i].name);
@@ -2487,7 +2513,7 @@ function pickKid(id){
   location.hash='';route();
 }
 function editKid(id){
-  const k=id?ROOT.kids.find(x=>x.id===id):null;const p=k?ROOT.p[k.id]:null;let pet=(p&&PETS[p.pet])?p.pet:'cat';
+  const k=id?ROOT.kids.find(x=>x.id===id):null;const p=k?ROOT.p[k.id]:null;let pet=p?petKey(p.pet):'cat';
   $('#sheet').innerHTML=`<h3>${k?'編輯':'新增孩子'}</h3>
     <label for="kName" style="font-weight:700">暱稱（只會存在這個學習頁）</label>
     <div class="type" style="margin:8px 0 14px"><input id="kName" maxlength="12" autocomplete="off" placeholder="例如：小寶"></div>
@@ -2522,7 +2548,7 @@ $('#kidBtn').onclick=()=>{hush();G=null;location.hash='kids'};
 /* ---------- family play ---------- */
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const kidName=id=>(ROOT.kids.find(k=>k.id===id)||{}).name||'';
-const kidPet=id=>{const p=ROOT.p[id]||{};return PETS[p.pet]?p.pet:'cat'};
+const kidPet=id=>{const p=ROOT.p[id]||{};return petKey(p.pet)};
 const avatar=(id,mood='happy')=>`<span class="fav">${petSVG(kidPet(id),mood)}</span>`;
 function weekStars(p){return (p.week||{})[weekKey()]|0}
 function addStarsTo(id,n){const p=ROOT.p[id];if(!p||n<=0)return;p.fam=(p.fam|0)+n;logWeek(p,n)}
