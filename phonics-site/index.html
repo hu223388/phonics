@@ -442,6 +442,20 @@ body.ingame{padding-bottom:0}body.ingame .tabbar{display:none}
 .slot.wide,.pool .tile.wide{width:auto;min-width:clamp(60px,12vw,88px);aspect-ratio:auto;height:clamp(60px,12vw,88px);padding:0 14px}
 .lookw{min-height:1.2em}
 .msrc{display:flex;justify-content:center;margin:-8px 0 18px}
+.extag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#ffe1da;color:#9a2c14;font:700 13px/1.5 system-ui,sans-serif;vertical-align:middle}
+.exambanner{background:#fff3cf;border:3px solid #ffc93c;border-radius:18px;padding:10px 14px;margin:0 0 12px;line-height:1.5}
+.bkw i.bon{color:var(--sea2,#11808f)}
+.bkpairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.bkpair{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 10px}
+.bkpair .pp{display:flex;align-items:center;gap:6px}.bkpair .pp .bkw{flex:1;min-height:60px;border-width:2px}
+.bkpair .vs{font-weight:800;color:var(--soft)}.bkpair .tip{margin:6px 2px 0;font-size:14px}
+.gram{overflow-x:auto}.gram table{border-collapse:collapse;width:100%;background:var(--card);border-radius:14px;overflow:hidden}
+.gram th{background:var(--sea2,#11808f);color:#fff;padding:6px;font-size:15px}.gram td{border-top:1px solid var(--line);padding:2px 4px}
+.gram .gw{width:100%;text-align:left;font-size:18px;padding:6px;border-radius:8px}.gram .gw.on{background:#fff6d6}.gram .gnote{padding:8px;font-size:16px;color:var(--soft)}
+.wrbox{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:12px 14px}
+.wrl{font-size:20px;line-height:2.2;margin:0}.wri{font:inherit;font-size:19px;min-width:7em;width:9em;padding:2px 8px;margin:0 4px;border:none;border-bottom:3px solid var(--sea2,#11808f);background:var(--bg);border-radius:8px 8px 0 0;color:inherit}
+.wri.warn{border-bottom-color:var(--bad);background:#ffe1da}.wri::placeholder{font-size:14px}
+#wrChips{margin:8px 0}#wrOut{margin-top:10px}#wrOut span.on{background:var(--sun);color:#3b2a00}
 
 .ftbl{overflow-x:auto}.ftbl table{width:100%;border-collapse:collapse;font-size:17px}
 .ftbl th,.ftbl td{padding:8px 6px;border-bottom:2px solid var(--line);text-align:left;white-space:nowrap}
@@ -1814,31 +1828,86 @@ const BOOK_H=[
  d:"Mia:Do you like cake?=你喜歡蛋糕嗎？|Leo:Yes, I do. Do you like cake?=喜歡。你喜歡蛋糕嗎？|Mia:No, I don't. I like bread.=不喜歡，我喜歡麵包。|Leo:Let's eat!=我們來吃吧！",
  r:"I like rice and fish.=我喜歡飯和魚。|My sister likes noodles.=我妹妹喜歡麵。|We drink milk every day.=我們每天喝牛奶。|Food is yummy!=食物好好吃！",
  x:"I like chicken.=我喜歡雞肉。|Do you like eggs?=你喜歡蛋嗎？|I don't like milk.=我不喜歡牛奶。|The cake is big.=這個蛋糕很大。"},
-// ===== 五年級 上 Super Fun 5 =====
-{id:'h5a1',g:5,s:'上',n:'L1',t:'What Day Is Today?',zt:'星期',ph:'ch, tch / sh',
- w:"*Sunday=星期日|*Monday=星期一|*Tuesday=星期二|*Wednesday=星期三|*Thursday=星期四|*Friday=星期五|*Saturday=星期六|today=今天|week=星期；週",
- p:"What day is today?=今天星期幾？|It's Monday.=今天星期一。|Is today Friday?=今天是星期五嗎？",
- d:"Mia:What day is today?=今天星期幾？|Leo:It's Friday.=今天星期五。|Mia:Great! Tomorrow is Saturday.=太好了！明天是星期六。|Leo:Let's play ball on Saturday.=我們星期六去打球吧。",
- r:"There are seven days in a week.=一個星期有七天。|I have English on Monday.=我星期一有英文課。|I swim on Wednesday.=我星期三去游泳。|On Sunday, I sleep late.=星期天我睡到很晚。",
- x:"Today is Tuesday.=今天星期二。|Is it Thursday today?=今天是星期四嗎？|I like Saturday.=我喜歡星期六。|We have art on Friday.=我們星期五有美術課。"},
-{id:'h5a2',g:5,s:'上',n:'L2',t:'What Time Do You...?',zt:'作息',ph:'wh / ph',
- w:"get up=起床|go to school=去上學|*go home=回家|*take a bath=洗澡|eat dinner=吃晚餐|do my homework=寫功課|go to bed=上床睡覺|at=在（幾點）",
- p:"What time do you get up?=你幾點起床？|I get up at six thirty.=我六點半起床。|What time do you go to bed?=你幾點睡覺？",
- d:"Ben:What time do you get up?=你幾點起床？|Amy:I get up at six.=我六點起床。|Ben:What time do you go home?=你幾點回家？|Amy:I go home at four.=我四點回家。",
- r:"I get up at seven.=我七點起床。|I go to school at seven thirty.=我七點半去上學。|I go home at four.=我四點回家。|I take a bath at eight.=我八點洗澡。|I go to bed at nine.=我九點睡覺。",
- x:"I eat dinner at six.=我六點吃晚餐。|What time do you go home?=你幾點回家？|I do my homework at five.=我五點寫功課。|I take a bath at night.=我晚上洗澡。"},
-{id:'h5a3',g:5,s:'上',n:'L3',t:"How's the Weather?",zt:'天氣',ph:'th、c 的兩種音',
- w:"*sunny=晴朗的|*cloudy=多雲的|*rainy=下雨的|windy=颳風的|snowy=下雪的|hot=熱的|cold=冷的|warm=溫暖的|weather=天氣",
- p:"How's the weather?=天氣怎麼樣？|It's sunny.=是晴天。|It's cold and rainy.=又冷又下雨。",
- d:"Leo:How's the weather today?=今天天氣怎麼樣？|Mia:It's rainy.=在下雨。|Leo:Oh no! I can't play ball.=糟糕！我不能打球了。|Mia:Let's read books at home.=我們在家看書吧。",
- r:"Today is Monday.=今天星期一。|It's sunny and hot.=天氣晴朗又熱。|Tomorrow it will be cloudy.=明天會是多雲。|I like windy days.=我喜歡颳風的日子。|I can fly my kite.=我可以放風箏。",
- x:"It's windy today.=今天風很大。|Is it hot?=天氣熱嗎？|It's cloudy and warm.=多雲又溫暖。|I don't like rainy days.=我不喜歡下雨天。"},
-{id:'h5a4',g:5,s:'上',n:'L4',t:'Do You Have Art Class?',zt:'科目',ph:'g 的兩種音',
- w:"*art=美術|*PE=體育|*science=自然科學|*math=數學|music=音樂|English=英文|Chinese=國語|class=課",
- p:"Do you have math class today?=你今天有數學課嗎？|Yes, I do.=是的，我有。|No, I don't. I have music class.=不，我沒有。我有音樂課。|We have PE class.=我們有體育課。",
- d:"Amy:Do you have art class today?=你今天有美術課嗎？|Ben:No, I don't. I have PE class.=沒有，我有體育課。|Amy:Do you like PE?=你喜歡體育嗎？|Ben:Yes! I can run fast.=喜歡！我跑得很快。",
- r:"Today is Wednesday.=今天星期三。|We have math in the morning.=我們早上有數學課。|We have music after lunch.=午餐後我們有音樂課。|I like science best.=我最喜歡自然課。",
- x:"I have English class today.=我今天有英文課。|Do you have science class?=你有自然課嗎？|We have PE on Monday.=我們星期一有體育課。|I like art class.=我喜歡美術課。"},
+// ===== 五年級 上 Super Fun 5（115年8月修訂版）：照家長拍的課本整理 Words 和 Sentences 方塊、字彙表、文法表；他寫在課本上的字標 +；對話、短文、練習句和寫作框架都是自己寫的新內容 =====
+{id:'h5ax',g:5,s:'上',n:'期末',t:'期末複習（第 42–74 頁）',zt:'Phonics th/c/g、天氣、科目、Review 2、農曆新年一起練',ph:'th / c / g',src:'book',exam:1,mix:'h5ap2,h5as,h5a3,h5a4,h5ar,h5ac',w:'',p:'',d:'',r:'',x:''},
+{id:'h5ap2',g:5,s:'上',n:'PF3-5',t:'Phonics Fun 3-5：th, c, g',zt:'th 的兩種音、軟 c、軟 g',ph:'th / c / g',src:'book',exam:1,
+ w:"*thin=瘦的|*three=三|*teeth=牙齒（複數）|*bath=泡澡|*this=這個|*that=那個|*father=父親|*mother=母親|*car=汽車|*candy=糖果|*picnic=野餐|*music=音樂|*cent=分（貨幣單位）|*city=城市|*pencil=鉛筆|*Nancy=女子名|*gum=口香糖|*gate=大門|*pig=豬|*mug=馬克杯|*gem=寶石|*giraffe=長頸鹿|*gym=健身房；體育館|*magic=魔術|+thick=厚的|+thief=小偷|+feather=羽毛|+call=打電話；叫|+cane=手杖|+case=盒子；箱子|+cube=立方體|+ceiling=天花板|+celery=芹菜|+prince=王子|+chance=機會|+gold=金子|+goose=鵝|+garage=車庫|+large=大的|+ginger=薑|+change=改變",
+ pairs:"thin:瘦的/tin:錫罐=th 舌頭放在上下牙齒中間吹氣；t 舌頭碰上排牙齦|three:三/tree:樹=th 舌頭伸到牙齒中間；t 不用伸舌頭|thick:厚的/tick:打勾=th 舌頭放牙齒中間吹氣；t 像「ㄊ」|bath:泡澡/bat:球棒=字尾 th 舌頭要伸出來吹氣；t 短短停住|they:他們/day:一天=th 舌頭在牙齒中間，喉嚨震動；d 像「ㄉ」|then:那時/den:獸穴=th 舌頭在牙齒中間，喉嚨震動；d 像「ㄉ」|cell:細胞/call:打電話=c 後面是 e 唸 /s/；c 後面是 a 唸 /k/|city:城市/kitty:小貓=c 後面是 i 唸 /s/；k 唸 /k/|cent:分（錢）/can't:不能=c 後面是 e 唸 /s/；c 後面是 a 唸 /k/|ice:冰/like:喜歡=字尾 ce 唸 /s/；ke 唸 /k/|gem:寶石/game:遊戲=g 後面是 e 常唸 /dʒ/；g 後面是 a 唸 /g/|gym:體育館/gum:口香糖=g 後面是 y 唸 /dʒ/；g 後面是 u 唸 /g/|giant:巨人/goat:山羊=g 後面是 i 常唸 /dʒ/；g 後面是 o 唸 /g/|page:頁/pig:豬=字尾 ge 唸 /dʒ/；字尾 g 唸 /g/",
+ p:"th: thin, three, bath.=th 不出聲：舌頭放上下牙齒中間，吹氣。|th: this, that, father.=th 出聲：舌頭放牙齒中間，喉嚨震動。|c: car, candy, music.=c 後面是 a、o、u 或在字尾，唸 /k/（硬音）。|c: cent, city, pencil.=c 後面是 e、i、y，唸 /s/（軟音）。|g: gum, gate, pig.=g 後面是 a、o、u 或在字尾，唸 /g/（硬音）。|g: gem, giraffe, gym.=g 後面是 e、i、y，常常唸 /dʒ/（軟音）。",
+ d:"Max:This is my father.=這是我爸爸。|Ivy:Is that your mother?=那是你媽媽嗎？|Max:Yes. They go to the gym in the city.=對。他們去城裡的健身房。|Ivy:Cool! Can I come, too?=好酷！我也可以去嗎？",
+ r:"A thin thief takes a gem.=一個瘦瘦的小偷拿走一顆寶石。|He runs to the gate.=他跑到大門。|A giraffe and a goose see him.=一隻長頸鹿和一隻鵝看到他。|They call the police!=他們打電話叫警察！",
+ x:"Nancy has three pencils.=Nancy 有三支鉛筆。|I like candy and gum.=我喜歡糖果和口香糖。|We have a picnic in the city.=我們在城市裡野餐。|The magic mug is large.=這個魔術馬克杯很大。|I take a bath at eight.=我八點泡澡。"},
+{id:'h5as',g:5,s:'上',n:'Story',t:'Story Time 補充字',zt:'故事和閱讀裡的生字',ph:'',src:'book',exam:1,
+ w:"beautiful=美麗的|but=但是|guest teacher=客座老師|helper=幫手|first=首先；第一|together=一起|flower=花|stone=石頭|cloud=雲|next=下一個|fun=有趣的|there=那裡",
+ p:"It's beautiful.=它很美。|Let's play together.=我們一起玩吧。|First, we draw a flower.=首先，我們畫一朵花。|Next, we find a stone.=接著，我們找一顆石頭。",
+ d:"Ivy:Look at that cloud!=你看那朵雲！|Max:It's beautiful. It looks like a sheep.=好美。它看起來像一隻綿羊。|Ivy:Let's draw it together.=我們一起把它畫下來吧。|Max:OK! You can be my helper.=好！你可以當我的幫手。",
+ r:"We have a guest teacher today.=我們今天有一位客座老師。|First, we go to the garden.=首先，我們去花園。|There are many flowers there.=那裡有很多花。|Next, we paint a stone.=接著，我們畫一顆石頭。|It's fun, but it's hot.=很好玩，但是很熱。",
+ x:"The flower is beautiful.=這朵花很美。|We sing together.=我們一起唱歌。|I am a good helper.=我是一個好幫手。|The cloud is white.=那朵雲是白色的。"},
+{id:'h5a3',g:5,s:'上',n:'L3',t:"How's the Weather?",zt:'天氣（Topic 2 I Like School）',ph:'th、c 的兩種音',src:'book',exam:1,
+ w:"*sunny=晴朗的|*rainy=下雨的|*cloudy=多雲的|*windy=起風的|*hot=炎熱的|*cold=寒冷的|*warm=溫暖的|*cool=涼爽的|*weather=天氣|forecast=預報|New York=紐約|London=倫敦|Paris=巴黎|Sydney=雪梨",
+ p:"How's the weather?=天氣如何？|It's sunny.=天氣很晴朗。|Is it hot?=天氣炎熱嗎？|Yes, it is.=是的，它是。|No, it isn't. It's cool.=不，它不是。天氣很涼爽。",
+ d:"Max:How's the weather in London?=倫敦的天氣如何？|Ivy:It's rainy and cold.=又下雨又冷。|Max:Is it hot in Sydney?=雪梨天氣炎熱嗎？|Ivy:Yes, it is. It's sunny there.=是的。那裡天氣很晴朗。",
+ r:"I look at the weather forecast.=我看天氣預報。|It's windy in New York.=紐約在颳風。|It's cloudy in Paris.=巴黎是多雲。|It's warm in Taipei.=台北很溫暖。|I like warm days.=我喜歡溫暖的日子。",
+ x:"It's cool today.=今天很涼爽。|Is it rainy?=在下雨嗎？|No, it isn't. It's sunny.=不，沒有。天氣很晴朗。|How's the weather in Sydney?=雪梨的天氣如何？|It's cloudy and windy.=多雲又起風。"},
+{id:'h5a4',g:5,s:'上',n:'L4',t:'Do You Have PE Class on Monday?',zt:'科目（Topic 2 I Like School）',ph:'g 的兩種音',src:'book',exam:1,
+ w:"*art=美術|*Chinese=國語|*music=音樂|*math=數學|*English=英語|*science=自然|*social studies=社會|*PE=體育|*subject=科目|class=課|visit=參觀|museum=博物館|learn=學習|world=世界|design=設計|housework=家事|speak=說",
+ p:"What subject do you like?=你喜歡什麼科目？|I like art.=我喜歡美術。|Do you have PE class on Monday?=你星期一有體育課嗎？|Yes, I do.=是的，我有。|No, I don't.=不，我沒有。|I have PE class on Tuesday.=我星期二有體育課。",
+ d:"Ivy:What subject do you like, Max?=Max，你喜歡什麼科目？|Max:I like science.=我喜歡自然。|Ivy:Do you have science class on Friday?=你星期五有自然課嗎？|Max:No, I don't. I have science class on Thursday.=沒有。我星期四有自然課。",
+ r:"My friend Leo likes music.=我的朋友 Leo 喜歡音樂。|He has music class on Monday.=他星期一有音樂課。|I like social studies.=我喜歡社會。|We learn about the world.=我們學習關於世界的事。|We visit a museum on Friday.=我們星期五去參觀博物館。",
+ x:"I like English.=我喜歡英語。|Does she like math?=她喜歡數學嗎？|She has art class on Wednesday.=她星期三有美術課。|We speak English in class.=我們上課說英語。|I can do housework.=我會做家事。"},
+{id:'h5ar',g:5,s:'上',n:'Review 2',t:'Review 2：寫寫看',zt:'複習和寫作練習',ph:'',src:'book',exam:1,
+ w:"another=另一個|might=也許|then=那時|cooking=烹飪|computer=電腦|activity=活動|outfit=服裝|artwork=藝術作品|use=使用|check=查看|choose=選擇",
+ p:"My name is Ivy.=我的名字是 Ivy。|I'm in Class 502.=我在 502 班。|I like Monday because I have art class on that day.=我喜歡星期一，因為那天有美術課。|I like to draw on a rainy day.=下雨天我喜歡畫畫。",
+ d:"Grandpa:Good morning! Is it sunny there?=早安！你那裡晴朗嗎？|Max:No, it's cloudy. I have PE class at ten.=沒有，是多雲。我十點有體育課。|Grandpa:It might be sunny then.=那時候也許就晴朗了。|Max:I hope so! I have another PE class on Friday.=希望如此！我星期五還有另一堂體育課。",
+ r:"I check the weather.=我查看天氣。|It's cold, so I choose a sweater.=天氣很冷，所以我選一件毛衣。|I use blue and white for my outfit.=我用藍色和白色來搭配我的服裝。|It looks like an artwork!=它看起來像一件藝術作品！",
+ x:"I use a computer in class.=我上課用電腦。|We have cooking class on Thursday.=我們星期四有烹飪課。|What is your favorite activity?=你最喜歡的活動是什麼？|It might be rainy then.=那時候也許會下雨。",
+ wr:"school"},
+{id:'h5ac',g:5,s:'上',n:'CF',t:'Chinese New Year 和世界的新年',zt:'節慶（Culture & Festivals）',ph:'',src:'book',exam:1,
+ w:"*spring couplets=春聯|*lion dance=舞獅|*firecrackers=鞭炮|*rice cake=年糕|*hot pot=火鍋|*lucky money=壓歲錢|put up=張貼|eve=前夕|long-life=長壽的|envelope=信封|ring bell=敲鐘|time=次數|firework=煙火|hear=聽|London Eye=倫敦之眼|Big Ben=大笨鐘",
+ p:"Let's make the New Year's Eve dinner.=我們來準備年夜飯吧。|Happy Chinese New Year.=農曆新年快樂。|What are these?=這些是什麼？|They're spring couplets.=它們是春聯。",
+ d:"Ivy:Mom, what are these?=媽媽，這些是什麼？|Mom:They're spring couplets. Let's put them up.=它們是春聯。我們來把它們貼起來。|Ivy:Can we eat hot pot tonight?=我們今晚可以吃火鍋嗎？|Mom:Yes! Happy Chinese New Year!=可以！農曆新年快樂！",
+ r:"On New Year's Eve, my family eats hot pot.=除夕夜，我們家吃火鍋。|Grandma gives me lucky money in a red envelope.=奶奶把壓歲錢放在紅包袋裡給我。|We watch the lion dance.=我們看舞獅。|We hear the firecrackers.=我們聽到鞭炮聲。",
+ x:"I like rice cake.=我喜歡年糕。|We put up spring couplets.=我們貼春聯。|I can hear the fireworks.=我聽得到煙火聲。|Happy New Year to you!=祝你新年快樂！"},
+{id:'h5ap1',g:5,s:'上',n:'PF1-2',t:'Phonics Fun 1-2：ch, tch, sh, wh, ph',zt:'子音組合',ph:'ch, tch / sh / wh / ph',src:'book',
+ w:"*chair=椅子|*lunch=午餐|*watch=手錶|*witch=巫婆|*shell=貝殼|*sheep=綿羊|*fish=魚|*wash=清洗|*white=白色|*wheel=輪子|*whale=鯨魚|*whistle=哨子|*phone=電話|*photo=照片|*dolphin=海豚|*elephant=大象|+chat=聊天|+check=檢查|+chin=下巴|+chop=剁；砍|+catch=接住|+match=火柴；比賽|+itch=癢|+shape=形狀|+sharp=尖的；鋒利的|+shop=商店|+fresh=新鮮的|+trash=垃圾|+push=推|+whisk=打蛋器|+whack=重重打|+whisper=小聲說|+wheat=小麥|+alphabet=字母表|+nephew=姪子；外甥|+orphan=孤兒|+hyphen=連字號",
+ pairs:"ship:船/sip:小口喝=sh 嘴唇噘起來像「噓」；s 是蛇的「嘶」|chop:剁/cop:警察（口語）=ch 像「去」，嘴唇噘起；c 像「ㄎ」|witch:巫婆/wish:願望=tch 像「去」，短短停一下；sh 像「噓」，可以拉長|chip:洋芋片/ship:船=ch 像「去」；sh 像「噓」|cheap:便宜的/sheep:綿羊=ch 像「去」；sh 像「噓」|watch:手錶/wash:清洗=tch 像「去」；sh 像「噓」|match:火柴/mash:搗碎=tch 像「去」；sh 像「噓」|chin:下巴/shin:小腿=ch 像「去」；sh 像「噓」|phone:電話/hone:磨利=ph 唸 /f/，上牙碰下唇；h 只是哈氣|wheel:輪子/feel:感覺=wh 唸 /w/，嘴唇嘟圓；f 是上牙碰下唇|whale:鯨魚/fail:失敗=wh 唸 /w/；f 上牙碰下唇|photo:照片/total:總數=ph 唸 /f/；t 像「ㄊ」",
+ p:"ch, tch: chair, lunch, watch.=ch 和 tch 唸 /tʃ/，像「去」，嘴唇噘起來。|sh: shell, sheep, fish.=sh 唸 /ʃ/，像叫人安靜的「噓」。|wh: white, wheel, whale.=wh 唸 /w/，嘴唇嘟圓。|ph: phone, photo, dolphin.=ph 唸 /f/，上牙碰下唇。",
+ d:"Max:Look at that whale!=你看那隻鯨魚！|Ivy:Wow! Take a photo with your phone.=哇！用你的手機拍張照片。|Max:I see a dolphin, too.=我也看到一隻海豚。|Ivy:Shh! Let's whisper.=噓！我們小聲說話。",
+ r:"A white sheep sits on a chair.=一隻白色的綿羊坐在椅子上。|It eats fresh wheat for lunch.=牠午餐吃新鮮的小麥。|A fish swims to a shell.=一條魚游到貝殼旁邊。|The whale blows a whistle!=鯨魚吹了哨子！",
+ x:"I eat lunch at twelve.=我十二點吃午餐。|The sheep is white.=那隻綿羊是白色的。|Please wash your hands.=請洗手。|Check the phone.=看一下手機。|I can catch the ball.=我接得住球。|The shop has fresh fish.=這家店有新鮮的魚。"},
+{id:'h5a1',g:5,s:'上',n:'L1',t:'What Day Is Today?',zt:'星期（Topic 1 A Day at the Zoo）',ph:'ch, tch / sh',src:'book',
+ w:"*Sunday=星期日|*Monday=星期一|*Tuesday=星期二|*Wednesday=星期三|*Thursday=星期四|*Friday=星期五|*Saturday=星期六|*day=一天；日|*today=今天|zoo=動物園",
+ p:"What day is today?=今天是星期幾？|It's Friday.=今天是星期五。|Is today Friday?=今天是星期五嗎？|Yes, it is.=是的，今天是。|No, it isn't. It's Saturday.=不，今天不是。今天是星期六。",
+ d:"Ivy:What day is today?=今天是星期幾？|Max:It's Wednesday.=今天是星期三。|Ivy:Is today a zoo day?=今天是去動物園的日子嗎？|Max:No, it isn't. Our zoo day is Saturday.=不是。我們去動物園的日子是星期六。",
+ r:"There are seven days in a week.=一個星期有七天。|I have English on Monday.=我星期一有英文課。|I swim on Wednesday.=我星期三去游泳。|On Saturday, we go to the zoo.=星期六我們去動物園。",
+ x:"Today is Tuesday.=今天星期二。|Is today Thursday?=今天是星期四嗎？|No, it isn't. It's Monday.=不，今天不是。今天是星期一。|I like Sunday.=我喜歡星期日。|It's a fun day.=這是好玩的一天。"},
+{id:'h5a2',g:5,s:'上',n:'L2',t:'What Time Do You Get Up?',zt:'作息和時間（Topic 1 A Day at the Zoo）',ph:'wh / ph',src:'book',
+ w:"*get up=起床|*go to school=去上學|*go home=回家|*eat dinner=吃晚餐|*do homework=做功課|*take a shower=洗澡；淋浴|*go to bed=去睡覺|*what time=幾點|*at=在…（時刻）",
+ p:"What time do you get up?=你幾點起床？|I get up at 6:50.=我 6:50 起床。|What time does he go to school?=他幾點去上學？|He goes to school at 7:00.=他 7:00 去上學。",
+ d:"Max:What time do you get up, Ivy?=Ivy，你幾點起床？|Ivy:I get up at six thirty.=我六點半起床。|Max:What time does your brother get up?=你弟弟幾點起床？|Ivy:He gets up at seven. He is slow!=他七點起床。他好慢！",
+ r:"My dad gets up at six.=我爸爸六點起床。|I get up at six forty.=我六點四十起床。|We go to school at seven thirty.=我們七點半去上學。|I do homework at five.=我五點做功課。|I go to bed at nine.=我九點去睡覺。",
+ x:"I go home at four.=我四點回家。|What time does she eat dinner?=她幾點吃晚餐？|She eats dinner at six.=她六點吃晚餐。|He takes a shower at eight.=他八點洗澡。|What time do you go to bed?=你幾點去睡覺？"},
+{id:'h5aq',g:5,s:'上',n:'Review 1',t:'Review 1：我的一天',zt:'作息複習和寫作練習',ph:'',src:'book',
+ w:"usually=通常|find=找到|food=食物|sea=海|need=需要|careful=小心的|lay=產（卵）；下（蛋）|why=為什麼|them=他們（受詞）|club=社團|clean=打掃；乾淨的|day off=休假日|weekly schedule=每週行程表|football=足球|watch TV=看電視|think=認為；想|enough=足夠的|daily routine=每日作息|nice=好的|bring=帶來",
+ p:"I usually get up at seven.=我通常七點起床。|I go to bed at nine thirty.=我九點半去睡覺。|I sleep ten hours.=我睡十個小時。|Why do you need a day off?=你為什麼需要休假？",
+ d:"Ivy:What time do you usually go to bed?=你通常幾點去睡覺？|Max:I go to bed at eleven.=我十一點去睡覺。|Ivy:I think that's late. Do you sleep enough?=我覺得那很晚。你睡得夠嗎？|Max:No. I need more sleep!=不夠。我需要多睡一點！",
+ r:"My daily routine is easy.=我的每日作息很簡單。|I get up at six forty.=我六點四十起床。|I go to the football club after school.=我放學後去足球社。|I watch TV for a short time.=我看一下下電視。|I go to bed at nine. I sleep enough!=我九點睡覺。我睡得很夠！",
+ x:"Be careful in the sea.=在海裡要小心。|Turtles lay eggs on the beach.=海龜在沙灘上產卵。|Please bring your food.=請帶你的食物來。|I clean my room on my day off.=我休假那天打掃房間。|Look at my weekly schedule.=看看我的每週行程表。",
+ wr:"routine"},
+{id:'h5ag1',g:5,s:'上',n:'文法',t:'am / are / is',zt:'文法整理',ph:'',src:'book',
+ w:"am=是（跟 I 用）|are=是（跟 you、we、they 用）|is=是（跟 he、she、it 用）|I'm=I am 的縮寫|you're=you are 的縮寫|we're=we are 的縮寫|they're=they are 的縮寫|he's=he is 的縮寫|she's=she is 的縮寫|it's=it is 的縮寫|isn't=is not 的縮寫|aren't=are not 的縮寫",
+ p:"I am happy.=我很開心。|I'm not tired.=我不累。|Are you a student?=你是學生嗎？|Yes, I am.=是的，我是。|Is it cold today?=今天冷嗎？|No, it isn't.=不，不冷。",
+ d:"Max:Are you hungry, Ivy?=Ivy，你餓了嗎？|Ivy:Yes, I am. Are you hungry, too?=是的。你也餓了嗎？|Max:No, I'm not. But my dog is hungry!=不，我不餓。但是我的狗餓了！|Ivy:He's so cute.=牠好可愛。",
+ r:"I'm eleven years old.=我十一歲。|My sister is eight.=我妹妹八歲。|We are in the park.=我們在公園。|It isn't hot today.=今天不熱。|They're happy.=他們很開心。",
+ x:"She is my teacher.=她是我的老師。|He isn't a doctor.=他不是醫生。|We aren't at home.=我們不在家。|Is he your brother?=他是你哥哥嗎？|You're my best friend.=你是我最好的朋友。",
+ gram:"am / are / is|I am = I'm,I'm not,Am I ...?|you are = you're,you're not = you aren't,Are you ...?|we are = we're,we're not = we aren't,Are we ...?|they are = they're,they're not = they aren't,Are they ...?|he is = he's,he's not = he isn't,Is he ...?|she is = she's,she's not = she isn't,Is she ...?|it is = it's,it's not = it isn't,Is it ...?"},
+{id:'h5ag2',g:5,s:'上',n:'文法',t:'do / does',zt:'文法整理（第三人稱 -s）',ph:'',src:'book',
+ w:"do=助動詞（跟 I、you、we、they 用）|does=助動詞（跟 he、she、it 用）|don't=do not 的縮寫|doesn't=does not 的縮寫|goes=go 加 es|gets=get 加 s|eats=eat 加 s|takes=take 加 s|likes=like 加 s|has=have 的第三人稱",
+ p:"Do you like English?=你喜歡英語嗎？|Yes, I do.=是的，我喜歡。|Does he like math?=他喜歡數學嗎？|No, he doesn't.=不，他不喜歡。|She has music class today.=她今天有音樂課。|He gets up at six.=他六點起床。",
+ d:"Ivy:Does your brother like PE?=你弟弟喜歡體育嗎？|Max:Yes, he does. He likes basketball.=是的，他喜歡。他喜歡籃球。|Ivy:Do you like PE, too?=你也喜歡體育嗎？|Max:No, I don't. I like music.=不，我不喜歡。我喜歡音樂。",
+ r:"My mom gets up at six.=我媽媽六點起床。|She eats bread and drinks milk.=她吃麵包、喝牛奶。|She takes the bus to work.=她搭公車去上班。|She doesn't like coffee.=她不喜歡咖啡。",
+ x:"He goes to school at seven.=他七點去上學。|She takes a shower at nine.=她九點洗澡。|Does it rain a lot here?=這裡常下雨嗎？|I don't have art class today.=我今天沒有美術課。|He has PE class on Friday.=他星期五有體育課。",
+ gram:"do / does|I do,I don't,Do I ...?|you do,you don't,Do you ...?|we do,we don't,Do we ...?|they do,they don't,Do they ...?|he does,he doesn't,Does he ...?|she does,she doesn't,Does she ...?|it does,it doesn't,Does it ...?|do → does / go → goes / get → gets / eat → eats / take → takes / have → has,,"},
 // ===== 五年級 下 Super Fun 6 =====
 {id:'h5b1',g:5,s:'下',n:'L1',t:'Actions',zt:'正在做的事',ph:'長母音 a_e, ai, ay / e_e, ee, ea',
  w:"*cooking=正在煮飯|*sleeping=正在睡覺|reading=正在讀書|writing=正在寫字|eating=正在吃東西|singing=正在唱歌|swimming=正在游泳|playing=正在玩",
@@ -2133,13 +2202,18 @@ function unitOf(id){
   if(id[0]==='m'){const m=myUnit(id);if(m)BKC[id]=m;return m}
   if(id[0]==='e'||id[0]==='q'){const m=moeUnit(id);if(m)BKC[id]=m;return m}
   const pub=PUBS[id[0]];const raw=pub&&pub.u.find(u=>u.id===id);if(!raw)return null;
-  const words=splitP(raw.w).map(([w,zh])=>({w:w.replace(/^\*/,''),zh,star:w[0]==='*'}));
+  if(raw.mix){const parts=raw.mix.split(',').map(unitOf).filter(Boolean),seenW=new Set(),seenS=new Set();
+    const M=Object.assign({},raw,{pub:PUBS.h,words:[],pats:[],read:[],x:[],dlg:[],pool:[],pairs:[],parts:parts.map(p=>p.id)});
+    parts.forEach(p=>{p.words.forEach(o=>{if(!seenW.has(o.w)){seenW.add(o.w);M.words.push(o)}});p.pats.forEach(q=>M.pats.push(q));p.pool.forEach(q=>{if(!seenS.has(q.s)){seenS.add(q.s);M.pool.push(q)}});(p.pairs||[]).forEach(q=>M.pairs.push(q))});
+    M.x=shuffle(M.pool.slice()).slice(0,4).map(q=>[q.s,q.zh]);return BKC[id]=M}
+  const words=splitP(raw.w).map(([w,zh])=>({w:w.replace(/^[*+]/,''),zh,star:w[0]==='*',bonus:w[0]==='+'}));
+  const pairs=String(raw.pairs||'').split('|').filter(Boolean).map(x=>{const i=x.indexOf('=');const ab=x.slice(0,i).split('/').map(y=>y.split(':'));ab.forEach(([w,z])=>{if(z&&!ZHW[w.toLowerCase()])ZHW[w.toLowerCase()]=z});return {w:ab.map(y=>y[0]),zh:ab.map(y=>y[1]||''),tip:x.slice(i+1)}});
   const pats=splitP(raw.p),read=splitP(raw.r),x=splitP(raw.x);
   const dlg=splitP(raw.d).map(([a,zh])=>{const i=a.indexOf(':');return {who:a.slice(0,i),en:a.slice(i+1).trim(),zh}});
   const seen=new Set(),pool=[];
-  [...pats,...dlg.map(l=>[l.en,l.zh]),...read,...x].forEach(([s,zh])=>{const n=s.split(' ').length;if(s.includes('...')||n<2||n>9||seen.has(s))return;seen.add(s);pool.push({s,zh})});
+  [...pats,...dlg.map(l=>[l.en,l.zh]),...read,...x].forEach(([s,zh])=>{const n=s.split(' ').length;if(s.includes('...')||/^[A-Za-z, ]+:\s/.test(s)||n<2||n>9||seen.has(s))return;seen.add(s);pool.push({s,zh})});
   words.forEach(o=>{const k=o.w.toLowerCase();if(!ZHW[k])ZHW[k]=o.zh});
-  return BKC[id]=Object.assign({},raw,{pub,words,pats,read,x,dlg,pool});
+  return BKC[id]=Object.assign({},raw,{pub,words,pats,read,x,dlg,pool,pairs});
 }
 GRADES.forEach(()=>{});Object.values(PUBS).forEach(p=>p.u.forEach(u=>unitOf(u.id)));
 const BK_ACTS=[
@@ -2165,6 +2239,9 @@ function fillItems(U){
 function bkMake(U,k){
   const n=D().n,cycle=(arr,m)=>{const a=[];while(a.length<m&&arr.length)a.push(...shuffle(arr.slice()));return a.slice(0,m)};
   const ws=U.words.map(o=>o.w);
+  if(k==='k'&&U.pairs&&U.pairs.length){const m=Math.min(n+2,Math.max(ws.length,8)),pq=cycle(U.pairs,Math.ceil(m/2)),no=D().opts+1;
+    const wq=cycle(ws,m-pq.length).map((w,i)=>({type:'k',w,mode:i%2?'zh':'hear',o:shuffle([w,...shuffle(ws.filter(x=>x!==w)).slice(0,no-1)])}));
+    const out=[];pq.forEach((p,i)=>{const t=Math.random()<.5?0:1;out.push({type:'k',w:p.w[t],mode:'hear',pair:1,o:shuffle(p.w.slice()),tip:p.tip});if(wq[i])out.push(wq[i])});return out}
   if(k==='k'){const no=D().opts+1;return cycle(ws,Math.min(n,Math.max(ws.length,6))).map((w,i)=>({type:'k',w,mode:i%2?'zh':'hear',o:shuffle([w,...shuffle(ws.filter(x=>x!==w)).slice(0,no-1)])}))}
   if(k==='d')return cycle(ws,Math.min(n,ws.length)).map(w=>({type:'d',w}));
   if(k==='r')return cycle(U.pool,{easy:4,normal:5,hard:6}[prog.diff]||5).map(x=>({type:'r',s:x.s,zh:x.zh,w:x.s}));
@@ -2180,15 +2257,17 @@ function bkStart(id,k){
 }
 const bkNext=sid=>{const m=/^bk_(\w+)_(\w)$/.exec(sid);if(!m)return null;const i=BK_ACTS.findIndex(x=>x.k===m[2]);const n=BK_ACTS[i+1];return n?n.k:null};
 let BOOKCTX=null;
+const bkLabel=n=>/^L\d$/.test(n)?n.slice(1):({'期末':'考','Story':'故','Review 1':'複','Review 2':'複','CF':'節','文法':'文'}[n]||n.slice(0,2));
 function renderBookList(){
   const sel=bkSel();if(sel.p==='e'||sel.p==='q')return renderMoeList(sel.p);const pub=PUBS[sel.p];
   const units=pub.u.filter(u=>u.g===sel.g&&u.s===sel.s);
   $('#bkTop').innerHTML=`<div class="seg" id="bkPub">${pubBtns(sel.p)}</div>
    <div class="seg" id="bkG">${GRADES.map(g=>`<button data-g="${g}" class="${g===sel.g?'on':''}">${'一二三四五六'[g-1]}年級</button>`).join('')}</div>
    <div class="seg" id="bkS">${['上','下'].map(s=>`<button data-s="${s}" class="${s===sel.s?'on':''}">${s}學期</button>`).join('')}</div>`;
-  $('#bkBody').innerHTML=`<p class="lead">${pub.name} ${pub.series}・${'一二三四五六'[sel.g-1]}年級${sel.s}學期。選一課開始！</p>
-   <div class="path">${units.map(u=>{const s=bkStars(u.id);return `<button class="stage" data-u="${u.id}"><span class="n">${u.n.replace(/\D/g,'')}</span><span><h4 class="en">${u.t}</h4><p>${u.zt}・${unitOf(u.id).words.length} 個單字</p></span><span class="bkst">${s?`${s} / 15 ★`:'開始'}</span></button>`}).join('')}</div>
-   <p class="tip">一、二年級的單字表兩家都還沒找到公開的資料，先從三年級開始。單字和句型是照各校公開的課程計畫整理的，對話和短文是另外寫的新內容，不是課本原文。</p>`+renderMyList();
+  const bookSrc=units.some(u=>u.src==='book');
+  $('#bkBody').innerHTML=`<p class="lead">${pub.name} ${pub.series}・${'一二三四五六'[sel.g-1]}年級${sel.s}學期。選一課開始！</p>${units.some(u=>u.exam)?'<div class="exambanner"><b>期末考範圍：課本第 42–74 頁</b>　th、c、g 的發音、天氣、科目、Review 2、農曆新年。先從「期末複習」開始！</div>':''}
+   <div class="path">${units.map(u=>{const s=bkStars(u.id);return `<button class="stage" data-u="${u.id}"><span class="n">${bkLabel(u.n)}</span><span><h4 class="en">${u.t}${u.exam?'<b class="extag">期末考</b>':''}</h4><p>${u.zt}・${unitOf(u.id).words.length} 個單字</p></span><span class="bkst">${s?`${s} / 15 ★`:'開始'}</span></button>`}).join('')}</div>
+   <p class="tip">${bookSrc?'這學期的單字、句型和文法表是照課本整理的（★ 是課本 Words 的字，✎ 是你自己寫在課本上的字）。對話、短文和寫作題是另外寫的新內容，不是課本原文。':'一、二年級的單字表兩家都還沒找到公開的資料，先從三年級開始。單字和句型是照各校公開的課程計畫整理的，對話和短文是另外寫的新內容，不是課本原文。'}</p>`+renderMyList();
   $$('#bkBody [data-my]').forEach(b=>b.onclick=()=>{location.hash='book/'+b.dataset.my});
   $('#myAdd').onclick=()=>editMy(null);
   const set=(k,v)=>{prog.book=Object.assign(bkSel(),{[k]:v});save();renderBookList()};
@@ -2202,21 +2281,23 @@ function renderBookUnit(id){
   if(id[0]==='e'||id[0]==='q')return renderMoeUnit(id);
   const U=unitOf(id);if(!U){location.hash='book';return}
   $('#bkTop').innerHTML='';
-  const star=U.pub.star&&U.words.some(o=>o.star);
-  $('#bkBody').innerHTML=`<div class="bkhead"><small>${U.pub.name}・${'一二三四五六'[U.g-1]}年級${U.s}・${U.n}</small><h2 class="en">${U.t}</h2><p>${U.zt}　<span class="tip">這課的發音：<b class="en">${U.ph}</b></span></p></div>
+  const star=U.pub.star&&U.words.some(o=>o.star||o.bonus);
+  $('#bkBody').innerHTML=`<div class="bkhead"><small>${U.pub.name}・${'一二三四五六'[U.g-1]}年級${U.s}・${U.n}</small><h2 class="en">${U.t}</h2><p>${U.zt}${U.ph?`　<span class="tip">這課的發音：<b class="en">${U.ph}</b></span>`:''}${U.exam?'　<b class="extag">期末考範圍</b>':''}</p></div>${U.parts?`<p class="tip">包含：${U.parts.map(p=>`<a href="#book/${p}">${unitOf(p).t}</a>`).join('、')}</p>`:''}
    <button class="stage talk top" id="bkTutor" data-say="跟老師練這課"><span class="n">${petSVG(myPet(),'happy')}</span><span><h4>跟 AI 老師練這課</h4><p>用這課的單字和句型跟老師聊天，寫錯了老師會教你</p></span></button>
    <h3 class="sub">單字 <small>點一下聽</small></h3>
-   <div class="bkwords">${U.words.map((o,i)=>`<button class="bkw" data-i="${i}"><b class="en">${o.w}${star&&o.star?'<i>★</i>':''}</b><small>${o.zh}</small></button>`).join('')}</div>
-   ${star?'<p class="tip">有 ★ 的是學校課程計畫上列出的字，其他是同主題常用的字，可能和課本不完全一樣。</p>':''}
-   <h3 class="sub">句型 <small>點一下聽</small></h3>
+   <div class="bkwords">${U.words.map((o,i)=>`<button class="bkw" data-i="${i}"><b class="en">${o.w}${star&&o.star?'<i>★</i>':''}${star&&o.bonus?'<i class="bon">✎</i>':''}</b><small>${o.zh}</small></button>`).join('')}</div>
+   ${star?(U.src==='book'?'<p class="tip">★ 是課本 Words 的字，✎ 是你自己寫在課本上的字，其他是課本閱讀和故事裡的補充字。</p>':'<p class="tip">有 ★ 的是學校課程計畫上列出的字，其他是同主題常用的字，可能和課本不完全一樣。</p>'):''}
+   ${bkPairsHTML(U)}${bkGramHTML(U)}
+   ${U.pats.length?'<h3 class="sub">句型 <small>點一下聽</small></h3>':''}
    <div class="bklines">${U.pats.map((p,i)=>`<button class="bkl" data-p="${i}"><b class="en">${p[0]}</b><small>${p[1]}</small></button>`).join('')}</div>
-   <h3 class="sub">小對話</h3>
-   <div class="listen" style="justify-content:flex-start"><button class="spk" id="bkDlg">${SPK}播放對話</button></div>
+   <div ${U.dlg.length?'':'hidden'}><h3 class="sub">小對話</h3>
+   <div class="listen" style="justify-content:flex-start"><button class="spk" id="bkDlg">${SPK}播放對話</button></div></div>
    <div class="bklines" id="bkDl">${U.dlg.map((l,i)=>`<button class="bkl dl" data-d="${i}"><span class="who en">${l.who}</span><span><b class="en">${l.en}</b><small>${l.zh}</small></span></button>`).join('')}</div>
-   <h3 class="sub">小短文</h3>
-   <div class="listen" style="justify-content:flex-start"><button class="spk" id="bkRd">${SPK}播放短文</button></div>
+   <div ${U.read.length?'':'hidden'}><h3 class="sub">小短文</h3>
+   <div class="listen" style="justify-content:flex-start"><button class="spk" id="bkRd">${SPK}播放短文</button></div></div>
    <div class="bkread" id="bkRead">${U.read.map((r,i)=>`<span class="en" data-r="${i}">${r[0]}</span>`).join(' ')}</div>
    <p class="zh" style="margin-top:6px">${U.read.map(r=>r[1]).join('')}</p>
+   ${U.wr?'<h3 class="sub">寫寫看 <small>照著框架寫自己的介紹</small></h3><div id="bkWr" class="wrbox"></div>':''}
    <h3 class="sub">闖關練習</h3>
    <div class="path">${BK_ACTS.map((a,i)=>{const n=prog.stars[bkSid(id,a.k)]|0;return `<button class="stage" data-a="${a.k}"><span class="n">${i+1}</span><span><h4>${a.name}</h4><p>${a.desc}</p></span><span class="st">${STAR(n>0)}${STAR(n>1)}${STAR(n>2)}</span></button>`}).join('')}
 </div>
@@ -2230,13 +2311,63 @@ function renderBookUnit(id){
   $('#bkRd').onclick=()=>seq($$('#bkRead span'),U.read.map(r=>r[0]));
   $$('#bkRead span').forEach(s=>s.onclick=()=>{stopAll();s.classList.add('on');say(U.read[+s.dataset.r][0],'en',.85).then(()=>s.classList.remove('on'))});
   $$('#bkBody [data-a]').forEach(b=>b.onclick=()=>{stopAll();bkStart(id,b.dataset.a)});
+  $$('#bkBody [data-pw]').forEach(b=>b.onclick=()=>{stopAll();b.classList.add('on');say(b.dataset.pw,'en',.8).then(()=>b.classList.remove('on'))});
+  if(U.wr)renderWrite(U,stopAll);
   $('#bkTutor').onclick=()=>{stopAll();BOOKCTX={id,open:'chat'};location.hash='tutor'};
   const st=$('#bkSetup');const rs=()=>{st.innerHTML=`<h4>難度</h4><div class="seg" id="bkDiff">${Object.keys(DIFF).map(k=>`<button class="${(prog.diff||'normal')===k?'on':''}" data-df="${k}">${DIFF[k].name}</button>`).join('')}</div>`+speedSeg();
     $$('#bkDiff button').forEach(b=>b.onclick=()=>{prog.diff=b.dataset.df;save();rs()});bindSpeed(st,rs)};rs();
 }
+/* ---------- 五上：發音配對、文法表、寫寫看 ---------- */
+function bkPairsHTML(U){
+  if(!U.pairs||!U.pairs.length||U.parts)return '';
+  return `<h3 class="sub">聽聽看，哪裡不一樣 <small>點字聽，兩個字只差一個音</small></h3>
+   <div class="bkpairs">${U.pairs.map(p=>`<div class="bkpair"><div class="pp">${p.w.map((w,i)=>`<button class="bkw" data-pw="${w}"><b class="en">${w}</b><small>${p.zh[i]||' '}</small></button>`).join('<span class="vs">vs</span>')}</div><p class="tip">${p.tip}</p></div>`).join('')}</div>`;
+}
+function bkGramHTML(U){
+  if(!U.gram)return '';
+  const rows=U.gram.split('|'),title=rows.shift();
+  return `<h3 class="sub">文法表：<span class="en">${title}</span></h3>
+   <div class="gram"><table><thead><tr><th>肯定</th><th>否定</th><th>疑問</th></tr></thead><tbody>${rows.map(r=>{const c=r.split(',');
+     return c[1]===''&&c[2]===''?`<tr><td colspan="3" class="en gnote">${c[0]}</td></tr>`:`<tr>${c.map(x=>`<td class="en"><button class="gw" data-pw="${x.replace(/\.\.\.|…/g,'').replace(/=.*/,'').trim()}">${x}</button></td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;
+}
+const WR_OPT={
+  day:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+  subj:['art','Chinese','English','math','music','PE','science','social studies'],
+  weather:['sunny','rainy','cloudy','windy','hot','cold','warm','cool'],
+  act:['play football','play basketball','draw','read books','ride a bike','sing','swim','watch TV','fly a kite','play the piano'],
+  time:['6:00','6:30','6:50','7:00','7:30','8:00','8:30','9:00','9:30','10:00'],
+  hrs:['seven','eight','nine','ten','eleven']};
+const WRF={
+  school:{t:'介紹我喜歡的一天',lines:[['My name is ',['name','你的英文名字'],'.'],['I am in Class ',['cls','班級，例如 502'],'.'],['My favorite day is ',['day','星期幾'],'.'],['I have ',['subj','科目'],' class on that day.'],['On a ',['weather','天氣'],' day, I like to ',['act','活動'],'.'],['I also have ',['subj','科目'],' class that day.']]},
+  routine:{t:'介紹我的一天作息',lines:[['My name is ',['name','你的英文名字'],'.'],['I usually get up at ',['time','幾點'],'.'],['I go to school at ',['time','幾點'],'.'],['I go to bed at ',['time','幾點'],'.'],['I sleep ',['hrs','幾個小時'],' hours every night.']]}};
+const WRKEY='phonics-writing-v1';
+function wrLoad(){try{return (JSON.parse(localStorage.getItem(WRKEY)||'{}')||{})[ROOT.cur]||{}}catch(e){return {}}}
+function wrSave(uid,vals){try{const a=JSON.parse(localStorage.getItem(WRKEY)||'{}')||{};a[ROOT.cur]=a[ROOT.cur]||{};a[ROOT.cur][uid]={v:vals,ts:Date.now()};localStorage.setItem(WRKEY,JSON.stringify(a))}catch(e){}}
+function renderWrite(U,stopAll){
+  const F=WRF[U.wr];if(!F)return;const box=$('#bkWr');const old=(wrLoad()[U.id]||{}).v||[];let k=0;
+  box.innerHTML=`<p class="tip">${F.t}：點空格，可以自己打，也可以點下面的字卡。</p>`+F.lines.map(L=>`<p class="wrl en">${L.map(x=>typeof x==='string'?esc(x):`<input class="wri en" data-k="${k}" data-t="${x[0]}" placeholder="${x[1]}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24" value="${esc(old[k++]||'')}">`).join('')}</p>`).join('')+
+   `<div class="chips2" id="wrChips"></div><p class="tip" id="wrMsg"></p><div class="listen"><button class="big" id="wrDone">寫好了，唸給我聽</button></div><div class="bkread" id="wrOut" hidden></div>`;
+  const ins=$$('#bkWr .wri');let cur=null;
+  const chips=t=>{const o=WR_OPT[t]||[];$('#wrChips').innerHTML=o.map(w=>`<button class="ghost en" data-c="${w}">${w}</button>`).join('');$$('#wrChips [data-c]').forEach(b=>b.onclick=()=>{if(!cur)return;cur.value=b.dataset.c;cur.classList.remove('warn');say(b.dataset.c,'en',.85);const nx=ins[ins.indexOf(cur)+1];if(nx)nx.focus()})};
+  ins.forEach(i=>i.onfocus=()=>{cur=i;chips(i.dataset.t)});
+  let warned=false;
+  $('#wrDone').onclick=()=>{stopAll();
+    const empty=ins.filter(i=>!i.value.trim());if(empty.length){$('#wrMsg').textContent='還有空格沒寫喔！';empty[0].focus();return}
+    const bad=ins.filter(i=>WR_OPT[i.dataset.t]&&i.dataset.t!=='time'&&!WR_OPT[i.dataset.t].some(w=>w.toLowerCase()===i.value.trim().toLowerCase()));
+    ins.forEach(i=>i.classList.toggle('warn',bad.includes(i)));
+    if(bad.length&&!warned){warned=true;$('#wrMsg').textContent='紅框的字老師不認識，檢查一下拼字，或點下面的字卡。確定沒錯再按一次。';return}
+    let j=0;const sents=F.lines.map(L=>L.map(x=>typeof x==='string'?x:ins[j++].value.trim()).join(''));
+    wrSave(U.id,ins.map(i=>i.value.trim()));
+    const sid=bkSid(U.id,'w');if((prog.stars[sid]|0)<3){logWeek(prog,3-(prog.stars[sid]|0));prog.stars[sid]=3;save();try{refresh()}catch(e){}}
+    $('#wrMsg').textContent='寫得很好！聽聽看你寫的介紹。';ding(true);confetti(30);
+    const out=$('#wrOut');out.hidden=false;out.innerHTML=sents.map((t,i)=>`<span data-w="${i}">${esc(t)}</span>`).join(' ');
+    (async()=>{for(let i=0;i<sents.length;i++){const sp=$(`#wrOut [data-w="${i}"]`);if(!sp)return;sp.classList.add('on');await say(sents[i],'en',.85);sp.classList.remove('on');await wait(200)}})();
+  };
+}
+
 function renderBookWord(q,A){
   const zh=zhOf(q.w);
-  A.innerHTML=coach(q.mode==='zh'?'看中文，哪一個是對的英文？':'仔細聽，是哪一個單字？')+
+  A.innerHTML=coach(q.pair?'仔細聽，老師唸的是哪一個？兩個字只差一個音喔！':q.mode==='zh'?'看中文，哪一個是對的英文？':'仔細聽，是哪一個單字？')+
    (q.mode==='zh'?`<div class="bkzh">${zh}</div><div class="listen"><button class="spk slow" id="hear">${SPK}聽答案的提示</button></div>`:listenBtns())+
    `<div class="opts">${q.o.map(o=>`<button class="bopt en" data-w="${o}">${o}</button>`).join('')}</div>`;
   if(q.mode==='zh')$('#hear').onclick=()=>{hush();say(q.w,'en',.7)};else bindListen(q.w);
@@ -2244,7 +2375,7 @@ function renderBookWord(q,A){
     if(G.busy)return;const pick=b.dataset.w;
     if(pick===q.w){b.classList.add('right');return win(q.w)}
     G.busy=true;oops();ding(false);if(G.over)return;b.classList.add('wrong');$$('.bopt').find(x=>x.dataset.w===q.w).classList.add('right');
-    setBub(`答案是 ${q.w}，意思是${zh}。你選的 ${pick} 是「${zhOf(pick)}」。`,'bad');hush();say(q.w,'en',.75);nextBtn();
+    setBub(q.tip?`答案是 ${q.w}。${q.tip}。`:`答案是 ${q.w}${zh?'，意思是'+zh:''}。${zhOf(pick)?`你選的 ${pick} 是「${zhOf(pick)}」。`:''}`,'bad');hush();say(q.w,'en',.75);nextBtn();
   });
 }
 const bkNorm=x=>String(x).toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z' -]/g,'').replace(/\s+/g,' ').trim();
