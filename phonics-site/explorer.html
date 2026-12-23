@@ -156,6 +156,7 @@ svg.cp{filter:url(#pencil)}
 .evo .stage small{font-size:15px;color:var(--soft);line-height:1.25}
 .evo .arrow{font-size:22px;color:var(--soft)}
 .reveal .num{font-size:18px;color:#c08a00}
+.big.unit{min-height:64px;font-size:22px;justify-content:flex-start;padding:0 18px}
 .zonebtn.sky{background:#4f9bd9}.zonebtn.land{background:#c98a3d}.zonebtn.aquarium{background:#2457a6}
 body.z-sky{--zone:#3f86c4;--bg:#f0f6fc}body.z-land{--zone:#b0742c;--bg:#fbf4e8}
 </style>
@@ -681,8 +682,63 @@ const ENS={
  pond:[{s:'The frog can jump.',a:'frog',o:['frog','duck','snail']},{s:'The turtle can swim.',a:'turtle',o:['turtle','frog','snail']},{q:'Can a turtle fly?',show:'turtle',a:"No, it can't."},{q:'Is it a frog?',show:'frog',a:'Yes, it is.'}],
  aquarium:[{s:"It's a crab.",a:'crab',o:['crab','shark','whale']},{s:'I see a big whale.',a:'whale',o:['whale','crab','octopus']},{q:'Can a shark swim?',show:'shark',a:'Yes, it can.'},{q:'Is it a crab?',show:'octopus',a:"No, it isn't."}]
 };
-const MNAME={life:'成長變身',know:'我最拿手',story:'聽故事',sci:'自然小學堂',zh:'認字關',word:'詞語造句',duan:'讀短文',en:'英語關',hist:'時光故事'};
-const MICON={life:'🐛',know:'⭐',story:'🎧',sci:'🔬',zh:'🈶',word:'🧩',duan:'📜',en:'🔤',hist:'⏳'};
+const MNAME={unit:'課本小學堂',life:'成長變身',know:'我最拿手',story:'聽故事',sci:'自然小學堂',zh:'認字關',word:'詞語造句',duan:'讀短文',en:'英語關',hist:'時光故事'};
+const MICON={unit:'📚',life:'🐛',know:'⭐',story:'🎧',sci:'🔬',zh:'🈶',word:'🧩',duan:'📜',en:'🔤',hist:'⏳'};
+/* 課本小學堂：照康軒四年級自然、社會的單元主題，題目自己寫 */
+const UNITS=[
+ {id:'n1',sub:'自然',sem:'四上',name:'地表的靜與動',zone:'land',intro:['地球的表面有岩石、沙和土壤。','大雨、河水和風，會慢慢改變地表的樣子。','地震來的時候，要記得趴下、掩護、穩住。'],qs:[
+  {p:'河邊圓圓滑滑的石頭，是被什麼磨圓的？',t:['流水','火','電風扇'],a:'流水',ok:'對！石頭被流水沖來沖去，慢慢磨圓了。'},
+  {p:'土壤是怎麼來的？',t:['岩石慢慢碎掉變成的','從天上掉下來的','工廠做出來的'],a:'岩石慢慢碎掉變成的',ok:'對！岩石慢慢碎掉，再加上腐爛的動植物，就變成土壤。'},
+  {p:'地震的時候要怎麼做？',t:['趴下、掩護、穩住','馬上搭電梯','站在窗戶旁邊'],a:'趴下、掩護、穩住',ok:'對！趴下、掩護、穩住，保護好自己的頭。'},
+  {say:'把地震時保護自己的動作排好',p:'把地震時保護自己的動作排好',order:['趴下','掩護','穩住'],ok:'對！趴下、掩護、穩住。'},
+  {p:'連續下大雨以後，山坡可能會發生什麼？',t:['山崩或土石流','下雪','長出新的山'],a:'山崩或土石流',ok:'對！大雨後要小心山崩和土石流。'}]},
+ {id:'n2',sub:'自然',sem:'四上',name:'水生生物與環境',zone:'pond',intro:['有的生物住在水裡，有的住在陸地上。','水生植物有的浮在水面，有的挺出水面，有的整株沉在水裡。','魚用鰓呼吸，用鰭和尾巴游泳。'],qs:[
+  {p:'布袋蓮是哪一種水生植物？',t:['漂浮在水面','整株沉在水底','長在樹上'],a:'漂浮在水面',ok:'對！布袋蓮漂浮在水面上。'},
+  {p:'荷花的葉子和花長在哪裡？',t:['挺出水面','沉在水底','埋在土裡'],a:'挺出水面',ok:'對！荷花是挺水植物。'},
+  {p:'金魚藻長在哪裡？',t:['整株沉在水裡','浮在水面','長在岸上'],a:'整株沉在水裡',ok:'對！金魚藻是沉水植物。'},
+  {p:'魚靠什麼保持平衡和轉彎？',t:['鰭','鬍鬚','眼睛'],a:'鰭',ok:'對！魚用鰭保持平衡和轉彎。'},
+  {p:'怎樣做可以愛護水邊的生物？',t:['不亂丟垃圾','把垃圾丟進河裡','把小魚都抓回家'],a:'不亂丟垃圾',ok:'對！保持水邊乾淨，生物才能好好生活。'}]},
+ {id:'n3',sub:'自然',sem:'四上',name:'有趣的聲光現象',intro:['聲音是東西振動產生的。','聲音可以在空氣、水和牆壁裡傳過去。','光會直直的前進，遇到鏡子會反射回來。'],qs:[
+  {p:'聲音是怎麼產生的？',t:['東西振動','東西變冷','東西變大'],a:'東西振動',ok:'對！東西振動就會產生聲音。'},
+  {p:'用手按住正在響的鈴，聲音會怎麼樣？',t:['變小或停止','變更大','變成光'],a:'變小或停止',ok:'對！不振動了，聲音就停了。'},
+  {p:'光遇到鏡子會怎麼樣？',t:['反射回來','被吃掉','變成聲音'],a:'反射回來',ok:'對！鏡子會把光反射回來。'},
+  {p:'光是怎麼前進的？',t:['直直的前進','彎彎曲曲的前進','跳著前進'],a:'直直的前進',ok:'對！光會直直的前進，所以會有影子。'},
+  {p:'隔壁房間的聲音，是靠什麼傳過來的？',t:['空氣和牆壁','手電筒','電視遙控器'],a:'空氣和牆壁',ok:'對！聲音可以穿過空氣和牆壁。'}]},
+ {id:'n4',sub:'自然',sem:'四上',name:'好玩的電路',intro:['電池、電線和燈泡接成一個完整的圈，','電才會流動，燈泡就會亮。','這一個圈，叫做電路。'],qs:[
+  {p:'燈泡要亮，電路要怎麼接？',t:['接成一個完整的圈','中間剪斷','泡在水裡'],a:'接成一個完整的圈',ok:'對！要接成完整的電路。'},
+  {p:'下面哪一個東西會導電？',t:['鐵做的迴紋針','橡皮擦','木頭筷子'],a:'鐵做的迴紋針',ok:'對！金屬通常會導電。'},
+  {p:'用濕濕的手摸插座安全嗎？',t:['不安全','很安全'],a:'不安全',ok:'對！濕手碰插座很危險，一定不要。'},
+  {p:'兩顆電池串在一起，燈泡會怎麼樣？',t:['變得比較亮','變得比較暗','不會亮'],a:'變得比較亮',ok:'對！兩顆電池串聯，燈泡會比較亮。'},
+  {p:'離開房間時怎麼做可以省電？',t:['隨手關燈','把燈全部打開','開著冰箱門'],a:'隨手關燈',ok:'對！隨手關燈就能省電。'}]},
+ {id:'n7',sub:'自然',sem:'四下',name:'昆蟲大解密',zone:'forest',intro:['昆蟲的身體分成頭、胸、腹，有六隻腳。','有蛹的昆蟲叫做完全變態，沒有蛹的叫做不完全變態。','昆蟲會用顏色和形狀保護自己。'],qs:[
+  {p:'昆蟲的身體分成哪三部分？',t:['頭、胸、腹','頭、身、尾','上、中、下'],a:'頭、胸、腹',ok:'對！頭、胸、腹。'},
+  {p:'下面誰是不完全變態？',o:['dragonfly','butterfly','bee'],a:'dragonfly',ok:'對！蜻蜓沒有蛹，是不完全變態。'},
+  {p:'竹節蟲長得像樹枝，有什麼好處？',t:['不容易被天敵發現','比較好吃','飛得比較快'],a:'不容易被天敵發現',ok:'對！牠躲在樹上，天敵很難發現。'},
+  {p:'蜜蜂和蝴蝶可以幫植物做什麼？',t:['傳花粉','澆水','剪葉子'],a:'傳花粉',ok:'對！牠們幫植物傳花粉，植物才能結果。'},
+  {say:'把蝴蝶長大的順序排好',p:'把蝴蝶長大的順序排好',order:['卵','幼蟲','蛹','蝴蝶'],ok:'對！卵、幼蟲、蛹、蝴蝶。'}]},
+ {id:'s1',sub:'社會',sem:'四上',name:'家鄉的自然環境',intro:['家鄉的地形，有山地、丘陵、台地和平原。','新北市有山也有海，淡水河從這裡流進大海。','夏天常常有颱風，我們要做好準備。'],qs:[
+  {p:'看地圖的時候，上方通常是哪一個方位？',t:['北','南','西'],a:'北',ok:'對！地圖上方通常是北方。'},
+  {p:'又高又陡的地形叫做什麼？',t:['山地','平原','海洋'],a:'山地',ok:'對！又高又陡的是山地。'},
+  {p:'又低又平、適合種稻子的地形叫做什麼？',t:['平原','山地','丘陵'],a:'平原',ok:'對！平原又低又平。'},
+  {p:'颱風來的時候要怎麼做？',t:['待在安全的室內','去海邊看浪','爬到屋頂上'],a:'待在安全的室內',ok:'對！颱風天要待在安全的室內。'},
+  {p:'怎樣做可以節約用水？',t:['水龍頭隨手關緊','一直開著水龍頭','用水洗馬路玩'],a:'水龍頭隨手關緊',ok:'對！隨手關緊水龍頭。'}]},
+ {id:'s2',sub:'社會',sem:'四上',name:'家鄉的傳統住屋與器物',intro:['以前很多人住在三合院。','三合院的房子圍成像注音ㄇ的形狀，中間的空地可以曬穀子。','以前的人用灶煮飯，用扁擔挑東西。'],qs:[
+  {p:'三合院的形狀像哪一個注音符號？',t:['ㄇ','ㄅ','ㄆ'],a:'ㄇ',ok:'對！三合院像注音ㄇ。'},
+  {p:'三合院中間的空地，以前常用來做什麼？',t:['曬穀子','停汽車','游泳'],a:'曬穀子',ok:'對！以前在這裡曬穀子。'},
+  {p:'以前的人用什麼煮飯？',t:['灶','微波爐','烤麵包機'],a:'灶',ok:'對！以前用灶燒柴煮飯。'},
+  {p:'扁擔是用來做什麼的？',t:['挑東西','寫字','釣魚'],a:'挑東西',ok:'對！扁擔放在肩膀上挑東西。'}]},
+ {id:'s3',sub:'社會',sem:'四上',name:'家鄉的傳統信仰與老街',intro:['廟是大家拜拜、聚會的地方。','老街有很久以前的房子和小店。','三峽老街有漂亮的紅磚拱廊，淡水老街就在河邊。'],qs:[
+  {p:'以前的人常常在哪裡拜拜、聚會？',t:['廟','電影院','游泳池'],a:'廟',ok:'對！廟是大家聚會的地方。'},
+  {p:'三峽老街的房子是用什麼蓋的？',t:['紅磚','玻璃','冰塊'],a:'紅磚',ok:'對！是紅磚房子。'},
+  {p:'參觀古蹟的時候要怎麼做？',t:['不亂畫、不亂摸','在牆上寫名字','大聲吵鬧'],a:'不亂畫、不亂摸',ok:'對！一起保護古蹟。'},
+  {p:'為什麼要保存老街？',t:['可以知道以前的生活','因為它很新','因為不能走路'],a:'可以知道以前的生活',ok:'對！老街讓我們認識以前的生活。'}]},
+ {id:'s4',sub:'社會',sem:'四上',name:'家鄉的作息、節慶與節日',intro:['過年要大掃除、吃年夜飯、拿紅包。','元宵節提燈籠，端午節吃粽子、划龍舟。','中秋節賞月、吃月餅。'],qs:[
+  {p:'端午節吃什麼？',t:['粽子','月餅','湯圓'],a:'粽子',ok:'對！端午節吃粽子。'},
+  {p:'中秋節常做什麼？',t:['賞月、吃月餅','划龍舟','放鞭炮拜年'],a:'賞月、吃月餅',ok:'對！中秋節賞月、吃月餅。'},
+  {p:'元宵節常做什麼？',t:['提燈籠','吃粽子','吃月餅'],a:'提燈籠',ok:'對！元宵節提燈籠、猜燈謎。'},
+  {say:'把這些節日照一年的順序排好',p:'把這些節日照一年的順序排好',order:['春節','元宵節','端午節','中秋節'],ok:'對！春節、元宵節、端午節，然後是中秋節。'},
+  {p:'母親節在幾月？',t:['五月','八月','十二月'],a:'五月',ok:'對！母親節在五月。'}]}
+];
 /* ---------- 工具 ---------- */
 const $=id=>document.getElementById(id);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -784,6 +840,7 @@ function buildMission(type,zone){
   if(type==='duan'){const d=DUAN[zone];return [itStory(d.text,[d.art],d.title)].concat(d.qs.map(itQ))}
   if(type==='en'){const pool=ENZONE[zone];const t=pickN(pool.filter(k=>MISS[k]),1)[0];const rest=pickN(pool.filter(k=>k!==t),2);
     return [itEnHear(rest[0]),itEnSee(rest[1]),itEnTile(t),itEnS(rnd(ENS[zone]))]}
+  if(type==='unit'){const u=UNITS.find(x=>x.id===trip.unitId);return [itStory(u.intro,null,u.name)].concat(pickN(u.qs,4).map(itQ))}
   if(type==='hist'){const h=HIST[trip.histId];return [itStory(h.text,null,h.zh)].concat(h.qs.map(itQ))}
 }
 
@@ -807,6 +864,7 @@ function home(){
     '<button class="big go" data-act="trip"><span class="e">🧭</span>今天的探險</button>'+
     '<button class="big" data-act="strong"><span class="e">⭐</span>我最拿手</button>'+
     '<button class="big" data-act="book"><span class="e">📖</span>我的圖鑑</button>'+
+    '<button class="big" data-act="units"><span class="e">📚</span>課本小學堂</button>'+
     '<div class="parent"><button data-hold="parent">家長區（按住 2 秒）</button></div>'
   );
 }
@@ -820,6 +878,17 @@ function chooseZone(strong){
   render(top(strong?'⭐ 我最拿手':'🧭 今天的探險')+buddyHTML('今天要去哪裡？你選！')+
     '<div class="zones">'+zs.map(k=>{const got=Z[k].cards.filter(c=>S.cards[c]).length;return '<button class="zonebtn '+k+'" data-act="zone" data-z="'+k+'" data-strong="'+(strong?1:0)+'"><span class="e">'+Z[k].icon+'</span>'+Z[k].name+'<small>圖鑑 '+got+' / '+Z[k].cards.length+'</small></button>'}).join('')+'</div>');
   say([['今天要去哪裡？你選！','zh']]);
+}
+function unitsPage(){
+  trip=null;setZone('forest');stopSay();if(!S.units)S.units={};
+  const grp=(sub,sem)=>UNITS.filter(u=>u.sub===sub&&u.sem===sem).map(u=>'<button class="big unit" data-act="unit" data-id="'+u.id+'"><span class="e">'+(S.units[u.id]?'✅':(sub==='自然'?'🔬':'🏮'))+'</span>'+u.name+'</button>').join('');
+  render(top('📚 課本小學堂')+buddyHTML('選一個課本的單元，聽一聽、答一答，還可以收集卡片喔！')+
+    '<h2>自然（四上）</h2>'+grp('自然','四上')+'<h2>自然（四下先玩）</h2>'+grp('自然','四下')+'<h2>社會（四上）</h2>'+grp('社會','四上'));
+  say([['選一個課本的單元，聽一聽、答一答。','zh']]);
+}
+function startUnit(id){
+  const u=UNITS.find(x=>x.id===id);const z=u.zone||rnd(['forest','sky','land','pond','aquarium']);
+  trip={zone:z,list:['unit'],mi:0,collected:[],unitId:id};setZone(z);startMission();
 }
 function startTrip(zone,strong){
   const v=S.visits[zone]||0;
@@ -942,6 +1011,7 @@ function nextCard(zone){
 }
 function afterCard(){trip.mi++;if(trip.mi<trip.list.length)return preview(false);endTrip()}
 function endTrip(){
+  if(trip.unitId){if(!S.units)S.units={};S.units[trip.unitId]=1}
   S.trips++;S.visits[trip.zone]=(S.visits[trip.zone]||0)+1;const d=today();if(S.days.indexOf(d)<0)S.days.push(d);S.days=S.days.slice(-60);S.last=d;save();
   const names=trip.collected.map(cardName);
   const line='今天的探險完成了！你收集到'+names.join('、')+'。'+(Z[trip.zone].hist?'你記住好多以前的故事！':'你真的很會記生物！');
@@ -990,7 +1060,7 @@ function parent(){
     '<span>圖鑑</span><b>'+n+' / '+TOTAL+' 張</b><span>完成的探險</span><b>'+S.trips+' 次</b><span>有玩的天數</span><b>'+S.days.length+' 天</b><span>最近一次</span><b>'+(S.last||'還沒開始')+'</b>'+
     '<span>生物知識、聽故事、成長變身</span><b>'+((D.know||0)+(D.story||0)+(D.life||0))+' 題</b><span>自然小學堂</span><b>'+(D.sci||0)+' 題</b>'+
     '<span>認字、詞語造句、短文</span><b>'+((D.zh||0)+(D.word||0)+(D.duan||0))+' 題</b><span>英語</span><b>'+(D.en||0)+' 題</b><span>時光故事</span><b>'+(D.hist||0)+' 題</b>'+
-    '</div><p class="sub" style="margin-top:8px">這裡只記他做到的，不記錯幾次。進度只存在這台平板上。</p></div>'+
+    '</div><p class="sub" style="margin-top:8px">這裡只記他做到的，不記錯幾次。進度只存在這台平板上。「課本小學堂」照康軒四年級自然、社會的單元主題出題，題目都是自己寫的。</p></div>'+
     '<div class="panel"><h3>說話速度</h3><div class="seg">'+Object.keys(RATE).map(k=>'<button data-act="rate" data-v="'+k+'" class="'+(S.rate===k?'on':'')+'">'+RATE[k].e+' '+RATE[k].n+'</button>').join('')+'</div><p class="sub" style="margin-top:6px">他自己也能按畫面右上角的按鈕切換。</p></div>'+
     '<div class="panel"><h3>探險夥伴</h3><button class="big" data-act="rebuddy" style="margin:0">'+art(buddy().id,56)+'換一個夥伴</button></div>'+
     '<div class="panel"><h3>其他</h3><p><a class="plain" href="./">回到網站首頁</a></p>'+
@@ -1004,6 +1074,8 @@ app.addEventListener('click',e=>{
   if(a==='home')return home();
   if(a==='trip')return chooseZone(false);
   if(a==='strong')return chooseZone(true);
+  if(a==='units')return unitsPage();
+  if(a==='unit')return startUnit(b.dataset.id);
   if(a==='book')return book(trip&&trip.zone||undefined);
   if(a==='tab')return book(b.dataset.z);
   if(a==='zone')return startTrip(b.dataset.z,b.dataset.strong==='1');
