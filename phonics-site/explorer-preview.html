@@ -86,6 +86,7 @@ h2{font-size:26px;margin:8px 0}
 .navrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}
 .navrow .back,.navrow .rest2{min-height:52px;padding:6px 18px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-size:20px;font-weight:700;white-space:nowrap}
 .navrow .back{color:var(--zone)}
+.navrow a.back{display:inline-flex;align-items:center;text-decoration:none}
 .rest{display:none;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;min-height:64px;padding:8px 20px;border-radius:999px;background:#fff;border:3px solid var(--line);font-size:22px;font-weight:700;box-shadow:0 4px 10px rgba(0,0,0,.12)}
 #over{position:fixed;inset:0;z-index:9;background:#0f3b5c;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center;padding:20px}
 #over.on{display:flex}
@@ -866,7 +867,7 @@ function hopBuddy(){const f=$('bf');if(!f)return;f.classList.remove('hop');void 
 function render(h){app.innerHTML=h;window.scrollTo(0,0);try{if((BK||trip)&&location.hash!=='#p')history.pushState(null,'','#p')}catch(e){}}
 const speedBtn=()=>'<button class="speed" data-act="speed" aria-label="說話速度">'+RATE[S.rate].e+' '+RATE[S.rate].n+'</button>';
 let BK=null;
-const navRow=()=>'<div class="navrow">'+(BK||trip?'<button class="back" data-act="back">← 上一頁</button>':'<span></span>')+'<button class="rest2" data-act="rest">😌 休息一下</button></div>';
+const navRow=()=>'<div class="navrow">'+(BK||trip?'<button class="back" data-act="back">← 上一頁</button>':'<a class="back site" href="index.html">← 回家裡網站</a>')+'<button class="rest2" data-act="rest">😌 休息一下</button></div>';
 function top(title){return '<div class="top"><button class="home" data-act="home" aria-label="回首頁">🏠</button><div class="title">'+title+'</div>'+speedBtn()+'</div>'+navRow()}
 function goBack(){stopSay();if(trip)return trip.unitId?unitsPage():chooseZone(!!trip.strong);return BK?BK():home()}
 
@@ -886,7 +887,7 @@ function home(){
 }
 function pickBuddy(first){
   BK=first?null:parent;
-  render('<h1>'+(first?'選一個探險夥伴':'換一個夥伴')+'</h1><p class="sub">牠會一直陪著你。</p>'+
+  render((first?'<div class="navrow">'+'<a class="back site" href="index.html">← 回家裡網站</a>'+'<span></span></div>':'')+'<h1>'+(first?'選一個探險夥伴':'換一個夥伴')+'</h1><p class="sub">牠會一直陪著你。</p>'+
     '<div class="opts" style="margin-top:14px">'+BUDDIES.map(b=>'<button class="opt" data-act="buddy" data-id="'+b.id+'">'+art(b.id,110)+'<span class="w">'+b.n+'</span></button>').join('')+'</div>');
   say([['選一個探險夥伴，牠會一直陪著你。','zh']]);
 }
