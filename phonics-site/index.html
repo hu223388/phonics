@@ -450,6 +450,8 @@ body.ingame{padding-bottom:0}body.ingame .tabbar{display:none}
 .msrc{display:flex;justify-content:center;margin:-8px 0 18px}
 .extag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#ffe1da;color:#9a2c14;font:700 13px/1.5 system-ui,sans-serif;vertical-align:middle}
 .exambanner{background:#fff3cf;border:3px solid #ffc93c;border-radius:18px;padding:10px 14px;margin:0 0 12px;line-height:1.5}
+a.dictlink{text-decoration:none;color:inherit;margin-top:10px}
+.dictlink2{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;padding:6px 16px;border-radius:999px;background:#ffc93c;color:#14213d;font-weight:800;text-decoration:none}
 .bkw i.bon{color:var(--sea2,#11808f)}
 .bkpairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .bkpair{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 10px}
@@ -2415,6 +2417,9 @@ function bkGoBtn(id){
   const b=document.createElement('button');b.className='big';b.id='bkGo';b.textContent=(all?'▶ 再玩一次：':'▶ 開始闖關：')+nm;b.dataset.say=all?'再玩一次':'開始闖關';
   b.onclick=()=>left.click();
   const head=$('#bkBody .bkhead');if(head)head.after(b);else $('#bkBody').prepend(b);
+  const U=unitOf(id);
+  if(U&&U.exam&&!$('#bkDict')){const a=document.createElement('a');a.className='stage dictlink';a.id='bkDict';a.href='dictation.html';a.dataset.say='期末聽寫';
+    a.innerHTML='<span class="n">✏️</span><span><h4>期末聽寫</h4><p>老師唸 10 個單字和 5 個句子，你寫在作答紙上</p></span>';b.after(a)}
 }
 const unitLabel=U=>U?(U.tk?`千字王・主題版・${U.zt}`:U.qz?`學校千字王 Level ${U.lv}`:U.moe?'教育部 1,200 字':U.pub&&U.g?`${U.pub.name}・${'一二三四五六'[U.g-1]}年級${U.s||''}`:'我的課文'):'';
 function contBtn(cls){
@@ -2458,7 +2463,7 @@ function renderBookList0(){
    <div class="seg" id="bkG">${GRADES.map(g=>`<button data-g="${g}" class="${g===sel.g?'on':''}">${'一二三四五六'[g-1]}年級</button>`).join('')}</div>
    <div class="seg" id="bkS">${['上','下'].map(s=>`<button data-s="${s}" class="${s===sel.s?'on':''}">${s}學期</button>`).join('')}</div>`;
   const bookSrc=units.some(u=>u.src==='book');
-  $('#bkBody').innerHTML=`<p class="lead">${pub.name} ${pub.series}・${'一二三四五六'[sel.g-1]}年級${sel.s}學期。選一課開始！</p>${units.some(u=>u.exam)?'<div class="exambanner"><b>期末考範圍：課本第 42–74 頁</b>　th、c、g 的發音、天氣、科目、Review 2、農曆新年。先從「期末複習」開始！</div>':''}
+  $('#bkBody').innerHTML=`<p class="lead">${pub.name} ${pub.series}・${'一二三四五六'[sel.g-1]}年級${sel.s}學期。選一課開始！</p>${units.some(u=>u.exam)?'<div class="exambanner"><b>期末考範圍：課本第 42–74 頁</b>　th、c、g 的發音、天氣、科目、Review 2、農曆新年。先從「期末複習」開始！<br><a class="dictlink2" href="dictation.html">✏️ 期末聽寫</a></div>':''}
    <div class="path">${units.map(u=>{const s=bkStars(u.id);return `<button class="stage" data-u="${u.id}"><span class="n">${bkLabel(u.n)}</span><span><h4 class="en">${u.t}${u.exam?'<b class="extag">期末考</b>':''}</h4><p>${u.zt}・${unitOf(u.id).words.length} 個單字</p></span><span class="bkst">${s?`${s} / 15 ★`:'開始'}</span></button>`}).join('')}</div>
    <p class="tip">${bookSrc?'這學期的單字、句型和文法表是照課本整理的（★ 是課本 Words 的字，✎ 是你自己寫在課本上的字）。對話、短文和寫作題是另外寫的新內容，不是課本原文。':'一、二年級的單字表兩家都還沒找到公開的資料，先從三年級開始。單字和句型是照各校公開的課程計畫整理的，對話和短文是另外寫的新內容，不是課本原文。'}</p>`+renderMyList();
   $$('#bkBody [data-my]').forEach(b=>b.onclick=()=>{location.hash='book/'+b.dataset.my});
