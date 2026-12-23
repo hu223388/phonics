@@ -110,11 +110,12 @@ footer a{color:var(--gem)}
     <label class="check"><input type="checkbox" id="remember"> 記住在這台裝置（不勾的話，關掉分頁就清掉）</label>
     <label>模型
       <select id="model">
-        <option value="gemini-2.5-flash">gemini-2.5-flash（推薦）</option>
-        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（更快、更省）</option>
-        <option value="gemini-2.5-pro">gemini-2.5-pro（比較聰明，免費額度很少）</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（推薦，快又省）</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash（比較聰明）</option>
+        <option value="gemini-3.6-flash">gemini-3.6-flash</option>
       </select>
     </label>
+    <div class="status" id="modelStatus"></div>
     <div class="note">
       <p>金鑰只存在你這台裝置的瀏覽器裡，聊天時直接從你的瀏覽器送到 Google，不會經過其他地方。</p>
       <p>要小心：用這台電腦的人、或這個網頁的修改者，都有機會看到金鑰。建議只用免費額度、不要在 AI Studio 綁信用卡；如果之後要放上公開網址給孩子用，可以加一個小小的轉送伺服器把金鑰藏起來。</p>
@@ -141,6 +142,10 @@ const store = {
 };
 const mem = {};
 const KEY = 'pixoffice.gemini.key', MODEL = 'pixoffice.gemini.model';
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+const PREFER = ['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-3.6-flash','gemini-3.1-flash-lite'];
+const API = 'https://generativelanguage.googleapis.com/v1beta/';
+function currentModel(){ const m=store.get(MODEL); return (m && !/^gemini-(1|2)\./.test(m)) ? m : DEFAULT_MODEL; }
 
 /* ---------- characters (original designs) ---------- */
 const BASE = [
@@ -302,7 +307,16 @@ $('ask').addEventListener('submit', async e=>{
   state.msgs.push({role:'user',text}); addMsg('me',text);
   $('draft').value=''; state.draft=''; setBusy(true); save();
   try{
-    const reply = await askGemini(key, store.get(MODEL)||'gemini-2.5-flash', state.msgs);
+    let reply;
+    try{ reply = await askGemini(key, currentModel(), state.msgs); }
+    catch(err){
+      if(err.code!==404) throw err;
+      const alt = await pickModel(key, currentModel());
+      if(!alt) throw new Error('你的金鑰目前找不到可以聊天的 Gemini 模型，請到 Google AI Studio 確認金鑰。');
+      store.set(MODEL, alt, true);
+      addMsg('sys','原本的模型用不了，已自動改用 '+alt+'。');
+      reply = await askGemini(key, alt, state.msgs);
+    }
     state.msgs.push({role:'model',text:reply}); addMsg('ai',reply);
   }catch(err){
     state.msgs.pop();
@@ -330,8 +344,8 @@ async function askGemini(key, model, msgs){
     const m = data?.error?.message || ('HTTP '+res.status);
     if(res.status===400 && /API key/i.test(m)) throw new Error('金鑰好像不對，請到「金鑰設定」重新貼上。');
     if(res.status===403) throw new Error('這把金鑰沒有權限使用 Gemini，請到 Google AI Studio 確認金鑰。');
-    if(res.status===429) throw new Error('今天的免費額度用完或問太快了，等一下再試，或改用 flash-lite 模型。');
-    if(res.status===404) throw new Error('找不到這個模型，請到「金鑰設定」換一個模型。');
+    if(res.status===429) throw new Error('今天的免費額度用完或問太快了，等一下再試，或到「金鑰設定」換別的模型。');
+    if(res.status===404){ const e=new Error('找不到這個模型，請到「金鑰設定」換一個模型。'); e.code=404; throw e; }
     throw new Error('Gemini 回覆錯誤：'+m);
   }
   const c = data?.candidates?.[0];
@@ -340,13 +354,47 @@ async function askGemini(key, model, msgs){
   return text;
 }
 
+async function listModels(key){
+  let out=[], token='';
+  for(let i=0;i<5;i++){
+    const res = await fetch(API+'models?pageSize=200'+(token?'&pageToken='+encodeURIComponent(token):''), { headers:{ 'x-goog-api-key':key } });
+    if(!res.ok) break;
+    const d = await res.json();
+    (d.models||[]).forEach(m=>{
+      const id=String(m.name||'').replace(/^models\//,'');
+      if(/^gemini-/.test(id) && (m.supportedGenerationMethods||[]).includes('generateContent') && !/tts|image|embed|live|audio|robotics|computer|native|exp/.test(id)) out.push(id);
+    });
+    token=d.nextPageToken; if(!token) break;
+  }
+  return out;
+}
+async function pickModel(key, bad){
+  let ids=[]; try{ ids = (await listModels(key)).filter(id=>id!==bad); }catch{ return null; }
+  const stable = ids.filter(id=>!/preview/.test(id));
+  return PREFER.find(id=>ids.includes(id)) || stable.find(id=>/flash-lite/.test(id)) || stable.find(id=>/flash/.test(id)) || stable[0] || ids[0] || null;
+}
+async function fillModels(key){
+  const sel=$('model'); $('modelStatus').textContent='';
+  let ids=[]; try{ ids=await listModels(key); }catch{}
+  if(!ids.length) return;
+  const keep=currentModel();
+  ids.sort((a,b)=>{ const pa=PREFER.indexOf(a), pb=PREFER.indexOf(b); return (pa<0?99:pa)-(pb<0?99:pb) || a.localeCompare(b); });
+  sel.textContent='';
+  ids.forEach(id=>{ const o=document.createElement('option'); o.value=id; o.textContent=id+(id===DEFAULT_MODEL?'（推薦）':''); sel.appendChild(o); });
+  sel.value = ids.includes(keep) ? keep : (PREFER.find(id=>ids.includes(id)) || ids[0]);
+  store.set(MODEL, sel.value, true);
+  $('modelStatus').textContent='已列出你的金鑰可以用的模型。';
+}
+
 /* ---------- settings ---------- */
 const dlg=$('settings');
 function openSettings(){
   $('apiKey').value=''; $('apiKey').placeholder = store.get(KEY) ? '已存好一把金鑰（要換就貼上新的）' : '貼上從 Google AI Studio 複製的金鑰';
   $('remember').checked = store.persisted(KEY);
-  $('model').value = store.get(MODEL)||'gemini-2.5-flash';
+  $('model').value = currentModel();
+  if($('model').value!==currentModel()) $('model').selectedIndex=0;
   $('setStatus').textContent='';
+  const k0=store.get(KEY); if(k0) fillModels(k0);
   if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
 }
 function closeSettings(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); $('apiKey').value=''; }
@@ -359,6 +407,7 @@ $('saveKey').addEventListener('click',()=>{
   store.set(KEY, k||cur, persist);
   store.set(MODEL, $('model').value, true);
   closeSettings();
+  if(k) fillModels(k);
   if(state.open) addMsg('sys','金鑰已設定好，可以開始聊天了。');
   else openChat();
 });
