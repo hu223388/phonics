@@ -3515,5 +3515,30 @@ renderLetters();refresh();
 route();
 }
 </script>
+<script>
+/* 網站更新後，開著的舊頁面會出現「有新版本」提示，點一下重新載入（平板常常好幾天不關頁面） */
+(function(){
+  let base=0;try{const n=performance.getEntriesByType('navigation')[0];base=(n&&n.decodedBodySize)||0}catch(e){}
+  let shown=false,busy=false;
+  function show(){
+    if(shown)return;shown=true;
+    const b=document.createElement('button');b.id='newVer';b.type='button';b.textContent='網站有新版本，點這裡更新';
+    b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:99999;min-height:52px;padding:8px 22px;border-radius:999px;border:3px solid #e6ae1c;background:#ffc93c;color:#14213d;font-weight:800;font-size:18px;box-shadow:0 6px 18px rgba(0,0,0,.25)';
+    b.onclick=()=>location.reload();document.body.appendChild(b);
+  }
+  async function check(){
+    if(shown||busy||navigator.onLine===false)return;busy=true;
+    try{
+      const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});
+      if(r.ok){const size=(await r.arrayBuffer()).byteLength;
+        if(!base)base=size;else if(size&&size!==base)show();}
+    }catch(e){}
+    busy=false;
+  }
+  setTimeout(check,20000);
+  setInterval(check,20*60*1000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+})();
+</script>
 </body>
 </html>
