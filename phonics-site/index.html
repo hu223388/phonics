@@ -579,6 +579,22 @@ a.dictlink{text-decoration:none;color:inherit;margin-top:10px}
   .mqt{font-size:20px}.mlist,.mmodes,.mideas{grid-template-columns:1fr}.mpad{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:420px){.tabbar button{font-size:16px}.tabbar svg{width:30px;height:30px}}
 
+/* 畫圈畫線 */
+.mdraw .n{background:var(--sea)}.mdraw .n svg{width:34px;height:34px}
+.dq{align-items:stretch}
+.dexp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 2px;font:800 30px/1.2 var(--en);padding:8px 0}
+.dterm{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;border:3px solid transparent;background:transparent;color:var(--ink);font:inherit;min-height:56px}
+.dterm.on{border-color:var(--coral);background:light-dark(#fff0ec,#3b2622)}
+.dterm.done{border-color:var(--ok);background:light-dark(#e9f7ef,#163f2c)}
+.dval{color:var(--ok)}
+.dtok.dop{color:var(--sea2);font-family:Arial,Helvetica,sans-serif;font-size:1.05em}
+.dcut{position:relative;min-width:52px;min-height:56px;border-radius:14px;background:var(--bg);border:2px dashed var(--line);color:var(--ink);font:inherit}
+.dcut.on{border:0;background:transparent}
+.dcut.on::after{content:"";position:absolute;left:50%;top:-14px;bottom:-14px;width:4px;margin-left:-2px;background:var(--coral);border-radius:2px;opacity:.85}
+.dcut.on span{position:relative;z-index:1;background:var(--card);padding:0 2px}
+.dask .mask b{color:var(--coral)}
+@media (max-width:560px){.dexp{font-size:24px}.dterm{padding:4px 6px;min-height:50px}.dcut{min-width:42px;min-height:50px}}
+
 /* ===== 國語寫作小工坊 ===== */
 #v-zh{font-family:var(--zh)}
 .zhcoach{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:0 0 14px}
@@ -715,7 +731,6 @@ a.dictlink{text-decoration:none;color:inherit;margin-top:10px}
     <div class="htiles h4">
       <button class="htile" data-go="book" data-say="課本"><span class="tic" id="icBook"></span>課本</button>
       <button class="htile" data-go="tutor" data-say="跟老師說話"><span class="tic" id="icTeach"></span>跟老師說話</button>
-<a class="htile" href="explorer.html" style="text-decoration:none;color:inherit" aria-label="小小探險家"><span class="tic" style="display:grid;place-items:center;font-size:58px;line-height:1">🧭</span>小小探險家</a>
       <button class="htile" data-go="math" data-say="數學"><span class="tic" id="icMath"></span>數學</button>
       <button class="htile" data-go="zh" data-say="國語寫作"><span class="tic" id="icZh"></span>國語寫作</button>
     </div>
@@ -4031,8 +4046,9 @@ const U5A=[
  ideas:[
   {h:'算的順序有規定',p:'一個算式裡有加減也有乘除，先算乘除，再算加減；有括號就先算括號。大家都照一樣的順序，答案才會一樣。',q:'10 − 2 × 3 是 24 還是 4？',a:'4。先算 2 × 3 = 6，10 − 6 = 4。'},
   {h:'分配律讓計算變簡單',p:'25 × 104 可以想成 25 × 100 加 25 × 4，等於 2500 + 100 = 2600。',q:'為什麼可以這樣拆？',a:'104 個 25，就是 100 個 25 加上 4 個 25。'},
+  {h:'畫線、畫圈，一眼看出先算哪裡',p:'看到長長的算式，先在外面的 ＋ 和 − 畫一條線，把算式切成幾塊。有 × ÷ 或括號的那一塊圈起來先算，最後再由左到右加減。像 30 ＋ 4 × 5 − 12 ÷ 3，切成三塊，圈 4 × 5 和 12 ÷ 3。',q:'為什麼 × 和 ÷ 不能從中間切開？',a:'乘和除要先算，數字是黏在一起的一整塊。從 ＋ − 切開，每一塊都可以自己先算好。'},
   {h:'平均數是拿多補少',p:'把幾個數加起來再平分，就是平均。像把高的積木分一些給矮的，讓每一堆一樣高。',q:'85、90、95 分的平均是多少？',a:'加起來 270，除以 3 是 90 分。'}],
- parent:['問他：這個算式要先算哪裡？為什麼？','請他用「幾個 25 加幾個 25」說明分配律。','買東西時，請他列一個算式算出要找多少錢。'],
+ parent:['給他一個長算式，請他先畫線、畫圈，再說為什麼這樣切。','問他：這個算式要先算哪裡？為什麼？','請他用「幾個 25 加幾個 25」說明分配律。','買東西時，請他列一個算式算出要找多少錢。'],
  gens:[
   ()=>{const t=R(0,2);let a,b,c,e,first,firstV,ans;
     if(t===0){a=R(10,60);b=R(3,12);c=R(2,9);e=`${a} ＋ ${b} × ${c}`;first=`${b} × ${c}`;firstV=b*c;ans=a+b*c}
@@ -4171,7 +4187,8 @@ const U5A=[
 ];
 const U5B=['體積','分數的計算','容積','小數的乘法','大數與折線圖','整數、小數除以整數','表面積','比率與百分率','時間的乘除','生活中的大單位'];
 const UNIT=id=>U5A.find(u=>u.id===id);
-const MODES={s:{name:'一步一步解題',n:5,say:'一步一步解題'},t:{name:'說說看你怎麼想',n:3,say:'說說看'},c:{name:'動腦挑戰',n:3,say:'動腦挑戰'}};
+const DICON=`<svg viewBox="0 0 48 48" width="34" height="34"><ellipse cx="19" cy="24" rx="15" ry="11" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M38 8v32" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+const MODES={d:{name:'畫圈畫線',n:5,say:'畫圈畫線'},s:{name:'一步一步解題',n:5,say:'一步一步解題'},t:{name:'說說看你怎麼想',n:3,say:'說說看'},c:{name:'動腦挑戰',n:3,say:'動腦挑戰'}};
 const KEY=(u,m)=>`m:${u}:${m}`;
 const starsOf=(u,m)=>(prog.stars||{})[KEY(u,m)]|0;
 const setStars=(u,m,n)=>{prog.stars=prog.stars||{};const k=KEY(u,m);if((prog.stars[k]|0)<n)prog.stars[k]=n};
@@ -4216,7 +4233,7 @@ function renderUnit(el,U){
      <details><summary data-say="想一想">想一想：${mh(x.q)}</summary><p class="mans">${mh(x.a)}</p></details>
      <button class="ghost mhear" data-i="${i}" type="button">${SPK}<span>聽</span></button></div>`).join('')}</div>
    <h3 class="sub">開始練習</h3>
-   <div class="mmodes">
+   <div class="mmodes">${U.id==='5a8'?`<button class="stage mdraw" data-mm="d" data-say="畫圈畫線"><span class="n">${DICON}</span><span><h4>畫圈畫線</h4><p>${MODES.d.n} 題，＋ − 畫線切開，× ÷ 和括號圈起來先算</p></span>${stars3(starsOf(U.id,'d'))}</button>`:''}
     <button class="stage" data-mm="s" data-say="一步一步解題"><span class="n">1</span><span><h4>一步一步解題</h4><p>${MODES.s.n} 題，每題分成幾個小步驟，錯了會告訴你卡在哪一步</p></span>${stars3(starsOf(U.id,'s'))}</button>
     <button class="stage talk" data-mm="t" data-say="說說看"><span class="n">${petSVG(myPet(),'happy')}</span><span><h4>說說看你怎麼想</h4><p>${MODES.t.n} 題，用自己的話告訴老師你會怎麼算</p></span>${stars3(starsOf(U.id,'t'))}</button>
     <button class="stage mhard" data-mm="c" data-say="動腦挑戰"><span class="n">★</span><span><h4>動腦挑戰</h4><p>${MODES.c.n} 題，私立國中入學考常見的動腦題</p></span>${stars3(starsOf(U.id,'c'))}</button>
@@ -4230,7 +4247,7 @@ function renderUnit(el,U){
 
 /* ---------- 一步一步解題、動腦挑戰 ---------- */
 function startRun(U,mode){M={U,mode,qs:makeSet(U,mode),i:0,si:0,tries:0,miss:0,qmiss:false,talk:0,ok:0}}
-function padHTML(){const k=['7','8','9','⌫','4','5','6','/','1','2','3','.','0','又','清除'];return `<div class="mpad">${k.map(x=>`<button type="button" data-k="${x}" class="${x==='⌫'||x==='清除'?'fn':''}">${x}</button>`).join('')}<button type="button" class="big mgo" data-k="go">送出</button></div>`}
+function padHTML(int){const k=int?['7','8','9','⌫','4','5','6','清除','1','2','3','0']:['7','8','9','⌫','4','5','6','/','1','2','3','.','0','又','清除'];return `<div class="mpad">${k.map(x=>`<button type="button" data-k="${x}" class="${x==='⌫'||x==='清除'?'fn':''}">${x}</button>`).join('')}<button type="button" class="big mgo" data-k="go">送出</button></div>`}
 function stepHTML(st,i,cur,done){
   if(done)return `<li class="mstep ok"><b>${i+1}</b><div><p>${mh(st.ask)}</p><p class="mgot">✓ ${mh(st.k==='pick'?st.opts[st.a]:ansTxt(st.a)+(st.unit?' '+st.unit:''))}</p></div></li>`;
   if(!cur)return '';
@@ -4279,7 +4296,7 @@ function endRun(el){
   const n=M.qs.length,st=M.miss<=1?3:M.miss<=3?2:1;
   setStars(M.U.id,M.mode,st);logRun(`數學・${M.U.t}・${MODES[M.mode].name}`,n,st);
   save();refresh();confetti(st===3?40:20);ding(true);
-  const left=M.mode==='s'?'下一步：試試「說說看你怎麼想」，把想法說給老師聽。':M.mode==='c'?'動腦題常常要倒回去想，你做到了！':'';
+  const left=M.mode==='d'?'會畫圈畫線，算式再長也不怕！':M.mode==='s'?'下一步：試試「說說看你怎麼想」，把想法說給老師聽。':M.mode==='c'?'動腦題常常要倒回去想，你做到了！':'';
   el.innerHTML=`<div class="result"><div class="petbox jump" style="width:110px;height:110px">${petSVG(myPet(),'happy')}</div>
    <h3>${MODES[M.mode].name}完成！</h3><div class="mstars">${[0,1,2].map(i=>STAR(i<st)).join('')}</div>
    <p>${n} 題裡，${M.ok} 題一次就做對${M.miss?`，${M.miss} 題有卡住的地方`:''}。</p><p class="tip">${left}</p>
@@ -4347,6 +4364,101 @@ function endTalk(el){
   $('#mBack').onclick=()=>{hush();goBack('math/'+M.U.id)};
 }
 
+/* ---------- 畫圈畫線：＋ − 的地方畫線切開，× ÷ 和括號那一塊圈起來先算 ---------- */
+function dTerm(){
+  const t=R(0,5);
+  if(t===0){const v=R(5,60);return {k:'n',v,toks:[String(v)],sub:[]}}
+  if(t===1){const a=R(2,12),b=R(2,9);return {k:'b',v:a*b,toks:[a,'×',b],sub:[{ask:`${a} × ${b}`,a:a*b}]}}
+  if(t===2){const b=R(2,9),q=R(2,12),a=b*q;return {k:'b',v:q,toks:[a,'÷',b],sub:[{ask:`${a} ÷ ${b}`,a:q}]}}
+  if(t===3){const c=R(2,6),q=R(2,9),a=c*q,b=R(2,5);return {k:'b',v:q*b,toks:[a,'÷',c,'×',b],sub:[{ask:`${a} ÷ ${c}`,a:q,then:`再 × ${b}`},{ask:`${q} × ${b}`,a:q*b}]}}
+  if(t===4){const a=R(2,9),b=R(2,9),c=R(2,6);return {k:'b',v:a*b*c,toks:[a,'×',b,'×',c],sub:[{ask:`${a} × ${b}`,a:a*b},{ask:`${a*b} × ${c}`,a:a*b*c}]}}
+  const a=R(2,20),b=R(2,15),c=R(2,6),pl=Math.random()<.6||a<=b;const s=pl?a+b:a-b;
+  return {k:'b',v:s*c,toks:['(',a,pl?'＋':'−',b,')','×',c],sub:[{ask:`括號裡 ${a} ${pl?'＋':'−'} ${b}`,a:s},{ask:`${s} × ${c}`,a:s*c}]};
+}
+function dMake(lv){
+  for(let tries=0;tries<200;tries++){
+    const n=lv===0?2:lv===1?3:R(3,4);const terms=[],ops=[];
+    for(let i=0;i<n;i++)terms.push(dTerm());
+    if(!terms.some(t=>t.k==='b'))continue;
+    if(terms.filter(t=>t.k==='b').length>2)continue;
+    let cur=terms[0].v,ok=true;
+    for(let i=1;i<n;i++){const op=Math.random()<.55?'＋':'−';if(op==='−'&&cur-terms[i].v<0){ops.push('＋');cur+=terms[i].v}else{ops.push(op);cur=op==='＋'?cur+terms[i].v:cur-terms[i].v}}
+    if(!ok||cur>999)continue;
+    return {terms,ops,ans:cur};
+  }
+  return {terms:[{k:'b',v:12,toks:[3,'×',4],sub:[{ask:'3 × 4',a:12}]},{k:'n',v:5,toks:['5'],sub:[]}],ops:['＋'],ans:17};
+}
+const dExpr=P=>P.terms.map((t,i)=>(i?` ${P.ops[i-1]} `:'')+t.toks.join(' ')).join('');
+function startDraw(U){M={U,mode:'d',qs:[dMake(0),dMake(1),dMake(1),dMake(2),dMake(2)],i:0,st:'cut',cuts:new Set(),circ:new Set(),bi:0,si:0,tries:0,qmiss:false,miss:0,ok:0}}
+function dHTML(P){
+  return `<div class="dexp">${P.terms.map((t,i)=>{const c=M.circ.has(i),done=M.st==='sum'||M.st==='end'||(M.st==='calc'&&dDone(P,i));
+    const term=done&&t.k==='b'?`<span class="dval">${t.v}</span>`:t.toks.map(x=>`<span class="dtok${/[×÷()]/.test(x)?' dop':''}${typeof x==='string'&&/[＋−]/.test(x)?' dop':''}">${x}</span>`).join('');
+    return (i?`<button type="button" class="dcut${M.cuts.has(i)?' on':''}" data-c="${i}" aria-label="在 ${P.ops[i-1]} 畫線"><span>${P.ops[i-1]}</span></button>`:'')+
+      `<button type="button" class="dterm${c?' on':''}${done&&t.k==='b'?' done':''}" data-t="${i}">${term}</button>`}).join('')}</div>`;
+}
+const dNeed=P=>P.terms.map((t,i)=>t.k==='b'?i:-1).filter(i=>i>=0);
+function dDone(P,i){const need=dNeed(P);const k=need.indexOf(i);return k>=0&&k<M.bi}
+function renderDraw(el){
+  const P=M.qs[M.i],n=M.qs.length;const need=dNeed(P);
+  let ask='',body='';
+  if(M.st==='cut'){ask=`<b>第 1 步：畫線</b>。在每個 ＋ 和 − 上面點一下，畫一條線把算式切開。`}
+  else if(M.st==='circ'){ask=`<b>第 2 步：畫圈</b>。有 × ÷ 或括號的那一塊，點一下圈起來。這些要先算。`}
+  else if(M.st==='calc'){const t=P.terms[need[M.bi]],s=t.sub[M.si];ask=`<b>第 3 步：先算圈裡的</b>。${s.ask} 是多少？`;body=`<div class="mans2"><input class="min" id="mIn" inputmode="none" autocomplete="off" aria-label="答案"></div>${padHTML(1)}`}
+  else if(M.st==='sum'){ask=`<b>第 4 步：合起來</b>。現在只剩 ＋ −，從左到右算，答案是多少？`;body=`<div class="mans2"><input class="min" id="mIn" inputmode="none" autocomplete="off" aria-label="答案"></div>${padHTML(1)}`}
+  el.innerHTML=`<div class="mrun">
+   <div class="gtop mgtop"><b>畫圈畫線・${M.U.t}</b><div class="bar"><i style="width:${(M.i+(M.st==='end'?1:0))/n*100}%"></i></div><b class="en">${M.i+1}/${n}</b></div>
+   <div class="mq dq">${dHTML(P)}<button class="ghost mhear" id="mQHear" type="button">${SPK}<span>聽算式</span></button></div>
+   ${M.st==='end'?'':`<div class="mstep cur dask"><div><p class="mask">${ask}</p>${body}</div></div>`}
+   <div class="fb mfb" id="mFb" aria-live="polite"></div>
+   ${M.st==='end'?`<div class="msol"><h4>把想法說一遍</h4><p>${esc(dSol(P))}</p><div class="listen"><button class="ghost" id="mSolHear" type="button">${SPK}<span>聽一聽</span></button><button class="big" id="mNext" type="button">${M.i+1<n?'下一題 →':'看看結果'}</button></div></div>`:''}
+  </div>`;
+  $('#mQHear').onclick=()=>speak(dExpr(P));
+  if(M.st==='end'){$('#mSolHear').onclick=()=>speak(dSol(P));$('#mNext').onclick=()=>{hush();if(M.qmiss)M.miss++;else M.ok++;logQm(!M.qmiss);M.i++;Object.assign(M,{st:'cut',cuts:new Set(),circ:new Set(),bi:0,si:0,tries:0,qmiss:false});if(M.i>=n)endRun(el);else{renderDraw(el);speak('先畫線。在每個加號和減號上面點一下。')}};return}
+  el.querySelectorAll('.dcut').forEach(b=>b.onclick=()=>dCut(el,+b.dataset.c));
+  el.querySelectorAll('.dterm').forEach(b=>b.onclick=()=>dCirc(el,+b.dataset.t));
+  if(M.st==='calc'||M.st==='sum'){const inp=$('#mIn');
+    el.querySelectorAll('.mpad [data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='go')return dCheck(el,inp.value);if(k==='⌫')inp.value=inp.value.slice(0,-1);else if(k==='清除')inp.value='';else if(/\d/.test(k))inp.value=(inp.value+k).slice(0,8)});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();dCheck(el,inp.value)}});
+    if(matchMedia('(pointer:fine)').matches)setTimeout(()=>inp.focus(),0)}
+}
+function dSol(P){const need=dNeed(P);const parts=need.map(i=>`${P.terms[i].toks.join(' ')} ＝ ${P.terms[i].v}`);
+  const red=P.terms.map((t,i)=>(i?` ${P.ops[i-1]} `:'')+t.v).join('');
+  return `${P.ops.length?`在 ${P.ops.join('、')} 的地方畫線，把算式切成 ${P.terms.length} 塊。`:''}有 × ÷ 或括號的圈起來先算：${parts.join('，')}。最後由左到右：${red} ＝ ${P.ans}。`}
+function dSay(el,msg,good){const f=$('#mFb');if(f){f.className='fb mfb '+(good?'good':'bad');f.textContent=msg}speak(msg)}
+function dCut(el,i){
+  const P=M.qs[M.i];if(M.st!=='cut'){dSay(el,M.st==='circ'?'線已經畫好了，現在把要先算的那一塊圈起來。':'線已經畫好了。',false);return}
+  M.cuts.add(i);ding(true);
+  if(M.cuts.size===P.ops.length){M.st='circ';renderDraw(el);dSay(el,`切成 ${P.terms.length} 塊了！現在看看哪幾塊有 × ÷ 或括號，點一下圈起來。`,true)}
+  else{renderDraw(el);dSay(el,'畫好一條線。還有別的 ＋ 或 − 嗎？',true)}
+}
+function dCirc(el,i){
+  const P=M.qs[M.i],t=P.terms[i];
+  if(M.st==='cut'){M.tries++;M.qmiss=true;ding(false);const tk=t.toks.filter(x=>/[×÷()]/.test(String(x)));
+    dSay(el,tk.length?`${tk.includes('(')?'括號裡面是一整塊':'× 和 ÷ 會把數字黏在一起'}，不能從這裡切開喔。只在外面的 ＋ 和 − 畫線。`:'這裡只有一個數字。找一找 ＋ 和 − 在哪裡，點它們畫線。',false);return}
+  if(M.st!=='circ')return;
+  if(t.k!=='b'){M.qmiss=true;ding(false);dSay(el,'這一塊只有一個數字，已經算好了，不用圈。',false);return}
+  M.circ.add(i);ding(true);const need=dNeed(P);
+  if(need.every(j=>M.circ.has(j))){M.st='calc';M.bi=0;M.si=0;renderDraw(el);const s=P.terms[need[0]].sub[0];dSay(el,`圈好了！先算圈裡的。${s.ask} 是多少？`,true)}
+  else{renderDraw(el);dSay(el,'圈好一塊。還有別的要先算的嗎？',true)}
+}
+function dCheck(el,v){
+  const P=M.qs[M.i],need=dNeed(P);v=String(v||'').trim();if(!v){dSay(el,'先寫答案，再按送出。',false);return}
+  if(M.st==='calc'){const t=P.terms[need[M.bi]],s=t.sub[M.si];
+    if(+v===s.a){ding(true);M.tries=0;M.si++;let msg=`對！${s.ask} ＝ ${s.a}。`;
+      if(M.si>=t.sub.length){M.bi++;M.si=0;msg+=`這一圈算好了，就是 ${t.v}。`}
+      if(M.bi>=need.length){M.st='sum';renderDraw(el);dSay(el,msg+'圈圈都算好了，現在只剩加減。',true)}
+      else{renderDraw(el);const nt=P.terms[need[M.bi]].sub[M.si];dSay(el,msg+`接著算 ${nt.ask}。`,true)}
+      return}
+    M.tries++;M.qmiss=true;ding(false);
+    if(M.tries>=2){const msg=`卡在這一圈了。沒關係，${s.ask} ＝ ${s.a}。`;M.tries=0;M.si++;if(M.si>=t.sub.length){M.bi++;M.si=0}if(M.bi>=need.length)M.st='sum';renderDraw(el);dSay(el,msg,false);return}
+    dSay(el,s.ask.includes('括號')?'括號裡面先算，再想一次。':'再算一次，可以用直式算算看。',false);return}
+  if(M.st==='sum'){
+    if(+v===P.ans){ding(true);M.st='end';M.tries=0;renderDraw(el);dSay(el,`對！答案是 ${P.ans}。`,true);return}
+    M.tries++;M.qmiss=true;ding(false);const red=P.terms.map((t,i)=>(i?` ${P.ops[i-1]} `:'')+t.v).join('');
+    if(M.tries>=2){M.st='end';M.tries=0;renderDraw(el);dSay(el,`卡在最後一步了。${red} 由左到右算，答案是 ${P.ans}。`,false);return}
+    dSay(el,`看算式 ${red}，從最左邊開始，一個一個加或減。`,false)}
+}
+
 /* ---------- 路由 ---------- */
 function route(h){
   const el=$('#mBody');const p=h.split('/');
@@ -4355,10 +4467,11 @@ function route(h){
   if(p.length===2){M=null;renderUnit(el,U);prog.mLast=U.id;save();return}
   const m=p[2];
   if(m==='t'){if(!M||M.U!==U||M.mode!=='t')startTalk(U);renderTalk(el);speak(M.qs[M.i].q);return}
+  if(m==='d'&&U.id==='5a8'){if(!M||M.U!==U||M.mode!=='d')startDraw(U);renderDraw(el);speak('先畫線。在每個加號和減號上面點一下。');return}
   if(m==='s'||m==='c'){if(!M||M.U!==U||M.mode!==m)startRun(U,m);renderRun(el);speak(M.qs[M.i].q);return}
   go('math/'+U.id);
 }
-const title=h=>{const p=h.split('/');return ({s:'解題中',t:'說說看',c:'動腦挑戰'})[p[2]]||'數學小偵探'};
+const title=h=>{const p=h.split('/');return ({s:'解題中',t:'說說看',c:'動腦挑戰',d:'畫圈畫線'})[p[2]]||'數學小偵探'};
 return {route,title,U5A,_t:{parse,same,ftxt,mh,ms,makeSet,gcd},_m:()=>M};
 })();
 
