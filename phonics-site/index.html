@@ -517,6 +517,185 @@ a.dictlink{text-decoration:none;color:inherit;margin-top:10px}
   header .stars{flex:none;padding:4px 10px;font-size:17px}
 }
 @media (max-width:430px){#toB{display:none}}
+/* ---------- 數學小偵探 ---------- */
+:root{--mfill:light-dark(#fff1c9,#24505b)}
+.mhello{display:flex;align-items:center;gap:14px;margin-bottom:14px}.mhello .petbox{width:84px;height:84px;flex:none}
+.mhello h2{margin:0}.mhello p{margin:0;color:var(--soft);font-size:18px}
+.mrules ol{margin:0 0 8px;padding-left:1.4em}.mrules li{margin:4px 0;font-size:17px}
+.mrules .ghost,.mhear{display:inline-flex;align-items:center;gap:6px}.mrules svg,.mhear svg{width:22px;height:22px}
+#mSem{margin:6px 0 8px}.mtot{margin:4px 0 10px}
+.mlist,.mmodes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.mst{margin-left:auto;flex:none;font:800 18px/1 var(--en);display:flex;align-items:center;gap:4px}.mst small{color:var(--soft);font-size:13px}.mst .star{width:22px;height:22px}
+.mtop .mn{display:inline-block;background:var(--sea2);color:#fff;border-radius:999px;padding:2px 12px;font-weight:800;font-size:15px;margin-bottom:6px}
+.mideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:8px 0 16px}
+.midea{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.midea h4{margin:0;font-size:19px}.midea p{margin:0;font-size:17px;line-height:1.7}
+.midea details{background:var(--bg);border-radius:16px;padding:6px 12px}
+.midea summary,.mpar summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;line-height:1.5}
+.mans{color:var(--ok);font-weight:700;padding-bottom:6px}
+.midea .mhear{align-self:flex-end}
+.mf{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .15em;font-weight:800}
+.mf>span{font-size:.85em;padding:0 .2em}.mf>span:first-child{border-bottom:2px solid currentColor}
+.mw{font-weight:800}
+.mpar{margin-top:16px}.mpar ul{margin:8px 0;padding-left:1.3em}.mpar li{margin:4px 0}
+.mhard .n{background:#7b5cd6}
+.mrun{display:flex;flex-direction:column;gap:14px;max-width:820px;margin:0 auto}
+.mgtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mq{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.mqt{margin:0;font-size:22px;font-weight:800;line-height:1.7}
+.mpic{width:min(100%,300px);height:auto;color:var(--ink);align-self:center}
+.mpics{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-self:stretch}.mpics>div{display:flex;flex-direction:column;align-items:center;gap:4px}.mpics .mpic{width:120px}
+.mletters{display:flex;gap:16px;flex-wrap:wrap;font:800 44px/1 Arial,Helvetica,sans-serif;align-self:center}
+.msteps2{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.mstep{display:flex;gap:12px;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px 14px}
+.mstep>b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--sea2);color:#fff;display:grid;place-items:center;font:800 18px/1 var(--en)}
+.mstep.ok>b{background:var(--ok)}.mstep.cur{border-color:var(--sun)}
+.mstep>div{flex:1;display:flex;flex-direction:column;gap:10px}
+.mstep p{margin:0;line-height:1.6}.mask{font-size:19px;font-weight:800}
+.mgot{color:var(--ok);font-weight:800}
+.mopts{display:flex;flex-direction:column;gap:8px}
+.mopt{text-align:left;min-height:56px;font-size:18px;padding:8px 16px;border-radius:18px;line-height:1.45}
+.mopt.no{opacity:.45;text-decoration:line-through}
+.mans2{display:flex;align-items:center;gap:10px}
+.min{width:min(100%,240px);min-height:60px;border-radius:18px;border:3px solid var(--line);background:var(--bg);color:var(--ink);font:800 28px/1 var(--en);padding:0 16px}
+.min:focus{outline:4px solid var(--sun);border-color:transparent}
+.munit{font-weight:800;font-size:19px}
+.mpad{display:grid;grid-template-columns:repeat(4,minmax(0,68px));gap:8px}
+.mpad button{min-height:56px;border-radius:16px;background:var(--bg);border:2px solid var(--line);font:800 24px/1 var(--en);color:var(--ink)}
+.mpad button.fn{font:700 17px/1 var(--zh)}
+.mpad .mgo{grid-column:1/-1;font-size:20px;background:var(--coral);color:#fff;border:0}
+.mfh,.mleft{margin:0}
+.mfb{text-align:left}
+.msol{background:light-dark(#e9f7ef,#163f2c);border-radius:20px;padding:14px 16px}
+.msol h4{margin:0 0 6px}.msol p{margin:0 0 10px;font-size:18px;line-height:1.7}
+.mstars{display:flex;gap:6px}.mstars .star{width:56px;height:56px}
+.mtype{flex-direction:column}
+.mtype textarea{width:100%;min-height:110px;border-radius:18px;border:3px solid var(--line);background:var(--bg);color:var(--ink);font:600 19px/1.5 var(--zh);padding:10px 14px}
+.mtype textarea:focus{outline:4px solid var(--sun);border-color:transparent}
+.mlog:empty{display:none}.mlog .msg.pet p{background:var(--card);border:2px solid var(--line)}.mlog .msg.me p{font-family:var(--zh);font-size:18px}
+.htiles.h3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabbar{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:560px){.htiles.h3{gap:10px}.htiles.h3 .htile{font-size:17px;min-height:140px;padding:14px 4px;letter-spacing:0}.htiles.h3 .tic{width:64px;height:64px}
+  .mqt{font-size:20px}.mlist,.mmodes,.mideas{grid-template-columns:1fr}.mpad{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:420px){.tabbar button{font-size:16px}.tabbar svg{width:30px;height:30px}}
+
+/* ===== 國語寫作小工坊 ===== */
+#v-zh{font-family:var(--zh)}
+.zhcoach{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:0 0 14px}
+.zhcoach .bubble{background:var(--card);border:2px solid var(--line);min-width:0;overflow-wrap:anywhere;font-size:18px;line-height:1.5}
+.zhcoach .hearb{padding:0 10px}
+.zhtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+.zhtile{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px 10px;min-height:170px;box-shadow:0 6px 0 var(--line);text-align:center;color:var(--ink)}
+.zhtile .tic,.zhmy .tic,.zhentry .tic{width:64px;height:64px;display:inline-flex}.zhtile svg,.zhmy svg,.zhentry svg{width:100%;height:100%}
+.zhtile b{font-size:22px}.zhtile small{color:var(--soft);font-size:15px}.zhtile em{font-style:normal;font-size:14px;font-weight:800;color:var(--ok)}
+.zhtile:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.zhmy,.zhentry{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin:6px 0 12px;border-radius:20px;background:var(--card);border:3px solid var(--line);font-weight:800;font-size:20px;color:var(--ink)}
+.zhmy .tic,.zhentry .tic{width:40px;height:40px}.zhmy small{color:var(--soft);font-size:15px}
+.zhentry{background:linear-gradient(90deg,#fff1d6,#ffe1ea);color:#1d2a30;border-color:#f2b8c6}
+:root[data-theme=dark] .zhentry{background:linear-gradient(90deg,#3a3320,#3a2230);color:#fbf3de;border-color:#5a3a48}
+.zhlist{display:grid;gap:10px}
+.zhitem{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:12px 16px;min-height:64px;color:var(--ink)}
+.zhitem b{font-size:20px}.zhitem small{grid-column:1;color:var(--soft);font-size:15px}
+.zhitem .zhst{grid-column:2;grid-row:1/3;align-self:center;font-weight:800;color:var(--coral);font-size:16px}
+.zhitem.done{border-color:#9fd8b5}.zhitem.done .zhst{color:#e6ae1c;font-size:20px;letter-spacing:1px}
+.zhdots{display:flex;gap:6px;list-style:none;margin:0 0 12px;padding:0;flex-wrap:wrap}
+.zhdots li{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:var(--bg);color:var(--soft);font-weight:700;font-size:15px}
+.zhdots i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);font-style:normal;font-size:14px}
+.zhdots li.on{background:var(--sun);color:#1d2a30}.zhdots li.on i{background:#fff}
+.zhdots li.ok{color:var(--ok)}.zhdots li.ok i{background:var(--ok);color:#fff}
+.zhstage{display:grid;gap:12px}
+.zhcard{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:10px}
+.zhcard h3{margin:0;font-size:24px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.zhcard h3 small{font-size:15px;color:var(--soft);font-weight:700}
+.zhcard h4{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}.zhcard h4 small{color:var(--soft);font-weight:600;font-size:14px}
+.zhex{font-size:24px;line-height:1.7;margin:0}
+.zhkw{color:#b5530a;background:#fff1c2;border-radius:6px;padding:0 3px}
+:root[data-theme=dark] .zhkw{color:#ffd27a;background:#4a3a12}
+.zhtip{margin:0;padding:10px 14px;border-radius:14px;background:var(--bg);font-size:17px;line-height:1.6}
+.zhsmall{margin:0;color:var(--soft);font-size:15px}
+.zhspk{justify-self:start;display:inline-flex;align-items:center;gap:6px}.zhspk svg{width:22px;height:22px}
+.zhnext{justify-self:center;margin-top:6px}.zhnext:disabled{opacity:.55}
+.zhslot{min-height:72px;border:3px dashed var(--line);border-radius:18px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg)}
+.zhslot.good{border-style:solid;border-color:var(--ok);background:light-dark(#e6f7ec,#123a28)}
+.zhslot.shake{animation:zhsh .4s}
+@keyframes zhsh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.zhph{color:var(--soft);font-size:16px}
+.zhpool{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.zht{min-height:52px;padding:6px 14px;border-radius:14px;background:var(--card);border:3px solid var(--line);font-size:20px;font-weight:700;color:var(--ink);box-shadow:0 4px 0 var(--line);text-align:left}
+.zht.kw{background:#fff1c2;border-color:#f0c040;color:#7a3d00}
+:root[data-theme=dark] .zht.kw{background:#4a3a12;border-color:#8a6a1a;color:#ffd27a}
+.zht.bad{border-color:var(--bad);background:light-dark(#ffe4de,#4a1f18)}
+.zhtall .zht{width:100%}
+.zhq{display:grid;gap:8px}
+.zhopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.zhopt{min-height:60px;padding:8px 14px;border-radius:16px;background:var(--card);border:3px solid var(--line);font-size:20px;font-weight:700;color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.zhopt.good{border-color:var(--ok);background:light-dark(#e6f7ec,#123a28)}.zhopt.bad{opacity:.45;border-color:var(--bad)}
+.zhblank{display:inline-block;min-width:3em;border-bottom:3px solid var(--coral);text-align:center;font-style:normal;color:var(--coral)}
+.zhframe{font-size:22px;line-height:2.2;margin:0}
+.zhin{font:inherit;font-size:20px;min-height:48px;width:9em;max-width:100%;padding:4px 10px;border-radius:12px;border:3px solid var(--line);background:var(--bg);color:var(--ink);margin:0 4px;vertical-align:middle}
+.zhin.wide{width:100%;margin:0}
+.zhin:focus,.zhta:focus{outline:none;border-color:var(--sun)}
+.zhta{font:inherit;font-size:20px;line-height:1.7;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.zhchips{display:flex;flex-wrap:wrap;gap:8px}
+.zhchip{min-height:44px;padding:4px 14px;border-radius:999px;background:var(--bg);border:2px solid var(--line);font-size:17px;font-weight:700;color:var(--ink)}
+.zhchip.on{background:#e6f0ff;border-color:#7aa6f0;color:#1d3a7a}
+:root[data-theme=dark] .zhchip.on{background:#1d3352;border-color:#3d6aa8;color:#cfe0ff}
+.zhchips.mg .zhchip{border-style:dashed;border-color:#c9a2f0}
+.zhvs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zhvs>div{border-radius:16px;padding:12px;background:var(--bg);display:grid;gap:6px;align-content:start}
+.zhvs .magic{background:light-dark(#f3eaff,#2a1f40);border:2px solid #c9a2f0}
+.zhvs p{margin:0;font-size:20px;line-height:1.6}
+.zhlab{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--line);color:var(--ink);margin-right:6px}
+.zhpart{border-radius:16px;padding:10px 12px;display:grid;gap:8px}
+.zhpart p{margin:0;font-size:19px;line-height:1.7}
+.zhpart.s{background:light-dark(#fff1d6,#3a3020)}.zhpart.m{background:light-dark(#e3f5e9,#16352a)}.zhpart.e{background:light-dark(#e6efff,#1b2b45)}
+.zhpart.s .zhlab{background:#f0b45a;color:#3a2000}.zhpart.m .zhlab{background:#5cbf85;color:#062a14}.zhpart.e .zhlab{background:#7aa6f0;color:#0a1f44}
+.zhpicks{display:grid;gap:10px}
+.zhpick{text-align:left;padding:12px 14px;border-radius:16px;background:var(--card);border:3px solid var(--line);font-size:18px;line-height:1.6;color:var(--ink);min-height:56px}
+.zhpick.on{border-color:var(--ok);background:light-dark(#e6f7ec,#123a28)}
+.zhadd{display:flex;gap:8px;margin-top:8px}.zhadd input{flex:1;min-width:0;font:inherit;font-size:18px;min-height:48px;padding:4px 12px;border-radius:12px;border:3px solid var(--line);background:var(--bg);color:var(--ink)}
+.zhout{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}
+.zhout li{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.5}
+.zhout b,.zhseg{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--sun);color:#1d2a30;font-weight:800}
+.zhmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.zhcenter{grid-column:1/-1;justify-self:center;padding:12px 26px;border-radius:999px;background:var(--coral);color:#fff;font-size:22px;font-weight:800}
+.zhbr{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px;display:grid;gap:8px;align-content:start}
+.zhgot{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;align-items:center}
+.zhplan{margin:0;padding:8px 12px;border-radius:12px;background:var(--bg);font-size:17px}
+.zhessay{white-space:pre-wrap;font-size:19px;line-height:1.9;background:var(--bg);border-radius:14px;padding:12px}
+.zhchk{list-style:none;margin:0;padding:0;display:grid;gap:6px}.zhchk li{font-size:17px}.zhchk input{width:22px;height:22px;vertical-align:middle}.zhchk li.ok{color:var(--ok);font-weight:700}
+.zhact{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:6px}
+.zhact .ghost{display:inline-flex;align-items:center;gap:6px}.zhact svg{width:22px;height:22px}
+.zhfb{display:grid;gap:8px;background:var(--card);border:3px solid #9fd8b5;border-radius:20px;padding:14px;margin-top:6px}
+.zhfb p{margin:0;font-size:18px;line-height:1.6}.zhfb b{display:inline-block;margin-right:8px;font-size:14px;padding:2px 10px;border-radius:999px}
+.zhgood b{background:var(--ok);color:#fff}.zhfix b{background:var(--sun);color:#1d2a30}.zhbetter b{background:#8b4fd6;color:#fff}
+.zhfb ol{margin:0;padding-left:1.4em;font-size:18px;line-height:1.6}
+.zhbetter{background:light-dark(#f3eaff,#2a1f40);border-radius:12px;padding:8px 10px}
+.zhdone{display:grid;justify-items:center;gap:10px;text-align:center}
+.zhdone .petbox{width:110px;height:110px}.zhdone h3{margin:0;font-size:28px}
+.zhstars{margin:0;font-size:40px;color:#e6ae1c;letter-spacing:4px}
+.zhwork{white-space:pre-wrap;text-align:left;font-size:19px;line-height:1.9;background:var(--bg);border-radius:14px;padding:12px 14px;width:100%;box-sizing:border-box}
+.zhpoem p{margin:0;font-size:21px;line-height:1.8}
+.zhpoem .zhline{display:grid;gap:6px;margin-bottom:6px}
+.zhq2{margin:0;font-size:19px;font-weight:700;line-height:1.6}
+@media (max-width:560px){
+  .zhtiles{grid-template-columns:1fr 1fr;gap:10px}.zhtile{min-height:150px;padding:12px 6px}.zhtile b{font-size:19px}.zhtile .tic{width:52px;height:52px}
+  .zhvs{grid-template-columns:1fr}.zhex{font-size:21px}.zht{font-size:18px}.zhframe{font-size:20px}.zhin{width:100%;margin:4px 0}
+  .zhdots span{display:none}.zhdots li.on span{display:inline}
+  .zhcoach{grid-template-columns:auto minmax(0,1fr)}.zhcoach .hearb{grid-column:1/-1;justify-self:end}
+  .zhmap{grid-template-columns:1fr}
+}
+#zhBody{display:grid;gap:12px}
+.zhbr h4{margin:0;font-size:19px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.zhbr h4 small{color:var(--soft);font-weight:600;font-size:14px}
+.zhpicks .zhpick[data-t]{font-size:21px;font-weight:700;text-align:center}
+.zhlab{justify-self:start;width:max-content;max-width:100%}
+
+.htiles.h4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.htiles.h4 .htile{min-height:140px;font-size:21px}
+@media (min-width:900px){.htiles.h4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tabbar.t6{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+.tabbar.t6 button{font-size:15px;min-height:64px;padding:0}
+.tabbar.t6 svg{width:28px;height:28px}
+
 </style>
 </head>
 <body>
@@ -533,9 +712,11 @@ a.dictlink{text-decoration:none;color:inherit;margin-top:10px}
     <div class="hello"><div class="petbox" id="tdPet"></div><div><h2 id="tdHi"></h2><p id="tdSub"></p></div></div>
     <button class="hero" id="msGo" data-say="今天的任務"><span class="hic" id="msIc"></span><span><b id="msT">今天的任務</b><small id="msInfo"></small><span class="msdots" id="msDots"></span></span></button>
     <div class="msrc"><div class="seg" id="msSrc"></div></div>
-    <div class="htiles">
+    <div class="htiles h4">
       <button class="htile" data-go="book" data-say="課本"><span class="tic" id="icBook"></span>課本</button>
       <button class="htile" data-go="tutor" data-say="跟老師說話"><span class="tic" id="icTeach"></span>跟老師說話</button>
+      <button class="htile" data-go="math" data-say="數學"><span class="tic" id="icMath"></span>數學</button>
+      <button class="htile" data-go="zh" data-say="國語寫作"><span class="tic" id="icZh"></span>國語寫作</button>
     </div>
     <button class="morebar" data-go="me" data-say="更多"><span id="icMore"></span>更多</button>
   </section>
@@ -674,6 +855,12 @@ a.dictlink{text-decoration:none;color:inherit;margin-top:10px}
     </div>
   </section>
 
+  <!-- MATH -->
+  <section id="v-math" hidden><div id="mBody"></div></section>
+
+  <!-- 國語寫作 -->
+  <section id="v-zh" hidden><div class="zhcoach" id="zhCoach"></div><div id="zhBody"></div></section>
+
   <!-- GAME -->
   <section id="v-game" hidden>
     <div class="game">
@@ -685,9 +872,11 @@ a.dictlink{text-decoration:none;color:inherit;margin-top:10px}
   </section>
 </main>
 
-<nav class="tabbar" id="tabbar" aria-label="主選單">
+<nav class="tabbar t6" id="tabbar" aria-label="主選單">
   <button data-tab="today" data-say="今天"><span class="ic" id="tbToday"></span>今天</button>
   <button data-tab="book" data-say="課本"><span class="ic" id="tbBook"></span>課本</button>
+  <button data-tab="math" data-say="數學"><span class="ic" id="tbMath"></span>數學</button>
+  <button data-tab="zh" data-say="國語"><span class="ic" id="tbZh"></span>國語</button>
   <button data-tab="tutor" data-say="老師"><span class="ic" id="tbTeach"></span>老師</button>
   <button data-tab="me" data-say="我的"><span class="ic" id="tbMe"></span>我的</button>
 </nav>
@@ -910,10 +1099,10 @@ setInterval(()=>{if(document.hidden||Date.now()-logAct>90000)return;logAdd('s',3
 function mergeLog(a,r){
   let more=false;a.log=a.log||{};const rl=r.log||{};
   for(const k in rl){const x=rl[k]||{},y=a.log[k]||(a.log[k]={});
-    for(const f of ['q','ok','ai','s','r','ms'])if((x[f]|0)>(y[f]|0))y[f]=x[f]|0;
+    for(const f of ['q','ok','ai','s','r','ms','zw'])if((x[f]|0)>(y[f]|0))y[f]=x[f]|0;
     if(Array.isArray(x.g)&&x.g.length>(Array.isArray(y.g)?y.g.length:0))y.g=x.g.slice(-12)}
   for(const k in a.log){const x=rl[k],y=a.log[k];if(!x){more=true;continue}
-    for(const f of ['q','ok','ai','s','r','ms'])if((y[f]|0)>(x[f]|0))more=true;
+    for(const f of ['q','ok','ai','s','r','ms','zw'])if((y[f]|0)>(x[f]|0))more=true;
     if(Array.isArray(y.g)&&y.g.length>(Array.isArray(x.g)?x.g.length:0))more=true}
   return more;
 }
@@ -942,6 +1131,7 @@ function mergeProg(a,r){ // into a, returns true if a has something r lacks
   if((r.msCount|0)>(a.msCount|0))a.msCount=r.msCount|0;else if((a.msCount|0)>(r.msCount|0))more=true;
   if(r.today&&!a.today)a.today=r.today;else if(a.today&&!r.today)more=true;
   if(mergeLog(a,r))more=true;
+  if(zhMerge(a,r))more=true;
   if(r.msSrc&&!a.msSrc)a.msSrc=r.msSrc;if(r.moeT&&!a.moeT)a.moeT=r.moeT;if(r.qzL&&!a.qzL)a.qzL=r.qzL;if(r.tkU&&!a.tkU)a.tkU=r.tkU;if(r.wsrc&&!a.wsrc)a.wsrc=r.wsrc;if(r.lastU&&!a.lastU)a.lastU=r.lastU;
   a.msPart=a.msPart||{};const rq=r.msPart||{};for(const k in rq)if((rq[k]|0)>(a.msPart[k]|0))a.msPart[k]=rq[k]|0;for(const k in a.msPart)if((a.msPart[k]|0)>(rq[k]|0))more=true;
   return more;
@@ -2891,7 +3081,7 @@ const WKD='日一二三四五六';
 const dOf=k=>new Date(k+'T12:00:00');
 const mdOf=k=>{const d=dOf(k);return `${d.getMonth()+1}/${d.getDate()}`};
 const dayName=k=>{const d=dOf(k);return `${d.getMonth()+1} 月 ${d.getDate()} 日（${WKD[d.getDay()]}）`};
-const logBusy=x=>!!x&&((x.q|0)+(x.ai|0)+(x.r|0)+(x.ms|0)>0||(x.s|0)>=60||(x.g&&x.g.length));
+const logBusy=x=>!!x&&((x.q|0)+(x.ai|0)+(x.r|0)+(x.ms|0)+(x.zw|0)>0||(x.s|0)>=60||(x.g&&x.g.length));
 const logNew=(p,k)=>Object.keys(p.moe||{}).filter(w=>(p.moe[w]||{}).f===k);
 const logLevel=(p,k)=>{const x=(p.log||{})[k];if(!logBusy(x)&&!logNew(p,k).length)return 0;const m=(x&&x.s|0)/60,q=x?x.q|0:0;return m>=20||q>=40?3:m>=8||q>=15?2:1};
 function logStreak(p){let n=0;const d=dOf(logToday());if(!logLevel(p,ymdOf(d)))d.setDate(d.getDate()-1);while(logLevel(p,ymdOf(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -2905,6 +3095,7 @@ function logDayHTML(p,k){
   if(x.r)li.push(`複習了 <b>${x.r}</b> 個字`);
   if(x.ai)li.push(`跟 AI 老師練了 <b>${x.ai}</b> 次`);
   if(x.ms)li.push('完成了今天的任務');
+  if(x.zw)li.push(`國語寫作完成 <b>${x.zw}</b> 篇作品`);
   if(x.g&&x.g.length)li.push('過關：'+x.g.map(g=>`${esc(g[0])}${g[2]?' '+'★'.repeat(Math.min(3,g[2])):''}`).join('、'));
   return `<div class="lgday"><h4>${dayName(k)}</h4><ul>${li.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
 }
@@ -3460,22 +3651,1275 @@ function renderFam(view){
   $('#famOff').onclick=()=>{if(!confirm('這台平板不再存到網站。孩子的進度還會留在這台平板上，網站上的那一份也不會刪掉。確定嗎？'))return;FAM=null;famKeep();clearTimeout(famTimer);renderFam()};
 }
 
+/* ---------- 數學小偵探：想一想為什麼，一步一步說出來（康軒五年級單元，題目和講解都是自己寫的） ---------- */
+const MATH=(()=>{
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const fd=x=>String(+(+x).toFixed(6));               // 小數去掉多餘的 0
+const fr=(n,d)=>{const g=gcd(n,d);return {n:n/g,d:d/g}};
+const ftxt=(n,d)=>{const f=fr(n,d);if(f.d===1)return String(f.n);const w=Math.floor(f.n/f.d),r=f.n%f.d;return w?`{${w}又${r}/${f.d}}`:`{${f.n}/${f.d}}`};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* {a/b}、{2又a/b} 寫分數 */
+const mh=s=>esc(s).replace(/\{(?:(\d+)又)?([\d□]+)\/(\d+)\}/g,(m,w,n,d)=>`${w?`<span class="mw">${w}</span>`:''}<span class="mf"><span>${n}</span><span>${d}</span></span>`);
+const ms=s=>String(s).replace(/\{(?:(\d+)又)?([\d□]+)\/(\d+)\}/g,(m,w,n,d)=>`${w?w+'又':''}${d}分之${n}`)
+  .replace(/×/g,' 乘以 ').replace(/÷/g,' 除以 ').replace(/＋|\+/g,' 加 ').replace(/−/g,' 減 ').replace(/＝|=/g,' 等於 ')
+  .replace(/□/g,'方格').replace(/∠/g,'角').replace(/°/g,'度').replace(/[<>]/g,' ');
+/* 孩子打的答案 */
+function parse(t){
+  t=String(t||'').replace(/\s+/g,'').replace(/又/g,'又');if(!t)return null;
+  let m=t.match(/^(\d+)又(\d+)\/(\d+)$/);if(m){const w=+m[1],n=+m[2],d=+m[3];if(!d)return null;return {v:w+n/d,n:w*d+n,d,f:1,mix:1,pn:n}}
+  m=t.match(/^(\d+)\/(\d+)$/);if(m){const n=+m[1],d=+m[2];if(!d)return null;return {v:n/d,n,d,f:1,pn:n}}
+  if(/^\d+(\.\d+)?$|^\.\d+$/.test(t))return {v:+t};
+  return null;
+}
+function same(st,t){
+  const a=st.a,x=parse(t);if(!x)return {ok:false,why:'bad'};
+  if(typeof a==='object'){const ev=a.n/a.d;if(Math.abs(x.v-ev)>1e-9)return {ok:false};
+    if(st.simp&&x.f){const d=x.d,n=x.mix?x.pn:x.n;if(gcd(n,d)!==1)return {ok:false,why:'simp'}}
+    return {ok:true}}
+  return {ok:Math.abs(x.v-a)<1e-9};
+}
+const ansTxt=a=>typeof a==='object'?ftxt(a.n,a.d):fd(a);
+
+/* ---------- 圖 ---------- */
+const S=(w,h,b)=>`<svg class="mpic" viewBox="0 0 ${w} ${h}" role="img">${b}</svg>`;
+const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" ${o}>${esc(s)}</text>`;
+const LN='fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"';
+const FILL='fill="var(--mfill)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"';
+const picTri=(a,b,c)=>S(260,170,`<path d="M30 145 L230 145 L95 25Z" ${FILL}/>${T(52,138,a)}${T(205,138,b)}${T(97,55,c)}`);
+const picQuad=(a,b,c,d)=>S(260,170,`<path d="M35 145 L225 145 L200 30 L70 45Z" ${FILL}/>${T(58,136,a)}${T(200,136,b)}${T(185,58,c)}${T(84,70,d)}`);
+const picPara=(b,h,s)=>S(280,170,`<path d="M30 140 L200 140 L250 40 L80 40Z" ${FILL}/><path d="M80 40 L80 140" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/><path d="M80 128h12v12" fill="none" stroke="currentColor" stroke-width="2"/>${T(115,162,'底 '+b)}${T(66,96,'高 '+h,'text-anchor="end"')}${T(240,96,s)}`);
+const picTriBH=(b,h)=>S(280,170,`<path d="M30 140 L240 140 L95 30Z" ${FILL}/><path d="M95 30 L95 140" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/><path d="M95 128h12v12" fill="none" stroke="currentColor" stroke-width="2"/>${T(135,162,'底 '+b)}${T(88,90,'高 '+h,'text-anchor="end"')}`);
+const picTrap=(a,b,h)=>S(280,175,`<path d="M30 140 L250 140 L195 40 L85 40Z" ${FILL}/><path d="M85 40 L85 140" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>${T(140,30,'上底 '+a)}${T(140,164,'下底 '+b)}${T(78,96,'高 '+h,'text-anchor="end"')}`);
+const picRectCut=(W,H,b,h)=>{const sx=200/W,sy=110/H,x1=40+200,y1=30+110;return S(300,175,`<rect x="40" y="30" width="200" height="110" ${FILL}/><path d="M${x1} ${y1} L${x1-b*sx} ${y1} L${x1} ${y1-h*sy}Z" fill="var(--bg)" stroke="currentColor" stroke-width="3" stroke-dasharray="7 5"/>${T(140,22,'長 '+W)}${T(26,90,'寬 '+H,'text-anchor="end"')}${T(x1-b*sx/2,y1+20,b)}${T(x1+16,y1-h*sy/2,h,'text-anchor="start"')}`)};
+const SHAPES={
+  sq:['正方形',S(150,150,`<rect x="25" y="25" width="100" height="100" ${FILL}/>`),4],
+  rect:['長方形',S(190,140,`<rect x="20" y="35" width="150" height="70" ${FILL}/>`),2],
+  eq:['正三角形',S(160,150,`<path d="M80 18 L145 130 L15 130Z" ${FILL}/>`),3],
+  iso:['等腰三角形',S(160,150,`<path d="M80 12 L125 135 L35 135Z" ${FILL}/>`),1],
+  circ:['圓形',S(150,150,`<circle cx="75" cy="75" r="55" ${FILL}/>`),'無數條'],
+  para:['平行四邊形',S(190,140,`<path d="M20 110 L130 110 L170 30 L60 30Z" ${FILL}/>`),0],
+  rhom:['菱形',S(160,160,`<path d="M80 15 L140 80 L80 145 L20 80Z" ${FILL}/>`),2],
+  pent:['正五邊形',S(160,160,`<path d="M80 15 L145 62 L120 138 L40 138 L15 62Z" ${FILL}/>`),5],
+  hex:['正六邊形',S(170,150,`<path d="M45 18 L125 18 L162 75 L125 132 L45 132 L8 75Z" ${FILL}/>`),6],
+  trap:['等腰梯形',S(190,140,`<path d="M20 115 L170 115 L135 30 L55 30Z" ${FILL}/>`),1]
+};
+const NOTSYM=[S(160,140,`<path d="M20 120 L140 120 L110 40 L45 20Z" ${FILL}/>`),S(160,140,`<path d="M20 110 L120 110 L150 30 L50 50Z" ${FILL}/>`),SHAPES.para[1]];
+const SOLID={
+  cyl:['圓柱',S(140,150,`<ellipse cx="70" cy="30" rx="45" ry="14" ${FILL}/><path d="M25 30 V120 A45 14 0 0 0 115 120 V30" ${FILL}/><ellipse cx="70" cy="30" rx="45" ry="14" ${FILL}/>`)],
+  cone:['圓錐',S(140,150,`<path d="M70 15 L115 120 A45 14 0 0 1 25 120Z" ${FILL}/><path d="M25 120 A45 14 0 0 1 115 120" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>`)],
+  ball:['球',S(140,140,`<circle cx="70" cy="70" r="55" ${FILL}/><ellipse cx="70" cy="70" rx="55" ry="16" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>`)],
+  tri:['三角柱',S(160,150,`<path d="M20 120 L90 120 L55 75Z M70 70 L140 70 L105 25Z" ${FILL}/><path d="M20 120 L70 70 M90 120 L140 70 M55 75 L105 25" ${LN}/>`)],
+  pyr:['四角錐',S(160,150,`<path d="M80 15 L20 115 L95 135 L140 105Z" ${FILL}/><path d="M80 15 L95 135" ${LN}/><path d="M20 115 L65 90 L140 105 M80 15 L65 90" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>`)],
+  cube:['正方體',S(150,150,`<path d="M20 50 L100 50 L100 130 L20 130Z M20 50 L50 20 L130 20 L100 50 M100 130 L130 100 L130 20" ${FILL}/>`)]
+};
+const pick=(ask,opts,a,ok,hint,no)=>({k:'pick',ask,opts,a,ok,hint,no});
+const num=(ask,a,ok,hint,o)=>Object.assign({k:'num',ask,a,ok,hint},o||{});
+
+/* ---------- 五上 10 個單元 ---------- */
+const U5A=[
+{id:'5a1',n:1,t:'多位小數與加減',d:'小數點後面有好多位，加減時怎麼排才不會錯',
+ ideas:[
+  {h:'每一位都有自己的名字',p:'小數點右邊第一位是十分位，第二位是百分位，第三位是千分位。0.1 切成 10 份，一份就是 0.01。',q:'0.3 和 0.30 一樣大嗎？',a:'一樣大。0.30 是 30 個 0.01，也就是 3 個 0.1。後面多寫一個 0 不會變。'},
+  {h:'小數點要對齊',p:'直式加減要把小數點對齊，十分位對十分位、百分位對百分位，同一種才能加在一起，就像十元只能跟十元加。',q:'為什麼不能把最右邊的數字對齊？',a:'1.5 的 5 是十分位，0.25 的 5 是百分位，它們代表的大小不一樣，對齊最右邊就是把不同的位加在一起了。'},
+  {h:'四捨五入看下一位',p:'要取到百分位，就看百分位右邊的千分位：0 到 4 捨去，5 到 9 進一。',q:'3.146 取到百分位是多少？',a:'看千分位是 6，要進一，所以是 3.15。'}],
+ parent:['問他：這個數字在哪一位？它代表多少？','請他說說看，直式為什麼要對齊小數點。','讓他講出四捨五入時，他看的是哪一位。'],
+ gens:[
+  ()=>{const a=R(1,9),b=R(1,9),c=R(1,9),d=R(1,9);const which=R(1,3),dg=[b,c,d][which-1];const names=['十分位','百分位','千分位'];
+    return {q:`${a}.${b}${c}${d} 裡面的數字 ${dg}，在哪一位？`,steps:[
+      pick(`${dg} 在小數點右邊第 ${which} 位，這一位叫什麼？`,names,which-1,`對！小數點右邊第 ${which} 位是${names[which-1]}。`,'從小數點往右數：十分位、百分位、千分位。'),
+      num(`那它代表多少？`,dg*[0.1,0.01,0.001][which-1],`對！${dg} 個 ${['0.1','0.01','0.001'][which-1]} 就是 ${fd(dg*[0.1,0.01,0.001][which-1])}。`,`${names[which-1]}的 1 個是 ${['0.1','0.01','0.001'][which-1]}，${dg} 個是多少？`)],
+     sol:`先從小數點往右數，${dg} 在第 ${which} 位，是${names[which-1]}，所以它代表 ${fd(dg*[0.1,0.01,0.001][which-1])}。`}},
+  ()=>{const x=R(105,895),y=R(105,995);const A=x/100,B=y/1000,s=(x*10+y)/1000;
+    return {q:`小安早上跑了 ${fd(A)} 公里，下午又跑了 ${fd(B)} 公里，一共跑了幾公里？`,steps:[
+      pick('寫直式的時候，要怎麼對齊？',['小數點對齊','最右邊的數字對齊','最左邊的數字對齊'],0,'對！小數點對齊，同一位的數字才會排在一起。','想一想：要讓十分位對十分位、百分位對百分位。'),
+      pick('這題要用加法還是減法？為什麼？',['加法，因為是把兩段合起來','減法，因為要比誰跑得多'],0,'對！一共就是合起來。',''),
+      num('一共跑了幾公里？',s,`對！${fd(A)} + ${fd(B)} = ${fd(s)}。`,`${fd(A)} 可以想成 ${A.toFixed(3)}，再跟 ${fd(B)} 一位一位相加。`,{unit:'公里'})],
+     sol:`把兩段合起來用加法。寫直式時小數點對齊，${fd(A)} 想成 ${A.toFixed(3)}，加 ${fd(B)} 等於 ${fd(s)} 公里。`}},
+  ()=>{const x=R(150,600),y=R(101,x*10-200);const yy=y%10===0?y+3:y;const A=x/100,B=yy/1000,s=(x*10-yy)/1000;
+    return {q:`一瓶果汁有 ${fd(A)} 公升，喝掉 ${fd(B)} 公升，還剩下幾公升？`,steps:[
+      pick(`${fd(A)} 的小數只有兩位，${fd(B)} 有三位，要怎麼辦？`,[`把 ${fd(A)} 寫成 ${A.toFixed(3)} 再減`,`把 ${fd(B)} 最後一位丟掉`,'沒辦法算'],0,'對！在最後補一個 0，大小不變，就可以一位一位減了。','想一想：0.30 和 0.3 一樣大，補 0 會不會改變大小？'),
+      num('還剩下幾公升？',s,`對！${A.toFixed(3)} − ${fd(B)} = ${fd(s)}。`,'從千分位開始減，不夠減就向前一位借 1。',{unit:'公升'})],
+     sol:`剩下的用減法。${fd(A)} 補一個 0 變成 ${A.toFixed(3)}，小數點對齊後一位一位減，得到 ${fd(s)} 公升。`}},
+  ()=>{const ip=R(1,9),d=[R(0,9),R(0,9),R(1,9),R(1,9)];const v=ip+d[0]/10+d[1]/100+d[2]/1000+d[3]/10000;const r=Math.round((ip*100+d[0]*10+d[1])+(d[2]>=5?1:0))/100;
+    const xs=`${ip}.${d.join('')}`;
+    return {q:`把 ${xs} 用四捨五入法取到百分位。`,steps:[
+      pick('要看哪一位，才知道要捨去還是進一？',['千分位','百分位','十分位'],0,'對！取到百分位，就看它右邊的千分位。','要取到哪一位，就看那一位的右邊一位。'),
+      pick(`千分位是 ${d[2]}，要怎麼做？`,['捨去','進一'],d[2]>=5?1:0,d[2]>=5?`對！${d[2]} 是 5 到 9，要進一。`:`對！${d[2]} 是 0 到 4，要捨去。`,'0 到 4 捨去，5 到 9 進一。'),
+      num('取到百分位是多少？',r,`對！答案是 ${r.toFixed(2)}。`,`留下到百分位：${ip}.${d[0]}${d[1]}，再看要不要加 0.01。`)],
+     sol:`取到百分位要看千分位，千分位是 ${d[2]}，${d[2]>=5?'進一':'捨去'}，所以是 ${r.toFixed(2)}。`}},
+  ()=>{const t=R(2,8),a=`0.${t}`,b=`0.${t-1}${R(5,9)}`;const sw=Math.random()<.5;const X=sw?b:a,Y=sw?a:b;
+    return {q:`${X} 和 ${Y}，哪一個比較大？`,steps:[
+      pick('比小數的大小，要先比什麼？',['先比十分位','先比誰的數字比較多','先比最後一位'],0,'對！和整數一樣，從最大的位開始比，小數點後面第一位是十分位。','位數多不一定比較大喔，0.6 就比 0.58 大。'),
+      pick('哪一個比較大？',[X,Y],X===a?0:1,`對！${a} 的十分位是 ${t}，比 ${b} 的 ${t-1} 大。`,'先看十分位哪個大。')],
+     sol:`先比十分位，${a} 的十分位是 ${t}，${b} 是 ${t-1}，所以 ${a} 比較大。位數多不代表比較大。`}}],
+ hard:[
+  ()=>{const a=R(1,9),b=R(1,8),c=R(0,9),e=R(0,9);const ans=e>c?b:b+1;
+    return {q:`□ 裡面可以填 0 到 9。${a}.□${e} > ${a}.${b}${c}，□ 最小可以填多少？`,steps:[
+      pick('個位都是 '+a+'，接下來比哪一位？',['十分位','百分位'],0,'對！個位一樣，就比十分位。',''),
+      pick(`如果 □ 填 ${b}，變成 ${a}.${b}${e}，會比 ${a}.${b}${c} 大嗎？`,['會','不會'],e>c?0:1,e>c?`會，因為百分位 ${e} 比 ${c} 大。`:`不會，因為百分位 ${e} 沒有比 ${c} 大。`,'十分位一樣時，就比百分位。'),
+      num('□ 最小可以填多少？',ans,`對！□ 最小是 ${ans}。`,'找最小、而且讓左邊比較大的數字。')],
+     sol:`個位一樣先比十分位。□ 填 ${b} 時要再比百分位，${e>c?`${e} 比 ${c} 大，所以 ${b} 就可以`:`${e} 不比 ${c} 大，所以要填 ${b+1}`}，答案是 ${ans}。`}},
+  ()=>{let ds;do{ds=shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,4)}while(ds.filter(x=>x>0).length<2);const s=[...ds].sort((x,y)=>y-x);const big=+(`${s[0]}${s[1]}.${s[2]}${s[3]}`);
+    return {q:`用 ${ds.join('、')} 四張數字卡，排成「□□.□□」的小數，最大是多少？`,steps:[
+      pick('最大的數字卡要放在哪裡？',['十位','百分位','十分位'],0,'對！越前面的位越大，最大的數放在十位。','哪一位代表的數最大？'),
+      num('排出來最大是多少？',big,`對！由大到小排：${big.toFixed(2)}。`,'從前面的位開始，依序放大的數字。')],
+     sol:`位越前面代表的數越大，所以把數字卡由大到小放：${big.toFixed(2)}。`}}]},
+
+{id:'5a2',n:2,t:'因數與公因數',d:'用乘法配對找因數，一個都不漏',
+ ideas:[
+  {h:'因數就是能整除的數',p:'12 ÷ 3 = 4，沒有餘數，我們說 3 是 12 的因數，4 也是 12 的因數。',q:'5 是 12 的因數嗎？',a:'不是。12 ÷ 5 = 2 餘 2，有餘數就不是因數。'},
+  {h:'兩個兩個配對找',p:'找 24 的因數，用乘法配對：1×24、2×12、3×8、4×6。配到兩個數越來越靠近就找完了，不會漏掉。',q:'為什麼配到 4×6 就可以停了？',a:'下一個 5 不行，再下一個 6 已經出現過了，後面都會重複。'},
+  {h:'公因數：兩個數的共同朋友',p:'12 和 18 的因數裡，兩邊都有的 1、2、3、6 叫公因數，最大的 6 叫最大公因數。',q:'生活中什麼時候會用到最大公因數？',a:'把兩種東西平分給最多的人、剪成最大的正方形，都要找最大公因數。'}],
+ parent:['問他：你怎麼確定沒有漏掉因數？','請他舉一個「平分給最多人」的例子。','出兩個數，請他說出公因數，再說哪一個最大。'],
+ gens:[
+  ()=>{const n=P([12,16,18,20,24,28,30,32,36,40,42,45,48]);const fs=[];for(let i=1;i<=n;i++)if(n%i===0)fs.push(i);const pr=[];for(let i=1;i*i<=n;i++)if(n%i===0)pr.push(`${i}×${n/i}`);
+    return {q:`${n} 有幾個因數？`,steps:[
+      pick('怎麼找才不會漏掉？',[`用乘法兩個兩個配對：1×${n}、2×…`,'想到哪個寫哪個','只要找比 10 小的數'],0,`對！${pr.join('、')}。`,'試試從 1 開始，一個一個找能乘出 '+n+' 的配對。'),
+      num(`${n} 有幾個因數？`,fs.length,`對！${n} 的因數有 ${fs.join('、')}，共 ${fs.length} 個。`,`配對是 ${pr.join('、')}，把出現的數都數一數，相同的只算一次。`)],
+     sol:`用乘法配對 ${pr.join('、')}，所以 ${n} 的因數是 ${fs.join('、')}，共 ${fs.length} 個。`}},
+  ()=>{const b=R(30,96),a=P([3,4,6,7,8,9]);const r=b%a;
+    return {q:`${a} 是不是 ${b} 的因數？`,steps:[
+      num(`${b} ÷ ${a} 的餘數是多少？`,r,`對！${b} ÷ ${a} = ${Math.floor(b/a)} 餘 ${r}。`,`${a} × ${Math.floor(b/a)} = ${a*Math.floor(b/a)}，${b} 再減掉它。`),
+      pick(`${a} 是 ${b} 的因數嗎？`,['是，因為可以整除','不是，因為有餘數'],r===0?0:1,r===0?'對！沒有餘數，就是因數。':'對！有餘數，就不是因數。','因數一定要能整除，也就是餘數是 0。')],
+     sol:`${b} ÷ ${a} 的餘數是 ${r}，${r===0?'可以整除，所以是因數':'不能整除，所以不是因數'}。`}},
+  ()=>{let g,a,b;do{g=R(2,9);a=g*R(2,7);b=g*R(2,7)}while(a===b||gcd(a,b)!==g);
+    return {q:`有 ${a} 顆糖果和 ${b} 片餅乾，要平分給一些小朋友，每個人拿到的糖果一樣多、餅乾也一樣多，而且剛好分完。最多可以分給幾個人？`,steps:[
+      pick('這一題要找什麼？為什麼？',[`${a} 和 ${b} 的最大公因數，因為人數要能把兩種都分完`,`${a} 和 ${b} 的最小公倍數，因為要分很多`,`${a} + ${b}，因為要全部加起來`],0,'對！人數要能整除兩個數，又要最多，就是最大公因數。','「剛好分完」代表人數要能整除。'),
+      num('最多可以分給幾個人？',g,`對！${a} 和 ${b} 的最大公因數是 ${g}。`,`把 ${Math.min(a,b)} 的因數列出來，找最大、也能整除 ${Math.max(a,b)} 的那個。`,{unit:'人'}),
+      num('那每個人拿到幾顆糖果？',a/g,`對！${a} ÷ ${g} = ${a/g}。`,`${a} 顆分給 ${g} 個人。`,{unit:'顆'})],
+     sol:`剛好分完代表人數能整除 ${a} 和 ${b}，最多就是最大公因數 ${g} 人，每人 ${a/g} 顆糖果、${b/g} 片餅乾。`}},
+  ()=>{let g,a,b;do{g=R(2,12);a=g*R(2,6);b=g*R(2,6)}while(a===b||gcd(a,b)!==g);
+    return {q:`${a} 和 ${b} 的最大公因數是多少？`,steps:[
+      pick('哪一種方法可以找到？',[`列出 ${Math.min(a,b)} 的因數，找最大、也能整除 ${Math.max(a,b)} 的`,`把兩個數相乘`,`找 ${Math.max(a,b)} 的倍數`],0,'對！先列小的那個數的因數比較快。',''),
+      num('最大公因數是多少？',g,`對！是 ${g}。`,`${Math.min(a,b)} 的因數從大的開始試，看哪一個也能整除 ${Math.max(a,b)}。`)],
+     sol:`列出 ${Math.min(a,b)} 的因數，從大的開始試，第一個也能整除 ${Math.max(a,b)} 的是 ${g}。`}}],
+ hard:[
+  ()=>{let g,a,b;do{g=R(3,9);a=g*R(2,5);b=g*R(2,5)}while(a===b||gcd(a,b)!==g);const cnt=(a/g)*(b/g);
+    return {q:`一張長 ${a} 公分、寬 ${b} 公分的長方形紙，要剪成一樣大的正方形，而且沒有剩下。正方形的邊長最大是幾公分？可以剪幾個？`,steps:[
+      pick('正方形的邊長要滿足什麼？',[`能整除 ${a}，也能整除 ${b}`,`是 ${a} 和 ${b} 的倍數`,`是 ${a} − ${b}`],0,'對！長和寬都要剛好排滿，所以是公因數。','沒有剩下，代表長和寬都要剛好被邊長分完。'),
+      num('邊長最大是幾公分？',g,`對！最大公因數是 ${g}。`,'找長和寬的最大公因數。',{unit:'公分'}),
+      num('可以剪幾個？',cnt,`對！長邊排 ${a/g} 個，寬邊排 ${b/g} 個，${a/g} × ${b/g} = ${cnt}。`,`長邊可以排 ${a} ÷ ${g} 個，寬邊可以排幾個？`,{unit:'個'})],
+     sol:`邊長要能整除長和寬，最大是最大公因數 ${g} 公分。長排 ${a/g} 個、寬排 ${b/g} 個，共 ${cnt} 個。`}},
+  ()=>{const n=P([36,48,60,72]),m=P([24,30,42,54].filter(x=>x!==n));const g=gcd(n,m);const fs=[];for(let i=1;i<=g;i++)if(g%i===0)fs.push(i);
+    return {q:`${n} 和 ${m} 的公因數一共有幾個？`,steps:[
+      pick('有沒有快一點的方法？',[`先找最大公因數，它的因數就是全部的公因數`,'把兩個數的倍數都列出來','公因數只有 1 和自己'],0,`對！最大公因數是 ${g}，${g} 的因數就是所有公因數。`,'公因數一定都是最大公因數的因數喔。'),
+      num(`${n} 和 ${m} 的最大公因數是多少？`,g,`對！是 ${g}。`,'從小的數的因數裡，找最大、也能整除另一個數的。'),
+      num('公因數一共有幾個？',fs.length,`對！${g} 的因數是 ${fs.join('、')}，共 ${fs.length} 個。`,`把 ${g} 的因數列出來。`,{unit:'個'})],
+     sol:`先找最大公因數 ${g}，它的因數 ${fs.join('、')} 就是全部的公因數，共 ${fs.length} 個。`}}]},
+
+{id:'5a3',n:3,t:'倍數與公倍數',d:'什麼時候會再一起出現？找公倍數',
+ ideas:[
+  {h:'倍數是一直加上去',p:'3 的倍數：3、6、9、12…，就是 3 一直加 3。倍數有無限多個。',q:'0 以外，最小的 3 的倍數是多少？',a:'3 自己。每個數都是自己的倍數。'},
+  {h:'看個位就知道',p:'2 的倍數個位是 0、2、4、6、8。5 的倍數個位是 0 或 5。10 的倍數個位是 0。',q:'為什麼只看個位就可以？',a:'十位以上都是 10 的倍數，10 一定能被 2 和 5 整除，所以只要看剩下的個位。'},
+  {h:'公倍數：一起出現的時候',p:'甲每 4 天去游泳，乙每 6 天去，兩個人會在 12 天後又一起游泳。12 是 4 和 6 的最小公倍數。',q:'4 × 6 = 24，為什麼不是 24 天？',a:'24 也是公倍數，但 12 天就先碰到了。要找最小的那一個。'}],
+ parent:['問他：這題是要「分完」還是「再碰到」？前者找公因數，後者找公倍數。','請他說說看，為什麼兩數相乘不一定是最小公倍數。','出一個數，請他用看個位的方法判斷是不是 2、5、10 的倍數。'],
+ gens:[
+  ()=>{const k=P([2,5,10]);const good=k*R(3,19)+(k===10?0:0);const bads=[];while(bads.length<2){const x=R(11,99);if(x%k&&!bads.includes(x))bads.push(x)}const how={2:'個位是 0、2、4、6、8',5:'個位是 0 或 5',10:'個位是 0'}[k];
+    const opts=shuffle([good,...bads].map(String));
+    return {q:`下面哪一個是 ${k} 的倍數？`,steps:[
+      pick(`判斷 ${k} 的倍數，看哪裡最快？`,[`看${how}`,'看十位','看全部的數字加起來'],0,`對！${k} 的倍數${how}。`,''),
+      pick(`哪一個是 ${k} 的倍數？`,opts,opts.indexOf(String(good)),`對！${good} 的個位是 ${good%10}。`,`看看每個數的個位。`)],
+     sol:`${k} 的倍數${how}，${good} 的個位是 ${good%10}，所以 ${good} 是 ${k} 的倍數。`}},
+  ()=>{let a,b;do{a=R(4,12);b=R(4,15)}while(a===b||gcd(a,b)===1||lcm(a,b)>90);const L=lcm(a,b);
+    return {q:`甲公車每 ${a} 分鐘開一班，乙公車每 ${b} 分鐘開一班。早上 8 點兩班車同時開出，下一次同時開出是幾分鐘後？`,steps:[
+      pick('要找什麼？為什麼？',[`${a} 和 ${b} 的最小公倍數，因為要找兩邊都會出現、而且最早的時間`,`${a} 和 ${b} 的最大公因數`,`${a} × ${b}，一定是答案`],0,'對！兩班車都開出的時間，是兩個數的公倍數，下一次是最小的那個。',`${a} × ${b} = ${a*b} 也是公倍數，但不一定最早喔。`),
+      num('下一次同時開出是幾分鐘後？',L,`對！${a} 和 ${b} 的最小公倍數是 ${L}。`,`把 ${Math.max(a,b)} 的倍數一個一個列：${Math.max(a,b)}、${Math.max(a,b)*2}…，第一個也是 ${Math.min(a,b)} 的倍數就是。`,{unit:'分鐘'})],
+     sol:`兩班車一起出現的時間是公倍數，下一次就是最小公倍數 ${L} 分鐘後。${a*b!==L?`${a} × ${b} = ${a*b} 太晚了。`:''}`}},
+  ()=>{let a,b;do{a=R(3,10);b=R(3,12)}while(a===b||lcm(a,b)>72);const L=lcm(a,b);const big=Math.max(a,b),sm=Math.min(a,b);
+    return {q:`${a} 和 ${b} 的最小公倍數是多少？`,steps:[
+      num(`先列 ${big} 的倍數：${big}、${big*2}、${big*3}…，第一個也能被 ${sm} 整除的是多少？`,L,`對！${L} ÷ ${sm} = ${L/sm}，可以整除。`,`一個一個試：${big*2} ÷ ${sm} 能整除嗎？`)],
+     sol:`列出 ${big} 的倍數，第一個能被 ${sm} 整除的是 ${L}，所以最小公倍數是 ${L}。`}},
+  ()=>{const k=R(3,9),N=P([50,60,80,100]);const c=Math.floor(N/k);
+    return {q:`1 到 ${N} 裡面，${k} 的倍數有幾個？`,steps:[
+      pick('怎麼算最快？',[`${N} ÷ ${k}，看商是多少`,'一個一個數',`${N} × ${k}`],0,`對！${N} 裡面有幾個 ${k}，就有幾個 ${k} 的倍數。`,''),
+      num(`${N} ÷ ${k} 的商是多少？`,c,`對！${N} ÷ ${k} = ${c} 餘 ${N%k}，所以有 ${c} 個。`,`${k} × ${c} = ${k*c}，${k} × ${c+1} 就超過 ${N} 了。`,{unit:'個'})],
+     sol:`${N} ÷ ${k} = ${c} 餘 ${N%k}，最大的倍數是 ${k*c}，所以有 ${c} 個。`}}],
+ hard:[
+  ()=>{const [a,b,lo]=P([[3,4,20],[2,5,20],[4,6,30],[2,3,20],[3,5,40],[4,5,30]]);const L=lcm(a,b);let x=L+1;while(x<=lo)x+=L;
+    return {q:`一盒蘋果，${a} 個 ${a} 個數會剩 1 個，${b} 個 ${b} 個數也剩 1 個。蘋果比 ${lo} 個多、比 ${lo+L} 個少，有幾個？`,steps:[
+      pick('先想：如果拿走 1 個，會變成什麼？',[`${a} 和 ${b} 的公倍數`,`${a} 和 ${b} 的公因數`,`${a} + ${b}`],0,'對！拿走 1 個就剛好數完，是兩個數的公倍數。','剩 1 個，代表少 1 個就沒有剩了。'),
+      num(`${a} 和 ${b} 的最小公倍數是多少？`,L,`對！是 ${L}。`,`列出 ${Math.max(a,b)} 的倍數來找。`),
+      num('蘋果有幾個？',x,`對！${x-1} 是 ${L} 的倍數，再加 1 是 ${x}。`,`${L} 的倍數裡，哪一個加 1 會在 ${lo} 和 ${lo+L} 之間？`,{unit:'個'})],
+     sol:`少 1 個就是 ${a} 和 ${b} 的公倍數，公倍數是 ${L} 的倍數。在範圍裡的是 ${x-1}，再加 1 就是 ${x} 個。`}},
+  ()=>{const [a,b,c]=P([[2,3,4],[3,4,6],[2,5,6],[4,5,10]]);const L=lcm(lcm(a,b),c);
+    return {q:`三盞燈分別每 ${a} 秒、${b} 秒、${c} 秒閃一次。剛剛三盞燈同時閃，再過幾秒會再同時閃？`,steps:[
+      pick('要找什麼？',[`${a}、${b}、${c} 的最小公倍數`,'三個數的最大公因數',`${a} + ${b} + ${c}`],0,'對！要三個數都會出現的時間。',''),
+      num(`先找 ${a} 和 ${b} 的最小公倍數是多少？`,lcm(a,b),`對！是 ${lcm(a,b)}。`,'列倍數找找看。'),
+      num(`再找它和 ${c} 的最小公倍數，就是答案。幾秒？`,L,`對！${L} 秒。`,`${lcm(a,b)} 的倍數裡，第一個也是 ${c} 的倍數的。`,{unit:'秒'})],
+     sol:`先找 ${a} 和 ${b} 的最小公倍數 ${lcm(a,b)}，再和 ${c} 找最小公倍數，得到 ${L} 秒。`}}]},
+
+{id:'5a4',n:4,t:'擴分、約分與通分',d:'分數換一件衣服，大小不變',
+ ideas:[
+  {h:'擴分：同時乘一樣的數',p:'{1/2} 的分子和分母都乘 3，變成 {3/6}。把披薩切得更細，份數變多，吃到的大小一樣。',q:'只把分母乘 3，會怎樣？',a:'變成 {1/6}，切得更細卻只拿 1 塊，就變小了。分子分母要一起乘。'},
+  {h:'約分：同時除以公因數',p:'{6/8} 的分子分母都除以 2 是 {3/4}。除到只剩公因數 1，就是最簡分數。',q:'怎麼一次就約到最簡？',a:'用分子和分母的最大公因數去除。'},
+  {h:'通分：換成一樣的分母',p:'比較 {2/3} 和 {3/4}，把兩個都換成分母 12：{8/12} 和 {9/12}，就看得出 {3/4} 比較大。',q:'公分母為什麼常用最小公倍數？',a:'分母要是兩個分母的公倍數才換得過去，用最小的，數字比較小、比較好算。'}],
+ parent:['請他用切披薩說明，為什麼擴分大小不變。','問他：你怎麼知道已經是最簡分數了？','比較兩個分數時，請他先說要換成哪個分母、為什麼。'],
+ gens:[
+  ()=>{let a,b,k;do{b=R(3,10);a=R(1,b-1);k=R(2,6)}while(gcd(a,b)!==1);
+    return {q:`把 {${a*k}/${b*k}} 約成最簡分數。`,steps:[
+      num(`${a*k} 和 ${b*k} 的最大公因數是多少？`,k,`對！是 ${k}。`,`想想 ${a*k} 和 ${b*k} 都能被誰整除，越大越好。`),
+      num('最簡分數是多少？',{n:a,d:b},`對！分子分母都除以 ${k}，是 {${a}/${b}}。`,'分子和分母都除以最大公因數。',{simp:1})],
+     sol:`分子分母的最大公因數是 ${k}，同時除以 ${k}，得到最簡分數 {${a}/${b}}。`}},
+  ()=>{let a,b,k;do{b=R(2,9);a=R(1,b-1);k=R(2,7)}while(gcd(a,b)!==1);
+    return {q:`{${a}/${b}} ＝ {□/${b*k}}，□ 是多少？`,steps:[
+      num(`分母從 ${b} 變成 ${b*k}，乘了幾倍？`,k,`對！${b} × ${k} = ${b*k}。`,`${b*k} ÷ ${b} = ?`),
+      num('□ 是多少？',a*k,`對！分子也要乘 ${k}：${a} × ${k} = ${a*k}。`,'分子要跟分母乘一樣多。')],
+     sol:`分母乘了 ${k} 倍，分子也要乘 ${k}，所以 □ = ${a*k}。`}},
+  ()=>{let a,b,c,d;do{b=R(3,9);d=R(3,10);a=R(1,b-1);c=R(1,d-1)}while(b===d||gcd(a,b)!==1||gcd(c,d)!==1||a*d===b*c||lcm(b,d)>60);const L=lcm(b,d);const big=a*d>b*c?0:1;
+    return {q:`{${a}/${b}} 和 {${c}/${d}}，哪一個比較大？`,steps:[
+      num(`先通分。${b} 和 ${d} 的最小公倍數是多少？`,L,`對！公分母用 ${L}。`,`列出 ${Math.max(b,d)} 的倍數，找第一個也是 ${Math.min(b,d)} 的倍數。`),
+      num(`{${a}/${b}} 換成分母 ${L}，分子是多少？`,a*L/b,`對！{${a}/${b}} ＝ {${a*L/b}/${L}}。`,`分母乘了 ${L/b} 倍，分子也乘 ${L/b}。`),
+      num(`{${c}/${d}} 換成分母 ${L}，分子是多少？`,c*L/d,`對！{${c}/${d}} ＝ {${c*L/d}/${L}}。`,`分母乘了 ${L/d} 倍。`),
+      pick('哪一個比較大？',[`{${a}/${b}}`,`{${c}/${d}}`],big,'對！分母一樣，分子大的就比較大。','分母一樣時，比分子。')],
+     sol:`通分成分母 ${L}：{${a*L/b}/${L}} 和 {${c*L/d}/${L}}，分子大的比較大，所以 ${big?`{${c}/${d}}`:`{${a}/${b}}`} 比較大。`}},
+  ()=>{let a,b;do{a=R(1,8);b=R(2,9)}while(a===b||a%b===0);const f=fr(a,b);
+    return {q:`${a} 公升的果汁平分給 ${b} 個人，每人分到幾公升？用最簡分數回答。`,steps:[
+      pick(`${a} ÷ ${b} 可以寫成什麼分數？`,[`{${a}/${b}}`,`{${b}/${a}}`],0,`對！被除數當分子，除數當分母。`,'把 '+a+' 公升切成 '+b+' 份，一份是幾分之幾？'),
+      num('每人分到幾公升？',{n:a,d:b},`對！是 ${ftxt(a,b)} 公升。`,'寫成分數後，看能不能約分。',{simp:1,unit:'公升'})],
+     sol:`平分用除法，${a} ÷ ${b} ＝ {${a}/${b}}${f.n!==a?`，約分後是 ${ftxt(a,b)}`:''} 公升。`}}],
+ hard:[
+  ()=>{const [D,p,q]=P([[24,4,3],[30,5,3],[36,4,3],[18,3,2]]);const lo=D/p,hi=D/q;let ans=null;for(let x=lo+1;x<hi;x++)if(gcd(x,D)===1){ans=x;break}
+    return {q:`分母是 ${D} 的最簡分數裡，介於 {1/${p}} 和 {1/${q}} 之間的是哪一個？`,steps:[
+      num(`{1/${p}} 換成分母 ${D}，分子是多少？`,lo,`對！{1/${p}} ＝ {${lo}/${D}}。`,`${D} ÷ ${p} = ?`),
+      num(`{1/${q}} 換成分母 ${D}，分子是多少？`,hi,`對！{1/${q}} ＝ {${hi}/${D}}。`,`${D} ÷ ${q} = ?`),
+      num('介於中間、而且是最簡分數的是哪一個？',{n:ans,d:D},`對！是 {${ans}/${D}}。`,`分子在 ${lo} 和 ${hi} 中間，再看哪一個不能約分。`)],
+     sol:`把兩個分數都換成分母 ${D}，分子在 ${lo} 和 ${hi} 之間，不能約分的只有 ${ans}，答案是 {${ans}/${D}}。`}},
+  ()=>{let a,b,k;do{b=R(3,9);a=R(1,b-1);k=R(2,6)}while(gcd(a,b)!==1);const s=(a+b)*k;
+    return {q:`一個分數約分後是 {${a}/${b}}，原來的分子和分母加起來是 ${s}。原來的分數是多少？`,steps:[
+      pick('約分後的分子和分母，跟原來的有什麼關係？',['原來的是它們同時乘某個數','原來的是它們同時加某個數'],0,'對！約分是同時除，倒回去就是同時乘。',''),
+      num(`${a} + ${b} = ${a+b}，原來加起來是 ${s}，所以乘了幾倍？`,k,`對！${s} ÷ ${a+b} = ${k}。`,`${s} ÷ ${a+b} = ?`),
+      num('原來的分子是多少？',a*k,`對！${a} × ${k} = ${a*k}。`,`分子 ${a} 也要乘 ${k}。`)],
+     sol:`約分前是同時乘 ${k}，因為 ${s} ÷ ${a+b} = ${k}，所以原來的分數是 {${a*k}/${b*k}}。`}}]},
+
+{id:'5a5',n:5,t:'多邊形與扇形',d:'角加起來是多少？用三角形來想',
+ ideas:[
+  {h:'三角形的三個角加起來是 180°',p:'把三角形的三個角撕下來拼在一起，會排成一條直線，直線是 180°。',q:'一個三角形可以有兩個直角嗎？',a:'不行。兩個直角就是 180° 了，第三個角就沒有了。'},
+  {h:'多邊形切成三角形',p:'從一個頂點畫對角線，四邊形切成 2 個三角形，五邊形切成 3 個。n 邊形可以切成 (n − 2) 個三角形。',q:'所以四邊形的內角和是多少？',a:'2 個三角形，2 × 180° = 360°。'},
+  {h:'兩邊加起來要比第三邊長',p:'三根吸管要圍成三角形，最短的兩根加起來要比最長的那根長，不然會接不起來。',q:'3、4、8 公分可以圍成三角形嗎？',a:'不行。3 + 4 = 7，沒有比 8 長。'}],
+ parent:['請他用切三角形的方法，說出五邊形的內角和。','問他：為什麼是 n − 2 個三角形？','拿三枝筆試試看，能不能圍成三角形。'],
+ gens:[
+  ()=>{const a=R(30,90),b=R(25,150-a);const c=180-a-b;
+    return {q:`三角形的兩個角是 ${a}° 和 ${b}°，第三個角是幾度？`,pic:picTri(a+'°',b+'°','?'),steps:[
+      pick('三角形的三個角加起來是幾度？',['180°','360°','90°'],0,'對！三個角拼起來是一條直線。','把三個角撕下來拼在一起，會變成什麼？'),
+      num('第三個角是幾度？',c,`對！180 − ${a} − ${b} = ${c}。`,`從 180 減掉 ${a}，再減掉 ${b}。`,{unit:'度'})],
+     sol:`三角形三個角合起來是 180°，所以第三個角是 180 − ${a} − ${b} = ${c} 度。`}},
+  ()=>{const a=R(60,110),b=R(60,110),c=R(60,110);const d=360-a-b-c;if(d<40||d>170)return U5A[4].gens[1]();
+    return {q:`四邊形的三個角是 ${a}°、${b}°、${c}°，第四個角是幾度？`,pic:picQuad(a+'°',b+'°',c+'°','?'),steps:[
+      pick('四邊形的四個角加起來是幾度？為什麼？',['360°，因為可以切成 2 個三角形','180°，跟三角形一樣','400°，因為有 4 個角'],0,'對！2 × 180° = 360°。','畫一條對角線，會切成幾個三角形？'),
+      num('第四個角是幾度？',d,`對！360 − ${a} − ${b} − ${c} = ${d}。`,`360 減掉三個角。`,{unit:'度'})],
+     sol:`四邊形切成 2 個三角形，內角和 360°，第四個角是 360 − ${a} − ${b} − ${c} = ${d} 度。`}},
+  ()=>{let s=[R(2,9),R(2,9),R(3,15)].sort((x,y)=>x-y);const ok=s[0]+s[1]>s[2];const L=shuffle([...s]);
+    return {q:`三根吸管長 ${L.join('、')} 公分，可以圍成三角形嗎？`,steps:[
+      num('最短的兩根加起來是幾公分？',s[0]+s[1],`對！${s[0]} + ${s[1]} = ${s[0]+s[1]}。`,`最短的兩根是 ${s[0]} 和 ${s[1]}。`,{unit:'公分'}),
+      pick('可以圍成三角形嗎？',[`可以，因為比最長的 ${s[2]} 公分長`,`不可以，因為沒有比最長的 ${s[2]} 公分長`],ok?0:1,ok?'對！兩根接起來夠長，可以圍起來。':'對！兩根接起來不夠長，會接不起來。','比一比：短的兩根加起來，有沒有比最長的長？')],
+     sol:`最短的兩根 ${s[0]} + ${s[1]} = ${s[0]+s[1]}，${ok?'比':'沒有比'}最長的 ${s[2]} 長，所以${ok?'可以':'不可以'}圍成三角形。`}},
+  ()=>{const n=R(5,9);const nm={5:'五',6:'六',7:'七',8:'八',9:'九'}[n];
+    return {q:`${nm}邊形的內角和是幾度？`,steps:[
+      num(`從一個頂點畫對角線，${nm}邊形可以切成幾個三角形？`,n-2,`對！${n} − 2 = ${n-2} 個。`,'四邊形切成 2 個、五邊形切成 3 個，找找規律。',{unit:'個'}),
+      num('內角和是幾度？',(n-2)*180,`對！${n-2} × 180 = ${(n-2)*180}。`,`每個三角形是 180°，有 ${n-2} 個。`,{unit:'度'})],
+     sol:`${nm}邊形可以切成 ${n-2} 個三角形，內角和是 ${n-2} × 180 = ${(n-2)*180} 度。`}},
+  ()=>{const k=P([2,3,4,5,6,8,9,10,12]);
+    return {q:`把一個圓平分成 ${k} 個一樣大的扇形，每個扇形的圓心角是幾度？`,steps:[
+      pick('一整個圓的圓心角是幾度？',['360°','180°','100°'],0,'對！繞一整圈是 360°。','時鐘的指針轉一整圈是幾度？'),
+      num('每個扇形的圓心角是幾度？',360/k,`對！360 ÷ ${k} = ${360/k}。`,`把 360 平分成 ${k} 份。`,{unit:'度'})],
+     sol:`一整圈 360°，平分成 ${k} 份，每份是 360 ÷ ${k} = ${360/k} 度。`}}],
+ hard:[
+  ()=>{const n=P([5,6,8,9,10,12]);const nm={5:'五',6:'六',8:'八',9:'九',10:'十',12:'十二'}[n];const sum=(n-2)*180;
+    return {q:`正${nm}邊形的每一個內角是幾度？`,steps:[
+      num(`正${nm}邊形可以切成幾個三角形？`,n-2,`對！${n-2} 個。`,'n 邊形切成 n − 2 個三角形。',{unit:'個'}),
+      num('內角和是幾度？',sum,`對！${n-2} × 180 = ${sum}。`,'每個三角形 180°。',{unit:'度'}),
+      num('正多邊形每個角都一樣大，每個角是幾度？',sum/n,`對！${sum} ÷ ${n} = ${sum/n}。`,`有 ${n} 個一樣大的角。`,{unit:'度'})],
+     sol:`切成 ${n-2} 個三角形，內角和 ${sum}°，${n} 個角一樣大，每個是 ${sum} ÷ ${n} = ${sum/n} 度。`}},
+  ()=>{const a=R(30,70);const b=180-90-a;
+    return {q:`直角三角形裡，一個角是 ${a}°，另一個不是直角的角是幾度？`,steps:[
+      pick('直角是幾度？',['90°','180°','60°'],0,'對！直角是 90°。',''),
+      num('另一個角是幾度？',b,`對！180 − 90 − ${a} = ${b}。`,'三個角加起來 180°，其中一個是 90°。',{unit:'度'})],
+     sol:`三角形內角和 180°，扣掉直角 90° 和 ${a}°，剩下 ${b} 度。`}}]},
+
+{id:'5a6',n:6,t:'異分母分數的加減',d:'分母不一樣，先換成一樣的再算',
+ ideas:[
+  {h:'分母一樣才能直接加',p:'{1/2} + {1/3}，一個是切 2 塊，一個是切 3 塊，大小不一樣，不能直接把分子加起來。',q:'{1/2} + {1/3} 是 {2/5} 嗎？',a:'不是。{2/5} 比 {1/2} 還小，加了東西怎麼會變小？'},
+  {h:'先通分，再加減',p:'把兩個分數換成一樣的分母：{1/2} = {3/6}、{1/3} = {2/6}，加起來是 {5/6}。',q:'算完還要做什麼？',a:'看看能不能約分，答案寫成最簡分數。'},
+  {h:'帶分數不夠減就借 1',p:'2又{1/4} − 1又{3/4}，{1/4} 不夠減 {3/4}，從 2 借 1 變成 1又{5/4}，再減。',q:'借來的 1 為什麼變成 {4/4}？',a:'1 個整體切成 4 塊就是 {4/4}，大小一樣。'}],
+ parent:['問他：為什麼不能把分子加分子、分母加分母？','請他先說要用哪個公分母，再動手算。','算完問他：還能約分嗎？'],
+ gens:[
+  ()=>{let a,b,c,d;do{b=R(2,8);d=R(2,9);a=R(1,b-1);c=R(1,d-1)}while(b===d||gcd(a,b)!==1||gcd(c,d)!==1||lcm(b,d)>40);const L=lcm(b,d),N=a*L/b+c*L/d;
+    return {q:`{${a}/${b}} ＋ {${c}/${d}} ＝ ?`,steps:[
+      pick('可以直接把分子加分子、分母加分母嗎？',['不行，要先換成一樣的分母','可以，直接加'],0,'對！切的大小不一樣，要先通分。','想一想：{1/2} + {1/2} 會等於 {2/4} 嗎？'),
+      num('公分母用多少最方便？',L,`對！${b} 和 ${d} 的最小公倍數是 ${L}。`,`找 ${b} 和 ${d} 的最小公倍數。`),
+      num(`換成分母 ${L} 以後，分子加起來是多少？`,N,`對！${a*L/b} + ${c*L/d} = ${N}。`,`{${a}/${b}} = {${a*L/b}/${L}}，{${c}/${d}} 換成分母 ${L} 是多少？`),
+      num('答案是多少？寫成最簡分數或帶分數。',{n:N,d:L},`對！答案是 ${ftxt(N,L)}。`,`{${N}/${L}} 能不能約分？比 1 大的話，也可以寫成帶分數。`,{simp:1})],
+     sol:`先通分成分母 ${L}：{${a*L/b}/${L}} + {${c*L/d}/${L}} = {${N}/${L}}，整理後是 ${ftxt(N,L)}。`}},
+  ()=>{let a,b,c,d;do{b=R(2,8);d=R(2,9);a=R(1,b-1);c=R(1,d-1)}while(b===d||gcd(a,b)!==1||gcd(c,d)!==1||a*d<=b*c||lcm(b,d)>40);const L=lcm(b,d),N=a*L/b-c*L/d;
+    return {q:`{${a}/${b}} − {${c}/${d}} ＝ ?`,steps:[
+      num('先通分，公分母用多少？',L,`對！用 ${L}。`,`找 ${b} 和 ${d} 的最小公倍數。`),
+      num(`換成分母 ${L} 以後，分子相減是多少？`,N,`對！${a*L/b} − ${c*L/d} = ${N}。`,`{${a}/${b}} = {${a*L/b}/${L}}，{${c}/${d}} = {${c*L/d}/${L}}。`),
+      num('答案是多少？寫成最簡分數。',{n:N,d:L},`對！答案是 ${ftxt(N,L)}。`,`看看 {${N}/${L}} 能不能約分。`,{simp:1})],
+     sol:`通分成分母 ${L}：{${a*L/b}/${L}} − {${c*L/d}/${L}} = {${N}/${L}}，最簡是 ${ftxt(N,L)}。`}},
+  ()=>{let a,b,c,d;do{b=P([2,3,4,5,6]);d=P([3,4,6,8,10,12]);a=R(1,b-1);c=R(1,d-1)}while(b===d||gcd(a,b)!==1||gcd(c,d)!==1||lcm(b,d)>24||a*d<=b*c);const L=lcm(b,d);const add=Math.random()<.5;const N=add?a*L/b+c*L/d:a*L/b-c*L/d;
+    const q=add?`做鬆餅用了 {${a}/${b}} 杯牛奶，又加了 {${c}/${d}} 杯水，一共用了幾杯？`:`一條緞帶長 {${a}/${b}} 公尺，剪掉 {${c}/${d}} 公尺，還剩幾公尺？`;
+    return {q,steps:[
+      pick('要用加法還是減法？為什麼？',[add?'加法，因為是合起來':'減法，因為是拿走一部分',add?'減法':'加法'],0,'對！先想清楚題目在做什麼，再決定怎麼算。',add?'一共就是全部合起來。':'剪掉以後剩下的，要從原來的拿走。'),
+      num('通分用的公分母是多少？',L,`對！用 ${L}。`,`${b} 和 ${d} 的最小公倍數。`),
+      num(`答案是幾${add?'杯':'公尺'}？寫成最簡分數。`,{n:N,d:L},`對！是 ${ftxt(N,L)}。`,`{${a*L/b}/${L}} ${add?'+':'−'} {${c*L/d}/${L}} 是多少？再約分。`,{simp:1,unit:add?'杯':'公尺'})],
+     sol:`${add?'合起來用加法':'剪掉用減法'}，通分成分母 ${L}：{${a*L/b}/${L}} ${add?'+':'−'} {${c*L/d}/${L}} = ${ftxt(N,L)}。`}},
+  ()=>{let w1,w2,a,b,c,d;do{b=P([2,3,4,5]);d=P([3,4,6]);a=R(1,b-1);c=R(1,d-1);w1=R(2,5);w2=R(1,w1-1)}while(b===d||gcd(a,b)!==1||gcd(c,d)!==1||a*d>=b*c);const L=lcm(b,d);const X=a*L/b,Y=c*L/d;const tot=(w1-w2)*L+X-Y;
+    return {q:`${w1}又{${a}/${b}} − ${w2}又{${c}/${d}} ＝ ?`,steps:[
+      num('先通分，公分母用多少？',L,`對！用 ${L}：${w1}又{${X}/${L}} − ${w2}又{${Y}/${L}}。`,`${b} 和 ${d} 的最小公倍數。`),
+      pick(`{${X}/${L}} 不夠減 {${Y}/${L}}，怎麼辦？`,[`從 ${w1} 借 1，變成 ${w1-1}又{${X+L}/${L}}`,`反過來算 {${Y}/${L}} − {${X}/${L}}`,'不能算'],0,`對！借來的 1 是 {${L}/${L}}。`,'整數的部分可以借 1 過來。'),
+      num('答案是多少？',{n:tot,d:L},`對！是 ${ftxt(tot,L)}。`,`${w1-1}又{${X+L}/${L}} − ${w2}又{${Y}/${L}}，整數減整數、分數減分數。`,{simp:1})],
+     sol:`通分成分母 ${L}，分數不夠減就從 ${w1} 借 1，變成 ${w1-1}又{${X+L}/${L}} − ${w2}又{${Y}/${L}} = ${ftxt(tot,L)}。`}}],
+ hard:[
+  ()=>{const [b,d]=P([[6,4],[4,6],[8,6],[6,9],[10,4]]);const L=lcm(b,d);let x,c;do{x=R(1,b-1);c=R(1,d-1)}while(gcd(c,d)!==1);const N=x*L/b+c*L/d;
+    return {q:`{□/${b}} ＋ {${c}/${d}} ＝ ${ftxt(N,L)}，□ 是多少？`,steps:[
+      pick('先怎麼想？',[`把 ${ftxt(N,L)} 減掉 {${c}/${d}}，就是 {□/${b}}`,`把 ${ftxt(N,L)} 加上 {${c}/${d}}`],0,'對！加法倒回去就是減法。',`□ 加上 {${c}/${d}} 才變成答案，那 □ 是多少？`),
+      num(`${ftxt(N,L)} − {${c}/${d}} 是多少？`,{n:x*L/b,d:L},`對！是 ${ftxt(x,b)}。`,`通分成分母 ${L} 再減。`),
+      num('□ 是多少？',x,`對！{${x}/${b}}，□ 是 ${x}。`,`把答案換成分母 ${b}，看分子是多少。`)],
+     sol:`□/${b} = ${ftxt(N,L)} − {${c}/${d}} = ${ftxt(x,b)}，換成分母 ${b} 是 {${x}/${b}}，所以 □ = ${x}。`}},
+  ()=>{const [p,q]=P([[2,3],[3,4],[2,5],[4,5],[3,5]]);const L=lcm(p,q);const pages=L*R(2,4)*(q>p?1:1);const N=L-(L/p)-(L/q);
+    return {q:`一本書，第一天看了全書的 {1/${p}}，第二天看了全書的 {1/${q}}，還剩全書的幾分之幾沒看？`,steps:[
+      num(`兩天一共看了全書的幾分之幾？`,{n:L/p+L/q,d:L},`對！{1/${p}} + {1/${q}} = ${ftxt(L/p+L/q,L)}。`,`通分成分母 ${L}。`),
+      pick('全書要用什麼數表示？',['1','100','0'],0,'對！全部就是 1 個整體。',''),
+      num('還剩全書的幾分之幾？',{n:N,d:L},`對！1 − ${ftxt(L/p+L/q,L)} = ${ftxt(N,L)}。`,`1 可以寫成 {${L}/${L}}。`,{simp:1})],
+     sol:`兩天看了 {1/${p}} + {1/${q}} = ${ftxt(L/p+L/q,L)}，全書是 1，剩下 1 − ${ftxt(L/p+L/q,L)} = ${ftxt(N,L)}。`}}]},
+
+{id:'5a7',n:7,t:'線對稱圖形',d:'對折以後兩邊會完全疊在一起',
+ ideas:[
+  {h:'對折會完全疊合',p:'沿著一條線對折，兩邊剛好疊在一起，這個圖形就是線對稱圖形，那條線叫對稱軸。',q:'平行四邊形對折得起來嗎？',a:'不管怎麼折都疊不起來，所以一般的平行四邊形不是線對稱圖形。'},
+  {h:'對稱點離對稱軸一樣遠',p:'對稱的兩個點，連起來的線和對稱軸垂直，而且兩點到對稱軸的距離一樣長。',q:'A 點離對稱軸 3 公分，A 和它的對稱點相距幾公分？',a:'兩邊各 3 公分，相距 6 公分。'},
+  {h:'對稱軸可能不只一條',p:'長方形有 2 條、正方形有 4 條、圓有無數條。正多邊形有幾個邊，就有幾條對稱軸。',q:'正六邊形有幾條對稱軸？',a:'6 條。'}],
+ parent:['拿一張紙剪愛心，讓他找對稱軸。','問他：對稱的兩個點，到對稱軸的距離有什麼關係？','請他在家裡找三個線對稱的東西。'],
+ gens:[
+  ()=>{const k=P(Object.keys(SHAPES));const [nm,pic,ax]=SHAPES[k];const all=['0','1','2','3','4','5','6','無數條'];let opts=shuffle(all.filter(x=>x!==String(ax))).slice(0,3);opts.push(String(ax));opts=shuffle(opts);
+    return {q:`這個${nm}有幾條對稱軸？`,pic,steps:[
+      pick('有幾條對稱軸？',opts,opts.indexOf(String(ax)),`對！${nm}有 ${ax} 條對稱軸。`,'想像沿著不同的線對折，哪幾條可以完全疊合？')],
+     sol:`沿著線對折，能完全疊合的線就是對稱軸。${nm}有 ${ax} 條${ax===0?'，怎麼折都疊不起來':''}。`}},
+  ()=>{const good=P(['iso','trap','rhom','rect','pent']);const opts=shuffle([0,1,2]);const pics=[SHAPES[good][1],...shuffle([...NOTSYM]).slice(0,2)];
+    return {q:'下面哪一個是線對稱圖形？',pic:`<div class="mpics">${opts.map((o,i)=>`<div><b>${'ABC'[i]}</b>${pics[o]}</div>`).join('')}</div>`,steps:[
+      pick('哪一個可以沿著一條線對折，兩邊完全疊在一起？',['A','B','C'],opts.indexOf(0),`對！它是${SHAPES[good][0]}，可以對折疊合。`,'想像在中間畫一條線，兩邊是不是一模一樣、方向相反？')],
+     sol:`線對稱圖形對折後兩邊完全疊合。${SHAPES[good][0]}可以，另外兩個怎麼折都疊不起來。`}},
+  ()=>{const k=R(2,9);
+    return {q:`線對稱圖形上，A 點到對稱軸的距離是 ${k} 公分。A 和它的對稱點 A′ 相距幾公分？`,steps:[
+      pick('A′ 到對稱軸的距離是多少？',[`也是 ${k} 公分`,`是 ${k*2} 公分`,'不知道'],0,'對！對稱點到對稱軸一樣遠。',''),
+      num('A 和 A′ 相距幾公分？',2*k,`對！${k} + ${k} = ${2*k}。`,'對稱軸兩邊各一段。',{unit:'公分'})],
+     sol:`對稱點到對稱軸一樣遠，兩邊各 ${k} 公分，所以 A 和 A′ 相距 ${2*k} 公分。`}},
+  ()=>{const ang=R(35,140),ar=R(8,40);const which=Math.random()<.5;
+    return which?{q:`一個線對稱圖形中，∠B 和 ∠E 是對稱角，∠B 是 ${ang}°，∠E 是幾度？`,steps:[
+      pick('對稱角有什麼關係？',['一樣大，因為對折會疊在一起','加起來 180°','沒有關係'],0,'對！對折會完全疊合，所以一樣大。',''),
+      num('∠E 是幾度？',ang,`對！也是 ${ang} 度。`,'對稱角一樣大。',{unit:'度'})],sol:`對稱角對折後會疊在一起，所以一樣大，∠E 也是 ${ang} 度。`}
+    :{q:`對稱軸把一個線對稱圖形分成兩半，左半邊的面積是 ${ar} 平方公分，整個圖形的面積是多少？`,steps:[
+      pick('右半邊的面積是多少？',[`也是 ${ar} 平方公分`,'比較大','比較小'],0,'對！兩半一模一樣。',''),
+      num('整個圖形是幾平方公分？',2*ar,`對！${ar} × 2 = ${2*ar}。`,'兩半一樣大。',{unit:'平方公分'})],sol:`對稱軸兩邊完全一樣，整個圖形是 ${ar} × 2 = ${2*ar} 平方公分。`}}],
+ hard:[
+  ()=>{const set=P([['A','B','C','H','N','S','X'],['E','F','M','T','Z','O','R'],['D','G','K','U','W','P','Y']]);const sym={A:1,B:1,C:1,D:1,E:1,H:1,K:1,M:1,O:1,T:1,U:1,W:1,X:1,Y:1};const n=set.filter(c=>sym[c]).length;
+    return {q:`英文大寫字母 ${set.join('、')}（用一般的印刷體），有幾個是線對稱圖形？`,pic:`<div class="mletters">${set.map(c=>`<span>${c}</span>`).join('')}</div>`,steps:[
+      pick('怎麼判斷一個字母是不是線對稱？',['看能不能找到一條線，對折後兩邊疊合','看它有沒有彎彎的線','看它有幾劃'],0,'對！直的、橫的對稱軸都可以。',''),
+      num('有幾個是線對稱圖形？',n,`對！是 ${set.filter(c=>sym[c]).join('、')}，共 ${n} 個。`,'一個一個想：直的對折可以嗎？橫的對折可以嗎？',{unit:'個'})],
+     sol:`一個一個找對稱軸，${set.filter(c=>sym[c]).join('、')} 可以，${set.filter(c=>!sym[c]).join('、')} 不行，共 ${n} 個。`}},
+  ()=>{const w=R(3,8),h=R(2,6);
+    return {q:`一個線對稱圖形，對稱軸的左邊是長 ${w} 公分、寬 ${h} 公分的長方形，右邊和它對稱。整個圖形的周長是多少？（左右兩個長方形靠著對稱軸的那一邊是寬）`,steps:[
+      pick('右邊的長方形是什麼樣子？',[`也是長 ${w}、寬 ${h} 公分`,`長 ${w*2} 公分`],0,'對！對稱的兩邊一模一樣。',''),
+      pick('拼起來的整個圖形是什麼形狀？',[`長 ${w*2} 公分、寬 ${h} 公分的長方形`,`長 ${w} 公分、寬 ${h*2} 公分的長方形`],0,'對！兩個長方形沿著寬拼在一起，長變成兩倍。',''),
+      num('周長是幾公分？',(w*2+h)*2,`對！(${w*2} + ${h}) × 2 = ${(w*2+h)*2}。`,'長方形周長 = (長 + 寬) × 2。',{unit:'公分'})],
+     sol:`右邊和左邊一模一樣，拼起來是長 ${w*2}、寬 ${h} 的長方形，周長 (${w*2} + ${h}) × 2 = ${(w*2+h)*2} 公分。`}}]},
+
+{id:'5a8',n:8,t:'整數四則運算',d:'先乘除後加減，括號最優先',
+ ideas:[
+  {h:'算的順序有規定',p:'一個算式裡有加減也有乘除，先算乘除，再算加減；有括號就先算括號。大家都照一樣的順序，答案才會一樣。',q:'10 − 2 × 3 是 24 還是 4？',a:'4。先算 2 × 3 = 6，10 − 6 = 4。'},
+  {h:'分配律讓計算變簡單',p:'25 × 104 可以想成 25 × 100 加 25 × 4，等於 2500 + 100 = 2600。',q:'為什麼可以這樣拆？',a:'104 個 25，就是 100 個 25 加上 4 個 25。'},
+  {h:'平均數是拿多補少',p:'把幾個數加起來再平分，就是平均。像把高的積木分一些給矮的，讓每一堆一樣高。',q:'85、90、95 分的平均是多少？',a:'加起來 270，除以 3 是 90 分。'}],
+ parent:['問他：這個算式要先算哪裡？為什麼？','請他用「幾個 25 加幾個 25」說明分配律。','買東西時，請他列一個算式算出要找多少錢。'],
+ gens:[
+  ()=>{const t=R(0,2);let a,b,c,e,first,firstV,ans;
+    if(t===0){a=R(10,60);b=R(3,12);c=R(2,9);e=`${a} ＋ ${b} × ${c}`;first=`${b} × ${c}`;firstV=b*c;ans=a+b*c}
+    else if(t===1){a=R(5,20);b=R(3,15);c=R(2,6);e=`(${a} ＋ ${b}) × ${c}`;first=`(${a} ＋ ${b})`;firstV=a+b;ans=(a+b)*c}
+    else{c=R(2,9);b=c*R(2,9);a=R(b/c+5,80);e=`${a} − ${b} ÷ ${c}`;first=`${b} ÷ ${c}`;firstV=b/c;ans=a-b/c}
+    const wrong=t===0?`${a} ＋ ${b}`:t===1?`${b} × ${c}`:`${a} − ${b}`;
+    return {q:`${e} ＝ ?`,steps:[
+      pick('要先算哪一部分？',shuffle([first,wrong]).map(x=>x),null,t===1?'對！括號裡面最先算。':'對！先乘除，後加減。','記得：括號最先，再來是乘除，最後是加減。'),
+      num(`${first.replace(/[()]/g,'')} 是多少？`,firstV,`對！是 ${firstV}。`,''),
+      num('答案是多少？',ans,`對！答案是 ${ans}。`,`用 ${firstV} 再接著算。`)].map((s,i,arr)=>{if(i===0)s.a=s.opts.indexOf(first);return s}),
+     sol:`${t===1?'有括號先算括號':'先乘除後加減'}，先算 ${first} = ${firstV}，再算得到 ${ans}。`}},
+  ()=>{const p=R(25,95),n=R(2,6);let pay=Math.ceil(p*n/100)*100+P([0,100]);if(pay<=p*n)pay+=100;
+    return {q:`一盒餅乾 ${p} 元，買 ${n} 盒，付了 ${pay} 元，可以找回多少元？`,steps:[
+      pick('哪一個算式是對的？',[`${pay} − ${p} × ${n}`,`(${pay} − ${p}) × ${n}`,`${pay} − ${p} ＋ ${n}`],0,`對！先算要付的錢 ${p} × ${n}，再從 ${pay} 元減掉。`,'要先知道買 '+n+' 盒總共多少錢。'),
+      num('買餅乾一共要多少元？',p*n,`對！${p} × ${n} = ${p*n}。`,'',{unit:'元'}),
+      num('可以找回多少元？',pay-p*n,`對！${pay} − ${p*n} = ${pay-p*n}。`,'',{unit:'元'})],
+     sol:`先算總價 ${p} × ${n} = ${p*n} 元，再算 ${pay} − ${p*n} = ${pay-p*n}，找回 ${pay-p*n} 元。併式是 ${pay} − ${p} × ${n}。`}},
+  ()=>{const a=P([25,12,15,20,50]),b=P([101,102,103,104,98,99]);const near=b>100?100:100;const r=b-near;
+    return {q:`用簡單的方法算 ${a} × ${b}。`,steps:[
+      pick('可以怎麼拆？',[`${a} × 100 ${r>0?'＋':'−'} ${a} × ${Math.abs(r)}`,`${a} × 100 × ${Math.abs(r)}`,`${a} ＋ 100 × ${Math.abs(r)}`],0,`對！${b} 個 ${a}，就是 100 個 ${a} ${r>0?'再加':'少'} ${Math.abs(r)} 個 ${a}。`,`把 ${b} 想成 100 ${r>0?'＋':'−'} ${Math.abs(r)}。`),
+      num('答案是多少？',a*b,`對！${a*100} ${r>0?'＋':'−'} ${a*Math.abs(r)} = ${a*b}。`,`${a} × 100 = ${a*100}，${a} × ${Math.abs(r)} = ${a*Math.abs(r)}。`)],
+     sol:`${b} 拆成 100 ${r>0?'＋':'−'} ${Math.abs(r)}，${a} × 100 = ${a*100}，${a} × ${Math.abs(r)} = ${a*Math.abs(r)}，合起來是 ${a*b}。`}},
+  ()=>{const k=R(3,5);let xs,s;do{xs=Array.from({length:k},()=>R(60,100));s=xs.reduce((a,b)=>a+b,0)}while(s%k);
+    return {q:`小安 ${k} 次考試的分數是 ${xs.join('、')} 分，平均是幾分？`,steps:[
+      num('先把分數加起來，總分是多少？',s,`對！總分 ${s} 分。`,'一個一個加起來。',{unit:'分'}),
+      num('平均是幾分？',s/k,`對！${s} ÷ ${k} = ${s/k}。`,`總分平分成 ${k} 份。`,{unit:'分'})],
+     sol:`平均 = 總分 ÷ 次數，總分 ${s}，${s} ÷ ${k} = ${s/k} 分。`}},
+  ()=>{const b=R(2,6),c=R(2,5),q=R(3,25);const a=b*c*q;
+    return {q:`${a} ÷ ${b} ÷ ${c} ＝ ${a} ÷ (□)，□ 是多少？答案是多少？`,steps:[
+      pick('連續除以兩個數，等於除以什麼？',[`${b} × ${c}`,`${b} ＋ ${c}`,`${b} − ${c}`],0,`對！先分成 ${b} 份、每份再分成 ${c} 份，一共分成 ${b} × ${c} 份。`,''),
+      num('□ 是多少？',b*c,`對！${b} × ${c} = ${b*c}。`,''),
+      num('答案是多少？',q,`對！${a} ÷ ${b*c} = ${q}。`,'')],
+     sol:`連除兩個數等於除以它們的乘積：${a} ÷ ${b} ÷ ${c} = ${a} ÷ ${b*c} = ${q}。`}}],
+ hard:[
+  ()=>{const m=R(70,90),xs=[R(60,99),R(60,99),R(60,99)];const x4=4*m-xs[0]-xs[1]-xs[2];if(x4<40||x4>100)return U5A[7].hard[0]();
+    return {q:`四次測驗的平均是 ${m} 分，前三次是 ${xs.join('、')} 分，第四次是幾分？`,steps:[
+      pick('怎麼想？',['平均 × 次數 = 總分，再扣掉前三次','把三次平均一下','直接猜'],0,'對！平均倒回去就是總分。',''),
+      num('四次的總分是幾分？',4*m,`對！${m} × 4 = ${4*m}。`,'',{unit:'分'}),
+      num('第四次是幾分？',x4,`對！${4*m} − ${xs.join(' − ')} = ${x4}。`,'總分扣掉前三次。',{unit:'分'})],
+     sol:`總分是 ${m} × 4 = ${4*m}，扣掉前三次 ${xs.join('、')}，第四次是 ${x4} 分。`}},
+  ()=>{let a,b,c;do{a=R(3,9);b=R(2,9);c=R(2,6)}while(a===b||a===c||b===c);const ans=a*c+b*c;
+    return {q:`${a} × ${c} ＋ ${b} × ${c} ＝ (□ ＋ □) × ${c}，用這個方法算出答案。`,steps:[
+      pick('括號裡要放什麼？',[`${a} 和 ${b}`,`${a} 和 ${c}`,`${b} 和 ${c}`],0,`對！${a} 個 ${c} 加 ${b} 個 ${c}，是 (${a} ＋ ${b}) 個 ${c}。`,''),
+      num('答案是多少？',ans,`對！${a+b} × ${c} = ${ans}。`,`先算 ${a} ＋ ${b}。`)],
+     sol:`${a} 個 ${c} 加 ${b} 個 ${c}，合起來是 ${a+b} 個 ${c}，${a+b} × ${c} = ${ans}。`}}]},
+
+{id:'5a9',n:9,t:'面積',d:'剪一剪、拼一拼，變成會算的形狀',
+ ideas:[
+  {h:'平行四邊形變長方形',p:'沿著高剪下一個三角形，移到另一邊，就拼成長方形。長方形的長是原來的底，寬是高，所以面積 = 底 × 高。',q:'斜斜的那一邊為什麼不用？',a:'剪拼以後，長方形的寬是高，不是斜邊，斜邊比較長，用它會算太多。'},
+  {h:'三角形是平行四邊形的一半',p:'兩個一模一樣的三角形，可以拼成一個平行四邊形，所以三角形面積 = 底 × 高 ÷ 2。',q:'為什麼要除以 2？',a:'因為一個三角形只有那個平行四邊形的一半。'},
+  {h:'梯形也拼成平行四邊形',p:'兩個一樣的梯形倒過來拼，變成底是「上底 + 下底」的平行四邊形，所以梯形面積 = (上底 + 下底) × 高 ÷ 2。',q:'上底和下底為什麼要加起來？',a:'拼起來的平行四邊形，底就是上底接著下底。'}],
+ parent:['請他剪紙示範：平行四邊形怎麼變長方形。','問他：三角形為什麼要除以 2？','看到一個怪形狀，問他可以怎麼切成會算的形狀。'],
+ gens:[
+  ()=>{const b=R(4,15),h=R(3,10),s=h+R(1,4);
+    return {q:`平行四邊形的底是 ${b} 公分，高是 ${h} 公分，斜邊是 ${s} 公分。面積是多少？`,pic:picPara(b,h,s),steps:[
+      pick('平行四邊形的面積怎麼算？為什麼？',['底 × 高，因為剪下一塊移過去會變成長方形','底 × 斜邊','(底 ＋ 斜邊) × 2'],0,'對！變成長方形後，長是底、寬是高。','想像沿著虛線剪開，把三角形移到右邊。'),
+      num('面積是幾平方公分？',b*h,`對！${b} × ${h} = ${b*h}。`,`斜邊 ${s} 公分用不到喔。`,{unit:'平方公分'})],
+     sol:`平行四邊形剪拼成長方形，面積 = 底 × 高 = ${b} × ${h} = ${b*h} 平方公分。斜邊用不到。`}},
+  ()=>{let b,h;do{b=R(4,16);h=R(3,12)}while((b*h)%2);
+    return {q:`三角形的底是 ${b} 公分，高是 ${h} 公分，面積是多少？`,pic:picTriBH(b,h),steps:[
+      pick('為什麼三角形面積要 ÷ 2？',['兩個一樣的三角形可以拼成一個平行四邊形','因為三角形有三個邊','因為比較好算'],0,'對！三角形是平行四邊形的一半。',''),
+      num('面積是幾平方公分？',b*h/2,`對！${b} × ${h} ÷ 2 = ${b*h/2}。`,`先算 ${b} × ${h}，再除以 2。`,{unit:'平方公分'})],
+     sol:`兩個三角形拼成平行四邊形，所以面積 = ${b} × ${h} ÷ 2 = ${b*h/2} 平方公分。`}},
+  ()=>{let a,b,h;do{a=R(3,10);b=a+R(2,8);h=R(3,10)}while(((a+b)*h)%2);
+    return {q:`梯形的上底 ${a} 公分、下底 ${b} 公分、高 ${h} 公分，面積是多少？`,pic:picTrap(a,b,h),steps:[
+      pick('梯形面積怎麼算？',['(上底 ＋ 下底) × 高 ÷ 2','上底 × 下底 ÷ 2','(上底 ＋ 下底) × 2'],0,'對！兩個梯形拼成平行四邊形，底是上底加下底。','想像把同樣的梯形倒過來拼在旁邊。'),
+      num('上底 ＋ 下底是多少？',a+b,`對！${a} ＋ ${b} = ${a+b}。`,'',{unit:'公分'}),
+      num('面積是幾平方公分？',(a+b)*h/2,`對！${a+b} × ${h} ÷ 2 = ${(a+b)*h/2}。`,'',{unit:'平方公分'})],
+     sol:`梯形面積 = (上底 ＋ 下底) × 高 ÷ 2 = (${a} ＋ ${b}) × ${h} ÷ 2 = ${(a+b)*h/2} 平方公分。`}},
+  ()=>{let W,H,b,h;do{W=R(8,16);H=R(5,10);b=R(2,W-3);h=R(2,H-1)}while((b*h)%2);const A=W*H-b*h/2;
+    return {q:`一塊長 ${W} 公尺、寬 ${H} 公尺的長方形草地，角落剪掉一塊直角三角形（兩邊是 ${b} 公尺和 ${h} 公尺）。剩下的面積是多少？`,pic:picRectCut(W,H,b,h),steps:[
+      num('長方形的面積是多少？',W*H,`對！${W} × ${H} = ${W*H}。`,'',{unit:'平方公尺'}),
+      num('剪掉的三角形面積是多少？',b*h/2,`對！${b} × ${h} ÷ 2 = ${b*h/2}。`,'直角三角形的兩邊，一個當底、一個當高。',{unit:'平方公尺'}),
+      num('剩下的面積是多少？',A,`對！${W*H} − ${b*h/2} = ${A}。`,'',{unit:'平方公尺'})],
+     sol:`先算整個長方形 ${W*H}，再扣掉三角形 ${b*h/2}，剩下 ${A} 平方公尺。`}},
+  ()=>{const b=R(4,12),h=R(3,12);const S2=b*h/2;if(S2%1)return U5A[8].gens[4]();
+    return {q:`三角形的面積是 ${S2} 平方公分，底是 ${b} 公分，高是幾公分？`,steps:[
+      pick('怎麼倒回去想？',['面積 × 2 ÷ 底','面積 ÷ 底','面積 × 底'],0,'對！底 × 高 ÷ 2 = 面積，倒回去先 × 2，再 ÷ 底。','面積是底 × 高再 ÷ 2，那底 × 高是多少？'),
+      num('高是幾公分？',h,`對！${S2} × 2 ÷ ${b} = ${h}。`,`${S2} × 2 = ${S2*2}，再除以 ${b}。`,{unit:'公分'})],
+     sol:`底 × 高 = 面積 × 2 = ${S2*2}，高 = ${S2*2} ÷ ${b} = ${h} 公分。`}}],
+ hard:[
+  ()=>{const b=R(4,12),h=R(3,8),k=P([2,3]);
+    return {q:`平行四邊形的底是 ${b} 公分、高是 ${h} 公分。如果底不變，高變成 ${k} 倍，面積會變成原來的幾倍？新的面積是多少？`,steps:[
+      pick('面積會變成幾倍？',[`${k} 倍`,`${k*k} 倍`,'不變'],0,`對！面積 = 底 × 高，高變 ${k} 倍，面積也變 ${k} 倍。`,'底 × 高，只有一個變大。'),
+      num('新的面積是幾平方公分？',b*h*k,`對！${b} × ${h*k} = ${b*h*k}。`,'',{unit:'平方公分'})],
+     sol:`面積 = 底 × 高，底不變、高變 ${k} 倍，面積也變 ${k} 倍：${b*h} × ${k} = ${b*h*k} 平方公分。`}},
+  ()=>{let a,b,h;do{a=R(3,8);b=a+R(2,6);h=R(4,10)}while(((a+b)*h)%2);const A=(a+b)*h/2;
+    return {q:`梯形的面積是 ${A} 平方公分，上底 ${a} 公分、下底 ${b} 公分，高是幾公分？`,steps:[
+      num('(上底 ＋ 下底) × 高 是多少？',A*2,`對！面積 × 2 = ${A*2}。`,'把 ÷ 2 倒回去。'),
+      num('高是幾公分？',h,`對！${A*2} ÷ ${a+b} = ${h}。`,`${A*2} 除以 (${a} ＋ ${b})。`,{unit:'公分'})],
+     sol:`(上底 ＋ 下底) × 高 = ${A} × 2 = ${A*2}，高 = ${A*2} ÷ ${a+b} = ${h} 公分。`}}]},
+
+{id:'5a10',n:10,t:'柱體、錐體和球',d:'數一數面、邊、頂點，找出規律',
+ ideas:[
+  {h:'角柱有兩個一樣的底面',p:'角柱上下各有一個一樣的底面，旁邊都是長方形的側面。底面是幾邊形，就叫幾角柱。',q:'三角柱有幾個面？',a:'2 個底面加 3 個側面，共 5 個面。'},
+  {h:'角錐只有一個底面',p:'角錐底下是一個多邊形，旁邊的三角形都在頂點會合。',q:'四角錐有幾個面？',a:'1 個底面加 4 個三角形，共 5 個面。'},
+  {h:'找規律，不用死背',p:'n 角柱：面有 n + 2 個、頂點有 2 × n 個、邊有 3 × n 條。n 角錐：面和頂點都是 n + 1 個、邊有 2 × n 條。',q:'為什麼角柱的頂點是 2 × n？',a:'上面的底面有 n 個頂點，下面也有 n 個，合起來 2 × n。'}],
+ parent:['拿家裡的盒子，請他數面、邊、頂點。','問他：角柱的邊為什麼是 3 × n？','請他說說看圓柱和角柱哪裡一樣、哪裡不一樣。'],
+ gens:[
+  ()=>{const n=R(3,8);const nm={3:'三',4:'四',5:'五',6:'六',7:'七',8:'八'}[n];
+    return {q:`${nm}角柱有幾個面？`,steps:[
+      num(`${nm}角柱的側面有幾個？`,n,`對！底面是${nm}邊形，每一邊連著一個側面，有 ${n} 個。`,`底面有幾個邊，就有幾個側面。`,{unit:'個'}),
+      num('一共有幾個面？',n+2,`對！${n} 個側面加 2 個底面，是 ${n+2} 個。`,'別忘了上下兩個底面。',{unit:'個'})],
+     sol:`${nm}角柱有 ${n} 個側面和 2 個底面，一共 ${n+2} 個面。`}},
+  ()=>{const n=R(3,8);const nm={3:'三',4:'四',5:'五',6:'六',7:'七',8:'八'}[n];const v=Math.random()<.5;
+    return v?{q:`${nm}角柱有幾個頂點？`,steps:[
+      num('一個底面有幾個頂點？',n,`對！${nm}邊形有 ${n} 個頂點。`,'',{unit:'個'}),
+      num('一共有幾個頂點？',2*n,`對！上下兩個底面，${n} × 2 = ${2*n}。`,'上面一圈、下面一圈。',{unit:'個'})],sol:`上下兩個底面各有 ${n} 個頂點，一共 ${2*n} 個。`}
+     :{q:`${nm}角柱有幾條邊？`,steps:[
+      num('上下兩個底面一共有幾條邊？',2*n,`對！${n} × 2 = ${2*n}。`,'',{unit:'條'}),
+      num('連接上下的側邊有幾條？',n,`對！每個頂點一條，${n} 條。`,'',{unit:'條'}),
+      num('一共有幾條邊？',3*n,`對！${2*n} ＋ ${n} = ${3*n}。`,'',{unit:'條'})],sol:`上下底面共 ${2*n} 條邊，加上 ${n} 條側邊，一共 ${3*n} 條，也就是 3 × ${n}。`}},
+  ()=>{const n=R(3,8);const nm={3:'三',4:'四',5:'五',6:'六',7:'七',8:'八'}[n];const t=R(0,2);
+    const [what,ans,why]=[['面',n+1,`1 個底面加 ${n} 個三角形側面`],['頂點',n+1,`底面 ${n} 個頂點加上最上面 1 個`],['邊',2*n,`底面 ${n} 條加上 ${n} 條斜邊`]][t];
+    return {q:`${nm}角錐有幾個${what}？`,steps:[
+      pick('角錐有幾個底面？',['1 個','2 個','0 個'],0,'對！角錐只有一個底面。',''),
+      num(`一共有幾個${what}？`,ans,`對！${why}，共 ${ans} 個。`,why.replace(/\d+/g,'幾')+'。',{unit:t===2?'條':'個'})],
+     sol:`${nm}角錐：${why}，一共 ${ans} ${t===2?'條':'個'}${what}。`}},
+  ()=>{const k=P(Object.keys(SOLID));const [nm,pic]=SOLID[k];let opts=shuffle(Object.values(SOLID).map(x=>x[0]).filter(x=>x!==nm)).slice(0,2);opts.push(nm);opts=shuffle(opts);
+    const why={cyl:'上下兩個圓形，旁邊是彎曲的面',cone:'底面是圓形，上面是尖尖的頂點',ball:'整個都是彎曲的面，沒有邊',tri:'兩個三角形底面、三個長方形側面',pyr:'底面是四邊形，四個三角形在頂點會合',cube:'六個一樣大的正方形'}[k];
+    return {q:'這個立體圖形叫什麼？',pic,steps:[pick('它叫什麼？',opts,opts.indexOf(nm),`對！是${nm}，${why}。`,'看看它的底面是什麼形狀、有沒有尖尖的頂點。')],sol:`它是${nm}，因為${why}。`}}],
+ hard:[
+  ()=>{const n=R(4,9);
+    return {q:`一個角柱有 ${3*n} 條邊，它是幾角柱？有幾個頂點？`,steps:[
+      pick('角柱的邊數和底面有幾個邊有什麼關係？',['邊數 = 底面邊數 × 3','邊數 = 底面邊數 × 2','邊數 = 底面邊數 ＋ 2'],0,'對！上下各 n 條，加上 n 條側邊。',''),
+      num('底面是幾邊形？',n,`對！${3*n} ÷ 3 = ${n}。`,`${3*n} ÷ 3 = ?`),
+      num('有幾個頂點？',2*n,`對！${n} × 2 = ${2*n}。`,'上下兩圈頂點。',{unit:'個'})],
+     sol:`角柱的邊數是底面邊數的 3 倍，${3*n} ÷ 3 = ${n}，是 ${n} 角柱，頂點有 ${n} × 2 = ${2*n} 個。`}},
+  ()=>{const n=R(4,9);const F=n+2,V=2*n,E=3*n;
+    return {q:`${n} 角柱的「面數 ＋ 頂點數 − 邊數」是多少？`,steps:[
+      num('面有幾個？',F,`對！${n} ＋ 2 = ${F}。`,'',{unit:'個'}),
+      num('頂點有幾個？',V,`對！${n} × 2 = ${V}。`,'',{unit:'個'}),
+      num('邊有幾條？',E,`對！${n} × 3 = ${E}。`,'',{unit:'條'}),
+      num('面數 ＋ 頂點數 − 邊數 是多少？',F+V-E,`對！${F} ＋ ${V} − ${E} = ${F+V-E}。換別的角柱試試看，答案都一樣喔！`,'')],
+     sol:`面 ${F}、頂點 ${V}、邊 ${E}，${F} ＋ ${V} − ${E} = ${F+V-E}。不管幾角柱都會是 2，這是有名的規律。`}}]}
+];
+const U5B=['體積','分數的計算','容積','小數的乘法','大數與折線圖','整數、小數除以整數','表面積','比率與百分率','時間的乘除','生活中的大單位'];
+const UNIT=id=>U5A.find(u=>u.id===id);
+const MODES={s:{name:'一步一步解題',n:5,say:'一步一步解題'},t:{name:'說說看你怎麼想',n:3,say:'說說看'},c:{name:'動腦挑戰',n:3,say:'動腦挑戰'}};
+const KEY=(u,m)=>`m:${u}:${m}`;
+const starsOf=(u,m)=>(prog.stars||{})[KEY(u,m)]|0;
+const setStars=(u,m,n)=>{prog.stars=prog.stars||{};const k=KEY(u,m);if((prog.stars[k]|0)<n)prog.stars[k]=n};
+const stars3=n=>`<span class="st">${[0,1,2].map(i=>STAR(i<n)).join('')}</span>`;
+function makeSet(U,mode){
+  const pool=mode==='c'?U.hard:U.gens;const out=[];
+  const order=mode==='c'?shuffle([...pool.keys()]):[...pool.keys()];
+  const n=MODES[mode].n;
+  for(let i=0;i<n;i++){const g=pool[mode==='c'?order[i%order.length]:(i<pool.length?order[i]:R(0,pool.length-1))];out.push(g())}
+  return mode==='c'?out:shuffle(out);
+}
+let M=null,AIOFF=false;
+const qPlain=q=>ms(q.q);
+function speak(s){hush();sayMixed(ms(s))}
+
+/* ---------- 首頁 ---------- */
+function renderHome(el){
+  const tot=U5A.reduce((a,u)=>a+['s','t','c'].reduce((b,m)=>b+starsOf(u.id,m),0),0);
+  el.innerHTML=`<div class="mhello"><div class="petbox">${petSVG(myPet(),'happy')}</div><div><h2>數學小偵探</h2><p>先想為什麼，再一步一步說出來。</p></div></div>
+   <div class="setup mrules"><h4>小偵探的三個習慣</h4><ol>
+    <li><b>先想為什麼</b>：不背公式，知道它從哪裡來。</li>
+    <li><b>一步一步寫</b>：卡住的時候，就知道是卡在哪一步。</li>
+    <li><b>說給老師聽</b>：說得出來，才是真的懂了。</li></ol>
+    <button class="ghost" id="mRulesHear" type="button">${SPK}<span>聽一聽</span></button></div>
+   <div class="seg" id="mSem"><button data-s="a" class="on">五年級上學期</button><button data-s="b">五年級下學期</button></div>
+   <p class="tip mtot">已經拿到 ${tot} 顆數學星星，每個單元最多 9 顆。</p>
+   <div class="mlist" id="mList"></div>`;
+  $('#mRulesHear').onclick=()=>speak('小偵探的三個習慣。第一，先想為什麼，不背公式。第二，一步一步寫，卡住的時候就知道卡在哪一步。第三，說給老師聽，說得出來才是真的懂了。');
+  const L=$('#mList');
+  const sem=s=>{$$('#mSem button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+    if(s==='a')L.innerHTML=U5A.map(u=>{const n=['s','t','c'].reduce((b,m)=>b+starsOf(u.id,m),0);return `<button class="stage" data-mu="${u.id}" data-say="${u.t}"><span class="n">${u.n}</span><span><h4>${u.t}</h4><p>${u.d}</p></span><span class="mst">${n}<small>/9</small> ${STAR(n>0)}</span></button>`}).join('');
+    else L.innerHTML=`<p class="tip">下學期的單元會在你上到時加進來。也可以把課本拍給爸爸媽媽，讓我照你的課本做。</p>`+U5B.map((t,i)=>`<div class="stage lock"><span class="n">${i+1}</span><span><h4>${t}</h4><p>下學期開放</p></span></div>`).join('');
+    L.querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>{hush();go('math/'+b.dataset.mu)})};
+  $$('#mSem button').forEach(b=>b.onclick=()=>sem(b.dataset.s));sem('a');
+}
+
+/* ---------- 單元頁 ---------- */
+function renderUnit(el,U){
+  el.innerHTML=`<div class="mtop"><span class="mn">第 ${U.n} 單元</span><h2>${U.t}</h2><p class="lead">${U.d}</p></div>
+   <h3 class="sub">先想一想</h3>
+   <div class="mideas">${U.ideas.map((x,i)=>`<div class="midea"><h4>${mh(x.h)}</h4><p>${mh(x.p)}</p>
+     <details><summary data-say="想一想">想一想：${mh(x.q)}</summary><p class="mans">${mh(x.a)}</p></details>
+     <button class="ghost mhear" data-i="${i}" type="button">${SPK}<span>聽</span></button></div>`).join('')}</div>
+   <h3 class="sub">開始練習</h3>
+   <div class="mmodes">
+    <button class="stage" data-mm="s" data-say="一步一步解題"><span class="n">1</span><span><h4>一步一步解題</h4><p>${MODES.s.n} 題，每題分成幾個小步驟，錯了會告訴你卡在哪一步</p></span>${stars3(starsOf(U.id,'s'))}</button>
+    <button class="stage talk" data-mm="t" data-say="說說看"><span class="n">${petSVG(myPet(),'happy')}</span><span><h4>說說看你怎麼想</h4><p>${MODES.t.n} 題，用自己的話告訴老師你會怎麼算</p></span>${stars3(starsOf(U.id,'t'))}</button>
+    <button class="stage mhard" data-mm="c" data-say="動腦挑戰"><span class="n">★</span><span><h4>動腦挑戰</h4><p>${MODES.c.n} 題，私立國中入學考常見的動腦題</p></span>${stars3(starsOf(U.id,'c'))}</button>
+   </div>
+   <details class="setup mpar"><summary>給爸爸媽媽：陪讀時可以這樣問</summary><ul>${U.parent.map(x=>`<li>${mh(x)}</li>`).join('')}</ul>
+    <p class="tip">這裡的講解和題目都是照康軒五年級上學期的單元順序自己寫的，數字每次都會換。</p></details>`;
+  el.querySelectorAll('.mhear').forEach(b=>b.onclick=()=>{const x=U.ideas[+b.dataset.i];const d=b.parentElement.querySelector('details');speak(x.h+'。'+x.p+'。想一想，'+x.q+(d&&d.open?'。'+x.a:''))});
+  el.querySelectorAll('details summary').forEach(s=>s.addEventListener('click',()=>{const d=s.parentElement;setTimeout(()=>{if(d.open){const a=d.querySelector('.mans');if(a)speak(a.textContent)}},0)}));
+  el.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{hush();go(`math/${U.id}/${b.dataset.mm}`)});
+}
+
+/* ---------- 一步一步解題、動腦挑戰 ---------- */
+function startRun(U,mode){M={U,mode,qs:makeSet(U,mode),i:0,si:0,tries:0,miss:0,qmiss:false,talk:0,ok:0}}
+function padHTML(){const k=['7','8','9','⌫','4','5','6','/','1','2','3','.','0','又','清除'];return `<div class="mpad">${k.map(x=>`<button type="button" data-k="${x}" class="${x==='⌫'||x==='清除'?'fn':''}">${x}</button>`).join('')}<button type="button" class="big mgo" data-k="go">送出</button></div>`}
+function stepHTML(st,i,cur,done){
+  if(done)return `<li class="mstep ok"><b>${i+1}</b><div><p>${mh(st.ask)}</p><p class="mgot">✓ ${mh(st.k==='pick'?st.opts[st.a]:ansTxt(st.a)+(st.unit?' '+st.unit:''))}</p></div></li>`;
+  if(!cur)return '';
+  const body=st.k==='pick'?`<div class="mopts">${st.opts.map((o,j)=>`<button type="button" class="ghost mopt" data-j="${j}">${mh(o)}</button>`).join('')}</div>`
+    :`<div class="mans2"><input class="min" id="mIn" inputmode="none" autocomplete="off" aria-label="答案"><span class="munit">${st.unit||''}</span></div>${st.a&&typeof st.a==='object'?'<p class="tip mfh">分數用 / 寫，例如 3/4；帶分數寫 1又2/3。</p>':''}${padHTML()}`;
+  return `<li class="mstep cur"><b>${i+1}</b><div><p class="mask">${mh(st.ask)}</p>${body}</div></li>`;
+}
+function renderRun(el){
+  const q=M.qs[M.i],n=M.qs.length;const fin=M.si>=q.steps.length;
+  el.innerHTML=`<div class="mrun">
+   <div class="gtop mgtop"><b>${M.mode==='c'?'動腦挑戰':'一步一步解題'}・${M.U.t}</b><div class="bar"><i style="width:${(M.i+(fin?1:0))/n*100}%"></i></div><b class="en">${M.i+1}/${n}</b></div>
+   <div class="mq"><p class="mqt">${mh(q.q)}</p>${q.pic||''}<button class="ghost mhear" id="mQHear" type="button">${SPK}<span>聽題目</span></button></div>
+   <ol class="msteps2">${q.steps.map((st,i)=>stepHTML(st,i,i===M.si,i<M.si)).join('')}</ol>
+   ${fin?'':`<p class="tip mleft">${q.steps.length-M.si>1?`這題一共 ${q.steps.length} 步，還有 ${q.steps.length-M.si-1} 步。`:'最後一步了！'}</p>`}
+   <div class="fb mfb" id="mFb" aria-live="polite"></div>
+   ${fin?`<div class="msol"><h4>把想法說一遍</h4><p>${mh(q.sol)}</p><div class="listen"><button class="ghost" id="mSolHear" type="button">${SPK}<span>聽一聽</span></button><button class="big" id="mNext" type="button">${M.i+1<n?'下一題 →':'看看結果'}</button></div></div>`:''}
+  </div>`;
+  $('#mQHear').onclick=()=>speak(q.q);
+  if(fin){$('#mSolHear').onclick=()=>speak(q.sol);$('#mNext').onclick=()=>{hush();if(M.qmiss)M.miss++;else M.ok++;logQm(!M.qmiss);M.i++;M.si=0;M.tries=0;M.qmiss=false;if(M.i>=n)endRun(el);else{renderRun(el);if(M.i<n)speak(M.qs[M.i].q)}};return}
+  const st=q.steps[M.si];
+  if(st.k==='pick')el.querySelectorAll('.mopt').forEach(b=>b.onclick=()=>check(el,+b.dataset.j,b));
+  else{const inp=$('#mIn');
+    el.querySelectorAll('.mpad [data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='go')return check(el,inp.value);if(k==='⌫')inp.value=inp.value.slice(0,-1);else if(k==='清除')inp.value='';else inp.value=(inp.value+k).slice(0,14)});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check(el,inp.value)}});
+    if(matchMedia('(pointer:fine)').matches)setTimeout(()=>inp.focus(),0)}
+}
+function check(el,v,btn){
+  const q=M.qs[M.i],st=q.steps[M.si],fb=$('#mFb');
+  let ok,why;
+  if(st.k==='pick'){ok=v===st.a}else{if(!String(v).trim()){fb.className='fb mfb bad';fb.textContent='先寫答案，再按送出。';return}const r=same(st,v);ok=r.ok;why=r.why}
+  if(ok){ding(true);const msg=st.ok||'對！';M.si++;M.tries=0;renderRun(el);const f=$('#mFb');if(f){f.className='fb mfb good';f.innerHTML=mh(msg)}
+    if(M.si>=q.steps.length)speak(msg+'。'+q.sol);else speak(msg);return}
+  M.tries++;M.qmiss=true;ding(false);
+  if(btn){btn.disabled=true;btn.classList.add('no')}
+  let h=why==='bad'?'這個寫法我看不懂，數字、小數點、/ 和「又」可以用喔。':why==='simp'?'答案的大小對了！但是還可以再約分，請寫成最簡分數。':(st.no&&st.no[v])||st.hint||'再想一想。';
+  if(M.tries>=2&&why!=='bad'&&why!=='simp'){
+    const right=st.k==='pick'?st.opts[st.a]:ansTxt(st.a)+(st.unit?' '+st.unit:'');
+    const msg=`卡在第 ${M.si+1} 步了。沒關係，答案是 ${right}。${st.ok?st.ok.replace(/^對！/,''):''}`;
+    M.si++;M.tries=0;renderRun(el);const f=$('#mFb');if(f){f.className='fb mfb bad';f.innerHTML=mh(msg)}speak(msg+(M.si>=q.steps.length?'。'+q.sol:''));return}
+  fb.className='fb mfb bad';fb.innerHTML=mh(`卡在第 ${M.si+1} 步。${h}`);speak(`卡在第 ${M.si+1} 步。${h}`);
+  if(st.k==='num'){const i=$('#mIn');if(i)i.select&&i.select()}
+}
+function logQm(ok){try{const d=logDay();d.q=(d.q|0)+1;if(ok)d.ok=(d.ok|0)+1}catch(e){}}
+function logRun(name,n,stars){try{const d=logDay();d.g=d.g||[];d.g.push([String(name).slice(0,40),n,stars|0]);if(d.g.length>12)d.g.splice(0,d.g.length-12)}catch(e){}}
+function endRun(el){
+  const n=M.qs.length,st=M.miss<=1?3:M.miss<=3?2:1;
+  setStars(M.U.id,M.mode,st);logRun(`數學・${M.U.t}・${MODES[M.mode].name}`,n,st);
+  save();refresh();confetti(st===3?40:20);ding(true);
+  const left=M.mode==='s'?'下一步：試試「說說看你怎麼想」，把想法說給老師聽。':M.mode==='c'?'動腦題常常要倒回去想，你做到了！':'';
+  el.innerHTML=`<div class="result"><div class="petbox jump" style="width:110px;height:110px">${petSVG(myPet(),'happy')}</div>
+   <h3>${MODES[M.mode].name}完成！</h3><div class="mstars">${[0,1,2].map(i=>STAR(i<st)).join('')}</div>
+   <p>${n} 題裡，${M.ok} 題一次就做對${M.miss?`，${M.miss} 題有卡住的地方`:''}。</p><p class="tip">${left}</p>
+   <div class="listen"><button class="ghost" id="mAgain" type="button">再玩一次</button><button class="big" id="mBack" type="button">回到這一課</button></div></div>`;
+  speak(`完成了！你拿到 ${st} 顆星星。`);
+  $('#mAgain').onclick=()=>{startRun(M.U,M.mode);renderRun(el);speak(M.qs[0].q)};
+  $('#mBack').onclick=()=>{hush();goBack('math/'+M.U.id)};
+}
+
+/* ---------- 說說看你怎麼想 ---------- */
+function startTalk(U){M={U,mode:'t',qs:makeSet(U,'s').slice(0,MODES.t.n),i:0,hist:[],sent:0,done:0,showSol:false}}
+const STARTS=['我先算','因為','所以答案是','我覺得要用'];
+function renderTalk(el){
+  const q=M.qs[M.i],n=M.qs.length;
+  el.innerHTML=`<div class="mrun">
+   <div class="gtop mgtop"><b>說說看・${M.U.t}</b><div class="bar"><i style="width:${M.i/n*100}%"></i></div><b class="en">${M.i+1}/${n}</b></div>
+   <div class="coach"><div class="petbox" id="mtPet">${petSVG(myPet(),'')}</div><div class="bubble" id="mtBub">${M.hist.length&&M.hist[M.hist.length-1].who==='pet'?esc(M.hist[M.hist.length-1].text):'先不用算出來也沒關係。告訴我：你會先做什麼？為什麼？'}</div></div>
+   <div class="mq"><p class="mqt">${mh(q.q)}</p>${q.pic||''}<button class="ghost mhear" id="mQHear" type="button">${SPK}<span>聽題目</span></button></div>
+   <div class="log mlog" id="mLog">${M.hist.filter((m,i,a)=>!(i===a.length-1&&m.who==='pet')).map(m=>`<div class="msg ${m.who==='me'?'me':'pet'}"><p>${esc(m.text)}</p></div>`).join('')}</div>
+   <div class="chips2">${STARTS.map(s=>`<button type="button" class="ghost mchip">${s}</button>`).join('')}</div>
+   <form class="type mtype" id="mForm"><textarea id="mTxt" rows="3" maxlength="300" placeholder="用自己的話寫：我先……因為……" aria-label="用自己的話寫你的想法"></textarea><button class="big">送給老師</button></form>
+   <p class="tip">也可以按鍵盤上的麥克風用說的。</p>
+   <div class="fb mfb" id="mFb"></div>
+   <div class="listen"><button class="ghost" id="mSol" type="button">看參考想法</button><button class="big" id="mNext" type="button" ${M.sent?'':'hidden'}>${M.i+1<n?'下一題 →':'完成'}</button></div>
+   <div class="msol" id="mSolBox" ${M.showSol?'':'hidden'}><h4>參考想法</h4><p>${mh(q.sol)}</p></div>
+   <p class="note">${ask&&!AIOFF?'老師的回答由 AI 產生，可能偶爾說錯，有疑問可以問爸爸媽媽。':'現在叫不到 AI 老師，送出後會先給你參考想法。'}</p></div>`;
+  $('#mQHear').onclick=()=>speak(q.q);
+  const t=$('#mTxt');
+  el.querySelectorAll('.mchip').forEach(b=>b.onclick=()=>{t.value=(t.value?t.value.replace(/\s*$/,'，'):'')+b.textContent;t.focus()});
+  $('#mSol').onclick=()=>{M.showSol=true;const b=$('#mSolBox');b.hidden=false;speak(q.sol)};
+  $('#mNext').onclick=()=>{hush();M.done++;M.i++;M.hist=[];M.sent=0;M.showSol=false;if(M.i>=n)endTalk(el);else{renderTalk(el);speak(M.qs[M.i].q)}};
+  $('#mForm').onsubmit=e=>{e.preventDefault();sendTalk(el,t.value)};
+}
+async function sendTalk(el,text){
+  text=String(text||'').trim();const q=M.qs[M.i],fb=$('#mFb');
+  if(text.length<4){fb.className='fb mfb bad';fb.textContent='多寫幾個字，說說你會先做什麼。';return}
+  if(M.hist.filter(m=>m.who==='me').length>=4){fb.className='fb mfb';fb.textContent='這題已經說得很多了，看看參考想法，再做下一題吧！';return}
+  M.hist.push({who:'me',text});M.sent++;
+  const final=q.steps[q.steps.length-1];const ans=final.k==='pick'?final.opts[final.a]:ansTxt(final.a)+(final.unit?' '+final.unit:'');
+  const stepsTxt=q.steps.map((s,i)=>`${i+1}. ${ms(s.ask)} → ${ms(s.k==='pick'?s.opts[s.a]:ansTxt(s.a))}`).join('\n');
+  renderTalk(el);const bub=$('#mtBub'),f=$('#mFb');bub.textContent='想一想……';
+  let reply='',said='';
+  if(ask&&!AIOFF){
+    try{logAdd('ai');const r=await ask.call('math',{pet:myPet(),q:qPlain(q).slice(0,240),steps:stepsTxt.slice(0,500),ans:ms(ans).slice(0,40),text:text.slice(0,300),history:M.hist.slice(0,-1).slice(-6)});
+      reply=String(r.reply||'').trim();if(r.ask)reply+=(reply?' ':'')+String(r.ask).trim();if(r.stuck>0&&r.stuck<=q.steps.length){const s=q.steps[r.stuck-1];said=`你可以再想想第 ${r.stuck} 步：${ms(s.ask)}`}
+    }catch(e){
+      if(e&&e.code==='bad_mode'||e&&e.code==='not_granted')AIOFF=true;
+      reply=e&&e.code==='kid_limit'?'今天問 AI 老師的次數用完了，明天再來。先看看參考想法吧！':e&&e.code==='rate_limited'?'老師現在有點忙，等一下再試，或先看參考想法。':'';
+    }
+  }
+  if(!reply){const nums=(text.match(/\d+(?:\.\d+)?(?:\/\d+)?/g)||[]);const fa=final.k==='num'?ansTxt(final.a).replace(/[{}]/g,''):null;
+    const hit=fa&&nums.some(x=>{const p=parse(x),e=parse(fa);return p&&e&&Math.abs(p.v-e.v)<1e-9});
+    reply=(hit?'你的答案和參考答案一樣，很棒！':'謝謝你說出你的想法！')+' 看看參考想法，你的第一步跟它一樣嗎？';M.showSol=true}
+  M.hist.push({who:'pet',text:reply});renderTalk(el);
+  const b2=$('#mtBub');if(b2)b2.textContent=reply;const p=$('#mtPet');if(p)p.innerHTML=petSVG(myPet(),'happy');
+  if(said){const f2=$('#mFb');if(f2){f2.className='fb mfb';f2.textContent=said}}
+  speak(reply+(said?'。'+said:''));
+}
+function endTalk(el){
+  const st=Math.min(3,M.done);setStars(M.U.id,'t',st);logRun(`數學・${M.U.t}・說說看`,M.done,st);save();refresh();confetti(30);ding(true);
+  el.innerHTML=`<div class="result"><div class="petbox jump" style="width:110px;height:110px">${petSVG(myPet(),'happy')}</div><h3>說得很好！</h3><div class="mstars">${[0,1,2].map(i=>STAR(i<st)).join('')}</div>
+   <p>能把想法說出來，就是真的懂了。</p><div class="listen"><button class="ghost" id="mAgain" type="button">再說一次</button><button class="big" id="mBack" type="button">回到這一課</button></div></div>`;
+  speak('說得很好！能把想法說出來，就是真的懂了。');
+  $('#mAgain').onclick=()=>{startTalk(M.U);renderTalk(el);speak(M.qs[0].q)};
+  $('#mBack').onclick=()=>{hush();goBack('math/'+M.U.id)};
+}
+
+/* ---------- 路由 ---------- */
+function route(h){
+  const el=$('#mBody');const p=h.split('/');
+  if(p.length===1){M=null;renderHome(el);return}
+  const U=UNIT(p[1]);if(!U){go('math');return}
+  if(p.length===2){M=null;renderUnit(el,U);prog.mLast=U.id;save();return}
+  const m=p[2];
+  if(m==='t'){if(!M||M.U!==U||M.mode!=='t')startTalk(U);renderTalk(el);speak(M.qs[M.i].q);return}
+  if(m==='s'||m==='c'){if(!M||M.U!==U||M.mode!==m)startRun(U,m);renderRun(el);speak(M.qs[M.i].q);return}
+  go('math/'+U.id);
+}
+const title=h=>{const p=h.split('/');return ({s:'解題中',t:'說說看',c:'動腦挑戰'})[p[2]]||'數學小偵探'};
+return {route,title,U5A,_t:{parse,same,ftxt,mh,ms,makeSet,gcd},_m:()=>M};
+})();
+
+$('#tbMath').innerHTML='<svg viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="9" fill="none" stroke="currentColor" stroke-width="4"/><path d="M13 17h9M17.5 12.5v9M27 17h9M14 29l7 7M21 29l-7 7M27 30h9M27 36h9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';$('#icMath').innerHTML='<svg viewBox="0 0 64 64"><rect x="4" y="4" width="26" height="26" rx="7" fill="#ff6b4a"/><rect x="34" y="4" width="26" height="26" rx="7" fill="#2f6fe4"/><rect x="4" y="34" width="26" height="26" rx="7" fill="#1f9d57"/><rect x="34" y="34" width="26" height="26" rx="7" fill="#ffc93c"/><path d="M11 17h12M17 11v12M41 17h12M11 41l12 12M23 41l-12 12M41 44h12M41 50h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+
+/* ===== 國語寫作小工坊：內容（全部是原創的例句和題目，沒有抄課本） =====
+   對照翰林五年級：五上統整二（因果句、轉折句、遞進句）、第十課（先否定再指出）、
+   第八、九、十一課和統整三（摹寫、擬人、譬喻、狀聲詞）、第十二課（對比）、
+   第一課和五下第一課（新詩仿寫）、五下第三課（總說、分說、總結）。 */
+const ZH_PAT=[
+ {id:'yg',n:'因為……所以……',g:'因果句',a:['因為','所以'],tip:'先說「原因」，再說「結果」。所以後面要寫出因為那件事，接著發生了什麼。',
+  ex:['因為','昨天晚上下了一場大雨，','所以','操場上積了好多小水坑。'],
+  build:[['因為','我早上忘了吃早餐，','所以','第一節課肚子就咕嚕咕嚕叫。'],['因為','小狗每天都等我回家，','所以','我一進門就先抱抱牠。'],['因為','哥哥每天練習投籃，','所以','他這次比賽投進了五球。']],
+  pick:['＿＿弟弟感冒發燒，＿＿今天沒有去上學。','＿＿這本漫畫太好笑了，＿＿我一邊看一邊笑出聲音。'],
+  own:{f:['因為','，所以','。'],ideas:[['今天天氣好熱','我打翻了水','我練習了很久','小狗一直叫'],['我買了一枝冰棒','桌子都濕了','我終於學會了','我起床去看看']]}},
+ {id:'zz',n:'雖然……但是……',g:'轉折句',a:['雖然','但是'],tip:'前面和後面的意思要「轉個彎」：前面說一件事，後面說出相反、讓人意想不到的事。',
+  ex:['雖然','這碗麵看起來很普通，','但是','吃起來卻香得不得了。'],
+  build:[['雖然','外面下著大雨，','但是','大家還是準時到了學校。'],['雖然','這題數學很難，','但是','我不想放棄。'],['雖然','妹妹年紀最小，','但是','她最會照顧小貓。']],
+  pick:['＿＿我很想再玩一下，＿＿媽媽說該睡覺了。','＿＿這雙鞋子有點舊了，＿＿穿起來很舒服。'],
+  own:{f:['雖然','，但是','。'],ideas:[['我跑得不快','今天好冷','這個禮物很小','爬山很累'],['我每天都去練習','我們還是去公園','我很喜歡它','山頂的風景好美']]}},
+ {id:'dj',n:'不但……而且……',g:'遞進句',a:['不但','而且'],tip:'一層一層往上加：後面那件事要比前面「更進一步」，像爬樓梯一樣。',
+  ex:['不但','阿姨會做蛋糕，','而且','她做的蛋糕還得過比賽的獎。'],
+  build:[['不但','小明會游泳，','而且','他還會教別人游泳。'],['不但','這間圖書館很安靜，','而且','書的種類也很多。'],['不但','我們把教室掃乾淨，','而且','還幫花園的花澆了水。']],
+  pick:['＿＿爺爺會拉二胡，＿＿還會自己做二胡。','＿＿這部卡通很好看，＿＿讓我學到了很多事情。'],
+  own:{f:['','不但','，而且','。'],ideas:[['我的好朋友','我們班','這家早餐店','我的鉛筆盒'],['很會畫畫','跑得很快','東西很好吃','顏色很漂亮'],['還幫大家畫海報','拿過接力賽第一名','老闆也很親切','裡面還有一個小鏡子']]}},
+ {id:'bl',n:'一邊……一邊……',g:'並列句',a:['一邊','一邊'],tip:'兩個動作「同時」在做。兩個動作要能一起做才行，不能一邊睡覺一邊跑步喔。',
+  ex:['奶奶','一邊','哼著歌，','一邊','包著香香的粽子。'],
+  build:[['弟弟','一邊','吃著早餐，','一邊','看著窗外的小鳥。'],['我們','一邊','走路，','一邊','聊昨天看的電影。'],['老師','一邊','講故事，','一邊','在黑板上畫圖。']],
+  pick:['爸爸＿＿洗碗，＿＿聽廣播。','小華＿＿跳舞，＿＿唱著好聽的歌。'],
+  own:{f:['','一邊','，一邊','。'],ideas:[['媽媽','我','小狗','同學們'],['煮晚餐','寫功課','搖著尾巴','排隊'],['跟我說話','吃餅乾','跑過來','討論等一下要玩什麼']]}},
+ {id:'js',n:'如果……就……',g:'假設句',a:['如果','就'],tip:'先「假設」一件還沒發生的事，再說會發生什麼結果。',
+  ex:['如果','明天放晴，','我們','就','去河邊騎腳踏車。'],
+  build:[['如果','你遇到困難，','就','來找我幫忙。'],['如果','我是一隻鳥，','我','就','要飛到雲上面睡午覺。'],['如果','大家都隨手關燈，','就','能省下很多電。']],
+  pick:['＿＿你早一點出門，＿＿不會遲到了。','＿＿我有一台時光機，我＿＿要去看看恐龍。'],
+  own:{f:['如果','，','就','。'],ideas:[['我會隱形','明天下雪','我是校長','我有一百元'],['我','我們','大家','我'],['要偷偷跟在貓咪後面','可以堆雪人','讓每天都有下午茶','要買書送給弟弟']]}},
+ {id:'tj',n:'只要……就……',g:'條件句',a:['只要','就'],tip:'只要做到前面那個「條件」，後面的結果就會出現。',
+  ex:['只要','每天睡前讀十分鐘的書，','你','就','會越來越會寫文章。'],
+  build:[['只要','我們一起努力，','就','能把海報做完。'],['只要','按下這個按鈕，','電風扇','就','會轉起來。'],['只要','聽到下課鐘聲，','大家','就','衝向操場。']],
+  pick:['＿＿你肯練習，＿＿一定會進步。','＿＿天氣變冷，奶奶＿＿會煮一鍋熱湯。'],
+  own:{f:['只要','，','就','。'],ideas:[['我把房間整理好','小貓看到逗貓棒','有人跟我說謝謝','我們不亂丟垃圾'],['媽媽','牠','我','公園'],['會讓我多玩一下','會撲過來','會開心一整天','會更乾淨']]}},
+ {id:'lg',n:'先……接著……最後……',g:'連貫句',a:['先','接著','最後'],tip:'把事情照「發生的順序」一步一步寫出來，讀的人就看得懂。',
+  ex:['做三明治時，我','先','把吐司放在盤子上，','接著','鋪上火腿和生菜，','最後','再蓋上一片吐司。'],
+  build:[['我','先','洗手，','接著','擺好碗筷，','最後','叫全家人來吃飯。'],['我們','先','爬到山頂，','接著','吃了午餐，','最後','坐纜車下山。'],['小明','先','把字寫好，','接著','檢查一遍，','最後','把作業放進書包。']],
+  pick:null,
+  own:{f:['我先','，接著','，最後','。'],ideas:[['刷牙','把玩具收好','穿上外套','拿出畫紙'],['洗臉','擦桌子','背上書包','畫上一隻大象'],['吃早餐','把地掃乾淨','出門上學','幫牠塗上顏色']]}},
+ {id:'fd',n:'不是……而是……',g:'先否定再指出',a:['不是','而是'],tip:'先說「不是」什麼，再說「真正」是什麼。這樣寫，你想說的重點會特別清楚。',
+  ex:['真正的好朋友，','不是','每天都說你很棒的人，','而是','願意告訴你哪裡做錯的人。'],
+  build:[['我喜歡畫畫，','不是','為了得獎，','而是','畫畫讓我很快樂。'],['這次會輸，','不是','因為我們不努力，','而是','對手真的很強。'],['他哭了，','不是','因為難過，','而是','因為太感動了。']],
+  pick:['他遲到＿＿因為賴床，＿＿因為幫一位老奶奶過馬路。','最重要的＿＿分數，＿＿有沒有學會。'],
+  own:{f:['','不是','，而是','。'],ideas:[['我最想要的禮物','讓我開心的','媽媽每天叫我早點睡','我喜歡下雨天'],['新玩具','考一百分','想管我','因為不用上體育課'],['全家一起出去玩','大家都平平安安','怕我明天沒精神','因為雨聲很好聽']]}},
+ {id:'xz',n:'寧可……也不……',g:'選擇句',a:['寧可','也不'],tip:'兩個都不太好選，你選了前面那一個，也不要後面那一個。可以看出你心裡比較在乎什麼。',
+  ex:['我','寧可','多走一段路，','也不','要闖紅燈。'],
+  build:[['他','寧可','少玩一點，','也不','讓功課拖到明天。'],['小貓','寧可','餓著肚子，','也不','吃牠不喜歡的飼料。'],['我','寧可','說實話被罵，','也不','要說謊騙人。']],
+  pick:['姊姊＿＿自己慢慢想，＿＿想直接看答案。','爺爺＿＿走樓梯，＿＿搭電梯，他說這樣可以運動。'],
+  own:{f:['我寧可','，也不','。'],ideas:[['早一點起床','自己做','慢慢寫','把零用錢存起來'],['要遲到','要一直靠別人','要寫錯字','亂買東西']]}},
+ {id:'md',n:'為了……',g:'目的句',a:['為了'],tip:'先說你想要達到的「目的」，再說你為了這個目的做了什麼。',
+  ex:['為了','在運動會跑第一名，','我每天放學都去操場練跑。'],
+  build:[['為了','給媽媽一個驚喜，','我偷偷做了一張卡片。'],['為了','讓小樹長高，','我們每天幫它澆水。'],['為了','看清楚星星，','爸爸帶我們到山上。']],
+  pick:null,
+  own:{f:['為了','，我','。'],ideas:[['存錢買一本書','學會騎腳踏車','保護地球','讓奶奶開心'],['不亂買零食','每天跌倒也爬起來','自己帶水壺','陪她去散步']]}}
+];
+/* 選連接詞的題目：答案就是那個句型 */
+const ZH_PICKS=ZH_PAT.filter(p=>p.pick).flatMap(p=>p.pick.map(s=>({s,a:p.id})));
+
+const ZH_RHET=[
+ {id:'by',n:'譬喻',sub:'把它說成「像」另一樣東西',key:/像|好像|好比|彷彿|如同|似的|是一/,tip:'找兩樣東西「有一個地方很像」，就可以用「像」把它們連起來。說清楚哪裡像，讀的人眼前就會出現畫面。',
+  ex:{plain:'天上的雲很白，摸起來應該很軟。',magic:'天上的雲像一團剛出爐的棉花糖，又白又軟。',why:'雲和棉花糖一樣又白又軟，所以可以說「雲像棉花糖」。'},
+  find:[['彎彎的月亮像一艘小船，在天空裡慢慢划。','月亮今天又圓又亮。','我和爸爸一起看月亮。',0],['我的書包很重。','我的書包像一塊大石頭，壓得我肩膀好痠。','我每天背書包上學。',1],['操場上有很多人在跑步。','下課了，大家都跑出去玩。','下課時的操場像一鍋煮開的水，到處都在滾來滾去。',2]],
+  make:[['夜空中的星星像＿＿，一閃一閃的。',['許多小燈泡','一碗白飯','一張桌子'],0],['剛洗好的被子像＿＿，又暖又香。',['一片大太陽','一隻生氣的老虎','一支鉛筆'],0],['弟弟跑得好快，像＿＿一樣。',['一陣風','一棵大樹','一顆石頭'],0]],
+  own:{q:'用「像」寫一句譬喻句。可以寫你的鉛筆盒、校車、冰淇淋或媽媽的笑容。',st:['我的','校車','冰淇淋','媽媽笑起來'],need:'句子裡要有「像」或「好像」，而且要說出哪裡像。'}},
+ {id:'nr',n:'擬人',sub:'讓東西像人一樣會想、會做事',key:/./,tip:'把東西當成人來寫：讓它會笑、會生氣、會跳舞、會說悄悄話。東西「有了心情」，句子就活起來了。',
+  ex:{plain:'風把窗戶吹開了。',magic:'調皮的風輕輕推開窗戶，偷偷溜進了我的房間。',why:'「調皮」「偷偷溜進」都是人會做的事，風就像一個小孩。'},
+  find:[['太陽公公一大早就笑咪咪地跟大家打招呼。','今天的太陽很大。','太陽從東邊出來。',0],['路邊的花開了。','花有紅色和黃色。','路邊的小花伸了伸懶腰，張開眼睛看世界。',2],['鬧鐘在床頭大聲地叫我起床，叫得好著急。','鬧鐘是藍色的。','我有一個鬧鐘。',0]],
+  make:[['小草從土裡＿＿，好奇地看著春天。',['探出頭來','變成紅色','有三公分'],0],['雨點在屋頂上＿＿。',['跳起舞來','是透明的','很多很多'],0],['老舊的木門＿＿，好像在說：「我老了喔！」',['嘎吱嘎吱地嘆氣','是咖啡色的','有一個把手'],0]],
+  own:{q:'選一樣東西，讓它像人一樣做一件事或有一個心情。',st:['我的球鞋','路燈','書桌上的檯燈','冰箱'],need:'要讓東西做「人會做的事」，例如笑、哭、說話、跳舞、生氣。'}},
+ {id:'mx',n:'摹寫（五感）',sub:'用看、聽、聞、嚐、摸來寫',key:/看|聽|聞|香|臭|甜|酸|苦|鹹|辣|摸|軟|硬|滑|刺|冰|燙|涼|暖|聲/,tip:'閉上眼睛想一想：這個地方「看起來、聽起來、聞起來、嚐起來、摸起來」怎麼樣？寫出感覺，讀的人就好像也在那裡。',
+  ex:{plain:'我們去夜市吃東西。',magic:'夜市裡燈光一閃一閃，烤香腸的香味飄過來，咬一口，油汁在嘴裡滋滋地冒出來。',why:'這句用了眼睛（燈光）、鼻子（香味）、嘴巴（油汁）三種感覺。'},
+  sense:[['海浪嘩啦嘩啦地拍打著沙灘。','聽'],['剛烤好的麵包香味飄滿了整個廚房。','聞'],['小貓的毛摸起來又軟又滑。','摸'],['檸檬汁酸得我眼睛都瞇起來了。','嚐'],['火紅的夕陽把天空染成橘色。','看'],['冬天的風吹在臉上，冰得像刀子一樣。','摸']],
+  own:{q:'寫你最喜歡的一種食物，至少用到兩種感覺（看、聞、嚐、摸、聽）。',st:['剛煮好的','媽媽做的','一碗熱熱的','冰涼的'],need:'至少寫出兩種感覺，例如顏色和味道。'}},
+ {id:'sy',n:'狀聲詞',sub:'把聲音寫出來',key:/[嘩啦滴答咚叮噹轟隆咕嚕沙哈嘻呼啪喵汪唧嗡砰嘎吱]{2,}/,tip:'把聽到的聲音用字寫出來，像「嘩啦嘩啦」「叮叮噹噹」。文章就像有了配樂。',
+  ex:{plain:'外面在下雨。',magic:'窗外的雨嘩啦嘩啦地下著，屋簷的水滴答滴答地落進水桶。',why:'「嘩啦嘩啦」「滴答滴答」讓人好像聽到了雨聲。'},
+  make:[['肚子餓得＿＿叫。',['咕嚕咕嚕','叮叮噹噹','汪汪'],0],['風鈴被風吹得＿＿響。',['叮叮噹噹','轟隆轟隆','咕嚕咕嚕'],0],['天空突然＿＿打起雷來。',['轟隆轟隆','喵喵','嘻嘻哈哈'],0],['大家聽到笑話，笑得＿＿。',['嘻嘻哈哈','滴滴答答','沙沙'],0]],
+  own:{q:'寫一個有聲音的時刻，用上一個狀聲詞。例如下課、下雨、廚房、夜市。',st:['下課鐘一響','廚房裡','雨下得','半夜裡'],need:'要有一個寫聲音的詞，例如「咚咚咚」「嘩啦嘩啦」。'}},
+ {id:'db',n:'對比（映襯）',sub:'把兩個相反的放在一起',key:/卻|但|可是|而|反而|一個.*一個/,tip:'把相反的東西放在一起寫，像冷和熱、吵和靜、大和小。兩邊一比，感覺就特別強烈。',
+  ex:{plain:'晚上外面很冷。',magic:'窗外寒風呼呼地吹，屋裡卻因為一鍋火鍋，暖得像春天。',why:'外面冷、屋裡暖，兩個放在一起，屋裡的溫暖就更明顯。'},
+  make:[['教室裡吵吵鬧鬧，圖書館卻＿＿。',['安靜得連翻書聲都聽得見','也很吵','有很多書'],0],['大象那麼大，螞蟻卻＿＿。',['小得要趴下來才看得到','也很大','住在土裡'],0],['姊姊做事很急，弟弟卻＿＿。',['慢吞吞的','也很急','今年八歲'],0]],
+  own:{q:'用相反的兩件事寫一句，可以用「卻」把它們連起來。',st:['夏天的教室','爸爸的手','白天的公園','我的房間'],need:'要寫出兩個相反的地方，例如冷和熱、吵和安靜。'}},
+ {id:'dz',n:'疊字',sub:'重複的字讓句子更好聽',key:/(.)\1/,tip:'把字重複一次，像「藍藍的」「靜悄悄」「亮晶晶」，句子念起來更有節奏，也更可愛。',
+  ex:{plain:'天空很藍，雲很白。',magic:'藍藍的天空上，飄著白白的、軟軟的雲朵。',why:'「藍藍」「白白」「軟軟」念起來很有節奏。'},
+  make:[['媽媽的手＿＿的，好溫暖。',['暖暖','冷冰','大手'],0],['夜晚的村子＿＿的，大家都睡了。',['靜悄悄','吵鬧鬧','亮光光'],0],['草地上的露珠＿＿的，像小鑽石。',['亮晶晶','黑漆漆','髒兮兮'],0]],
+  own:{q:'寫一句話，用上一個或兩個疊字。',st:['小狗的耳朵','早晨的空氣','奶奶的菜園','我的被子'],need:'要有重複的字，例如「圓圓的」「香噴噴」。'}}
+];
+const ZH_SENSE=['看','聽','聞','嚐','摸'];
+
+/* 短文三明治：開頭、中間、結尾 */
+const ZH_PARA=[
+ {id:'rain',t:'下雨天',model:['下課鐘一響，窗外突然下起了大雨。','雨滴打在走廊的鐵皮上，咚咚咚地響。同學們擠在窗邊，有人伸手去接雨，有人比賽誰先看到閃電。','雖然不能去操場玩，但是我覺得這個下雨的下課，一點也不無聊。'],
+  mix:[['放學的時候，天空忽然暗了下來。','s'],['我沒帶傘，只好站在校門口等。','m'],['這時候，好朋友把她的傘分了一半給我。','m'],['我們一路說說笑笑，走到了家門口。','m'],['那天的雨很大，可是我的心裡暖暖的。','e']],
+  open:[['問句開頭','你喜歡下雨天嗎？我以前不喜歡，直到那一天。'],['描寫開頭','灰灰的雲越來越低，第一滴雨落在我的鼻尖上。'],['直接點題','下雨天，是我最常待在家裡的日子。']],
+  end:[['寫感受','聽著雨聲，我覺得心裡好安靜。'],['寫希望','我希望下次下雨，可以和家人一起踩水坑。'],['寫學到的','原來下雨天，也可以找到好玩的事。']]},
+ {id:'bag',t:'我的書包',model:['我的書包是藍色的，是我升上五年級時媽媽送我的。','它的肚子很大，可以裝下課本、水壺和便當。側邊還有一個小口袋，我都把悠遊卡放在那裡。','它每天陪我上學、放學，就像我最可靠的好夥伴。'],
+  mix:[['我的書包已經陪我三年了。','s'],['它的背帶有一點脫線，是我爬樹時勾到的。','m'],['書包前面掛著一個小熊吊飾，是表姊送的。','m'],['每次打開它，裡面總是有一張皺皺的考卷。','m'],['雖然它有點舊了，我還是捨不得換掉它。','e']],
+  open:[['問句開頭','每天跟著我最久的東西是什麼？就是我的書包。'],['描寫開頭','一個藍色的、鼓鼓的書包，正靠在我的書桌旁邊。'],['直接點題','我有一個很特別的書包。']],
+  end:[['寫感受','我覺得我的書包，就像我的好朋友。'],['寫希望','希望它可以陪我一直到畢業。'],['寫學到的','我學會了要好好愛惜每天陪著我的東西。']]},
+ {id:'lunch',t:'午餐時間',model:['中午十二點，教室裡飄出飯菜的香味。','值日生推著餐車進來，大家拿著餐盤排好隊。今天有我最喜歡的咖哩飯，黃黃的咖哩淋在白飯上，又香又辣。','吃飽以後，我覺得下午上課也更有精神了。'],
+  mix:[['肚子咕嚕咕嚕叫，午餐時間終於到了。','s'],['我負責打湯，要小心不要灑出來。','m'],['同學們一邊吃一邊聊天，教室裡熱熱鬧鬧的。','m'],['吃完以後，大家一起把餐具收好。','m'],['午餐時間雖然很短，卻是我每天最期待的時候。','e']],
+  open:[['問句開頭','一天之中，你最期待哪個時刻？我最期待午餐時間。'],['描寫開頭','鍋蓋一打開，熱騰騰的白煙冒了出來。'],['直接點題','在學校，我最喜歡的時間就是午餐時間。']],
+  end:[['寫感受','吃著熱熱的飯，我覺得好幸福。'],['寫希望','我希望明天的午餐也有我愛吃的菜。'],['寫學到的','我學會了要感謝煮飯的阿姨，不要浪費食物。']]},
+ {id:'park',t:'假日的公園',model:['星期天早上，我和爸爸去家附近的公園。','公園裡好熱鬧，有人在打太極拳，有人在溜狗，溜滑梯那邊傳來小朋友嘻嘻哈哈的笑聲。我和爸爸繞著步道跑了兩圈，風吹在臉上涼涼的。','回家的路上，我和爸爸約好，下個星期天還要再來。'],
+  mix:[['假日的早上，公園像一個熱鬧的大客廳。','s'],['樹下有一群爺爺在下棋。','m'],['草地上，小狗追著飛盤跑來跑去。','m'],['我坐在鞦韆上，越盪越高。','m'],['我覺得公園是大家共同的快樂天地。','e']],
+  open:[['問句開頭','假日要去哪裡玩呢？走路五分鐘，就有一個好地方。'],['描寫開頭','綠綠的大樹排成一排，像在歡迎我們。'],['直接點題','我家附近有一座公園，假日的時候特別熱鬧。']],
+  end:[['寫感受','在公園玩了一個早上，我覺得全身都輕鬆了。'],['寫希望','我希望大家都愛護公園，讓它一直這麼漂亮。'],['寫學到的','原來不用去很遠的地方，也可以玩得很開心。']]},
+ {id:'pet',t:'我想養的動物',model:['如果可以養一隻動物，我最想養一隻小柴犬。','牠的毛是咖啡色的，尾巴捲捲的，笑起來好像在對你瞇眼睛。我會每天帶牠散步，還要教牠握手和坐下。','我知道養寵物要很有責任心，所以我會先學好怎麼照顧牠。'],
+  mix:[['我一直很想養一隻兔子。','s'],['牠的耳朵長長的，鼻子一直動來動去。','m'],['我要幫牠蓋一個小木屋，放在陽台。','m'],['每天放學，我都要餵牠吃紅蘿蔔。','m'],['等我長大一點，一定要說服爸媽讓我養。','e']],
+  open:[['問句開頭','你想過要養什麼動物嗎？我心裡早就有答案了。'],['描寫開頭','一團毛茸茸的小東西，在我的夢裡跑來跑去。'],['直接點題','我最想養的動物是小貓。']],
+  end:[['寫感受','光是想到牠，我就忍不住笑了。'],['寫希望','我希望有一天，夢想可以成真。'],['寫學到的','我知道照顧一個生命，是一件很重要的事。']]}
+];
+const ZH_MID=['首先','接著','然後','後來','這時候','最後','有一次','不但','而且','因為','所以','雖然','但是'];
+
+/* 作文小建築師：題目、心智圖的分支、四段大綱（起承轉合） */
+const ZH_KIND={
+ ev:{n:'寫事',br:[['時間','什麼時候',['暑假','上個星期六','三年級的時候','一個下雨的早上']],['地點','在哪裡',['學校','家裡','公園','阿嬤家','游泳池']],['人物','有誰',['我','爸爸媽媽','好朋友','老師','弟弟妹妹']],['經過','發生什麼事',['一開始','突然','遇到困難','想辦法','終於']],['感受','心情怎麼樣',['緊張','興奮','難過','驕傲','感動','後悔']],['收穫','學到什麼',['不放棄','要小心','要說謝謝','勇敢一點']]],
+  out:[['起','開頭：交代時間、地點和人物，帶出這件事。',['時間','地點','人物']],['承','經過：事情怎麼開始，一步一步寫清楚。',['經過']],['轉','最精彩的地方：遇到了什麼轉折或困難？當時心情如何？',['經過','感受']],['合','結尾：寫出感受和學到的事。',['感受','收穫']]]},
+ ps:{n:'寫人',br:[['是誰','他是誰',['媽媽','爺爺','好朋友','班導師','鄰居阿姨']],['外表','長什麼樣子',['頭髮短短的','戴眼鏡','笑起來有酒窩','個子高高的']],['個性','是怎樣的人',['很有耐心','很幽默','很勇敢','很細心','很熱心']],['一件事','哪一件事最能看出他的個性',['幫助別人','教我一件事','陪我度過難關','說了一句話']],['感受','我對他的感覺',['佩服','感謝','想念','想跟他學']]],
+  out:[['起','開頭：介紹他是誰，和你是什麼關係。',['是誰']],['承','寫他的外表和個性，用一兩個例子。',['外表','個性']],['轉','寫一件最能看出他個性的事，寫詳細一點。',['一件事']],['合','結尾：寫你對他的感覺，或想跟他學什麼。',['感受']]]},
+ pl:{n:'寫景',br:[['地方','在哪裡',['教室的窗邊','學校的花園','操場','家門前的巷子']],['看到','眼睛看到',['綠綠的樹','五顏六色的花','藍天白雲','排隊的螞蟻']],['聽到','耳朵聽到',['鳥叫聲','笑聲','風吹樹葉沙沙響','下課鐘聲']],['聞到摸到','鼻子和手的感覺',['花香','泥土的味道','涼涼的風','粗粗的樹皮']],['心情','在那裡的心情',['放鬆','開心','安心','好奇']]],
+  out:[['起','開頭：說出這個地方在哪裡，為什麼喜歡它。',['地方']],['承','寫眼睛看到的景色，從近寫到遠，或從上寫到下。',['看到']],['轉','寫聽到、聞到、摸到的，再加一個譬喻或擬人。',['聽到','聞到摸到']],['合','結尾：寫你在這裡的心情。',['心情']]]},
+ im:{n:'想像',br:[['如果','想像的開始',['我有一雙翅膀','我變成一隻貓','我會魔法','我住在月亮上']],['去哪裡','會去哪裡、做什麼',['飛到海邊','去探險','幫助別人','交新朋友']],['困難','遇到什麼麻煩',['迷路了','下大雨','魔法失靈','被誤會']],['解決','怎麼解決',['請朋友幫忙','想到好辦法','鼓起勇氣','冷靜下來']],['心得','最後的想法',['原來家最好','要珍惜','勇敢很重要','想像真好玩']]],
+  out:[['起','開頭：寫出你的想像是什麼，怎麼開始的。',['如果']],['承','寫你去了哪裡、做了什麼有趣的事。',['去哪裡']],['轉','遇到了什麼困難，你怎麼解決？',['困難','解決']],['合','結尾：回到現實，寫你的心得。',['心得']]]}
+};
+const ZH_ESSAY=[
+ {id:'e1',t:'一次難忘的經驗',k:'ev'},{id:'e2',t:'我學會了一件事',k:'ev'},{id:'e3',t:'我最敬佩的人',k:'ps'},
+ {id:'e4',t:'我的好朋友',k:'ps'},{id:'e5',t:'校園的一角',k:'pl'},{id:'e6',t:'假如我有一雙翅膀',k:'im'}
+];
+const ZH_START={起:['那是一個','你有沒有','我永遠忘不了','在我的心裡'],承:['一開始','首先','他總是','我看到'],轉:['沒想到','突然','就在這時候','有一次'],合:['從這件事','現在想起來','我覺得','我希望']};
+const ZH_CHECK=[['fen','分成四段，每段開頭空兩格'],['jx','用了一個學過的句型（例如雖然……但是……）'],['xc','用了一個修辭（譬喻、擬人、摹寫、狀聲詞）'],['gs','寫出了自己的感受'],['bd','句子結尾有標點，沒有一路逗號到底'],['cz','念一遍，把錯字改掉']];
+
+/* 新詩遊樂場 */
+const ZH_POEM=[
+ {id:'p5',t:'五感詩',sub:'用看、聽、聞、摸、想寫一首詩',topics:['雨','夏天','早餐','操場','海邊'],
+  model:{t:'雨',l:['我看見雨','在窗戶上畫一條一條的小河','我聽見雨','在屋頂上打著小鼓','我聞到雨','帶來泥土和青草的味道','我摸到雨','涼涼的，像冰過的毛巾','我想','雨是天空寫給大地的信']},
+  lines:[['我看見＿＿',['在','慢慢地','變成']],['我聽見＿＿',['在唱歌','輕輕地','咚咚咚']],['我聞到＿＿',['香香的','帶來','甜甜的']],['我摸到＿＿',['涼涼的','軟軟的','像']],['我想＿＿',['是','好像','一定是']]]},
+ {id:'pb',t:'譬喻詩',sub:'「＿＿是＿＿」把東西變成別的東西',topics:['月亮','書','風','媽媽的手','路燈'],
+  model:{t:'書',l:['書是一扇門','打開它','我就走進恐龍的森林','書是一艘船','載著我','去看海的另一邊','書是一個好朋友','它從來不會','嫌我問題太多']},
+  lines:[['＿＿是一＿＿',['扇門','艘船','盞燈','顆糖']],['（寫它做了什麼）',['帶我','陪我','讓我','載著我']],['＿＿是一＿＿',['個朋友','座橋','張被子','首歌']],['（寫它做了什麼）',['從來不會','總是','偷偷地','輕輕地']]]},
+ {id:'pn',t:'擬人詩',sub:'如果＿＿會說話',topics:['我的球鞋','教室的黑板','冰箱','雨傘','鬧鐘'],
+  model:{t:'如果雨傘會說話',l:['如果雨傘會說話','它一定會說','「晴天的時候','不要把我忘在門後面','下雨了','我就張開大大的手','幫你擋住整片天空」']},
+  lines:[['如果＿＿會說話',[]],['它一定會說',['「','你知道嗎','謝謝你']],['（它的心情或願望）',['我好累','我好開心','我好想']],['（它想做的事）',['讓我','我要','陪你']],['（最後一句）',['」','好嗎？」','喔！」']]]},
+ {id:'pr',t:'如果我是',sub:'想像自己變成另一樣東西',topics:['一朵雲','一隻鳥','一棵樹','一顆星星','一隻貓'],
+  model:{t:'如果我是一朵雲',l:['如果我是一朵雲','我要飄到沙漠','下一場小小的雨','讓仙人掌喝個飽','如果我是一朵雲','我要停在學校上面','幫上體育課的同學','撐一把大大的陽傘']},
+  lines:[['如果我是＿＿',[]],['我要＿＿',['飄到','飛到','跑到','長在']],['（做一件事）',['幫','陪','讓','送給']],['（給誰帶來什麼）',['開心','涼快','溫暖','驚喜']]]}
+];
+
+/* ===== 國語寫作小工坊（插在主程式區塊裡，用得到 prog、save、sayMixed 等） =====
+   路徑：#zh 首頁、#zh/pat 句型、#zh/rh 修辭、#zh/pa 短文、#zh/es 作文、#zh/po 新詩、#zh/my 我的作品
+   每一課：看例子 → 跟著做 → 自己寫。作品存在 prog.zh.works，會跟著家庭密碼同步。 */
+const ZHMAX_WORKS=40,ZHMAX_TXT=1500;
+const zhP=()=>{prog.zh=prog.zh||{};prog.zh.done=prog.zh.done||{};prog.zh.works=prog.zh.works||[];return prog.zh};
+function zhMerge(a,r){ // 合併兩邊的國語寫作進度，a 有 r 沒有的就回 true
+  let more=false;const rz=(r&&r.zh)||{};if(!a.zh&&!r.zh)return false;
+  a.zh=a.zh||{};a.zh.done=a.zh.done||{};a.zh.works=Array.isArray(a.zh.works)?a.zh.works:[];
+  const rd=rz.done||{};for(const k in rd)if(!a.zh.done[k]||rd[k]<a.zh.done[k])a.zh.done[k]=rd[k];
+  for(const k in a.zh.done)if(!rd[k])more=true;
+  const gone=new Set([...(a.zh.gone||[]),...(rz.gone||[])]);
+  const byId=new Map();for(const w of a.zh.works)if(w&&w.id)byId.set(w.id,w);
+  const rw=Array.isArray(rz.works)?rz.works:[];const rids=new Set(rw.map(w=>w&&w.id));
+  for(const w of rw){if(!w||!w.id)continue;const m=byId.get(w.id);if(!m||(w.up||0)>(m.up||0))byId.set(w.id,w)}
+  for(const w of a.zh.works)if(w&&w.id&&(!rids.has(w.id)||(w.up||0)>((rw.find(x=>x&&x.id===w.id)||{}).up||0)))more=true;
+  a.zh.works=[...byId.values()].filter(w=>!gone.has(w.id)).sort((x,y)=>String(x.at).localeCompare(String(y.at))).slice(-40);
+  a.zh.gone=[...gone].slice(-60);if((a.zh.gone.length)>((rz.gone||[]).length))more=true;
+  return more;
+}
+const zhStar=(id,n)=>{const k='zh:'+id,o=prog.stars[k]|0;if(n>o){prog.stars[k]=n;logWeek(prog,n-o)}};
+const zhStarsOf=id=>prog.stars['zh:'+id]|0;
+const zhShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const zhLen=t=>[...String(t||'').replace(/\s/g,'')].length;
+const zhDKey=id=>'zh-draft-'+ROOT.cur+'-'+id;
+const zhDraft=(id,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(zhDKey(id))||'null');if(v===null)localStorage.removeItem(zhDKey(id));else localStorage.setItem(zhDKey(id),JSON.stringify(v))}catch(e){return null}};
+const ZHTAG={pat:'句型',rh:'修辭',pa:'短文',es:'作文',po:'新詩'};
+const ZHICO={
+ pat:'<svg viewBox="0 0 64 64"><rect x="6" y="22" width="16" height="20" rx="4" fill="#ff6b4a"/><rect x="24" y="22" width="16" height="20" rx="4" fill="#ffc93c"/><rect x="42" y="22" width="16" height="20" rx="4" fill="#2f6fe4"/><path d="M14 18v-6M32 18v-6M50 18v-6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+ rh:'<svg viewBox="0 0 64 64"><path d="M14 50 L44 20" stroke="#8b4fd6" stroke-width="6" stroke-linecap="round"/><path d="M46 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffc93c"/><circle cx="20" cy="18" r="3" fill="#ff6b4a"/><circle cx="52" cy="40" r="3" fill="#1f9d57"/></svg>',
+ pa:'<svg viewBox="0 0 64 64"><path d="M8 18 q24 -12 48 0 v6 H8z" fill="#e6a35c"/><rect x="8" y="27" width="48" height="10" rx="3" fill="#1f9d57"/><path d="M8 40 h48 v6 q-24 10 -48 0z" fill="#e6a35c"/></svg>',
+ es:'<svg viewBox="0 0 64 64"><path d="M10 54 V26 L32 10 L54 26 V54Z" fill="#2f6fe4"/><rect x="26" y="36" width="12" height="18" fill="#ffc93c"/><rect x="15" y="30" width="8" height="8" fill="#fff"/><rect x="41" y="30" width="8" height="8" fill="#fff"/></svg>',
+ po:'<svg viewBox="0 0 64 64"><path d="M32 54 C10 40 6 26 18 18 C26 13 32 20 32 24 C32 20 38 13 46 18 C58 26 54 40 32 54Z" fill="#e0457b"/><path d="M20 8 l2 4 4 2 -4 2 -2 4 -2-4 -4-2 4-2z" fill="#ffc93c"/></svg>',
+ my:'<svg viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="48" rx="6" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M20 20h24M20 30h24M20 40h14" stroke="#2f6fe4" stroke-width="3" stroke-linecap="round"/><path d="M40 44l4 4 8-10" stroke="#1f9d57" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'
+};
+let ZS=null; // 目前這一課的狀態
+let zhAsk=null;try{SITE.use('tutor').then(s=>{zhAsk=s||null}).catch(()=>{})}catch(e){}
+
+/* ---------- 共用的小零件 ---------- */
+function zhCoach(t,mood){const c=$('#zhCoach');if(!c)return;c.hidden=!t;if(!t)return;
+  c.innerHTML=`<div class="petbox ${mood==='happy'?'jump':''}">${petSVG(myPet(),mood||'')}</div><div class="bubble"></div><button class="ghost hearb" type="button" aria-label="聽說明">${SPK}</button>`;
+  c.querySelector('.bubble').textContent=t;c.querySelector('.hearb').onclick=()=>sayMixed(t)}
+function zhHear(btn,getText){btn.onclick=()=>{const t=typeof getText==='function'?getText():getText;if(t)sayMixed(t)}}
+const zhSpkBtn=(id,label)=>`<button class="ghost zhspk" type="button" id="${id}">${SPK}<span>${label||'聽一聽'}</span></button>`;
+function zhSteps(names,i){return `<ol class="zhdots">${names.map((n,k)=>`<li class="${k<i?'ok':k===i?'on':''}"><i>${k<i?'✓':k+1}</i><span>${n}</span></li>`).join('')}</ol>`}
+function zhBody(){return $('#zhBody')}
+function zhNextBtn(label,fn){const b=document.createElement('button');b.className='big zhnext';b.type='button';b.textContent=label||'下一步';b.onclick=fn;zhBody().appendChild(b);return b}
+function zhPraise(){return ['好棒！','答對了！','你好厲害！','完全正確！','太好了！'][Math.random()*5|0]}
+function zhMark(pat,text){ // 把連接詞標顏色
+  let h=esc(text);(pat||[]).forEach(w=>{if(!w||w==='，')return;h=h.split(esc(w)).join(`<b class="zhkw">${esc(w)}</b>`)});return h}
+
+/* ---------- 排排看（點積木排成句子） ---------- */
+function zhTiles(host,parts,kw,onDone,opt){
+  opt=opt||{};let placed=[];const order=parts.map((t,i)=>i);let pool=zhShuf(order);
+  if(pool.every((v,i)=>v===i)&&pool.length>1)pool.reverse();
+  const draw=()=>{
+    host.innerHTML=`<div class="zhslot" aria-label="排好的句子">${placed.length?placed.map((i,k)=>`<button type="button" class="zht ${kw.includes(parts[i])?'kw':''}" data-k="${k}">${esc(parts[i])}</button>`).join(''):'<span class="zhph">點下面的積木，照順序排成一句話</span>'}</div>
+      <div class="zhpool">${pool.map(i=>`<button type="button" class="zht ${kw.includes(parts[i])?'kw':''}" data-i="${i}">${esc(parts[i])}</button>`).join('')}</div>`;
+    host.querySelectorAll('.zhpool .zht').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;pool=pool.filter(x=>x!==i);placed.push(i);draw();if(!pool.length)check()});
+    host.querySelectorAll('.zhslot .zht').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;const back=placed.splice(k);pool=pool.concat(back);draw()});
+  };
+  const check=()=>{
+    const ok=placed.every((v,i)=>parts[v]===parts[i]);
+    if(ok){ding(true);host.querySelector('.zhslot').classList.add('good');setTimeout(()=>onDone(true),700);return}
+    ding(false);const bad=placed.findIndex((v,i)=>parts[v]!==parts[i]);
+    const s=host.querySelector('.zhslot');s.classList.add('shake');
+    zhCoach(opt.wrong||'差一點點！從顏色變紅的那一塊開始，再排一次。','sad');
+    host.querySelectorAll('.zhslot .zht').forEach((b,k)=>{if(k>=bad)b.classList.add('bad')});
+    setTimeout(()=>{const back=placed.splice(bad);pool=pool.concat(back);draw()},1100);
+  };
+  draw();
+}
+/* ---------- 選選看（選擇題） ---------- */
+function zhChoice(host,q,opts,ans,onDone,showQ){
+  let tried=0;
+  host.innerHTML=`<div class="zhq">${showQ||esc(q)}</div><div class="zhopts">${opts.map((o,i)=>`<button type="button" class="zhopt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+  host.querySelectorAll('.zhopt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+    if(i===ans){ding(true);b.classList.add('good');host.querySelectorAll('.zhopt').forEach(x=>x.disabled=true);setTimeout(()=>onDone(tried===0),650)}
+    else{ding(false);tried++;b.classList.add('bad');b.disabled=true}});
+}
+
+/* ---------- AI 老師的回饋 ---------- */
+function zhLocalFb(kind,text,ctx){
+  ctx=ctx||{};const t=String(text||''),n=zhLen(t),P=[],F=[];
+  const ends=/[。！？!?」]$/.test(t.trim());
+  const thenN=(t.match(/然後/g)||[]).length;
+  const rh=/像|好像|彷彿/.test(t)?'譬喻':/[嘩啦滴答咚叮噹轟隆咕嚕沙喵汪唧嗡砰嘎吱呼哈嘻啪]{2,}/.test(t)?'狀聲詞':/(.)\1/.test(t.replace(/[。，！？、]/g,''))?'疊字':'';
+  const feel=/覺得|開心|快樂|難過|感動|緊張|害怕|興奮|驕傲|幸福|希望|學到|喜歡/.test(t);
+  if(kind==='sent'){
+    if(n>=12)P.push('句子寫得很完整');else F.push('句子可以再長一點，多寫一個細節，例如什麼時候、在哪裡，或是心情。');
+    if(ctx.need&&!ctx.need.test(t))F.push(ctx.needTip||'記得用上這一課學的方法。');
+  }else if(kind==='poem'){
+    const lines=t.split('\n').filter(x=>x.trim()).length;
+    if(lines>=4)P.push(`你寫了 ${lines} 行，很像一首詩了`);else F.push('詩可以再多寫一兩行，讓畫面更完整。');
+    if(rh)P.push(`用了${rh}，讀起來好有畫面`);else F.push('試著加一個「像」，把東西變成另一樣東西，詩會更有想像力。');
+  }else{
+    if(n>=(kind==='essay'?300:80))P.push('寫得很認真，字數也夠了');else F.push(kind==='essay'?'每一段再多寫兩三句，把當時看到、聽到、想到的寫出來。':'中間可以再多寫一兩句，把事情寫得更清楚。');
+    if(rh)P.push(`用了${rh}，讓文章更生動`);
+    if(feel)P.push('有寫出自己的感受');else F.push('結尾加一句你的感受，例如「我覺得……」或「從這件事我學到……」。');
+    if(kind==='essay'){const paras=t.split(/\n+/).filter(x=>x.trim()).length;if(paras<4)F.unshift('作文要分成四段：開頭、經過、最精彩的地方、結尾。')}
+  }
+  if(thenN>=3)F.push(`「然後」用了 ${thenN} 次，可以換成「接著」「後來」「這時候」。`);
+  if(!ends&&n>4)F.push('最後一句話記得加上句號。');
+  if(!P.length)P.push('你願意動手寫，就是很棒的開始');
+  return {p:P.slice(0,2).join('，')+'！',f:F.slice(0,2),b:'',local:true};
+}
+async function zhAskFb(kind,task,text,ctx){
+  if(!zhAsk)return zhLocalFb(kind,text,ctx);
+  try{const r=await zhAsk.call('zhwrite',{pet:myPet(),kind,task:String(task||'').slice(0,80),text:String(text||'').slice(0,ZHMAX_TXT)});
+    logAdd('ai');
+    if(!r||!r.praise)return zhLocalFb(kind,text,ctx);
+    return {p:r.praise,f:(r.fixes||[]).slice(0,2),b:r.better||''};
+  }catch(e){const o=zhLocalFb(kind,text,ctx);o.err=e&&e.code;return o}
+}
+function zhFbHTML(fb){
+  const note=fb.err==='kid_limit'?'今天跟 AI 老師練習的次數用完了，先看看內建的小提醒，明天再來問老師。':fb.err?'AI 老師現在連不上，先看看內建的小提醒。':fb.local?'這是內建的小提醒。設定好 AI 老師以後，老師會看你寫的內容給建議。':'這是 AI 老師的建議，可能偶爾說錯，有疑問可以問爸爸媽媽。';
+  return `<div class="zhfb"><p class="zhgood"><b>讚美</b>${esc(fb.p)}</p>${fb.f&&fb.f.length?`<p class="zhfix"><b>可以更好</b></p><ol>${fb.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${fb.b?`<p class="zhbetter"><b>參考句子</b>${esc(fb.b)}</p>`:''}<p class="note">${note}</p></div>`;
+}
+/* 寫完以後：請老師看、存起來、拿星星 */
+function zhFinishBox(host,o){ // o:{kind,task,get:()=>text,title,tag,lid,need,needTip,min}
+  host.insertAdjacentHTML('beforeend',`<div class="zhact"><button type="button" class="ghost" id="zhRead">${SPK}<span>念給我聽</span></button><button type="button" class="ghost" id="zhAskB">請老師看看</button><button type="button" class="big" id="zhSave">寫好了，存起來</button></div><div id="zhFbBox" aria-live="polite"></div>`);
+  let fb=null,asked=0;
+  $('#zhRead').onclick=()=>{const t=o.get();if(t.trim())sayMixed(t.replace(/\n/g,'。'))};
+  $('#zhAskB').onclick=async()=>{
+    const t=o.get();if(zhLen(t)<(o.min||4)){zhCoach('先寫多一點點，老師才看得懂喔。','sad');return}
+    if(asked>=4){zhCoach('這篇已經問了很多次了，你自己改改看，改好就存起來吧！');return}
+    asked++;const b=$('#zhAskB');b.disabled=true;b.textContent='老師在看……';
+    fb=await zhAskFb(o.kind,o.task,t,o);b.disabled=false;b.textContent='改好了，再請老師看';
+    $('#zhFbBox').innerHTML=zhFbHTML(fb);try{$('#zhFbBox').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}zhCoach(fb.p,'happy');
+    const say=[fb.p].concat(fb.f||[]).join('。');sayMixed(say);
+  };
+  $('#zhSave').onclick=()=>{
+    const t=o.get().trim();if(zhLen(t)<(o.min||4)){zhCoach('還沒寫完喔，再寫一點點就好。','sad');return}
+    if(o.need&&!o.need.test(t)){zhCoach(o.needTip||'記得用上這一課學的方法。','sad');return}
+    const z=zhP(),now=new Date().toISOString();
+    const w={id:'w'+Date.now().toString(36),k:o.tag,t:String(o.title).slice(0,30),x:t.slice(0,ZHMAX_TXT),at:now,up:Date.now()};
+    if(fb)w.fb={p:String(fb.p).slice(0,120),f:(fb.f||[]).map(x=>String(x).slice(0,120)),b:String(fb.b||'').slice(0,160)};
+    z.works.push(w);if(z.works.length>ZHMAX_WORKS)z.works.splice(0,z.works.length-ZHMAX_WORKS);
+    if(!z.done[o.lid])z.done[o.lid]=now.slice(0,10);
+    const st=fb?3:2;zhStar(o.lid,st);
+    const d=logDay();d.zw=(d.zw|0)+1;d.g=d.g||[];d.g.push(['國語・'+String(o.title).slice(0,24),1,st]);if(d.g.length>12)d.g.splice(0,d.g.length-12);
+    if(o.onSave)o.onSave();
+    save();refresh();confetti();ding(true);
+    zhCoach(fb?'存好了！你拿到 3 顆星。寫作就是這樣一點一點進步的！':'存好了！你拿到 2 顆星。下次也可以請老師看看，再多拿 1 顆星喔。','happy');
+    const h=zhBody();h.innerHTML=`<div class="zhdone"><div class="petbox jump">${petSVG(myPet(),'happy')}</div><h3>完成了！</h3><p class="zhstars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</p><div class="zhwork"></div><div class="zhact"><button class="ghost" type="button" data-go="zh/my">看我的作品</button><button class="big" type="button" id="zhAgain">回到小工坊</button></div></div>`;
+    h.querySelector('.zhwork').textContent=t;$('#zhAgain').onclick=()=>goBack(o.back||'zh');
+  };
+}
+/* 一個字一個字輸入的框框：iPad 的語音輸入也可以用 */
+function zhArea(id,ph,val,rows){return `<textarea id="${id}" class="zhta" rows="${rows||3}" placeholder="${esc(ph||'')}" maxlength="${ZHMAX_TXT}">${esc(val||'')}</textarea>`}
+function zhInsert(ta,text){const s=ta._c!=null?Math.min(ta._c,ta.value.length):ta.value.length,e=s;ta.value=ta.value.slice(0,s)+text+ta.value.slice(e);const p=s+text.length;ta._c=p;try{ta.focus();ta.setSelectionRange(p,p)}catch(x){}ta.dispatchEvent(new Event('input'))}
+function zhChips(list,cls){return `<div class="zhchips ${cls||''}">${list.map(x=>`<button type="button" class="zhchip" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
+function zhBindChips(host,ta){host.querySelectorAll('.zhchip').forEach(b=>b.onclick=()=>zhInsert(typeof ta==='function'?ta():ta,b.dataset.v))}
+
+/* ---------- 首頁和清單 ---------- */
+function zhHome(){
+  const z=zhP(),n=Object.keys(z.done).length;
+  zhCoach(n?`歡迎回來！你已經完成 ${n} 課，寫了 ${z.works.length} 篇作品。今天想練哪一個？`:'寫作文不用怕！我們先從一小步開始：排積木造句子。每一課都是先看例子、再跟著做、最後自己寫。');
+  const T=[['pat','句型積木','排積木造句子',ZH_PAT.length],['rh','修辭小魔法','讓句子變生動',ZH_RHET.length],['pa','短文三明治','開頭、中間、結尾',ZH_PARA.length],['es','作文小建築師','先想、再排、再寫',ZH_ESSAY.length],['po','新詩遊樂場','用五感和想像寫詩',ZH_POEM.length]];
+  const cnt=k=>Object.keys(z.done).filter(x=>x.startsWith(k+':')).length;
+  zhBody().innerHTML=`<div class="zhtiles">${T.map(([k,n,s,all])=>`<button class="zhtile" type="button" data-go="zh/${k}" data-say="${n}"><span class="tic">${ZHICO[k]}</span><b>${n}</b><small>${s}</small><em>${cnt(k)} / ${all}</em></button>`).join('')}</div>
+   <button class="morebar zhmy" type="button" data-go="zh/my" data-say="我的作品"><span class="tic">${ZHICO.my}</span>我的作品 <small>${z.works.length} 篇</small></button>
+   <p class="note">建議的順序：句型積木 → 修辭小魔法 → 短文三明治 → 作文小建築師。新詩隨時都可以玩。</p>`;
+}
+function zhList(k){
+  const z=zhP();
+  const L=k==='pat'?ZH_PAT.map(p=>[p.id,p.n,p.g]):k==='rh'?ZH_RHET.map(r=>[r.id,r.n,r.sub]):k==='pa'?ZH_PARA.map(p=>[p.id,p.t,'寫一段短文']):k==='es'?ZH_ESSAY.map(e=>[e.id,e.t,ZH_KIND[e.k].n]):ZH_POEM.map(p=>[p.id,p.t,p.sub]);
+  const intro={pat:'每個句型都有一對「好朋友」連接詞。先看例子，再排積木，最後自己造句。',rh:'修辭就是讓句子變好看的小魔法。學會了，作文會更生動。',pa:'短文就像三明治：開頭是上面的麵包，中間是好吃的餡料，結尾是下面的麵包。',es:'寫作文像蓋房子：先想材料（心智圖），再畫設計圖（大綱），最後一段一段蓋起來。',po:'新詩不用押韻，只要寫出你的感覺和想像。短短的也很好！'}[k];
+  zhCoach(intro);
+  zhBody().innerHTML=`<div class="zhlist">${L.map(([id,n,s])=>{const st=zhStarsOf(k+':'+id);return `<button type="button" class="zhitem ${st?'done':''}" data-go="zh/${k}/${id}"><b>${esc(n)}</b><small>${esc(s)}</small><span class="zhst">${st?'★'.repeat(st)+'☆'.repeat(3-st):'開始'}</span></button>`}).join('')}</div>`;
+}
+
+/* ---------- 句型積木 ---------- */
+function zhPat(id){
+  const P=ZH_PAT.find(p=>p.id===id);if(!P)return zhList('pat');
+  const names=P.pick?['看例子','排排看','選選看','自己造句']:['看例子','排排看','自己造句'];
+  ZS={step:0};
+  const shell=i=>{zhBody().innerHTML=zhSteps(names,i)+'<div id="zhStage" class="zhstage"></div>';return $('#zhStage')};
+  const s0=()=>{const h=shell(0);
+    zhCoach(`${P.g}：${P.tip}`);
+    const ex=P.ex.join('');
+    h.innerHTML=`<div class="zhcard"><h3>${esc(P.n)}<small>${esc(P.g)}</small></h3><p class="zhex">${zhMark(P.a,ex)}</p>${zhSpkBtn('zhExH')}<p class="zhtip">${esc(P.tip)}</p></div>`;
+    zhHear($('#zhExH'),ex);zhNextBtn('我懂了，下一步',s1)};
+  const s1=()=>{let k=0;const h=shell(1);
+    const one=()=>{zhCoach(`照順序點積木，排出第 ${k+1} 句（共 ${P.build.length} 句）。黃色的是連接詞。`);
+      h.innerHTML='<div id="zhT"></div>';zhTiles($('#zhT'),P.build[k],P.a,()=>{sayMixed(P.build[k].join(''));k++;if(k<P.build.length){zhCoach(zhPraise(),'happy');setTimeout(one,900)}else{zhCoach('三句都排好了！','happy');setTimeout(P.pick?s2:s3,900)}})};
+    one()};
+  const s2=()=>{const h=shell(2);
+    const mine=ZH_PICKS.filter(x=>x.a===P.id),others=zhShuf(ZH_PICKS.filter(x=>x.a!==P.id)).slice(0,1);
+    const qs=zhShuf(mine.concat(others));let k=0;
+    const one=()=>{const q=qs[k],right=ZH_PAT.find(p=>p.id===q.a);
+      const near={js:'tj',tj:'js',dj:'bl',bl:'dj'};
+      const wrong=zhShuf(ZH_PAT.filter(p=>p.pick&&p.id!==q.a&&p.id!==near[q.a])).slice(0,2);
+      const opts=zhShuf([right].concat(wrong));
+      zhCoach(`第 ${k+1} 題：哪一對連接詞放進空格最通順？`);
+      zhChoice(h,'',opts.map(p=>p.a.join('……')),opts.indexOf(right),()=>{
+        let filled=q.s;right.a.forEach(w=>{filled=filled.replace('＿＿',w)});sayMixed(filled);
+        k++;if(k<qs.length){zhCoach(zhPraise(),'happy');setTimeout(one,1200)}else setTimeout(s3,1200)},
+        `<p class="zhex">${esc(q.s).replace(/＿＿/g,'<i class="zhblank">？</i>')}</p>`)};
+    one()};
+  const s3=()=>{const h=shell(names.length-1);const f=P.own.f,dk='pat:'+P.id,dr=zhDraft(dk)||[];
+    zhCoach('換你自己造句了！可以點下面的提示放進框框，也可以自己想。想好了念一遍，看看通不通順。');
+    let html='<div class="zhcard"><p class="zhframe">';
+    for(let i=0;i<f.length;i++){html+=f[i]?`<b class="zhkw">${esc(f[i])}</b>`:'';if(i<f.length-1)html+=`<input class="zhin" data-i="${i}" maxlength="40" value="${esc(dr[i]||'')}" aria-label="第 ${i+1} 個空格">`}
+    html+='</p></div><div id="zhIdeas"></div>';h.innerHTML=html;
+    const ins=[...h.querySelectorAll('.zhin')];let cur=0;
+    const ideas=()=>{$('#zhIdeas').innerHTML=`<p class="zhsmall">第 ${cur+1} 格的提示：</p>`+zhChips((P.own.ideas[cur]||[]));
+      $('#zhIdeas').querySelectorAll('.zhchip').forEach(b=>b.onclick=()=>{ins[cur].value=b.dataset.v;keep();if(cur<ins.length-1){cur++;ins[cur].focus();ideas()}})};
+    const keep=()=>zhDraft(dk,ins.map(x=>x.value));
+    ins.forEach((x,i)=>{x.onfocus=()=>{cur=i;ideas()};x.oninput=keep});ideas();
+    const text=()=>{let t='';for(let i=0;i<f.length;i++){t+=f[i];if(i<ins.length)t+=ins[i].value.trim()}return t};
+    zhFinishBox(h,{kind:'sent',task:`用「${P.a.join('……')}」造句（${P.g}）`,get:()=>ins.every(x=>x.value.trim())?text():'',title:P.n+' 造句',tag:'pat',lid:dk,min:6,onSave:()=>zhDraft(dk,null),back:'zh/pat'});
+  };
+  s0();
+}
+
+/* ---------- 修辭小魔法 ---------- */
+function zhRh(id){
+  const R=ZH_RHET.find(r=>r.id===id);if(!R)return zhList('rh');
+  const names=['看例子'];if(R.find||R.sense)names.push(R.sense?'分感覺':'找找看');if(R.make)names.push('變魔法');names.push('自己寫');
+  const shell=i=>{zhBody().innerHTML=zhSteps(names,i)+'<div id="zhStage" class="zhstage"></div>';return $('#zhStage')};
+  let si=0;const seq=[];
+  const s0=()=>{const h=shell(si);zhCoach(R.tip);
+    h.innerHTML=`<div class="zhcard"><h3>${esc(R.n)}<small>${esc(R.sub)}</small></h3>
+      <div class="zhvs"><div><span class="zhlab">普通的句子</span><p>${esc(R.ex.plain)}</p></div><div class="magic"><span class="zhlab">用了${esc(R.n)}</span><p>${esc(R.ex.magic)}</p>${zhSpkBtn('zhExH')}</div></div>
+      <p class="zhtip">${esc(R.ex.why)}</p></div>`;
+    zhHear($('#zhExH'),R.ex.magic);zhNextBtn('我懂了，下一步',nx)};
+  const sFind=()=>{const h=shell(si);let k=0;
+    const one=()=>{const q=R.find[k];zhCoach(`第 ${k+1} 題：哪一句用了${R.n}？`);
+      zhChoice(h,'',q.slice(0,3),q[3],()=>{k++;if(k<R.find.length){zhCoach(zhPraise(),'happy');setTimeout(one,800)}else setTimeout(nx,800)},`<p class="zhsmall">哪一句用了「${esc(R.n)}」？</p>`)};one()};
+  const sSense=()=>{const h=shell(si);const qs=zhShuf(R.sense).slice(0,4);let k=0;
+    const one=()=>{const q=qs[k];zhCoach(`這一句是用哪一種感覺寫的？`);
+      zhChoice(h,'',ZH_SENSE.map(x=>x==='嚐'?'嚐（嘴巴）':x==='聞'?'聞（鼻子）':x==='摸'?'摸（皮膚）':x==='聽'?'聽（耳朵）':'看（眼睛）'),ZH_SENSE.indexOf(q[1]),()=>{k++;if(k<qs.length){zhCoach(zhPraise(),'happy');setTimeout(one,800)}else setTimeout(nx,800)},`<p class="zhex">${esc(q[0])}</p>`)};one()};
+  const sMake=()=>{const h=shell(si);let k=0;
+    const one=()=>{const q=R.make[k];const ord=zhShuf([0,1,2]);
+      zhCoach(`選一個放進空格，讓句子變生動。`);
+      zhChoice(h,'',ord.map(i=>q[1][i]),ord.indexOf(q[2]),()=>{sayMixed(q[0].replace('＿＿',q[1][q[2]]));k++;if(k<R.make.length){zhCoach(zhPraise(),'happy');setTimeout(one,1300)}else setTimeout(nx,1300)},`<p class="zhex">${esc(q[0]).replace('＿＿','<i class="zhblank">？</i>')}</p>`)};one()};
+  const sOwn=()=>{const h=shell(si);const dk='rh:'+R.id,dr=zhDraft(dk);
+    zhCoach(R.own.q);
+    h.innerHTML=`<div class="zhcard"><p class="zhq2">${esc(R.own.q)}</p><p class="zhsmall">${esc(R.own.need)}</p>${zhArea('zhTA','在這裡寫一句或兩句',dr||'',3)}<p class="zhsmall">不知道怎麼開始？點一個：</p>${zhChips(R.own.st)}</div>`;
+    const ta=$('#zhTA');ta.oninput=()=>zhDraft(dk,ta.value);zhBindChips(h,ta);
+    const need=R.id==='nr'?null:R.key;
+    zhFinishBox(h,{kind:'rhet',task:`用「${R.n}」寫句子：${R.own.q}`,get:()=>ta.value,title:R.n+' 練習',tag:'rh',lid:dk,min:6,need,needTip:R.own.need,onSave:()=>zhDraft(dk,null),back:'zh/rh'});
+  };
+  seq.push(s0);if(R.find)seq.push(sFind);else if(R.sense)seq.push(sSense);if(R.make)seq.push(sMake);seq.push(sOwn);
+  function nx(){si++;seq[si]()}
+  seq[0]();
+}
+
+/* ---------- 短文三明治 ---------- */
+function zhPa(id){
+  const A=ZH_PARA.find(p=>p.id===id);if(!A)return zhList('pa');
+  const names=['看例子','排排看','選開頭結尾','自己寫'];
+  const shell=i=>{zhBody().innerHTML=zhSteps(names,i)+'<div id="zhStage" class="zhstage"></div>';return $('#zhStage')};
+  const lab=['開頭','中間','結尾'],cls=['s','m','e'];let pickO=null,pickE=null;
+  const s0=()=>{const h=shell(0);zhCoach('短文像三明治：開頭帶出主題，中間寫清楚發生什麼、看到什麼，結尾寫感受。看看這一篇怎麼分。');
+    h.innerHTML=`<div class="zhcard"><h3>${esc(A.t)}</h3>${A.model.map((p,i)=>`<div class="zhpart ${cls[i]}"><span class="zhlab">${lab[i]}</span><p>${esc(p)}</p></div>`).join('')}${zhSpkBtn('zhExH','聽整篇')}</div>`;
+    zhHear($('#zhExH'),A.model.join(''));zhNextBtn('我懂了，下一步',s1)};
+  const s1=()=>{const h=shell(1);zhCoach('這五句話被打亂了。把它們排回正確的順序：先開頭、再中間、最後結尾。');
+    h.innerHTML='<div id="zhT" class="zhtall"></div>';
+    zhTiles($('#zhT'),A.mix.map(x=>x[0]),[],()=>{zhCoach('排對了！有沒有發現：第一句帶出主題，最後一句寫感受。','happy');setTimeout(s2,1500)},{wrong:'想一想：哪一句最適合放第一句？哪一句是在寫感受，應該放最後？'})};
+  const s2=()=>{const h=shell(2);zhCoach(`開頭和結尾有很多種寫法。題目是「${A.t}」，選一個你喜歡的開頭。`);
+    const row=(arr,key)=>arr.map(([n,t],i)=>`<button type="button" class="zhpick" data-${key}="${i}"><span class="zhlab">${esc(n)}</span>${esc(t)}</button>`).join('');
+    h.innerHTML=`<p class="zhsmall">開頭可以這樣寫：</p><div class="zhpicks">${row(A.open,'o')}</div><div id="zhEnd" hidden><p class="zhsmall">結尾可以這樣寫：</p><div class="zhpicks">${row(A.end,'e')}</div></div>`;
+    h.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{pickO=A.open[+b.dataset.o][1];h.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('on',x===b));sayMixed(pickO);$('#zhEnd').hidden=false;zhCoach('好選擇！再選一個結尾。','happy')});
+    h.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{pickE=A.end[+b.dataset.e][1];h.querySelectorAll('[data-e]').forEach(x=>x.classList.toggle('on',x===b));sayMixed(pickE);zhCoach('開頭和結尾都選好了。等一下你可以改成自己的話喔！','happy');if(!$('.zhnext'))zhNextBtn('下一步，自己寫',s3)})};
+  const s3=()=>{const h=shell(3);const dk='pa:'+A.id,dr=zhDraft(dk)||{};
+    zhCoach('現在換你寫！開頭和結尾已經放好了，可以改成自己的話。中間寫兩三句，用「首先、接著、最後」把事情串起來。');
+    h.innerHTML=`<div class="zhcard"><h3>${esc(A.t)}</h3>
+      <div class="zhpart s"><span class="zhlab">開頭</span>${zhArea('zhA0','',dr.a!=null?dr.a:(pickO||''),2)}</div>
+      <div class="zhpart m"><span class="zhlab">中間</span>${zhArea('zhA1','寫兩三句：發生什麼事？看到、聽到什麼？',dr.b||'',4)}${zhChips(ZH_MID)}</div>
+      <div class="zhpart e"><span class="zhlab">結尾</span>${zhArea('zhA2','',dr.c!=null?dr.c:(pickE||''),2)}</div></div>`;
+    const a=$('#zhA0'),b=$('#zhA1'),c=$('#zhA2');const keep=()=>zhDraft(dk,{a:a.value,b:b.value,c:c.value});[a,b,c].forEach(x=>x.oninput=keep);
+    zhBindChips(h.querySelector('.zhpart.m'),b);
+    zhFinishBox(h,{kind:'para',task:`寫一段短文，題目是「${A.t}」，要有開頭、中間、結尾`,get:()=>b.value.trim()?[a.value,b.value,c.value].map(x=>x.trim()).filter(Boolean).join(''):'',title:A.t,tag:'pa',lid:dk,min:30,onSave:()=>zhDraft(dk,null),back:'zh/pa'});
+  };
+  s0();
+}
+
+/* ---------- 作文小建築師 ---------- */
+function zhEs(id){
+  const E=ZH_ESSAY.find(e=>e.id===id);if(!E)return zhList('es');
+  const K=ZH_KIND[E.k],dk='es:'+E.id;
+  const names=['想題目','心智圖','排大綱','一段一段寫','檢查'];
+  let D=zhDraft(dk)||{};D.map=D.map||{};D.plan=D.plan||['','','',''];D.para=D.para||['','','',''];D.step=D.step||0;
+  const keep=()=>zhDraft(dk,D);
+  const shell=i=>{D.step=Math.max(D.step,i);keep();zhBody().innerHTML=zhSteps(names,i)+'<div id="zhStage" class="zhstage"></div>';return $('#zhStage')};
+  const s0=()=>{const h=shell(0);
+    zhCoach(`題目是「${E.t}」，這是一篇「${K.n}」的作文。寫作文前先想清楚：題目的重點是什麼？`);
+    h.innerHTML=`<div class="zhcard"><h3>${esc(E.t)}<small>${esc(K.n)}</small></h3><p class="zhtip">${E.k==='ev'?'寫事的作文，重點是把一件事情的經過寫清楚，還有你的感受。':E.k==='ps'?'寫人的作文，要寫出這個人的樣子、個性，再用一件事證明他是這樣的人。':E.k==='pl'?'寫景的作文，要用眼睛、耳朵、鼻子去感覺那個地方，讓讀的人好像也站在那裡。':'想像的作文可以天馬行空，但是要有開始、困難和結局，讀起來才像一個故事。'}</p>
+      <p class="zhsmall">我們要照這四個步驟蓋房子：</p><ol class="zhout">${K.out.map(o=>`<li><b>${o[0]}</b>${esc(o[1])}</li>`).join('')}</ol>
+      ${D.step>0?'<p class="zhsmall">你上次寫到一半，可以接著寫。</p>':''}</div>`;
+    zhNextBtn('開始想材料',s1);
+    if(D.step>1){const b=document.createElement('button');b.className='ghost';b.type='button';b.textContent='接著上次寫';b.onclick=()=>[s0,s1,s2,s3,s4][Math.min(4,D.step)]();zhBody().appendChild(b)}};
+  const s1=()=>{const h=shell(1);
+    zhCoach('心智圖就是把想到的東西都先寫下來。每一個泡泡至少放一個想法，可以點提示，也可以自己打字。');
+    const draw=()=>{h.innerHTML=`<div class="zhmap"><div class="zhcenter">${esc(E.t)}</div>${K.br.map(([b,q,c])=>`<div class="zhbr" data-b="${esc(b)}"><h4>${esc(b)}<small>${esc(q)}</small></h4><div class="zhgot">${(D.map[b]||[]).map((x,i)=>`<button type="button" class="zhchip on" data-del="${i}">${esc(x)} ✕</button>`).join('')||'<span class="zhph">還沒有</span>'}</div>${zhChips(c.filter(x=>!(D.map[b]||[]).includes(x)))}<form class="zhadd"><input maxlength="20" placeholder="自己寫一個" aria-label="自己寫一個想法"><button class="ghost">加入</button></form></div>`).join('')}</div>`;
+      h.querySelectorAll('.zhbr').forEach(br=>{const b=br.dataset.b;const add=v=>{v=String(v).trim().slice(0,20);if(!v)return;D.map[b]=D.map[b]||[];if(!D.map[b].includes(v)&&D.map[b].length<6)D.map[b].push(v);keep();draw();fill()};
+        br.querySelectorAll('.zhchips .zhchip').forEach(x=>x.onclick=()=>add(x.dataset.v));
+        br.querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{D.map[b].splice(+x.dataset.del,1);keep();draw();fill()});
+        br.querySelector('form').onsubmit=e=>{e.preventDefault();add(e.target.querySelector('input').value)}})};
+    const fill=()=>{const n=K.br.filter(([b])=>(D.map[b]||[]).length).length;const nb=$('.zhnext');if(nb){nb.disabled=n<K.br.length-1;nb.textContent=n<K.br.length-1?`還有 ${K.br.length-1-n} 個泡泡沒有想法`:'材料夠了，排大綱'}};
+    draw();zhNextBtn('材料夠了，排大綱',s2);fill()};
+  const s2=()=>{const h=shell(2);
+    zhCoach('大綱就是房子的設計圖。每一段寫一句話，說這段要寫什麼。點泡泡裡的想法，會放進這一段的計畫。');
+    h.innerHTML=K.out.map((o,i)=>`<div class="zhcard zhpl"><h4><b class="zhseg">${o[0]}</b>第 ${i+1} 段</h4><p class="zhsmall">${esc(o[1])}</p>${zhChips(o[2].flatMap(b=>D.map[b]||[]))}${zhArea('zhPl'+i,'這段要寫：',D.plan[i],2)}</div>`).join('');
+    K.out.forEach((o,i)=>{const ta=$('#zhPl'+i);ta.oninput=()=>{D.plan[i]=ta.value;keep()};zhBindChips(ta.closest('.zhcard'),()=>{if(ta.value&&!/[、，]$/.test(ta.value))ta.value+='、';return ta})});
+    zhNextBtn('設計圖畫好了，開始寫',()=>{if(D.plan.filter(x=>x.trim()).length<3){zhCoach('至少三段要寫好計畫喔，這樣寫的時候才不會卡住。','sad');return}s3(0)})};
+  const s3=(i)=>{i=i||0;const h=shell(3);const o=K.out[i];
+    zhCoach(`第 ${i+1} 段（${o[0]}）：${o[1]}寫三到五句就很好了。`);
+    const magic=['像','雖然……但是……','不但……而且……','我覺得','滴答滴答','突然'];
+    h.innerHTML=`<div class="zhcard"><h4><b class="zhseg">${o[0]}</b>第 ${i+1} 段・共 4 段</h4><p class="zhplan"><span class="zhlab">你的計畫</span>${esc(D.plan[i]||'（沒有寫計畫）')}</p>
+      ${zhArea('zhPa','',D.para[i],6)}<p class="zhsmall">開頭卡住了？點一個：</p>${zhChips(ZH_START[o[0]]||[])}<p class="zhsmall">加一點小魔法（修辭、句型）：</p>${zhChips(magic,'mg')}<p class="zhsmall" id="zhCnt"></p></div>`;
+    const ta=$('#zhPa');const cnt=()=>{$('#zhCnt').textContent=`這段寫了 ${zhLen(ta.value)} 個字`};ta.oninput=()=>{D.para[i]=ta.value;keep();cnt()};cnt();
+    zhBindChips(h,ta);
+    const nav=document.createElement('div');nav.className='zhact';
+    nav.innerHTML=`${i>0?'<button class="ghost" type="button" id="zhPrev">← 上一段</button>':''}<button class="ghost" type="button" id="zhRd">${SPK}<span>念給我聽</span></button><button class="big" type="button" id="zhNx">${i<3?'寫好了，下一段':'四段都寫好了'}</button>`;
+    zhBody().appendChild(nav);
+    $('#zhRd').onclick=()=>{if(ta.value.trim())sayMixed(ta.value)};
+    if(i>0)$('#zhPrev').onclick=()=>s3(i-1);
+    $('#zhNx').onclick=()=>{if(zhLen(ta.value)<15){zhCoach('這一段再多寫一點，至少兩三句喔。想想看你的計畫寫了什麼。','sad');return}i<3?s3(i+1):s4()}};
+  const s4=()=>{const h=shell(4);const full=()=>D.para.map(p=>'　　'+p.trim()).join('\n');
+    zhCoach('房子蓋好了！最後檢查一下。可以先請老師看看，再改一改。');
+    const t=D.para.join('');
+    const auto={fen:D.para.filter(p=>zhLen(p)>=15).length===4,jx:/因為|所以|雖然|但是|不但|而且|一邊|如果|只要|不是|而是|寧可|為了/.test(t),xc:/像|好像|彷彿|[嘩啦滴答咚叮噹轟隆咕嚕沙喵汪唧嗡砰嘎吱呼哈嘻啪]{2,}/.test(t),gs:/覺得|開心|快樂|難過|感動|緊張|害怕|興奮|驕傲|幸福|希望|學到/.test(t),bd:D.para.every(p=>!p.trim()||/[。！？」]$/.test(p.trim()))};
+    h.innerHTML=`<div class="zhcard"><h3>${esc(E.t)}</h3><div class="zhessay"></div><p class="zhsmall">共 ${zhLen(t)} 個字</p></div>
+      <div class="zhcard"><h4>自己檢查</h4><ul class="zhchk">${ZH_CHECK.map(([k,n])=>`<li class="${auto[k]?'ok':''}"><label><input type="checkbox" ${auto[k]?'checked':''}> ${esc(n)}</label></li>`).join('')}</ul><button type="button" class="ghost" id="zhEdit">回去改一改</button></div>`;
+    h.querySelector('.zhessay').textContent=full();
+    $('#zhEdit').onclick=()=>s3(0);
+    zhFinishBox(h,{kind:'essay',task:`寫作文，題目「${E.t}」（${K.n}），四段`,get:full,title:E.t,tag:'es',lid:dk,min:80,onSave:()=>zhDraft(dk,null),back:'zh/es'})};
+  [s0,s1,s2,s3,s4][0]();
+}
+
+/* ---------- 新詩遊樂場 ---------- */
+function zhPo(id){
+  const P=ZH_POEM.find(p=>p.id===id);if(!P)return zhList('po');
+  const names=['讀讀看','選題目','寫寫看'];const dk='po:'+P.id;let D=zhDraft(dk)||{topic:'',lines:[]};
+  const shell=i=>{zhBody().innerHTML=zhSteps(names,i)+'<div id="zhStage" class="zhstage"></div>';return $('#zhStage')};
+  const s0=()=>{const h=shell(0);zhCoach('新詩不用押韻，一行可以很短。讀讀看這首詩，你看到了什麼畫面？');
+    h.innerHTML=`<div class="zhcard zhpoem"><h3>${esc(P.model.t)}</h3>${P.model.l.map(l=>`<p>${esc(l)}</p>`).join('')}${zhSpkBtn('zhExH','聽這首詩')}</div>`;
+    zhHear($('#zhExH'),P.model.t+'。'+P.model.l.join('，'));zhNextBtn('換我寫一首',s1)};
+  const s1=()=>{const h=shell(1);zhCoach('選一個你想寫的題目，也可以自己想一個。');
+    h.innerHTML=`<div class="zhpicks">${P.topics.map(t=>`<button type="button" class="zhpick" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div><form class="zhadd"><input maxlength="12" placeholder="自己想一個題目" aria-label="自己想一個題目"><button class="ghost">就寫這個</button></form>`;
+    const go2=t=>{t=String(t).trim().slice(0,12);if(!t)return;if(t!==D.topic){D={topic:t,lines:[]}}zhDraft(dk,D);s2()};
+    h.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>go2(b.dataset.t));h.querySelector('form').onsubmit=e=>{e.preventDefault();go2(e.target.querySelector('input').value)}};
+  const s2=()=>{const h=shell(2);const T=D.topic;
+    zhCoach(`題目：「${P.id==='pn'?'如果'+T+'會說話':P.id==='pr'?'如果我是'+T:T}」。一行一行寫，每一行旁邊都有提示可以點。`);
+    const pre=(l,i)=>l[0].replace('＿＿',P.id==='p5'&&i<4?T:'').replace(/^（.*）$/,'');
+    const L=P.lines.map((l,i)=>D.lines[i]!=null?D.lines[i]:(P.id==='pn'&&i===0?`如果${T}會說話`:P.id==='pr'&&i===0?`如果我是${T}`:P.id==='pb'&&i%2===0?`${T}是一`:pre(l,i)));
+    const initLen=L.reduce((n,x)=>n+zhLen(x),0);
+    h.innerHTML=`<div class="zhcard zhpoem"><h3 id="zhPT"></h3><div id="zhLines">${P.lines.map((l,i)=>`<div class="zhline"><input class="zhin wide" data-i="${i}" maxlength="30" value="${esc(L[i])}" placeholder="${esc(l[0].replace(/[（）]/g,''))}" aria-label="第 ${i+1} 行">${l[1].length?zhChips(l[1]):''}</div>`).join('')}</div><button type="button" class="ghost" id="zhMore">＋ 再加一行</button></div>`;
+    $('#zhPT').textContent=P.id==='pn'?`如果${T}會說話`:P.id==='pr'?`如果我是${T}`:T;
+    const bind=()=>{const ins=[...h.querySelectorAll('.zhline .zhin')];ins.forEach((x,i)=>{x.oninput=()=>{D.lines[i]=x.value;zhDraft(dk,D)};const c=x.parentNode.querySelector('.zhchips');if(c)zhBindChips(c,x)})};bind();
+    $('#zhMore').onclick=()=>{const n=h.querySelectorAll('.zhline').length;if(n>=14)return;$('#zhLines').insertAdjacentHTML('beforeend',`<div class="zhline"><input class="zhin wide" data-i="${n}" maxlength="30" aria-label="第 ${n+1} 行"></div>`);bind();$('#zhLines').lastElementChild.querySelector('input').focus()};
+    const text=()=>[...h.querySelectorAll('.zhline .zhin')].map(x=>x.value.trim()).filter(Boolean).join('\n');
+    zhFinishBox(h,{kind:'poem',task:`寫一首${P.t}，題目「${$('#zhPT').textContent}」`,get:()=>{const t=text();return t.split('\n').length>=3&&zhLen(t)-initLen>=8?$('#zhPT').textContent+'\n'+t:''},title:$('#zhPT').textContent,tag:'po',lid:dk,min:10,onSave:()=>zhDraft(dk,null),back:'zh/po'})};
+  D.topic&&D.lines.length?s2():s0();
+}
+
+/* ---------- 我的作品 ---------- */
+function zhMy(open){
+  const z=zhP(),W=z.works.slice().reverse();
+  zhCoach(W.length?`你已經寫了 ${W.length} 篇作品！點一篇可以再看一次，也可以念給你聽。`:'還沒有作品。完成一課的「自己寫」，作品就會出現在這裡。');
+  zhBody().innerHTML=W.length?`<div class="zhlist">${W.map(w=>`<button type="button" class="zhitem" data-w="${esc(w.id)}"><b>${esc(w.t)}</b><small>${esc(ZHTAG[w.k]||'')}・${esc(String(w.at).slice(0,10))}</small><span class="zhst">${w.fb?'有老師建議':''}</span></button>`).join('')}</div>`:'<p class="lead">這裡會收集你的造句、短文、作文和新詩。</p><button class="big" type="button" data-go="zh/pat">去排句型積木</button>';
+  zhBody().querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>zhWork(b.dataset.w));
+  if(open)zhWork(open);
+}
+function zhWork(id){
+  const z=zhP(),w=z.works.find(x=>x.id===id);if(!w)return;
+  zhCoach(`這是你在 ${String(w.at).slice(0,10)} 寫的「${w.t}」。`);
+  zhBody().innerHTML=`<div class="zhcard"><h3></h3><p class="zhsmall">${esc(ZHTAG[w.k]||'')}・${esc(String(w.at).slice(0,10))}</p><div class="zhwork"></div>${w.fb?zhFbHTML(Object.assign({p:w.fb.p,f:w.fb.f,b:w.fb.b},{local:false})):''}</div>
+   <div class="zhact"><button type="button" class="ghost" id="zhWRd">${SPK}<span>念給我聽</span></button><button type="button" class="ghost" id="zhWDel">刪掉這篇</button><button type="button" class="big" id="zhWBack">回作品清單</button></div>`;
+  zhBody().querySelector('h3').textContent=w.t;zhBody().querySelector('.zhwork').textContent=w.x;
+  $('#zhWRd').onclick=()=>sayMixed(w.x.replace(/\n/g,'。'));
+  $('#zhWBack').onclick=()=>zhMy();
+  $('#zhWDel').onclick=()=>{if(!confirm('確定要刪掉這篇作品嗎？刪掉就找不回來了。'))return;z.works=z.works.filter(x=>x.id!==id);z.gone=(z.gone||[]).concat(id).slice(-60);save();zhMy()};
+}
+
+/* ---------- 路徑 ---------- */
+const ZHTTL={zh:'國語寫作小工坊',pat:'句型積木',rh:'修辭小魔法',pa:'短文三明治',es:'作文小建築師',po:'新詩遊樂場',my:'我的作品'};
+const zhIsH=h=>h==='zh'||h.startsWith('zh/');
+function zhRoute(h){ // show('zh') 已經把別的畫面藏起來了
+  const seg=h.split('/');const k=seg[1]||'',id=seg[2]||'';
+  $('#ttl').textContent=ZHTTL[k]||ZHTTL.zh;
+  $('#back').hidden=!k;$('#back').textContent=id?'← 清單':'← 國語';
+  if(!k)zhHome();else if(k==='my')zhMy(id);else if(!id)zhList(k);
+  else ({pat:zhPat,rh:zhRh,pa:zhPa,es:zhEs,po:zhPo}[k]||(()=>zhHome()))(id);
+}
+function zhBackTo(h){const s=h.split('/');return s.length>2?'zh/'+s[1]:s.length===2?'zh':''}
+document.addEventListener('keyup',zhCar,true);document.addEventListener('click',zhCar,true);document.addEventListener('focusout',zhCar,true);
+function zhCar(e){const t=e.target;if(t&&t.closest&&t.closest('#v-zh')&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT'))t._c=t.selectionEnd}
+
+$('#tbZh').innerHTML='<svg viewBox="0 0 48 48"><path d="M10 40 L12 30 L32 10 L38 16 L18 36Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M28 14l6 6M8 42h32" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';$('#icZh').innerHTML='<svg viewBox="0 0 64 64"><rect x="8" y="6" width="40" height="52" rx="6" fill="#fff" stroke="#1d2a30" stroke-width="3"/><path d="M16 18h24M16 28h24M16 38h14" stroke="#2f6fe4" stroke-width="3.5" stroke-linecap="round"/><path d="M36 54 L39 44 L56 27 L61 32 L44 49Z" fill="#ffc93c" stroke="#1d2a30" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+
 /* ---------- views ---------- */
-const TABOF={today:'today',mission:'today',book:'book',tutor:'tutor',me:'me',kids:'me',badges:'me',family:'me',home:'me',letters:'me',short:'me'};
+const TABOF={zh:'zh',math:'math',today:'today',mission:'today',book:'book',tutor:'tutor',me:'me',kids:'me',badges:'me',family:'me',home:'me',letters:'me',short:'me'};
 function show(v){
-  ['today','mission','me','home','letters','short','game','badges','tutor','kids','family','book'].forEach(x=>$('#v-'+x).hidden=x!==v);
+  ['today','mission','me','home','letters','short','game','badges','tutor','kids','family','book','math','zh'].forEach(x=>$('#v-'+x).hidden=x!==v);
   const h=location.hash.slice(1);
-  const root=v==='today'||v==='me'||(v==='book'&&!h.startsWith('book/'))||(v==='tutor'&&!BOOKCTX);
+  const root=v==='today'||v==='me'||(v==='book'&&!h.startsWith('book/'))||(v==='tutor'&&!BOOKCTX)||(v==='math'&&h==='math');
   $('#back').hidden=root;
-  $('#ttl').textContent={today:'自然發音大冒險',mission:'今天的任務',me:'我的',home:'自然發音地圖',letters:'字母的音',badges:'我的徽章',tutor:'AI 老師',kids:'選小孩',family:'家庭遊戲區',book:'課本單字樂園',game:'闖關中',short:'第 1 關 短母音'}[v]||'自然發音大冒險';
+  $('#ttl').textContent=v==='math'?MATH.title(h):{today:'自然發音大冒險',mission:'今天的任務',me:'我的',home:'自然發音地圖',letters:'字母的音',badges:'我的徽章',tutor:'AI 老師',kids:'選小孩',family:'家庭遊戲區',book:'課本單字樂園',game:'闖關中',short:'第 1 關 短母音'}[v]||'自然發音大冒險';
   const ms=G&&EXTRA[G.stage]&&EXTRA[G.stage].mission;
-  $('#back').textContent=v==='game'?(ms?'← 任務':G&&EXTRA[G.stage]&&EXTRA[G.stage].home?'← 單字表':G&&G.book?'← 這一課':'← 闖關路線'):v==='book'?'← 選課':v==='tutor'?(BOOKCTX&&BOOKCTX.mission?'← 任務':'← 這一課'):v==='mission'?'← 今天':(v==='short'||v==='letters')?'← 地圖':'← 我的';
+  $('#back').textContent=v==='math'?(h.split('/').length>2?'← 這一課':'← 數學'):v==='game'?(ms?'← 任務':G&&EXTRA[G.stage]&&EXTRA[G.stage].home?'← 單字表':G&&G.book?'← 這一課':'← 闖關路線'):v==='book'?'← 選課':v==='tutor'?(BOOKCTX&&BOOKCTX.mission?'← 任務':'← 這一課'):v==='mission'?'← 今天':(v==='short'||v==='letters')?'← 地圖':'← 我的';
   $$('#tabbar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===TABOF[v]));
   document.body.classList.toggle('ingame',v==='game');
   scrollTo(0,0);
 }
 $('#toB').onclick=()=>{hush();G=null;location.hash='badges'};
-$('#back').onclick=()=>{hush();const h=location.hash.slice(1);if(!$('#v-game').hidden){leaveGame(gameHome())}else if(h.startsWith('book/')){goBack('book')}else if(!$('#v-tutor').hidden&&BOOKCTX){goBack(BOOKCTX.mission?'mission':'book/'+BOOKCTX.id)}else{goBack(['short','letters'].includes(h)?'map':['map','kids','badges','family'].includes(h)?'me':'')}};
+$('#back').onclick=()=>{hush();const h=location.hash.slice(1);if(zhIsH(h)){goBack(zhBackTo(h))}else if(h.startsWith('math/')){const p=h.split('/');goBack(p.length>2?'math/'+p[1]:'math')}else if(!$('#v-game').hidden){leaveGame(gameHome())}else if(h.startsWith('book/')){goBack('book')}else if(!$('#v-tutor').hidden&&BOOKCTX){goBack(BOOKCTX.mission?'mission':'book/'+BOOKCTX.id)}else{goBack(['short','letters'].includes(h)?'map':['map','kids','badges','family'].includes(h)?'me':'')}};
 function refresh(){$('#total').textContent=total();kidChip();$('#famAv').innerHTML=ROOT.kids.slice(0,3).map(k=>avatar(k.id)).join('');renderBadges();renderMap();renderPath()}
 function route(){
   const h=location.hash.slice(1);
@@ -3491,6 +4935,8 @@ function route(){
   else if(h==='short'){show('short');LP.render();LP.upd();renderPath()}
   else if(h==='mission'){show('mission');renderMission()}
   else if(h==='me'){show('me');renderMe()}
+  else if(zhIsH(h)){show('zh');zhRoute(h)}
+  else if(h==='math'||h.startsWith('math/')){show('math');MATH.route(h)}
   else if(h==='map'){show('home');IP.render();IP.upd();requestAnimationFrame(drawLines)}
   else{show('today');renderToday();todayCont()}
 }
