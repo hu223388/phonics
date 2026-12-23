@@ -230,6 +230,9 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:7px;z-index:4;
 .hwbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .listen.alt{background:#fff;color:var(--zone);border:2px solid var(--zone)}
 .bd.wg{cursor:pointer}.bd .wgc{display:block;font-size:34px;letter-spacing:6px;color:var(--ink)}
+.zonebtn.bigfish{background:#b7cce3}body.z-bigfish{--zone:#4a7fb8;--bg:#edf4fb}
+.zonebtn.nmmba{background:#b2d2df}body.z-nmmba{--zone:#3f8fb0;--bg:#ecf6fa}
+.zonebtn.zoo{background:#ecd0b7}body.z-zoo{--zone:#d08a4a;--bg:#fdf4ea}
 </style>
 </head>
 <body class="z-forest">
@@ -921,9 +924,150 @@ Object.assign(ART,{
  cormorant:brd({c:'#2f2f3a',c2:'#ffffff',w:'#23232c',bk:'#ffd040',rx:28,brx:12,bry:8,back:`<path d='M30 60 L2 40 L10 80 Z M90 60 L118 40 L110 80 Z' fill='#2f2f3a' ${st}/>`,front:wEyes(60,56,12,5)}),
  shoveler:brd({c:'#3f8f5f',c2:'#ffffff',w:'#5a7aa8',beak:`<path d='M48 62 Q60 82 72 62 Z' fill='#3b3333' ${st}/>`,pat:`<path d='M30 80 Q36 92 46 92 M90 80 Q84 92 74 92' stroke='#b0603f' stroke-width='8' fill='none'/>`})
 });
-const TYPE={forest:'昆蟲',sky:'鳥類',land:'陸上動物',pond:'池塘小溪',aquarium:'海洋生物',bugs:'昆蟲',arthro:'節肢動物',fresh:'淡水生物',stream:'溪流生物',river:'河口濕地生物',reef:'珊瑚礁生物',deep:'深海生物',night:'台灣山林動物',desert:'沙漠動物',polar:'極地動物',homebird:'家附近的鳥',mtbird:'高山的鳥',endemic:'台灣特有種鳥',winter:'候鳥'};
+/* ---------- 第二批：大魚、魟魚、海生館、山區、動物園 ---------- */
+Object.assign(RAW,{
+ bigfish:{
+  greatwhite:["大白鯊", "great white shark", "大海裡", "大約 4 到 6 公尺", "大白鯊的鼻子很靈，可以聞到很遠的地方傳來的味道。", "誰是有名的大型鯊魚，鼻子很靈？"],
+  hammerhead:["雙髻鯊", "hammerhead shark", "溫暖的大海", "大的可以超過 4 公尺", "雙髻鯊的頭像一把鐵鎚，兩隻眼睛長在鎚子的兩邊。", "誰的頭像一把鐵鎚？"],
+  sunfish:["翻車魚", "ocean sunfish", "大海裡", "可以長到 3 公尺、超過 1000 公斤", "翻車魚是很重的硬骨魚，常常側躺在海面上曬太陽。", "誰常常側躺在海面上曬太陽？"],
+  sailfish:["旗魚", "sailfish", "溫暖的大海", "大約 3 公尺", "旗魚的背鰭像一面大帆，是游得最快的魚之一。", "誰的背鰭像一面大帆，游得很快？"],
+  redray:["赤魟", "red stingray", "台灣附近的淺海沙底", "大約 1 公尺", "赤魟喜歡把身體埋在沙裡，尾巴上有毒刺，踩到會很痛。", "誰喜歡埋在沙裡，尾巴有毒刺？"],
+  sawfish:["鋸鰩", "sawfish", "溫暖的海和河口", "可以超過 6 公尺", "鋸鰩的鼻子像一把長長的鋸子，牠是魟魚的親戚。", "誰的鼻子像一把長長的鋸子？"],
+  electricray:["電鰩", "electric ray", "海底的沙地", "大多 30 公分到 1 公尺", "電鰩可以放電，用來嚇跑敵人，也可以電暈小魚。", "哪一種魟魚的親戚會放電？"]
+ },
+ nmmba:{
+  whaleshark:["鯨鯊", "whale shark", "溫暖的大海", "可以長到 12 公尺以上", "鯨鯊是世界上最大的魚，可是牠只吃很小的浮游生物和小魚。", "誰是世界上最大的魚？"],
+  nurseshark:["鉸口鯊", "nurse shark", "溫暖的海底", "大約 2 到 3 公尺", "鉸口鯊喜歡在海底休息，嘴巴旁邊有兩條小鬚。", "誰喜歡在海底休息，嘴邊有小鬚？"],
+  blacktipshark:["黑鰭鯊", "blacktip reef shark", "珊瑚礁", "大約 1.5 公尺", "黑鰭鯊的背鰭尖端是黑色的，常在珊瑚礁附近巡邏。", "誰的背鰭尖端是黑色的？"],
+  eagleray:["斑點鷹魟", "spotted eagle ray", "溫暖的海洋", "翅膀張開大約 2 到 3 公尺", "斑點鷹魟的背上有很多白點，游泳時像老鷹在飛。", "誰背上有白點，游起來像老鷹在飛？"],
+  cownoseray:["牛鼻魟", "cownose ray", "溫暖的海洋", "翅膀張開大約 1 公尺", "牛鼻魟的頭前面凹凹的，像牛的鼻子，常常成群游泳。", "誰的頭像牛鼻子，常常成群游泳？"],
+  grouper:["龍膽石斑", "giant grouper", "珊瑚礁和海底岩石", "可以長到 2 公尺以上", "龍膽石斑是很大的石斑魚，喜歡躲在礁石洞裡。", "誰是很大的石斑魚，喜歡躲在礁石洞裡？"],
+  skipjack:["鰹魚", "skipjack tuna", "溫暖的大海", "大約 50 到 80 公分", "鰹魚的肚子上有黑色直線，柴魚片就是用鰹魚做的。", "柴魚片是用哪一種魚做的？"],
+  yellowfin:["黃鰭鮪", "yellowfin tuna", "溫暖的大海", "可以長到 2 公尺", "黃鰭鮪的鰭是黃色的，一直不停地游泳。", "誰的鰭是黃色的，一直不停地游泳？"],
+  tarpon:["大眼海鰱", "Indo-Pacific tarpon", "河口和沿海", "大約 1 公尺", "大眼海鰱有一雙大眼睛，身上的鱗片銀亮亮的。", "誰有一雙大眼睛，鱗片銀亮亮的？"],
+  pomfret:["鯧魚", "silver pomfret", "大海裡", "大約 30 公分", "鯧魚的身體扁扁圓圓的，沒有腹鰭，游起來像一片銀色的盤子。", "誰的身體扁扁圓圓，像銀色的盤子？"],
+  cuttlefish:["花枝", "cuttlefish", "沿海", "大約 20 到 30 公分", "花枝會很快地改變身體的顏色，身體裡有一塊硬硬的「花枝骨」。", "誰會變色，身體裡有一塊硬骨頭？"],
+  gardeneel:["花園鰻", "garden eel", "珊瑚礁旁的沙地", "大約 40 公分", "花園鰻住在沙裡，只把身體伸出來吃東西，一害怕就縮回洞裡。", "誰住在沙裡，一害怕就縮回洞裡？"],
+  unicornfish:["獨角倒吊", "unicornfish", "珊瑚礁", "大約 50 公分", "獨角倒吊的額頭上長了一根角，尾巴旁邊有尖尖的刺。", "誰的額頭上長了一根角？"],
+  seacucumber:["海參", "sea cucumber", "海底", "大多 10 到 30 公分", "海參軟軟的，在海底慢慢爬，把沙子吞進去吃裡面的食物。", "誰軟軟的，在海底吃沙子裡的食物？"],
+  seaurchin:["海膽", "sea urchin", "海底岩石", "大多 5 到 10 公分", "海膽全身都是刺，牠的嘴巴長在身體下面。", "誰全身是刺，嘴巴長在下面？"],
+  seahare:["海兔", "sea hare", "沿海的岩石和海藻", "大多 10 到 20 公分", "海兔頭上有兩對觸角，像兔子的耳朵，被嚇到會噴出紫色的墨汁。", "誰頭上像有兔子耳朵，會噴紫色墨汁？"],
+  gentoo:["紳士企鵝", "gentoo penguin", "南極附近", "大約 75 公分", "紳士企鵝的頭上有白色的斑，嘴巴是橘色的，游泳游得很快。", "哪一種企鵝頭上有白斑、嘴巴是橘色的？"],
+  chinstrap:["頰帶企鵝", "chinstrap penguin", "南極附近", "大約 70 公分", "頰帶企鵝的下巴有一條黑線，好像戴著帽子的帶子。", "哪一種企鵝下巴有一條黑線？"],
+  macaroni:["馬可羅尼企鵝", "macaroni penguin", "南極附近的島", "大約 70 公分", "馬可羅尼企鵝的頭上有一撮黃色的羽毛，很好認。", "哪一種企鵝頭上有一撮黃色羽毛？"],
+  seaotter:["海獺", "sea otter", "海藻森林", "大約 1.2 公尺", "海獺會躺在海面上，把貝殼放在肚子上用石頭敲開。", "誰會躺在海面上，用石頭敲開貝殼？"],
+  japaneel:["日本鰻", "Japanese eel", "河川和大海", "大約 50 公分到 1 公尺", "日本鰻在大海裡出生，小鰻魚再游回台灣的河川長大。", "誰在大海出生，再游回河川長大？"]
+ },
+ zoo:{
+  alpaca:["羊駝", "alpaca", "南美洲的高山", "肩高大約 90 公分", "羊駝的毛又軟又暖，可以做成毛衣。", "誰的毛又軟又暖，可以做毛衣？"],
+  capybara:["水豚", "capybara", "南美洲的河邊和沼澤", "大約 1 到 1.3 公尺", "水豚是世界上最大的老鼠親戚，很會游泳，個性很溫和。", "誰是最大的老鼠親戚，很會游泳？"],
+  emu:["鴯鶓", "emu", "澳洲的草原", "大約 1.5 到 1.9 公尺", "鴯鶓是澳洲的大鳥，不會飛，可是很會跑。", "哪一種澳洲大鳥不會飛，可是很會跑？"],
+  kangaroo:["袋鼠", "kangaroo", "澳洲的草原", "大約 1.5 公尺", "袋鼠用後腳跳，媽媽把小袋鼠放在肚子的育兒袋裡。", "誰把寶寶放在肚子的袋子裡？"],
+  hippo:["河馬", "hippopotamus", "非洲的河流和湖泊", "大約 3 到 5 公尺", "河馬白天大多泡在水裡，晚上才上岸吃草。", "誰白天泡在水裡，晚上上岸吃草？"],
+  przewalski:["蒙古野馬", "Przewalski's horse", "蒙古的草原", "肩高大約 1.3 公尺", "蒙古野馬是真正的野馬，鬃毛短短的、直直地站起來。", "哪一種野馬的鬃毛直直地站起來？"],
+  wolf:["灰狼", "grey wolf", "北方的森林和草原", "大約 1 到 1.5 公尺", "灰狼一群一起生活和打獵，會用嚎叫和同伴說話。", "誰一群一起生活，會用嚎叫說話？"],
+  pelican:["鵜鶘", "pelican", "湖泊和海邊", "大約 1.5 公尺", "鵜鶘的下嘴有一個大袋子，可以像網子一樣撈魚。", "誰的嘴巴下面有一個撈魚的大袋子？"],
+  orangutan:["紅毛猩猩", "orangutan", "東南亞的熱帶雨林", "大約 1.2 到 1.5 公尺", "紅毛猩猩全身橘紅色的長毛，手臂很長，大部分時間住在樹上。", "誰全身橘紅色長毛，住在樹上？"],
+  gibbon:["長臂猿", "gibbon", "東南亞的熱帶雨林", "大約 50 到 60 公分", "長臂猿的手臂很長，可以在樹枝間盪來盪去，叫聲很響亮。", "誰的手臂很長，在樹間盪來盪去？"],
+  sunbear:["馬來熊", "sun bear", "東南亞的熱帶雨林", "大約 1.2 到 1.5 公尺", "馬來熊是最小的熊，胸前有一塊黃色的月牙，舌頭很長，喜歡吃蜂蜜。", "哪一種最小的熊，喜歡吃蜂蜜？"],
+  sulcata:["蘇卡達象龜", "sulcata tortoise", "非洲沙漠邊的草原", "大約 70 到 80 公分", "蘇卡達象龜是很大的陸龜，喜歡挖洞躲太陽。", "哪一種大陸龜喜歡挖洞躲太陽？"],
+  tapir:["馬來貘", "Malayan tapir", "東南亞的熱帶雨林", "大約 2 公尺", "馬來貘身體前後是黑色、中間是白色，鼻子短短的，可以捲起來。", "誰身體黑白兩色，鼻子可以捲起來？"]
+ }
+});
+Object.assign(RAW.deep,{
+  megamouth:["巨口鯊", "megamouth shark", "深海", "大約 5 公尺", "巨口鯊的嘴巴非常大，晚上浮上來吃小蝦子，很少有人看過牠。", "誰的嘴巴非常大，很少有人看過？"],
+  coelacanth:["腔棘魚", "coelacanth", "深海的岩洞", "大約 2 公尺", "腔棘魚是很古老的魚，大家曾經以為牠已經滅絕了，被叫做活化石。", "哪一種魚被叫做活化石？"],
+  greenlandshark:["小頭睡鯊", "Greenland shark", "很冷的深海", "可以超過 6 公尺", "小頭睡鯊游得很慢，可能可以活好幾百年，是很長壽的動物。", "誰游得很慢，可能可以活好幾百年？"],
+  sixgill:["六鰓鯊", "bluntnose sixgill shark", "深海", "大約 4 到 5 公尺", "大部分的鯊魚有 5 對鰓裂，六鰓鯊有 6 對。", "哪一種深海鯊魚有 6 對鰓裂？"]
+});
+Object.assign(RAW.fresh,{
+  motoro:["淡水魟", "freshwater stingray", "南美洲的河流", "直徑大約 50 公分", "淡水魟住在南美洲的河裡，背上有橘色的圓點。", "誰住在河裡，背上有橘色圓點？"],
+  tilapia:["吳郭魚", "tilapia", "池塘和河川", "大約 20 到 30 公分", "吳郭魚的媽媽會把魚卵含在嘴巴裡保護，台灣到處的河裡都有牠。", "哪一種魚的媽媽會把卵含在嘴巴裡？"]
+});
+Object.assign(RAW.reef,{
+  leafyseadragon:["葉海龍", "leafy seadragon", "澳洲南部的海藻林", "大約 30 公分", "葉海龍全身長著像葉子的突起，躲在海藻裡很難被發現。", "誰全身像葉子，躲在海藻裡？"],
+  pygmyseahorse:["豆丁海馬", "pygmy seahorse", "珊瑚礁的柳珊瑚上", "不到 2.5 公分", "豆丁海馬非常小，身上有小顆粒，和住的珊瑚長得一模一樣。", "誰非常小，和珊瑚長得一模一樣？"],
+  tomatoclown:["番茄小丑魚", "tomato clownfish", "珊瑚礁的海葵裡", "大約 10 公分", "番茄小丑魚全身紅紅的，頭後面只有一條白色的帶子。", "哪一種小丑魚全身紅紅的，只有一條白帶？"]
+});
+Object.assign(RAW.night,{
+  sambar:["台灣水鹿", "Formosan sambar", "台灣高山的森林和草原", "肩高大約 1 公尺", "台灣水鹿是台灣最大的草食動物，公鹿有大大的角，喜歡到水邊和泥巴裡。", "誰是台灣最大的草食動物？"],
+  smallweasel:["台灣小黃鼠狼", "Taiwan least weasel", "台灣高山", "大約 20 公分", "台灣小黃鼠狼是很小的肉食動物，只住在台灣的高山上。", "哪一種很小的肉食動物只住在台灣高山？"],
+  muskcivet:["麝香貓", "small Indian civet", "森林和草地", "大約 50 到 60 公分", "麝香貓身上有一排一排的黑斑，尾巴有黑白環紋，晚上才出來找東西吃。", "誰的尾巴有黑白環紋，晚上出來找食物？"],
+  wildboar:["台灣野豬", "Taiwan wild boar", "山區的森林", "大約 1 公尺多", "台灣野豬的鼻子很有力，會用鼻子把土翻開找食物。", "誰會用鼻子翻土找食物？"],
+  giantsquirrel:["大赤鼯鼠", "red giant flying squirrel", "台灣低海拔到中海拔的森林", "身體大約 40 公分，加尾巴更長", "大赤鼯鼠全身紅褐色，可以張開身體兩邊的皮膜，在樹林間滑翔。", "誰全身紅褐色，會在樹林間滑翔？"],
+  hundredpacer:["百步蛇", "hundred-pacer", "中低海拔的山區森林", "大約 1 到 1.5 公尺", "百步蛇身上有三角形的花紋，是排灣族和魯凱族敬重的動物。遇到蛇要慢慢退開。", "誰身上有三角形花紋，被排灣族敬重？"],
+  grasslizard:["雪山草蜥", "Hsuehshan grass lizard", "台灣高山的草地", "大約 20 公分，尾巴很長", "雪山草蜥是只住在台灣高山的蜥蜴，天氣冷的時候要曬太陽取暖。", "哪一種蜥蜴只住在台灣高山？"],
+  birdwing:["曙鳳蝶", "Taiwan birdwing", "台灣中高海拔的森林", "翅膀張開大約 12 公分", "曙鳳蝶是台灣特有的大蝴蝶，黑色翅膀上有漂亮的紅色。", "哪一種台灣特有的大蝴蝶，黑翅膀上有紅色？"]
+});
+Object.assign(RAW.stream,{
+  hynobius:["觀霧山椒魚", "Guanwu salamander", "高山溪流旁的潮濕石頭下", "大約 10 公分", "觀霧山椒魚是台灣特有的小山椒魚，喜歡又冷又濕的地方。", "哪一種台灣特有的山椒魚喜歡又冷又濕的地方？"]
+});
+Object.assign(ART,{
+ greatwhite:rc('shark',[['#7fa7c9','#9aa7b3']],``),
+ hammerhead:rc('shark',[['#7fa7c9','#8f9aa8']],`<rect x='6' y='50' width='14' height='26' rx='6' fill='#8f9aa8' stroke='#8a6656' stroke-width='3'/>`),
+ sunfish:fish('#b9c4cf','#a5b2bf',`<path d='M56 32 L60 4 L70 32 Z M56 88 L60 116 L70 88 Z' fill='#a5b2bf' stroke='#8a6656' stroke-width='3'/>`),
+ sailfish:fish('#4f78b8','#3c5f99',`<path d='M34 36 Q50 2 86 18 Q80 32 76 36 Z' fill='#5b8fd0' stroke='#8a6656' stroke-width='3'/><path d='M20 58 L2 56' stroke='#3c5f99' stroke-width='4' stroke-linecap='round'/>`),
+ redray:qRay('#c98a6a','#f3dccb',``),
+ sawfish:rc('shark',[['#7fa7c9','#b8a88a']],`<path d='M2 60 L22 60 L22 66 L2 66 Z' fill='#d8cbb0' stroke='#8a6656' stroke-width='2'/><path d='M4 60 v-3 M9 60 v-3 M14 60 v-3 M4 66 v3 M9 66 v3 M14 66 v3' stroke='#8a6656' stroke-width='2'/>`),
+ electricray:qRay('#c9a87a','#f1e2c8',`<path d='M96 28 l-8 10 h8 l-8 12' stroke='#ffd54a' stroke-width='4' fill='none' stroke-linecap='round'/>`),
+ whaleshark:rc('shark',[['#7fa7c9','#5f7f9c']],`<circle cx='40' cy='44' r='3' fill='#fff'/><circle cx='56' cy='40' r='3' fill='#fff'/><circle cx='72' cy='46' r='3' fill='#fff'/><circle cx='86' cy='54' r='3' fill='#fff'/><circle cx='64' cy='56' r='3' fill='#fff'/><circle cx='48' cy='52' r='3' fill='#fff'/>`),
+ nurseshark:rc('shark',[['#7fa7c9','#b59a72']],`<path d='M16 70 q-4 8 -2 12 M22 72 q-2 8 0 12' stroke='#8a6656' stroke-width='2.5' fill='none'/>`),
+ blacktipshark:rc('shark',[['#7fa7c9','#a9b8c6']],`<path d='M62 14 L64 10 L68 22 Z' fill='#2f2f3a'/><path d='M110 46 L116 44 L113 52 Z' fill='#2f2f3a'/>`),
+ eagleray:qRay('#3d4f6e','#e8ecf3',`<circle cx='36' cy='52' r='3' fill='#fff'/><circle cx='84' cy='52' r='3' fill='#fff'/><circle cx='46' cy='42' r='3' fill='#fff'/><circle cx='74' cy='42' r='3' fill='#fff'/><circle cx='26' cy='60' r='3' fill='#fff'/><circle cx='94' cy='60' r='3' fill='#fff'/>`),
+ cownoseray:qRay('#b08a5a','#f1e4d2',`<path d='M52 26 Q60 32 68 26' stroke='#8a6656' stroke-width='3' fill='none'/>`),
+ grouper:fish('#8a7a5a','#6e6046',`<circle cx='70' cy='50' r='4' fill='#e8d8a0'/><circle cx='80' cy='66' r='4' fill='#e8d8a0'/><circle cx='62' cy='72' r='4' fill='#e8d8a0'/>`),
+ skipjack:fish('#4a6a9a','#3a5680',`<path d='M40 74 Q60 78 84 70 M40 80 Q60 84 82 76' stroke='#2f3f5f' stroke-width='3' fill='none'/>`),
+ yellowfin:fish('#3f5f8f','#ffd54a',``),
+ tarpon:fish('#c9d3dc','#aab6c2',``),
+ pomfret:fish('#dfe4ea','#c7ced8',``),
+ cuttlefish:qSquid('#e8b48a'),
+ gardeneel:`<path d='M10 112 Q60 96 110 112 Z' fill='#f3e2b8' stroke='#8a6656' stroke-width='3'/><path d='M46 106 Q40 70 52 40 Q60 26 70 34' fill='none' stroke='#8a6656' stroke-width='16' stroke-linecap='round'/><path d='M46 106 Q40 70 52 40 Q60 26 70 34' fill='none' stroke='#f5f1e6' stroke-width='11' stroke-linecap='round'/><circle cx='52' cy='60' r='2.5' fill='#3a3a3a'/><circle cx='48' cy='80' r='2.5' fill='#3a3a3a'/>${eye(64,34,4)}`,
+ unicornfish:fish('#8fa3a8','#7b8f95',`<path d='M30 46 L8 40 L28 54 Z' fill='#8fa3a8' stroke='#8a6656' stroke-width='3'/>`),
+ seacucumber:qBlob('#8a6a5a'),
+ seaurchin:`<g stroke='#5a3a6a' stroke-width='4' stroke-linecap='round'><path d='M60 60 L60 10 M60 60 L96 24 M60 60 L110 60 M60 60 L96 96 M60 60 L24 96 M60 60 L10 60 M60 60 L24 24 M60 60 L80 14 M60 60 L40 14 M60 60 L106 40 M60 60 L14 40'/></g><circle cx='60' cy='66' r='30' fill='#7a5a8f' stroke='#8a6656' stroke-width='3'/>${face(60,66,9,5)}`,
+ seahare:qSlug('#8a7a5a','#6a5a40'),
+ gentoo:rc('penguin',[],`<path d='M44 30 Q50 26 54 32 M66 32 Q70 26 76 30' stroke='#fff' stroke-width='5' fill='none' stroke-linecap='round'/>`),
+ chinstrap:rc('penguin',[],`<path d='M42 52 Q60 62 78 52' stroke='#2f2f3a' stroke-width='3' fill='none'/>`),
+ macaroni:rc('penguin',[],`<path d='M50 26 Q40 14 30 20 M70 26 Q80 14 90 20' stroke='#ffc83d' stroke-width='5' fill='none' stroke-linecap='round'/>`),
+ seaotter:rc('otter',[['#a5795a','#8a6a50']]),
+ japaneel:qLong('#7a7a4a','#5a5a3a',0,''),
+ megamouth:rc('shark',[['#7fa7c9','#6a6070']],`<ellipse cx='26' cy='70' rx='14' ry='7' fill='#f3c8d0' stroke='#8a6656' stroke-width='3'/>`),
+ coelacanth:fish('#5f6f9a','#4d5c85',`<circle cx='66' cy='48' r='3' fill='#fff'/><circle cx='78' cy='64' r='3' fill='#fff'/><circle cx='60' cy='74' r='3' fill='#fff'/>`),
+ greenlandshark:rc('shark',[['#7fa7c9','#7d8a8f']],``),
+ sixgill:rc('shark',[['#7fa7c9','#8c8f9e']],`<path d='M70 54 v14 M75 54 v14 M80 54 v14 M85 54 v14 M90 55 v12 M95 56 v10' stroke='#5a5d6e' stroke-width='2'/>`),
+ motoro:qRay('#8a6a4a','#f1e4d2',`<circle cx='40' cy='50' r='4' fill='#ff9a40'/><circle cx='80' cy='50' r='4' fill='#ff9a40'/><circle cx='60' cy='40' r='4' fill='#ff9a40'/><circle cx='30' cy='60' r='4' fill='#ff9a40'/><circle cx='90' cy='60' r='4' fill='#ff9a40'/>`),
+ tilapia:fish('#7a8a7a','#5f6f60',``),
+ leafyseadragon:rc('seahorse',[['#ffd54a','#e9c46a'],['#ffb74d','#9fd36b']],`<path d='M84 50 q14 -6 18 4 M80 70 q16 4 14 16 M50 88 q-14 2 -16 14 M46 40 q-16 -8 -20 2' stroke='#7cc25a' stroke-width='6' fill='none' stroke-linecap='round'/>`),
+ pygmyseahorse:rc('seahorse',[['#ffd54a','#f7a8c4'],['#ffb74d','#e57399']],`<circle cx='70' cy='62' r='3' fill='#e57399'/><circle cx='60' cy='90' r='3' fill='#e57399'/><circle cx='76' cy='44' r='3' fill='#e57399'/>`),
+ tomatoclown:fish('#e0503a','#c84030',`<path d='M34 34 Q42 60 34 86 L44 88 Q52 60 44 32 Z' fill='#fff' stroke='#8a6656' stroke-width='3'/>`),
+ sambar:rc('deer',[],''),
+ smallweasel:rc('fox',[],''),
+ muskcivet:rc('leopardcat',[],''),
+ wildboar:rc('pig',[],''),
+ giantsquirrel:rc('squirrel',[],''),
+ hundredpacer:qLong('#a89070','#6a5040',0,`<path d='M30 50 l8 -8 l8 8 M52 54 l8 -8 l8 8 M74 58 l8 -8 l8 8' stroke='#4a3a2a' stroke-width='3' fill='none'/>`),
+ grasslizard:qLizard('#7a8a4a','#c9b77a',0),
+ birdwing:rc('butterfly',[['#ffb3d1','#3a3a48'],['#c9b6ff','#e05a7a']],''),
+ hynobius:rc('salamander',[],''),
+ alpaca:rc('sheep',[['#fff9f0','#f3e2c6']],''),
+ capybara:rc('hamster',[['#f2c38f','#a8784a']],''),
+ emu:rc('ostrich',[],''),
+ kangaroo:rc('rabbit',[['#fffaf0','#d89a6a'],['#ffffff','#d89a6a']],''),
+ hippo:rc('pig',[['#ffc4cf','#b8a8c8'],['#ff9fb2','#9a88b0']],''),
+ przewalski:rc('horse',[['#c48a5c','#d8b07a']],''),
+ wolf:rc('dog',[['#e9a15f','#9aa0a8']],''),
+ pelican:rc('egret',[],`<path d='M30 54 Q20 70 34 72 L44 60 Z' fill='#ffd08a' stroke='#8a6656' stroke-width='3'/>`),
+ orangutan:rc('monkey',[['#a5795a','#d0683a']],''),
+ gibbon:rc('monkey',[['#a5795a','#4a4040']],''),
+ sunbear:rc('blackbear',[['#c9b8a6','#f0c060']],''),
+ sulcata:rc('turtle',[['#9be08a','#d8c08a'],['#c58b4e','#b89060']],''),
+ tapir:rc('pig',[['#ffc4cf','#3a3a44'],['#ff9fb2','#2a2a34']],`<rect x='44' y='60' width='34' height='30' rx='10' fill='#f4f4f6'/>`)
+});
+const LATE=new Set(["megamouth", "coelacanth", "greenlandshark", "sixgill", "motoro", "tilapia", "leafyseadragon", "pygmyseahorse", "tomatoclown", "sambar", "smallweasel", "muskcivet", "wildboar", "giantsquirrel", "hundredpacer", "grasslizard", "birdwing", "hynobius"]);
+const TYPE={bigfish:'鯊魚和大魚',nmmba:'海生館的生物',zoo:'動物園的動物',forest:'昆蟲',sky:'鳥類',land:'陸上動物',pond:'池塘小溪',aquarium:'海洋生物',bugs:'昆蟲',arthro:'節肢動物',fresh:'淡水生物',stream:'溪流生物',river:'河口濕地生物',reef:'珊瑚礁生物',deep:'深海生物',night:'台灣山林動物',desert:'沙漠動物',polar:'極地動物',homebird:'家附近的鳥',mtbird:'高山的鳥',endemic:'台灣特有種鳥',winter:'候鳥'};
 const C={};let NO=0;const ORDER=[];
-Object.keys(RAW).forEach(z=>Object.keys(RAW[z]).forEach(id=>{const r=RAW[z][id];NO++;ORDER.push(id);C[id]={zh:r[0],en:r[1],home:r[2],size:r[3],fact:r[4],q:r[5],zone:z,no:NO}}));
+const mkC=(z,id)=>{const r=RAW[z][id];NO++;ORDER.push(id);C[id]={zh:r[0],en:r[1],home:r[2],size:r[3],fact:r[4],q:r[5],zone:z,no:NO}};
+[0,1].forEach(pass=>Object.keys(RAW).forEach(z=>Object.keys(RAW[z]).forEach(id=>{if(LATE.has(id)===!!pass)mkC(z,id)})));
 C.spider={zh:'蜘蛛',en:'spider',x:1};C.caterpillar={zh:'毛毛蟲',en:'caterpillar',x:1};
 /* 成長過程（像進化的樣子）：[名稱, 圖] */
 const LIFE={
@@ -982,8 +1126,10 @@ const Z={
  time:{name:'時光隧道',icon:'⏳',cards:Object.keys(HIST),hello:'我們坐上時光機，回到很久以前的新北！',hist:1}
 };
 {const _t=Z.time;delete Z.time;Object.assign(Z,{bugs:{name:'昆蟲王國',icon:'🪲',hello:'我們到昆蟲王國了！這裡有好多不同家族的昆蟲。',adv:1},arthro:{name:'節肢動物館',icon:'🦂',hello:'歡迎來到節肢動物館！看看誰的腳最多？',adv:1},fresh:{name:'淡水水族館',icon:'🐠',hello:'我們到淡水水族館了！河裡和湖裡也住著好多生物。',adv:1},stream:{name:'高山溪流',icon:'⛰️',hello:'我們到高山溪流了！溪水好清好冰。',adv:1},river:{name:'河口濕地',icon:'🛶',hello:'我們到河口濕地了！河水和海水在這裡碰面。',adv:1},reef:{name:'珊瑚礁',icon:'🪸',hello:'我們潛到珊瑚礁了！像一座熱鬧的海底城市。',adv:1},deep:{name:'深海探險',icon:'🔦',hello:'我們坐潛水艇往下沉，越來越黑，到深海了！',adv:1},night:{name:'台灣山林',icon:'🌙',hello:'我們到台灣的山林了！天快黑了，夜行性動物要出來了。',adv:1},desert:{name:'沙漠',icon:'🏜️',hello:'我們到沙漠了！好熱，到處都是沙子。',adv:1},polar:{name:'極地',icon:'🧊',hello:'我們到極地了！好冷，到處都是冰和雪。',adv:1},homebird:{name:'家附近的鳥',icon:'🏡',hello:'我們在家附近散步，聽聽看，是誰在唱歌？',adv:1},mtbird:{name:'高山的鳥',icon:'🏔️',hello:'我們爬到高山上了！這裡的鳥不怕冷。',adv:1},endemic:{name:'台灣特有種鳥',icon:'🇹🇼',hello:'這些鳥全世界只有台灣有喔！',adv:1},winter:{name:'冬天來的候鳥',icon:'🧳',hello:'冬天到了，候鳥從很冷的北方飛來台灣過冬！',adv:1}});Z.time=_t;}
+{const add={bigfish:{name:'大洋大魚',icon:'🦈',hello:'大海裡住著好多大魚，鯊魚和魟魚都在這裡！',adv:1},nmmba:{name:'海生館',icon:'🐋',hello:'我們到屏東海生館了！大洋池、珊瑚王國、世界水域，看看裡面住了誰。',adv:1},zoo:{name:'動物園',icon:'🦒',hello:'歡迎來到動物園！這裡有臺北動物園和屏科大保育中心照顧的動物。',adv:1}};const ins={deep:['bigfish','nmmba'],polar:['zoo']};const all={};Object.keys(Z).forEach(k=>{all[k]=Z[k];(ins[k]||[]).forEach(n=>all[n]=add[n])});Object.keys(Z).forEach(k=>delete Z[k]);Object.assign(Z,all);}
 Object.keys(RAW).forEach(z=>Z[z].cards=Object.keys(RAW[z]));
 const ALSO={"homebird": ["sparrow", "swallow", "pigeon", "crow", "nightheron"], "mtbird": ["mikado"], "endemic": ["bluemagpie", "mikado", "whlaughing", "bushrobin", "flamecrest"], "winter": ["spoonbill", "plover"]};Object.keys(ALSO).forEach(z=>{Z[z].cards=Z[z].cards.concat(ALSO[z].filter(k=>Z[z].cards.indexOf(k)<0))});
+const ALSO2={"bigfish": ["shark", "stingray", "manta", "whaleshark", "eagleray", "cownoseray", "nurseshark", "blacktipshark", "grouper", "yellowfin", "oarfish", "megamouth"], "nmmba": ["salmon", "starfish", "crab", "lionfish", "moray", "butterflyfish", "beluga", "seal", "adelie", "puffin", "nautilus", "horseshoecrab", "seahorse", "clownfish", "jellyfish", "tilapia"], "reef": ["clownfish", "seahorse"], "night": ["blackbear", "monkey", "leopardcat", "deer"], "zoo": ["blackbear", "leopardcat", "meerkat", "raccoon", "otter", "camel", "giraffe", "elephant", "flamingo", "koala", "panda", "redpanda", "pangolin", "zebra", "lion", "tiger"], "desert": ["sulcata"]};Object.keys(ALSO2).forEach(z=>{Z[z].cards=Z[z].cards.concat(ALSO2[z].filter(k=>Z[z].cards.indexOf(k)<0))});
 const BUDDIES=[{id:'beetle',n:'小獨角仙'},{id:'clownfish',n:'小丑魚'},{id:'frog',n:'小青蛙'},{id:'dog',n:'小柴犬'},{id:'panda',n:'小貓熊'},{id:'owl',n:'小貓頭鷹'},{id:'rabbit',n:'小兔子'},{id:'otter',n:'小水獺'}];
 /* 生物知識（我最拿手） */
 const FACTQ={
@@ -1287,6 +1433,42 @@ Object.assign(FACTQ,{
  ]
 });
 
+Object.assign(STORY,{
+ bigfish:{scene:['whaleshark','stingray','greatwhite'],text:['鯊魚和魟魚是親戚，牠們身體裡的骨頭都是軟軟的軟骨。','魟魚的身體扁扁的，像一片大葉子，鰓長在肚子下面。','世界上最大的魚是鯨鯊，可是牠只吃很小很小的浮游生物。','鯨魚雖然很大，卻不是魚，牠要浮上水面用肺呼吸。'],
+  qs:[{p:'鯊魚和魟魚是什麼關係？',t:['親戚，骨頭都是軟骨','沒有關係','魟魚是鯊魚的寶寶'],a:'親戚，骨頭都是軟骨',ok:'對！鯊魚和魟魚是親戚。'},{p:'世界上最大的魚是誰？',o:['whaleshark','greatwhite','sunfish'],a:'whaleshark',ok:'對！鯨鯊是最大的魚。'}]},
+ nmmba:{scene:['beluga','whaleshark','adelie'],text:['屏東的國立海洋生物博物館，有三個大館。','台灣水域館從高山溪流一路走到大海，有櫻花鉤吻鮭，還有大洋池裡的鯊魚和魟魚。','珊瑚王國館有長長的海底隧道，還有白鯨。','世界水域館有海藻森林、深海和企鵝。'],
+  qs:[{p:'海生館哪一個館有白鯨？',t:['珊瑚王國館','台灣水域館','世界水域館'],a:'珊瑚王國館',ok:'對！白鯨住在珊瑚王國館。'},{p:'世界水域館有什麼？',t:['企鵝和海藻森林','長頸鹿','火車'],a:'企鵝和海藻森林',ok:'對！世界水域館有企鵝和海藻森林。'}]},
+ zoo:{scene:['kangaroo','orangutan','hippo'],text:['動物園裡住著世界各地的動物。','有些動物生病或受傷了，在保育中心被照顧，像屏科大的保育類野生動物收容中心。','臺北動物園有台灣動物區、熱帶雨林區、澳洲動物區和非洲動物區。','看動物的時候要安靜，不拍玻璃，也不餵食物。'],
+  qs:[{p:'看動物的時候要怎麼做？',t:['安靜看，不拍玻璃','大聲叫牠','丟食物給牠'],a:'安靜看，不拍玻璃',ok:'對！安靜看，動物才不會被嚇到。'},{p:'誰住在澳洲動物區？',o:['kangaroo','hippo','orangutan'],a:'kangaroo',ok:'對！袋鼠住在澳洲。'}]}
+});
+Object.assign(FACTQ,{
+ bigfish:[
+  {p:'世界上最大的魚是誰？',o:['whaleshark','greatwhite','sunfish'],a:'whaleshark',ok:'對！鯨鯊是最大的魚。'},
+  {p:'誰的頭像一把鐵鎚？',o:['hammerhead','sawfish','sailfish'],a:'hammerhead',ok:'對！雙髻鯊的頭像鐵鎚。'},
+  {p:'鯨魚是魚嗎？',t:['不是，牠用肺呼吸','是','不知道'],a:'不是，牠用肺呼吸',ok:'對！鯨魚是哺乳動物，用肺呼吸。'},
+  {p:'哪一個會放電？',o:['electricray','redray','eagleray'],a:'electricray',ok:'對！電鰩會放電。'},
+  {p:'誰的鼻子像一把鋸子？',o:['sawfish','greatwhite','sunfish'],a:'sawfish',ok:'對！鋸鰩的鼻子像鋸子。'}
+ ],
+ nmmba:[
+  {p:'海生館哪一個館有白鯨？',t:['珊瑚王國館','台灣水域館','世界水域館'],a:'珊瑚王國館',ok:'對！白鯨在珊瑚王國館。'},
+  {p:'哪一種企鵝頭上有黃色羽毛？',o:['macaroni','gentoo','chinstrap'],a:'macaroni',ok:'對！馬可羅尼企鵝頭上有黃色羽毛。'},
+  {p:'誰住在沙裡，一害怕就縮回洞？',o:['gardeneel','moray','japaneel'],a:'gardeneel',ok:'對！花園鰻會縮回洞裡。'},
+  {p:'誰全身都是刺？',o:['seaurchin','seacucumber','seahare'],a:'seaurchin',ok:'對！海膽全身是刺。'},
+  {p:'柴魚片是用哪一種魚做的？',o:['skipjack','pomfret','grouper'],a:'skipjack',ok:'對！柴魚片是鰹魚做的。'}
+ ],
+ zoo:[
+  {p:'誰把寶寶放在肚子的袋子裡？',o:['kangaroo','emu','capybara'],a:'kangaroo',ok:'對！袋鼠媽媽有育兒袋。'},
+  {p:'最大的老鼠親戚是誰？',o:['capybara','hamster','alpaca'],a:'capybara',ok:'對！水豚是最大的老鼠親戚。'},
+  {p:'哪一種熊最小、喜歡吃蜂蜜？',o:['sunbear','blackbear','panda'],a:'sunbear',ok:'對！馬來熊最小，喜歡蜂蜜。'},
+  {p:'誰的手臂很長，在樹間盪來盪去？',o:['gibbon','hippo','wolf'],a:'gibbon',ok:'對！長臂猿很會盪。'},
+  {p:'誰白天泡在水裡，晚上上岸吃草？',o:['hippo','tapir','alpaca'],a:'hippo',ok:'對！河馬白天泡在水裡。'}
+ ]
+});
+FACTQ.deep.push({p:'哪一種魚被叫做活化石？',o:['coelacanth','megamouth','hatchetfish'],a:'coelacanth',ok:'對！腔棘魚被叫做活化石。'});
+FACTQ.night.push({p:'台灣最大的草食動物是誰？',o:['sambar','muntjac','serow'],a:'sambar',ok:'對！台灣水鹿最大。'});
+FACTQ.reef.push({p:'誰全身像葉子，躲在海藻裡？',o:['leafyseadragon','seahorse','nudibranch'],a:'leafyseadragon',ok:'對！葉海龍像葉子。'});
+FACTQ.fresh.push({p:'哪一種魟魚住在河裡？',o:['motoro','manta','redray'],a:'motoro',ok:'對！淡水魟住在南美洲的河裡。'});
+
 /* ---------- 數學小探險（題目自己寫，照 3 到 6 年級的主題） ---------- */
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const picN=(id,n,sz)=>'<div class="mrow">'+Array.from({length:n},()=>art(id,sz||46)).join('')+'</div>';
@@ -1528,6 +1710,7 @@ function itQ(q){
   return it;
 }
 const DZ={bugs:["sky", "aquarium"],arthro:["sky", "land"],fresh:["sky", "land"],stream:["land", "forest"],river:["forest", "land"],reef:["land", "sky"],deep:["land", "forest"],night:["aquarium", "pond"],desert:["aquarium", "pond"],polar:["forest", "pond"],homebird:["aquarium", "forest"],mtbird:["aquarium", "land"],endemic:["aquarium", "forest"],winter:["forest", "land"],forest:['sky','land'],sky:['land','forest'],land:['sky','forest'],pond:['sky','forest'],aquarium:['land','sky']};
+Object.assign(DZ,{bigfish:['land','sky'],nmmba:['land','forest'],zoo:['aquarium','forest']});
 function itTrait(id){const z=C[id].zone;const pool=[].concat(...DZ[z].map(k=>Z[k].cards));const ids=shuf([id,...pickN(pool,2)]);return {say:[[C[id].q,'zh']],p:C[id].q,opts:optIds(ids,'both'),a:id,ok:[['對！是'+C[id].zh+'。'+C[id].fact,'zh']]}}
 function lifeNames(id){const L=LIFE[id];return L.s.map(x=>x[0].replace(/（.*）/,'')).concat([id==='frog'?'青蛙':C[id].zh])}
 function itLife(id){return {life:id}}
