@@ -1,0 +1,427 @@
+{
+ "ant": {
+  "by": "Samantha Henneke from Seagrove, North Carolina, USA",
+  "lic": "CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Red_Ant_-_March_2025.jpg"
+ },
+ "bee": {
+  "by": "Andreas Trepte",
+  "lic": "CC BY-SA 2.5",
+  "src": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg"
+ },
+ "beetle": {
+  "by": "Gombe at Japanese Wikipedia",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Kabutomushi-JapaneseBeetle-July2004.jpg"
+ },
+ "blackbear": {
+  "by": "Abu0804",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Formosan_Black_Bear.JPG"
+ },
+ "bluemagpie": {
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Taiwan_blue_magpie_(Urocissa_caerulea)_Xindian.jpg"
+ },
+ "bluetang": {
+  "by": "DerHans04",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Paletten-Doktorfisch_M%C3%BCnster.JPG"
+ },
+ "butterfly": {
+  "by": "pjt56",
+  "lic": "CC BY 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Papilio-pjt1.jpg"
+ },
+ "carp": {
+  "by": "George Chernilevsky",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Cyprinus_carpio_2008_G1_(cropped).jpg"
+ },
+ "cat": {
+  "by": "Karin Langner-Bahmann, upload von Martin Bahmann",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Siam_lilacpoint.jpg"
+ },
+ "catfish": {
+  "by": "HalbsHännile, Thomsonmg2000 and others",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Siluriformes.png"
+ },
+ "cicada": {
+  "by": "Judy Gallagher",
+  "lic": "CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Cicada_-_Neotibicen_linnei,_Woodbridge,_Virginia.jpg"
+ },
+ "clownfish": {
+  "by": "Ritiks",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Clown_fish_in_the_Andaman_Coral_Reef.jpg"
+ },
+ "cow": {
+  "by": "Hayden Soloviev",
+  "lic": "CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Holstein-Friesian_in_Dundee,_Quebec.jpg"
+ },
+ "crab": {
+  "by": "Hans Hillewaert",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Cancer_pagurus.jpg"
+ },
+ "crayfish": {
+  "by": "MikeMurphy",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Procambarus_clarkii.jpg"
+ },
+ "cricket": {
+  "by": "Didier Descouens",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Gryllus_campestris_MHNT.jpg"
+ },
+ "crow": {
+  "by": "Laitche",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Jungle_crow_(Close-up_of_the_head_area),_Tenn%C5%8Dji_Park,_Osaka_II.jpg"
+ },
+ "deer": {
+  "by": "SuOllie",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Formosan_sika_deer_of_Daqiu.jpg"
+ },
+ "dog": {
+  "by": "Takashiba at English Wikipedia",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Taka_Shiba.jpg"
+ },
+ "dolphin": {
+  "by": "NASA",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg"
+ },
+ "dragonfly": {
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Red_grasshawk_(Neurothemis_fluctuans)_male_Phuket_2.jpg"
+ },
+ "duck": {
+  "by": "Richard Bartz",
+  "lic": "CC BY-SA 2.5",
+  "src": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg"
+ },
+ "eagle": {
+  "by": "Andreas Trepte",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Schwarzmilan.jpg"
+ },
+ "egret": {
+  "by": "Shantanu Kuveskar",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Little_egret_(Egretta_garzetta)_Photograph_by_Shantanu_Kuveskar.jpg"
+ },
+ "elephant": {
+  "by": "Giles Laurent",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg"
+ },
+ "firefly": {
+  "by": "Bruce Marlin",
+  "lic": "CC BY-SA 2.5",
+  "src": "https://commons.wikimedia.org/wiki/File:Photuris_lucicrescens.jpg"
+ },
+ "flamingo": {
+  "by": "Giles Laurent",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:010_Greater_flamingos_male_and_female_in_the_Camargue_during_mating_season_Photo_by_Giles_Laurent.jpg"
+ },
+ "fox": {
+  "by": "ClaudiaTen",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg"
+ },
+ "frog": {
+  "by": "Charlie Jackson",
+  "lic": "CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Red-eyed_Leaf_Frog_(49661076226).jpg"
+ },
+ "giraffe": {
+  "by": "Relative of Brandt Luke Zorn",
+  "lic": "CC BY-SA 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Two_Giraffes.PNG"
+ },
+ "goldfish": {
+  "by": "לינה אבוגוש",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Gold_fish1.jpg"
+ },
+ "grasshopper": {
+  "by": "http://www.birdphotos.com",
+  "lic": "CC BY 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:American_Bird_Grasshopper.jpg"
+ },
+ "hamster": {
+  "by": "Adamjennison111 at English Wikipedia",
+  "lic": "CC BY 2.5",
+  "src": "https://commons.wikimedia.org/wiki/File:Golden_hamster_front_1.jpg"
+ },
+ "hedgehog": {
+  "by": "Gibe",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Igel.JPG"
+ },
+ "hen": {
+  "by": "Andrei Niemimäki from Turku, Finland",
+  "lic": "CC BY-SA 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Male_and_female_chicken_sitting_together.jpg"
+ },
+ "hermitcrab": {
+  "by": "H. Zell",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Calliactis_and_Dardanus_001.JPG"
+ },
+ "horse": {
+  "by": "François Marchal; edit by Dana boomer",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Nokota_Horses_cropped.jpg"
+ },
+ "jellyfish": {
+  "by": "Dan90266",
+  "lic": "CC BY-SA 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Jelly_cc11.jpg"
+ },
+ "kingfisher": {
+  "by": "Tony Wood",
+  "lic": "CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Alcedo_atthis_-England-8_(cropped).jpg"
+ },
+ "koala": {
+  "by": "Diliff",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg"
+ },
+ "ladybug": {
+  "by": "Dominik Stodulski",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:7-Spotted-Ladybug-Coccinella-septempunctata-sq1.jpg"
+ },
+ "leopardcat": {
+  "by": "Abujoy",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Prionailurus_bengalensis_bengalensis_2-D%C3%A9coupe.JPG"
+ },
+ "lion": {
+  "by": "Giles Laurent",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg"
+ },
+ "longhorn": {
+  "by": "Iwatebud",
+  "lic": "CC BY 2.5",
+  "src": "https://commons.wikimedia.org/wiki/File:Anoplophora_malasiaca.jpg"
+ },
+ "mantis": {
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:European_praying_mantis_(Mantis_religiosa)_green_female_Dobruja.jpg"
+ },
+ "monkey": {
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Taiwanese_macaque_(Macaca_cyclopis)_female_Yangmingshan_2.jpg"
+ },
+ "mosquito": {
+  "by": "James Gathany, CDC",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:CDC-Gathany-Aedes-albopictus-1.jpg"
+ },
+ "moth": {
+  "by": "Carlos Delgado",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Autographa_gamma_en_Trachelospermum_jasminoides_-_02.jpg"
+ },
+ "mouse": {
+  "by": "Unknown author; edit by Ilmari Karonen",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Mouse_white_background.jpg"
+ },
+ "octopus": {
+  "by": "albert kok",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Octopus2.jpg"
+ },
+ "otter": {
+  "by": "Bernard Landgraf",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Fischotter,_Lutra_Lutra.JPG"
+ },
+ "owl": {
+  "by": "JJ Harrison",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Collared_Scops_Owl_0A2A6332.jpg"
+ },
+ "panda": {
+  "by": "J. Patrick Fischer",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG"
+ },
+ "parrot": {
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Rose-ringed_parakeet_(Psittacula_krameri_borealis)_male_Jaipur_2.jpg"
+ },
+ "peacock": {
+  "by": "Kandukuru Nagarjun from Bangalore, India",
+  "lic": "CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Peacock_on_tree_(52077240794).jpg"
+ },
+ "penguin": {
+  "by": "Ian Duffy from UK",
+  "lic": "CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg"
+ },
+ "pig": {
+  "by": "kallerna",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Pig_farm_Vampula_1.jpg"
+ },
+ "pigeon": {
+  "by": "william_stephens",
+  "lic": "CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Columba_livia_(Rock_Dove,_wild),_Duncansby_Head,_Caithness,_Scotland_1.jpg"
+ },
+ "puffer": {
+  "by": "National Oceanic and Atmospheric Administration",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Tetraodon-hispidus.jpg"
+ },
+ "rabbit": {
+  "by": "Friedrich Haag",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Heimtier_004_2023_08_26.jpg"
+ },
+ "raccoon": {
+  "by": "Rhododendrites",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Raccoon_in_Central_Park_(35264).jpg"
+ },
+ "redpanda": {
+  "by": "Mathias Appel",
+  "lic": "CC0",
+  "src": "https://commons.wikimedia.org/wiki/File:Red_Panda_(24986761703).jpg"
+ },
+ "salamander": {
+  "by": "Allen Lyu",
+  "lic": "CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Hynobius_formosanus_21661290.jpg"
+ },
+ "scarab": {
+  "by": "Bruce Marlin",
+  "lic": "CC BY 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Popillia_japonica.jpg"
+ },
+ "seahorse": {
+  "by": "Hans Hillewaert",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Hippocampus_hippocampus_(on_Ascophyllum_nodosum).jpg"
+ },
+ "seal": {
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Common_seal_(Phoca_vitulina)_2.jpg"
+ },
+ "seaturtle": {
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg"
+ },
+ "shark": {
+  "by": "NOAA Photo Library",
+  "lic": "CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Corl0207_(28225976491).jpg"
+ },
+ "sheep": {
+  "by": "Keith Weller",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Flock_of_sheep.jpg"
+ },
+ "shrimp": {
+  "by": "Etrusko25",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Palaemon_serratus_Croazia.jpg"
+ },
+ "snail": {
+  "by": "Geierunited",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Snail.jpg"
+ },
+ "sparrow": {
+  "by": "Laitche",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Tree_Sparrow_August_2007_Osaka_Japan.jpg"
+ },
+ "squirrel": {
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Pallas%27s_squirrel_(Callosciurus_erythraeus_thaiwanensis)_Qianshan.jpg"
+ },
+ "stag": {
+  "by": "J.F. Gaffard",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Lucanus_cervus.jpg"
+ },
+ "starfish": {
+  "by": "Klaus Rassinger, Katie Ahlfeld and others",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Starfish_montage.png"
+ },
+ "stick": {
+  "by": "Fritz Geller-Grimm and Felix Grimm",
+  "lic": "CC BY-SA 2.5",
+  "src": "https://commons.wikimedia.org/wiki/File:Le_Caylar_fg01.JPG"
+ },
+ "stingray": {
+  "by": "Wrtiii3644 at English Wikipedia",
+  "lic": "Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:SStringray.jpg"
+ },
+ "strider": {
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Water_strider_(Gerridae_sp.)_Makiling.jpg"
+ },
+ "swallow": {
+  "by": "Andreas Trepte",
+  "lic": "CC BY-SA 2.5",
+  "src": "https://commons.wikimedia.org/wiki/File:Rauchschwalbe_Hirundo_rustica.jpg"
+ },
+ "tiger": {
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg"
+ },
+ "toucan": {
+  "by": "Giles Laurent",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:006_Toco_toucan_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent_(cropped).jpg"
+ },
+ "turtle": {
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Chinese_stripe-necked_turtle_(Mauremys_sinensis)_Bach_Ma.jpg"
+ },
+ "whale": {
+  "by": "Juan Cruzado Cortés",
+  "lic": "CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Humpback_whale_breaching_off_Cabo_San_Lucas.jpg"
+ },
+ "woodpecker": {
+  "by": "Charles J. Sharp",
+  "lic": "CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Great_spotted_woodpecker_(Dendrocopos_major)_male_Drenthe.jpg"
+ },
+ "zebra": {
+  "by": "Yathin S Krishnappa",
+  "lic": "CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Equus_quagga_burchellii_-_Etosha,_2014.jpg"
+ }
+}
