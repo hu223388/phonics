@@ -129,7 +129,6 @@ a.plain{color:var(--zone);font-weight:700}
 body.z-time{--zone:#8a5cc2;--bg:#f4effb}
 #over .swim{font-size:0}
 
-svg.cp{filter:url(#pencil)}
 .cardmini.no svg{filter:brightness(0);opacity:.14}
 .cardmini{position:relative;padding:22px 6px 8px}
 .num{font-size:13px;font-weight:700;color:var(--soft);letter-spacing:.5px}
@@ -157,12 +156,18 @@ svg.cp{filter:url(#pencil)}
 .evo .arrow{font-size:22px;color:var(--soft)}
 .reveal .num{font-size:18px;color:#c08a00}
 .big.unit{min-height:64px;font-size:22px;justify-content:flex-start;padding:0 18px}
+.top .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+@media (max-width:540px){.top .leaves{display:none}.speed{font-size:16px;padding:4px 10px;min-height:48px}.top .title{font-size:20px}}
+.photo{margin:0 0 10px;text-align:center}
+.photo img{display:block;width:100%;height:360px;object-fit:contain;border-radius:22px;background:#f3f6ef}@media (max-width:540px){.photo img{height:260px}}
+.photo figcaption{font-size:13px;color:var(--soft);margin-top:6px;line-height:1.4}
+.photo figcaption a{color:var(--soft)}
+.dexname .mini{display:inline-block;vertical-align:middle}
 .zonebtn.sky{background:#4f9bd9}.zonebtn.land{background:#c98a3d}.zonebtn.aquarium{background:#2457a6}
 body.z-sky{--zone:#3f86c4;--bg:#f0f6fc}body.z-land{--zone:#b0742c;--bg:#fbf4e8}
 </style>
 </head>
 <body class="z-forest">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="pencil" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.9 0.5" result="ga"/><feComposite in="ga" in2="d" operator="in" result="gi"/><feBlend in="gi" in2="d" mode="screen"/></filter></defs></svg>
 <div id="app"></div>
 <button class="rest" id="restBtn" type="button">😌 休息一下</button>
 <div id="over" role="dialog" aria-label="休息一下">
@@ -845,6 +850,11 @@ function buildMission(type,zone){
 }
 
 /* ---------- 畫面 ---------- */
+let PH={};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(window.fetch)fetch('photos/credits.json').then(r=>r.ok?r.json():{}).then(j=>{PH=j||{}}).catch(()=>{});
+function photoHTML(id){const p=PH[id];if(!p)return '';const src=/^https:\/\/commons\.wikimedia\.org\//.test(p.src||'')?p.src:'https://commons.wikimedia.org/';
+  return '<figure class="photo"><img src="photos/'+encodeURIComponent(id)+'.jpg" alt="'+esc(cardName(id))+'的照片" loading="lazy"><figcaption>真實照片：'+esc(p.by)+'，'+esc(p.lic)+'，來自 <a href="'+esc(src)+'">Wikimedia Commons</a></figcaption></figure>'}
 const app=$('app');
 let trip=null;
 function setZone(z){document.body.className='z-'+(z||'forest')}
@@ -1038,7 +1048,7 @@ function dex(id){
   if(!S.cards[id]){const z=C[id]?C[id].zone:'time';say([['還沒發現喔！去'+Z[z].name+'探險，就有機會遇到。','zh']]);const b=document.querySelector('[data-id="'+id+'"]');if(b){b.classList.remove('wob');void b.offsetWidth;b.classList.add('wob')}return}
   const h=!C[id],c=C[id];
   render(top('📖 '+numTag(id))+
-    '<div class="dexpage"><div class="dexpic">'+cardPic(id,190)+'</div><div class="dexname"><span class="num">'+numTag(id)+'</span><b>'+cardName(id)+'</b>'+(c?'<span class="en">'+c.en+'</span>':'')+'</div>'+
+    '<div class="dexpage">'+(PH[id]?photoHTML(id):'<div class="dexpic">'+cardPic(id,190)+'</div>')+'<div class="dexname">'+(PH[id]?'<span class="mini">'+cardPic(id,72)+'</span>':'')+'<span class="num">'+numTag(id)+'</span><b>'+cardName(id)+'</b>'+(c?'<span class="en">'+c.en+'</span>':'')+'</div>'+
     (c?'<div class="facts"><span>分類</span><b>'+TYPE[c.zone]+'</b><span>住在哪裡</span><b>'+c.home+'</b><span>大小</span><b>'+c.size+'</b></div>':'')+
     '<p class="dexfact">💡 '+cardFact(id)+'</p>'+
     (h?'<div class="story" style="font-size:22px">'+HIST[id].text.map(t=>'<p class="ln">'+t+'</p>').join('')+'</div>':'')+
