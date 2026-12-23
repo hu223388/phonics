@@ -83,7 +83,10 @@ h2{font-size:26px;margin:8px 0}
 .reveal .w{font-size:42px;font-weight:800}
 .reveal .en{font-family:"Andika","Comic Sans MS",system-ui,sans-serif;font-size:30px;color:var(--soft)}
 .reveal .f{font-size:24px;margin-top:8px}
-.rest{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;min-height:64px;padding:8px 20px;border-radius:999px;background:#fff;border:3px solid var(--line);font-size:22px;font-weight:700;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}
+.navrow .back,.navrow .rest2{min-height:52px;padding:6px 18px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-size:20px;font-weight:700;white-space:nowrap}
+.navrow .back{color:var(--zone)}
+.rest{display:none;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;min-height:64px;padding:8px 20px;border-radius:999px;background:#fff;border:3px solid var(--line);font-size:22px;font-weight:700;box-shadow:0 4px 10px rgba(0,0,0,.12)}
 #over{position:fixed;inset:0;z-index:9;background:#0f3b5c;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center;padding:20px}
 #over.on{display:flex}
 #over .swim{position:absolute;font-size:56px;animation:swim 9s linear infinite}
@@ -860,16 +863,19 @@ let trip=null;
 function setZone(z){document.body.className='z-'+(z||'forest')}
 function buddyHTML(text,hop){return '<div class="buddy"><div class="face'+(hop?' hop':'')+'" id="bf">'+art(buddy().id,84)+'</div><div class="bubble" id="bb">'+text+'</div></div>'}
 function hopBuddy(){const f=$('bf');if(!f)return;f.classList.remove('hop');void f.offsetWidth;f.classList.add('hop')}
-function render(h){app.innerHTML=h;window.scrollTo(0,0)}
+function render(h){app.innerHTML=h;window.scrollTo(0,0);try{if((BK||trip)&&location.hash!=='#p')history.pushState(null,'','#p')}catch(e){}}
 const speedBtn=()=>'<button class="speed" data-act="speed" aria-label="說話速度">'+RATE[S.rate].e+' '+RATE[S.rate].n+'</button>';
-function top(title){return '<div class="top"><button class="home" data-act="home" aria-label="回首頁">🏠</button><div class="title">'+title+'</div>'+speedBtn()+'</div>'}
+let BK=null;
+const navRow=()=>'<div class="navrow">'+(BK||trip?'<button class="back" data-act="back">← 上一頁</button>':'<span></span>')+'<button class="rest2" data-act="rest">😌 休息一下</button></div>';
+function top(title){return '<div class="top"><button class="home" data-act="home" aria-label="回首頁">🏠</button><div class="title">'+title+'</div>'+speedBtn()+'</div>'+navRow()}
+function goBack(){stopSay();if(trip)return trip.unitId?unitsPage():chooseZone(!!trip.strong);return BK?BK():home()}
 
 function home(){
-  trip=null;setZone('forest');stopSay();
+  trip=null;BK=null;setZone('forest');stopSay();
   if(S.buddy==null)return pickBuddy(true);
   const n=Object.keys(S.cards).length;
   render(
-    '<div class="top"><div class="title" style="font-size:30px;color:var(--ink)">小小探險家</div>'+speedBtn()+'</div><p class="sub">圖鑑已經收集 '+n+' / '+TOTAL+' 張</p>'+
+    '<div class="top"><div class="title" style="font-size:30px;color:var(--ink)">小小探險家</div>'+speedBtn()+'</div>'+navRow()+'<p class="sub">圖鑑已經收集 '+n+' / '+TOTAL+' 張</p>'+
     buddyHTML('嗨，探險家！今天想去哪裡探險？')+
     '<button class="big go" data-act="trip"><span class="e">🧭</span>今天的探險</button>'+
     '<button class="big" data-act="strong"><span class="e">⭐</span>我最拿手</button>'+
@@ -879,18 +885,20 @@ function home(){
   );
 }
 function pickBuddy(first){
+  BK=first?null:parent;
   render('<h1>'+(first?'選一個探險夥伴':'換一個夥伴')+'</h1><p class="sub">牠會一直陪著你。</p>'+
     '<div class="opts" style="margin-top:14px">'+BUDDIES.map(b=>'<button class="opt" data-act="buddy" data-id="'+b.id+'">'+art(b.id,110)+'<span class="w">'+b.n+'</span></button>').join('')+'</div>');
   say([['選一個探險夥伴，牠會一直陪著你。','zh']]);
 }
 function chooseZone(strong){
+  trip=null;BK=home;
   const zs=Object.keys(Z).filter(k=>!(strong&&Z[k].hist));
   render(top(strong?'⭐ 我最拿手':'🧭 今天的探險')+buddyHTML('今天要去哪裡？你選！')+
     '<div class="zones">'+zs.map(k=>{const got=Z[k].cards.filter(c=>S.cards[c]).length;return '<button class="zonebtn '+k+'" data-act="zone" data-z="'+k+'" data-strong="'+(strong?1:0)+'"><span class="e">'+Z[k].icon+'</span>'+Z[k].name+'<small>圖鑑 '+got+' / '+Z[k].cards.length+'</small></button>'}).join('')+'</div>');
   say([['今天要去哪裡？你選！','zh']]);
 }
 function unitsPage(){
-  trip=null;setZone('forest');stopSay();if(!S.units)S.units={};
+  trip=null;BK=home;setZone('forest');stopSay();if(!S.units)S.units={};
   const grp=(sub,sem)=>UNITS.filter(u=>u.sub===sub&&u.sem===sem).map(u=>'<button class="big unit" data-act="unit" data-id="'+u.id+'"><span class="e">'+(S.units[u.id]?'✅':(sub==='自然'?'🔬':'🏮'))+'</span>'+u.name+'</button>').join('');
   render(top('📚 課本小學堂')+buddyHTML('選一個課本的單元，聽一聽、答一答，還可以收集卡片喔！')+
     '<h2>自然（四上）</h2>'+grp('自然','四上')+'<h2>自然（四下先玩）</h2>'+grp('自然','四下')+'<h2>社會（四上）</h2>'+grp('社會','四上'));
@@ -924,7 +932,7 @@ function startMission(){
 }
 function topBar(){
   const n=trip.items.length;let l='';for(let i=0;i<n;i++)l+='<i class="'+(i<trip.qi?'on':'')+'">🍃</i>';
-  return '<div class="top"><button class="home" data-act="home" aria-label="回首頁">🏠</button><div class="title">'+MICON[trip.type]+' '+MNAME[trip.type]+'</div><div class="leaves">'+l+'</div>'+speedBtn()+'</div>';
+  return '<div class="top"><button class="home" data-act="home" aria-label="回首頁">🏠</button><div class="title">'+MICON[trip.type]+' '+MNAME[trip.type]+'</div><div class="leaves">'+l+'</div>'+speedBtn()+'</div>'+navRow();
 }
 function showItem(){
   const it=trip.items[trip.qi];trip.tries=0;trip.answered=false;trip.placed=0;
@@ -1021,6 +1029,7 @@ function nextCard(zone){
 }
 function afterCard(){trip.mi++;if(trip.mi<trip.list.length)return preview(false);endTrip()}
 function endTrip(){
+  BK=home;
   if(trip.unitId){if(!S.units)S.units={};S.units[trip.unitId]=1}
   S.trips++;S.visits[trip.zone]=(S.visits[trip.zone]||0)+1;const d=today();if(S.days.indexOf(d)<0)S.days.push(d);S.days=S.days.slice(-60);S.last=d;save();
   const names=trip.collected.map(cardName);
@@ -1034,7 +1043,7 @@ function endTrip(){
 let bookZone='forest';
 const numTag=id=>C[id]?'No.'+String(C[id].no).padStart(3,'0'):'H'+String(Z.time.cards.indexOf(id)+1).padStart(2,'0');
 function book(z){
-  trip=null;bookZone=z||bookZone;setZone(bookZone);stopSay();
+  trip=null;BK=home;bookZone=z||bookZone;setZone(bookZone);stopSay();
   const cs=Z[bookZone].cards,got=cs.filter(c=>S.cards[c]).length;
   render(top('📖 我的圖鑑')+
     '<div class="tabs">'+Object.keys(Z).map(k=>'<button class="'+(k===bookZone?'on':'')+'" data-act="tab" data-z="'+k+'">'+Z[k].icon+'<span>'+Z[k].name+'</span></button>').join('')+'</div>'+
@@ -1047,6 +1056,7 @@ function dex(id){
   stopSay();
   if(!S.cards[id]){const z=C[id]?C[id].zone:'time';say([['還沒發現喔！去'+Z[z].name+'探險，就有機會遇到。','zh']]);const b=document.querySelector('[data-id="'+id+'"]');if(b){b.classList.remove('wob');void b.offsetWidth;b.classList.add('wob')}return}
   const h=!C[id],c=C[id];
+  BK=()=>book(C[id]?C[id].zone:'time');
   render(top('📖 '+numTag(id))+
     '<div class="dexpage">'+(PH[id]?photoHTML(id):'<div class="dexpic">'+cardPic(id,190)+'</div>')+'<div class="dexname">'+(PH[id]?'<span class="mini">'+cardPic(id,72)+'</span>':'')+'<span class="num">'+numTag(id)+'</span><b>'+cardName(id)+'</b>'+(c?'<span class="en">'+c.en+'</span>':'')+'</div>'+
     (c?'<div class="facts"><span>分類</span><b>'+TYPE[c.zone]+'</b><span>住在哪裡</span><b>'+c.home+'</b><span>大小</span><b>'+c.size+'</b></div>':'')+
@@ -1060,7 +1070,7 @@ function dex(id){
   say(words);
 }
 function parent(){
-  trip=null;setZone('forest');stopSay();
+  trip=null;BK=home;setZone('forest');stopSay();
   const n=Object.keys(S.cards).length,D=S.done;
   const noZh=synth&&voices.length&&!vZh();
   render(top('家長區')+
@@ -1082,6 +1092,8 @@ app.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act;
   if(a==='home')return home();
+  if(a==='back')return goBack();
+  if(a==='rest')return $('restBtn').onclick();
   if(a==='trip')return chooseZone(false);
   if(a==='strong')return chooseZone(true);
   if(a==='units')return unitsPage();
@@ -1107,6 +1119,7 @@ let holdT=null;
 app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hold]');if(!b)return;b.textContent='繼續按住…';holdT=setTimeout(()=>{holdT=null;parent()},2000)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>app.addEventListener(ev,()=>{if(holdT){clearTimeout(holdT);holdT=null;const b=app.querySelector('[data-hold]');if(b)b.textContent='家長區（按住 2 秒）'}}));
 let breathI=null;
+window.addEventListener('popstate',()=>{if($('over').classList.contains('on'))return;if(BK||trip)goBack()});
 $('restBtn').onclick=()=>{
   stopSay();$('over').classList.add('on');let inh=true;$('breathT').textContent='吸氣';
   breathI=setInterval(()=>{inh=!inh;$('breathT').textContent=inh?'吸氣':'吐氣'},4000);
