@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 像素小人辦公室</title>
-<meta name="claude:search" content="A cozy pixel-art office with four little original characters at their desks, one for each AI assistant. Only the Gemini desk is open: click its character to chat with Gemini using your own API key, which stays in your browser. The other desks sleep under a coming-soon sign. Retro game style, like a tiny pixel office sim.">
+<meta name="claude:search" content="A cozy pixel-art office with four little original characters at their desks, one for each AI assistant. The Gemini and Claude desks are open: click a character to chat with that AI using your own API key, which stays in your browser. The other desks sleep under a coming-soon sign. Retro game style, like a tiny pixel office sim.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +61,8 @@ dialog::backdrop{background:#000a}
 .dlg .row{display:flex;flex-wrap:wrap;gap:8px}
 .dlg .check{display:flex;gap:8px;align-items:center;font-weight:400}
 .dlg .check input{width:22px;height:22px}
+.tabs{display:flex;gap:8px}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#1b1b1b;box-shadow:inset -4px -4px 0 #c99a1e}
 .note{font-size:14px;color:var(--soft);background:#0f1724;border-left:4px solid var(--acc);padding:8px 10px}
 .note p{margin:0 0 6px}.note p:last-child{margin:0}
 .status{font-size:14px;color:var(--acc);min-height:1.4em}
@@ -72,7 +74,7 @@ footer a{color:var(--gem)}
 <header>
   <div>
     <h1>AI 像素小人辦公室</h1>
-    <p>點一下正在上班的 Gemini 小人，就可以跟它聊天。</p>
+    <p>點一下正在上班的小人（Gemini 或 Claude），就可以跟它聊天。</p>
   </div>
   <button class="pix ghost" id="openSettings" type="button">⚙ 金鑰設定</button>
 </header>
@@ -82,43 +84,43 @@ footer a{color:var(--gem)}
     <canvas id="scene" width="256" height="144" aria-label="像素辦公室，四張辦公桌各坐著一個小人"></canvas>
   </div>
 
-  <section class="chat" id="chat" aria-label="和 Gemini 聊天">
+  <section class="chat" id="chat" aria-label="聊天">
     <div class="chat-head">
       <canvas id="face" width="20" height="24" aria-hidden="true"></canvas>
-      <div class="who"><b>Gemini</b><small id="whoState">上班中</small></div>
+      <div class="who"><b id="whoName">Gemini</b><small id="whoState">上班中</small></div>
       <button class="pix ghost" id="closeChat" type="button" aria-label="關閉對話">✕</button>
     </div>
     <div class="log" id="log" aria-live="polite"></div>
     <form class="ask" id="ask">
-      <textarea id="draft" placeholder="想問 Gemini 什麼？（Enter 送出，Shift+Enter 換行）" aria-label="輸入訊息"></textarea>
+      <textarea id="draft" placeholder="想問什麼？（Enter 送出，Shift+Enter 換行）" aria-label="輸入訊息"></textarea>
       <button class="pix" id="send" type="submit">送出</button>
     </form>
   </section>
 </main>
 
 <footer>
-  <p>GPT、Claude、Grok 的桌子還在準備中，之後接上金鑰就會開工。<br>
-  拿 Gemini 金鑰：<a href="https://aistudio.google.com/apikey">Google AI Studio</a></p>
+  <p>GPT 和 Grok 的桌子還在準備中，之後接上金鑰就會開工。<br>
+  拿金鑰：Gemini 在 <a href="https://aistudio.google.com/apikey">Google AI Studio</a>，Claude 在 <a href="https://platform.claude.com/settings/keys">Claude Console</a>。</p>
 </footer>
 
 <dialog id="settings">
   <form class="dlg" id="setForm" method="dialog">
-    <h2>Gemini 金鑰設定</h2>
-    <label>你的 Gemini API 金鑰
-      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="貼上從 Google AI Studio 複製的金鑰">
+    <h2 id="setTitle">金鑰設定</h2>
+    <div class="tabs" role="group" aria-label="選擇要設定哪一個 AI">
+      <button class="pix ghost" type="button" id="tab-gemini" aria-pressed="true">Gemini</button>
+      <button class="pix ghost" type="button" id="tab-claude" aria-pressed="false">Claude</button>
+    </div>
+    <label><span id="keyLabel">你的 API 金鑰</span>
+      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="貼上金鑰">
     </label>
     <label class="check"><input type="checkbox" id="remember"> 記住在這台裝置（不勾的話，關掉分頁就清掉）</label>
     <label>模型
-      <select id="model">
-        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（推薦，快又省）</option>
-        <option value="gemini-3.8-flash">gemini-3.8-flash（比較聰明）</option>
-        <option value="gemini-3.6-flash">gemini-3.6-flash</option>
-      </select>
+      <select id="model"></select>
     </label>
     <div class="status" id="modelStatus"></div>
     <div class="note">
-      <p>金鑰只存在你這台裝置的瀏覽器裡，聊天時直接從你的瀏覽器送到 Google，不會經過其他地方。</p>
-      <p>要小心：用這台電腦的人、或這個網頁的修改者，都有機會看到金鑰。建議只用免費額度、不要在 AI Studio 綁信用卡；如果之後要放上公開網址給孩子用，可以加一個小小的轉送伺服器把金鑰藏起來。</p>
+      <p id="noteWhere">金鑰只存在你這台裝置的瀏覽器裡，聊天時直接從你的瀏覽器送到 AI 公司，不會經過其他地方。</p>
+      <p id="noteRisk">要小心：用這台裝置的人、或這個網頁的修改者，都有機會看到金鑰。</p>
     </div>
     <div class="status" id="setStatus"></div>
     <div class="row">
@@ -133,19 +135,121 @@ footer a{color:var(--gem)}
 {
 const $ = id => document.getElementById(id);
 
-/* ---------- storage (key never leaves this browser except to Google) ---------- */
+/* ---------- storage (keys never leave this browser except to the AI company) ---------- */
+const mem = {};
 const store = {
   get(k){ try{ return sessionStorage.getItem(k) ?? localStorage.getItem(k); }catch{ return mem[k] ?? null; } },
   set(k,v,persist){ try{ sessionStorage.setItem(k,v); if(persist) localStorage.setItem(k,v); else localStorage.removeItem(k); }catch{ mem[k]=v; } },
   del(k){ try{ sessionStorage.removeItem(k); localStorage.removeItem(k); }catch{} delete mem[k]; },
   persisted(k){ try{ return localStorage.getItem(k) !== null; }catch{ return false; } }
 };
-const mem = {};
-const KEY = 'pixoffice.gemini.key', MODEL = 'pixoffice.gemini.model';
-const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
-const PREFER = ['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-3.6-flash','gemini-3.1-flash-lite'];
-const API = 'https://generativelanguage.googleapis.com/v1beta/';
-function currentModel(){ const m=store.get(MODEL); return (m && !/^gemini-(1|2)\./.test(m)) ? m : DEFAULT_MODEL; }
+
+/* ---------- AI providers ---------- */
+const GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta/';
+const CLAUDE_API = 'https://api.anthropic.com/v1/';
+const SYSTEM = name => '你是「AI 像素小人辦公室」裡的 '+name+' 小幫手。請用繁體中文，親切、簡短（大約三五句話）、適合家人和小朋友閱讀的方式回答。';
+
+const PROVIDERS = {
+  gemini: {
+    name:'Gemini', keyName:'Gemini API 金鑰', where:'Google',
+    risk:'建議只用免費額度、不要在 AI Studio 綁信用卡。',
+    KEY:'pixoffice.gemini.key', MODEL:'pixoffice.gemini.model',
+    def:'gemini-3.5-flash-lite',
+    models:[['gemini-3.5-flash-lite','gemini-3.5-flash-lite（推薦，快又省）'],['gemini-3.8-flash','gemini-3.8-flash（比較聰明）'],['gemini-3.6-flash','gemini-3.6-flash']],
+    prefer:['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-3.6-flash','gemini-3.1-flash-lite'],
+    stale:/^gemini-(1|2)\./,
+    async ask(key, model, msgs){
+      const body = {
+        systemInstruction:{ parts:[{ text:SYSTEM('Gemini') }] },
+        contents: msgs.slice(-20).map(m=>({ role:m.role==='user'?'user':'model', parts:[{text:m.text}] }))
+      };
+      const res = await net(GEMINI_API+'models/'+encodeURIComponent(model)+':generateContent', {
+        method:'POST', headers:{ 'content-type':'application/json', 'x-goog-api-key':key }, body:JSON.stringify(body)
+      }, 'Gemini');
+      let data={}; try{ data=await res.json(); }catch{}
+      if(!res.ok){
+        const m = data?.error?.message || ('HTTP '+res.status);
+        if(res.status===400 && /API key/i.test(m)) throw new Error('Gemini 金鑰好像不對，請到「金鑰設定」重新貼上。');
+        if(res.status===403) throw new Error('這把金鑰沒有權限使用 Gemini，請到 Google AI Studio 確認金鑰。');
+        if(res.status===429) throw new Error('Gemini 今天的免費額度用完或問太快了，等一下再試，或到「金鑰設定」換別的模型。');
+        if(res.status===404) throw notFound();
+        throw new Error('Gemini 回覆錯誤：'+m);
+      }
+      const c = data?.candidates?.[0];
+      const text = (c?.content?.parts||[]).map(p=>p.text||'').join('').trim();
+      if(!text) throw new Error(c?.finishReason==='SAFETY' ? 'Gemini 覺得這個問題不方便回答，換個問法試試。' : 'Gemini 沒有回覆內容，再試一次看看。');
+      return text;
+    },
+    async list(key){
+      let out=[], token='';
+      for(let i=0;i<5;i++){
+        const res = await fetch(GEMINI_API+'models?pageSize=200'+(token?'&pageToken='+encodeURIComponent(token):''), { headers:{ 'x-goog-api-key':key } });
+        if(!res.ok) break;
+        const d = await res.json();
+        (d.models||[]).forEach(m=>{
+          const id=String(m.name||'').replace(/^models\//,'');
+          if(/^gemini-/.test(id) && (m.supportedGenerationMethods||[]).includes('generateContent') && !/tts|image|embed|live|audio|robotics|computer|native|exp/.test(id)) out.push(id);
+        });
+        token=d.nextPageToken; if(!token) break;
+      }
+      return out;
+    }
+  },
+  claude: {
+    name:'Claude', keyName:'Claude API 金鑰', where:'Anthropic',
+    risk:'這把金鑰和拼音網站共用同一個帳戶的每月上限，回答已設定成短短的以省錢。',
+    KEY:'pixoffice.claude.key', MODEL:'pixoffice.claude.model',
+    def:'claude-haiku-5-5',
+    models:[['claude-haiku-5-5','Claude Haiku 5.5（推薦，最便宜、最快）'],['claude-sonnet-5-6','Claude Sonnet 5.6（中等）'],['claude-opus-5-6','Claude Opus 5.6（最聰明，比較貴）']],
+    prefer:['claude-haiku-5-5','claude-sonnet-5-6','claude-opus-5-6','claude-sonnet-5-5','claude-opus-5-5'],
+    stale:/^claude-(instant|[123]|.*-3-)/,
+    async ask(key, model, msgs, noFb){
+      const fallback = !noFb && /^claude-(opus-5|sonnet-5-[56]|fable-5)/.test(model);
+      const body = {
+        model, max_tokens:2048, system:SYSTEM('Claude'),
+        output_config:{ effort:'low' },
+        messages: msgs.slice(-20).map(m=>({ role:m.role==='user'?'user':'assistant', content:m.text }))
+      };
+      const headers = { 'content-type':'application/json', 'x-api-key':key, 'anthropic-version':'2026-10-21', 'anthropic-dangerous-direct-browser-access':'true' };
+      if(fallback){ body.fallbacks='default'; headers['anthropic-beta']='server-side-fallback-2026-07-01'; }
+      const res = await net(CLAUDE_API+'messages', { method:'POST', headers, body:JSON.stringify(body) }, 'Claude');
+      let data={}; try{ data=await res.json(); }catch{}
+      if(!res.ok){
+        const m = data?.error?.message || ('HTTP '+res.status);
+        if(res.status===400 && fallback && /fallback/i.test(m)) return this.ask(key, model, msgs, true);
+        if(res.status===401) throw new Error('Claude 金鑰好像不對，請到「金鑰設定」重新貼上。');
+        if(res.status===403) throw new Error('這把金鑰沒有權限使用 Claude，請到 Claude Console 確認金鑰。');
+        if(res.status===404) throw notFound();
+        if(res.status===429) throw new Error('Claude 問太快了，等一下再試。');
+        if(res.status===529 || res.status>=500) throw new Error('Claude 現在太忙了，等一下再試。');
+        if(res.status===400 && /credit|balance|limit/i.test(m)) throw new Error('Claude 帳戶的額度用完了（或到了每月上限），要到 Claude Console 查看。');
+        throw new Error('Claude 回覆錯誤：'+m);
+      }
+      if(data.stop_reason==='refusal') throw new Error('Claude 覺得這個問題不方便回答，換個問法試試。');
+      const text = (data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('').trim();
+      if(!text) throw new Error('Claude 沒有回覆內容，再試一次看看。');
+      return text;
+    },
+    async list(key){
+      const res = await fetch(CLAUDE_API+'models?limit=100', { headers:{ 'x-api-key':key, 'anthropic-version':'2026-10-21', 'anthropic-dangerous-direct-browser-access':'true' } });
+      if(!res.ok) return [];
+      const d = await res.json();
+      return (d.data||[]).map(m=>String(m.id||'')).filter(id=>/^claude-/.test(id));
+    }
+  }
+};
+function notFound(){ const e=new Error('找不到這個模型，請到「金鑰設定」換一個模型。'); e.code=404; return e; }
+async function net(url, opt, who){
+  try{ return await fetch(url, opt); }
+  catch{ throw new Error('連不上 '+who+'。如果你是在 Claude 的預覽頁打開，這裡不允許對外連線，請改用網站網址打開；否則請檢查網路。'); }
+}
+function currentModel(pid){ const P=PROVIDERS[pid], m=store.get(P.MODEL); return (m && !P.stale.test(m)) ? m : P.def; }
+async function pickModel(pid, key, bad){
+  const P=PROVIDERS[pid];
+  let ids=[]; try{ ids = (await P.list(key)).filter(id=>id!==bad); }catch{ return null; }
+  const stable = ids.filter(id=>!/preview|exp/.test(id));
+  return P.prefer.find(id=>ids.includes(id)) || stable[0] || ids[0] || null;
+}
 
 /* ---------- characters (original designs) ---------- */
 const BASE = [
@@ -165,23 +269,24 @@ const BASE = [
 const crew = [
   { id:'gpt',    name:'GPT',    x:34,  hair:'#2f6b4f', shirt:'#4fae84', acc:'#e8f5ec', extra:[[2,-1],[3,-1],[4,-1],[5,-1],[6,-1],[7,-1],[1,0],[8,0],[9,0]], cap:'#2b4a3a', live:false },
   { id:'gemini', name:'Gemini', x:98,  hair:'#5b3fa8', shirt:'#4f7de0', acc:'#ffd65a', extra:[[0,0],[-1,0],[0,-1],[9,0],[10,0],[9,-1]], live:true },
-  { id:'claude', name:'Claude', x:162, hair:'#7a4a2a', shirt:'#e0875a', acc:'#fff1e6', glasses:true, live:false },
+  { id:'claude', name:'Claude', x:162, hair:'#7a4a2a', shirt:'#e0875a', acc:'#fff1e6', glasses:true, live:true },
   { id:'grok',   name:'Grok',   x:226, hair:'#d9d9e3', shirt:'#4a4f5c', acc:'#c7ced9', extra:[[2,-1],[5,-1],[7,-1]], live:false }
 ];
 const SKIN = '#f2c9a0', EYE = '#1d1d28', MOUTH = '#c25b5b', CHEEK = '#f0a3a3';
 
+const state = { open:false, cur:'gemini', busy:'', msgs:{gemini:[],claude:[]}, draft:'' };
+
 function drawPerson(g, p, ox, oy, s, t){
-  const blink = p.live ? (Math.floor(t/120)%23===0) : true;
-  const typing = p.live && state.busy ? Math.floor(t/6)%2 : (p.live ? Math.floor(t/18)%2 : 0);
+  const blink = p.live ? (Math.floor((t+p.x)/120)%23===0) : true;
+  const busy = state.busy===p.id;
+  const typing = p.live ? (busy ? Math.floor(t/6)%2 : Math.floor((t+p.x)/18)%2) : 0;
   const col = c => ({H:p.hair,S:SKIN,E:EYE,M:MOUTH,C:CHEEK,B:p.shirt,A:p.acc})[c];
   const px = (x,y,c) => { g.fillStyle=c; g.fillRect(ox+x*s, oy+y*s, s, s); };
-  const breathe = p.live ? 0 : (Math.floor(t/40)%2);
   BASE.forEach((row,y)=>{ [...row].forEach((c,x)=>{
     if(c==='.') return;
-    let k=c;
-    if(c==='E' && blink){ if(y===3) { px(x,y+0, SKIN); g.fillStyle=EYE; g.fillRect(ox+x*s, oy+(y+breathe*0)*s+s*0.6, s, Math.max(1,s*0.4)); return; } }
-    if(y===11 && c==='S' && typing) { px(x,y-1,SKIN); return; }
-    px(x, y+(y>7?0:0), col(k));
+    if(c==='E' && blink){ px(x,y,SKIN); g.fillStyle=EYE; g.fillRect(ox+x*s, oy+y*s+s*0.6, s, Math.max(1,s*0.4)); return; }
+    if(y===11 && c==='S' && typing){ px(x,y-1,SKIN); return; }
+    px(x, y, col(c));
   });});
   (p.extra||[]).forEach(([x,y])=>px(x,y,p.cap||p.hair));
   if(p.glasses){ g.fillStyle='#22222a'; [[2,3],[3,3],[5,3],[6,3]].forEach(([x,y])=>{ g.fillRect(ox+x*s, oy+y*s, s, 1); g.fillRect(ox+x*s, oy+(y+1)*s-1, s, 1); }); g.fillRect(ox+4*s, oy+3*s, s, 1); }
@@ -194,64 +299,48 @@ const W=256,H=144;
 function rect(x,y,w,h,c){ g.fillStyle=c; g.fillRect(x|0,y|0,w|0,h|0); }
 
 function drawRoom(t){
-  // wall
   rect(0,0,W,64,'#3d5a73'); rect(0,58,W,6,'#2e475c');
   for(let x=0;x<W;x+=16) rect(x,0,1,58,'#36526a');
-  // windows
   [[18,10],[114,10],[210,10]].forEach(([x,y])=>{
     rect(x-2,y-2,36,30,'#24384a'); rect(x,y,32,26,'#9fd3f2');
     rect(x,y+18,32,8,'#c4e6f8');
     const cx = x+((t/20+x)%40)-6; rect(cx,y+6,8,3,'#ffffff'); rect(cx+2,y+4,4,2,'#ffffff');
     rect(x+15,y,2,26,'#24384a'); rect(x,y+12,32,2,'#24384a');
   });
-  // clock
   rect(68,14,14,14,'#f3efe4'); rect(69,15,12,12,'#fffaf0'); rect(74,17,2,5,'#1d1d28'); rect(74,21,4,1,'#1d1d28');
-  // poster (abstract pixel shapes, no text)
   rect(164,12,26,20,'#f3efe4'); rect(167,15,8,8,'#ff8a5b'); rect(177,19,10,10,'#4f7de0'); rect(170,24,6,5,'#4fae84');
-  // shelf + plants
   rect(40,40,22,3,'#7b5236'); rect(43,34,5,6,'#c97a4a'); rect(42,30,7,5,'#58a860'); rect(53,35,6,5,'#e0c15a');
-  // ceiling lamps
   crew.forEach(p=>{ rect(p.x-1,0,2,6,'#1d2a38'); rect(p.x-6,6,12,3, p.live ? '#ffe28a' : '#6b7684'); });
-  // floor
   rect(0,64,W,80,'#b07a4f');
   for(let y=64;y<H;y+=8){ rect(0,y,W,1,'#9a6a43'); for(let x=((y/8)%2)*20;x<W;x+=40) rect(x,y,1,8,'#9a6a43'); }
-  // rug under gemini
-  rect(70,112,56,22,'#6b4fb0'); rect(72,114,52,18,'#7f63c4');
-  // light cone
-  const live = crew.find(p=>p.live);
-  g.fillStyle='rgba(255,226,138,0.10)'; g.beginPath(); g.moveTo(live.x-6,9); g.lineTo(live.x+6,9); g.lineTo(live.x+30,110); g.lineTo(live.x-30,110); g.fill();
+  rect(70,112,116,22,'#6b4fb0'); rect(72,114,112,18,'#7f63c4');
+  crew.filter(p=>p.live).forEach(p=>{
+    g.fillStyle='rgba(255,226,138,0.10)'; g.beginPath(); g.moveTo(p.x-6,9); g.lineTo(p.x+6,9); g.lineTo(p.x+30,110); g.lineTo(p.x-30,110); g.fill();
+  });
 }
 
 function drawDesk(p,t){
-  const cx=p.x;
-  // chair back
+  const cx=p.x, busy=state.busy===p.id;
   rect(cx-16,70,20,22,'#2b2f3a'); rect(cx-15,71,18,20,'#3a4050');
-  // person (scale 2) sitting slightly left
   drawPerson(g,p,cx-16,66,2,t);
-  // desk
   rect(cx-26,90,52,4,'#e2b07a'); rect(cx-26,94,52,16,'#c58a55'); rect(cx-26,94,52,1,'#a8703f');
   rect(cx-24,110,3,10,'#7a4f2e'); rect(cx+21,110,3,10,'#7a4f2e');
   rect(cx-6,98,12,7,'#b37a48'); rect(cx-1,101,2,1,'#e2b07a');
-  // laptop (back of lid) on the right
-  const glow = p.live ? (state.busy ? (Math.floor(t/8)%2?'#bcd4ff':'#9cbcff') : '#9cbcff') : '#55606e';
+  const glow = p.live ? (busy ? (Math.floor(t/8)%2?'#bcd4ff':'#9cbcff') : '#9cbcff') : '#55606e';
   rect(cx+6,78,16,12,'#c9ced8'); rect(cx+7,79,14,10,'#aeb5c2'); rect(cx+13,83,2,2,glow);
   rect(cx+4,89,20,2,'#8f97a6');
-  // mug / plant
   rect(cx-22,85,4,5,'#f3efe4'); rect(cx-18,86,1,3,'#f3efe4');
   if(p.live){ const s=Math.floor(t/15)%3; rect(cx-21,82-s,1,2,'#ffffffaa'); }
-  // sleeping or coming-soon overlay
   if(!p.live){
     g.fillStyle='rgba(10,16,28,0.42)'; g.fillRect(cx-30,64,60,58);
     const z=Math.floor(t/25)%3; g.fillStyle='#e7ecf5';
     [[cx-2,64-z*3],[cx+3,60-z*3]].forEach(([x,y],i)=>{ if(i<=z){ g.fillRect(x,y,4,1); g.fillRect(x+2,y+1,1,1); g.fillRect(x+1,y+2,1,1); g.fillRect(x,y+3,4,1);} });
-  } else if(state.busy){
-    // thinking bubble
+  } else if(busy){
     rect(cx-26,52,20,10,'#ffffff'); rect(cx-12,62,3,2,'#ffffff');
     const d=Math.floor(t/10)%4; for(let i=0;i<3;i++) rect(cx-22+i*5,56,3,3, i<d?'#4f7de0':'#c9d6f2');
   }
 }
 
-const state = { open:false, busy:false, msgs:[], draft:'' };
 let tick=0, last=0;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(ts){
@@ -259,9 +348,8 @@ function frame(ts){
   requestAnimationFrame(frame);
 }
 function render(){ drawRoom(tick); crew.forEach(p=>drawDesk(p,tick)); drawFace(); }
-
 const fc = $('face').getContext('2d');
-function drawFace(){ fc.clearRect(0,0,20,24); drawPerson(fc, crew[1], 0, 0, 2, tick); }
+function drawFace(){ fc.clearRect(0,0,20,24); drawPerson(fc, crew.find(p=>p.id===state.cur), 0, 0, 2, tick); }
 
 /* ---------- desk buttons ---------- */
 const stage = $('stage');
@@ -269,12 +357,12 @@ crew.forEach(p=>{
   const b=document.createElement('button');
   b.type='button'; b.className='desk'+(p.live?' live':''); b.id='desk-'+p.id;
   b.style.left=(p.x/W*100)+'%';
-  b.setAttribute('aria-label', p.live ? '和 Gemini 聊天' : p.name+'，即將開放');
+  b.setAttribute('aria-label', p.live ? '和 '+p.name+' 聊天' : p.name+'，即將開放');
   if(!p.live) b.setAttribute('aria-disabled','true');
   b.innerHTML = (p.live?'<span class="hint">點我聊天</span>':'') + '<span class="tag"><b></b><span></span></span>';
   b.querySelector('b').textContent=p.name;
   b.querySelector('.tag span').textContent = p.live ? '上班中' : '即將開放';
-  b.addEventListener('click',()=>{ if(p.live) openChat(); else flash(b); });
+  b.addEventListener('click',()=>{ if(p.live) openChat(p.id); else flash(b); });
   stage.appendChild(b);
 });
 function flash(b){ const s=b.querySelector('.tag span'); s.textContent='還在準備中'; setTimeout(()=>s.textContent='即將開放',1400); }
@@ -283,13 +371,16 @@ function flash(b){ const s=b.querySelector('.tag span'); s.textContent='還在�
 const log=$('log');
 function addMsg(kind,text){ const d=document.createElement('div'); d.className='msg '+kind; d.textContent=text; log.appendChild(d); log.scrollTop=log.scrollHeight; return d; }
 function renderLog(){
+  const P=PROVIDERS[state.cur];
   log.textContent='';
-  addMsg('sys','嗨！我是像素辦公室的 Gemini。有什麼想問的都可以問我。');
-  state.msgs.forEach(m=>addMsg(m.role==='user'?'me':'ai', m.text));
+  $('whoName').textContent=P.name; $('chat').setAttribute('aria-label','和 '+P.name+' 聊天');
+  $('whoState').textContent = state.busy===state.cur ? '思考中…' : '上班中';
+  addMsg('sys','嗨！我是像素辦公室的 '+P.name+'。有什麼想問的都可以問我。');
+  state.msgs[state.cur].forEach(m=>addMsg(m.role==='user'?'me':'ai', m.text));
 }
-function openChat(){
-  state.open=true; $('main').classList.add('open'); renderLog(); save();
-  if(!store.get(KEY)){ addMsg('sys','還沒有金鑰喔。請先按右上角「金鑰設定」貼上你的 Gemini 金鑰。'); openSettings(); }
+function openChat(pid){
+  state.cur=pid; state.open=true; $('main').classList.add('open'); renderLog(); save();
+  if(!store.get(PROVIDERS[pid].KEY)){ addMsg('sys','還沒有 '+PROVIDERS[pid].name+' 的金鑰喔。請先在「金鑰設定」貼上。'); openSettings(pid); }
   else $('draft').focus();
   if(innerWidth<980) $('chat').scrollIntoView({behavior: reduce?'auto':'smooth'});
 }
@@ -300,123 +391,94 @@ $('draft').addEventListener('input',()=>{ state.draft=$('draft').value; save(); 
 
 $('ask').addEventListener('submit', async e=>{
   e.preventDefault();
+  const pid=state.cur, P=PROVIDERS[pid];
   const text=$('draft').value.trim();
   if(!text || state.busy) return;
-  const key=store.get(KEY);
-  if(!key){ addMsg('err','還沒有金鑰，請先到「金鑰設定」貼上。'); openSettings(); return; }
-  state.msgs.push({role:'user',text}); addMsg('me',text);
-  $('draft').value=''; state.draft=''; setBusy(true); save();
+  const key=store.get(P.KEY);
+  if(!key){ addMsg('err','還沒有 '+P.name+' 的金鑰，請先到「金鑰設定」貼上。'); openSettings(pid); return; }
+  const msgs=state.msgs[pid];
+  msgs.push({role:'user',text}); addMsg('me',text);
+  $('draft').value=''; state.draft=''; setBusy(pid); save();
+  const here = () => state.cur===pid;
   try{
     let reply;
-    try{ reply = await askGemini(key, currentModel(), state.msgs); }
+    try{ reply = await P.ask(key, currentModel(pid), msgs); }
     catch(err){
       if(err.code!==404) throw err;
-      const alt = await pickModel(key, currentModel());
-      if(!alt) throw new Error('你的金鑰目前找不到可以聊天的 Gemini 模型，請到 Google AI Studio 確認金鑰。');
-      store.set(MODEL, alt, true);
-      addMsg('sys','原本的模型用不了，已自動改用 '+alt+'。');
-      reply = await askGemini(key, alt, state.msgs);
+      const alt = await pickModel(pid, key, currentModel(pid));
+      if(!alt) throw new Error('你的金鑰目前找不到可以聊天的 '+P.name+' 模型，請確認金鑰。');
+      store.set(P.MODEL, alt, true);
+      if(here()) addMsg('sys','原本的模型用不了，已自動改用 '+alt+'。');
+      reply = await P.ask(key, alt, msgs);
     }
-    state.msgs.push({role:'model',text:reply}); addMsg('ai',reply);
+    msgs.push({role:'model',text:reply}); if(here()) addMsg('ai',reply);
   }catch(err){
-    state.msgs.pop();
-    addMsg('err', err.message);
-    $('draft').value=text; state.draft=text;
-  }finally{ setBusy(false); save(); }
+    msgs.pop();
+    if(here()){ addMsg('err', err.message); if(!$('draft').value){ $('draft').value=text; state.draft=text; } }
+  }finally{ setBusy(''); save(); }
 });
-function setBusy(b){ state.busy=b; $('send').disabled=b; $('whoState').textContent=b?'思考中…':'上班中'; }
-
-async function askGemini(key, model, msgs){
-  const body = {
-    systemInstruction:{ parts:[{ text:'你是「AI 像素小人辦公室」裡的 Gemini 小幫手。請用繁體中文，親切、簡短、適合家人和小朋友閱讀的方式回答。' }] },
-    contents: msgs.slice(-20).map(m=>({ role:m.role, parts:[{text:m.text}] }))
-  };
-  let res;
-  try{
-    res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent', {
-      method:'POST', headers:{ 'content-type':'application/json', 'x-goog-api-key':key }, body:JSON.stringify(body)
-    });
-  }catch{
-    throw new Error('連不上 Gemini。如果你是在 Claude 的預覽頁打開，這裡不允許對外連線，請改用下載的網頁檔在瀏覽器打開；否則請檢查網路。');
-  }
-  let data={}; try{ data=await res.json(); }catch{}
-  if(!res.ok){
-    const m = data?.error?.message || ('HTTP '+res.status);
-    if(res.status===400 && /API key/i.test(m)) throw new Error('金鑰好像不對，請到「金鑰設定」重新貼上。');
-    if(res.status===403) throw new Error('這把金鑰沒有權限使用 Gemini，請到 Google AI Studio 確認金鑰。');
-    if(res.status===429) throw new Error('今天的免費額度用完或問太快了，等一下再試，或到「金鑰設定」換別的模型。');
-    if(res.status===404){ const e=new Error('找不到這個模型，請到「金鑰設定」換一個模型。'); e.code=404; throw e; }
-    throw new Error('Gemini 回覆錯誤：'+m);
-  }
-  const c = data?.candidates?.[0];
-  const text = (c?.content?.parts||[]).map(p=>p.text||'').join('').trim();
-  if(!text) throw new Error(c?.finishReason==='SAFETY' ? 'Gemini 覺得這個問題不方便回答，換個問法試試。' : 'Gemini 沒有回覆內容，再試一次看看。');
-  return text;
-}
-
-async function listModels(key){
-  let out=[], token='';
-  for(let i=0;i<5;i++){
-    const res = await fetch(API+'models?pageSize=200'+(token?'&pageToken='+encodeURIComponent(token):''), { headers:{ 'x-goog-api-key':key } });
-    if(!res.ok) break;
-    const d = await res.json();
-    (d.models||[]).forEach(m=>{
-      const id=String(m.name||'').replace(/^models\//,'');
-      if(/^gemini-/.test(id) && (m.supportedGenerationMethods||[]).includes('generateContent') && !/tts|image|embed|live|audio|robotics|computer|native|exp/.test(id)) out.push(id);
-    });
-    token=d.nextPageToken; if(!token) break;
-  }
-  return out;
-}
-async function pickModel(key, bad){
-  let ids=[]; try{ ids = (await listModels(key)).filter(id=>id!==bad); }catch{ return null; }
-  const stable = ids.filter(id=>!/preview/.test(id));
-  return PREFER.find(id=>ids.includes(id)) || stable.find(id=>/flash-lite/.test(id)) || stable.find(id=>/flash/.test(id)) || stable[0] || ids[0] || null;
-}
-async function fillModels(key){
-  const sel=$('model'); $('modelStatus').textContent='';
-  let ids=[]; try{ ids=await listModels(key); }catch{}
-  if(!ids.length) return;
-  const keep=currentModel();
-  ids.sort((a,b)=>{ const pa=PREFER.indexOf(a), pb=PREFER.indexOf(b); return (pa<0?99:pa)-(pb<0?99:pb) || a.localeCompare(b); });
-  sel.textContent='';
-  ids.forEach(id=>{ const o=document.createElement('option'); o.value=id; o.textContent=id+(id===DEFAULT_MODEL?'（推薦）':''); sel.appendChild(o); });
-  sel.value = ids.includes(keep) ? keep : (PREFER.find(id=>ids.includes(id)) || ids[0]);
-  store.set(MODEL, sel.value, true);
-  $('modelStatus').textContent='已列出你的金鑰可以用的模型。';
-}
+function setBusy(pid){ state.busy=pid; $('send').disabled=!!pid; $('whoState').textContent = pid && pid===state.cur ? '思考中…' : '上班中'; }
 
 /* ---------- settings ---------- */
 const dlg=$('settings');
-function openSettings(){
-  $('apiKey').value=''; $('apiKey').placeholder = store.get(KEY) ? '已存好一把金鑰（要換就貼上新的）' : '貼上從 Google AI Studio 複製的金鑰';
-  $('remember').checked = store.persisted(KEY);
-  $('model').value = currentModel();
-  if($('model').value!==currentModel()) $('model').selectedIndex=0;
-  $('setStatus').textContent='';
-  const k0=store.get(KEY); if(k0) fillModels(k0);
-  if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+let setPid='gemini';
+function fillOptions(pid, ids){
+  const P=PROVIDERS[pid], sel=$('model');
+  const list = ids && ids.length ? ids.map(id=>[id, id+(id===P.def?'（推薦）':'')]) : P.models;
+  sel.textContent='';
+  list.forEach(([v,l])=>{ const o=document.createElement('option'); o.value=v; o.textContent=l; sel.appendChild(o); });
+  const keep=currentModel(pid);
+  sel.value = list.some(([v])=>v===keep) ? keep : list[0][0];
+}
+async function fillModels(pid, key){
+  const P=PROVIDERS[pid];
+  let ids=[]; try{ ids=await P.list(key); }catch{}
+  if(!ids.length || setPid!==pid) return;
+  ids.sort((a,b)=>{ const pa=P.prefer.indexOf(a), pb=P.prefer.indexOf(b); return (pa<0?99:pa)-(pb<0?99:pb) || a.localeCompare(b); });
+  fillOptions(pid, ids);
+  $('modelStatus').textContent='已列出你的金鑰可以用的模型。';
+}
+function showTab(pid){
+  setPid=pid; const P=PROVIDERS[pid];
+  ['gemini','claude'].forEach(id=>$('tab-'+id).setAttribute('aria-pressed', String(id===pid)));
+  $('setTitle').textContent=P.name+' 金鑰設定';
+  $('keyLabel').textContent='你的 '+P.keyName;
+  $('apiKey').value='';
+  $('apiKey').placeholder = store.get(P.KEY) ? '已存好一把金鑰（要換就貼上新的）' : '貼上你的 '+P.keyName;
+  $('remember').checked = store.persisted(P.KEY);
+  $('noteWhere').textContent='金鑰只存在你這台裝置的瀏覽器裡，聊天時直接從你的瀏覽器送到 '+P.where+'，不會經過其他地方。';
+  $('noteRisk').textContent='要小心：用這台裝置的人、或這個網頁的修改者，都有機會看到金鑰。'+P.risk;
+  $('setStatus').textContent=''; $('modelStatus').textContent='';
+  fillOptions(pid);
+  const k0=store.get(P.KEY); if(k0) fillModels(pid, k0);
+}
+function openSettings(pid){
+  showTab(pid||state.cur);
+  if(dlg.showModal){ if(!dlg.open) dlg.showModal(); } else dlg.setAttribute('open','');
 }
 function closeSettings(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); $('apiKey').value=''; }
-$('openSettings').addEventListener('click',openSettings);
+$('openSettings').addEventListener('click',()=>openSettings());
+$('tab-gemini').addEventListener('click',()=>showTab('gemini'));
+$('tab-claude').addEventListener('click',()=>showTab('claude'));
 $('cancelSet').addEventListener('click',closeSettings);
 $('saveKey').addEventListener('click',()=>{
+  const pid=setPid, P=PROVIDERS[pid];
   const k=$('apiKey').value.trim(), persist=$('remember').checked;
-  const cur=store.get(KEY);
+  const cur=store.get(P.KEY);
   if(!k && !cur){ $('setStatus').textContent='請先貼上金鑰。'; return; }
-  store.set(KEY, k||cur, persist);
-  store.set(MODEL, $('model').value, true);
+  store.set(P.KEY, k||cur, persist);
+  store.set(P.MODEL, $('model').value, true);
   closeSettings();
-  if(k) fillModels(k);
-  if(state.open) addMsg('sys','金鑰已設定好，可以開始聊天了。');
-  else openChat();
+  if(state.open && state.cur===pid) addMsg('sys','金鑰已設定好，可以開始聊天了。');
+  else openChat(pid);
 });
-$('clearKey').addEventListener('click',()=>{ store.del(KEY); $('apiKey').value=''; $('setStatus').textContent='金鑰已從這台裝置刪除。'; });
+$('clearKey').addEventListener('click',()=>{ store.del(PROVIDERS[setPid].KEY); $('apiKey').value=''; $('setStatus').textContent='金鑰已從這台裝置刪除。'; });
 
 /* ---------- keep chat across page reloads in preview ---------- */
-function save(){ window.claude?.hot?.snapshot?.(()=>({ open:state.open, msgs:state.msgs, draft:state.draft })); }
+function save(){ window.claude?.hot?.snapshot?.(()=>({ open:state.open, cur:state.cur, msgs:state.msgs, draft:state.draft })); }
 function start(d){
-  state.msgs = Array.isArray(d?.msgs) ? d.msgs : [];
+  if(d?.msgs && !Array.isArray(d.msgs)) state.msgs = { gemini:d.msgs.gemini||[], claude:d.msgs.claude||[] };
+  if(d?.cur in PROVIDERS) state.cur=d.cur;
   state.draft = d?.draft || '';
   $('draft').value = state.draft;
   if(d?.open){ state.open=true; $('main').classList.add('open'); renderLog(); }
