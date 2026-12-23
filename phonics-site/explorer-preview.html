@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小小探險家">
+<meta name="theme-color" content="#2f7d4f">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-32.png">
+<title>小小探險家</title>
+<meta name="claude:search" content="給國小孩子玩的生物圖鑑闖關遊戲。到昆蟲森林、鳥兒天空、動物草原、池塘小溪、海洋水族館和時光隧道探險，用點選回答認字、詞語造句、短文、英語、自然和歷史故事的小題，題目會念出來。收集有編號的圖鑑卡，每隻動物有自己的圖鑑頁和成長變身過程。畫面是色鉛筆風的日式Q版可愛動物。">
+<style>
+:root{--bg:#fbf7ee;--card:#fff;--ink:#1d3327;--soft:#5d7266;--main:#2f7d4f;--acc:#ffcf4d;--line:#d9e6d3;--glow:#fff4c2;--zone:#2f7d4f}
+body.z-forest{--zone:#2f7d4f;--bg:#f1f7ec}
+body.z-pond{--zone:#1f7a8c;--bg:#eef7f8}
+body.z-aquarium{--zone:#2457a6;--bg:#eef3fb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:20px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;transition:background .4s}
+#app{max-width:900px;margin:0 auto;padding:14px 14px 110px;min-height:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+.big{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:84px;border-radius:24px;background:var(--card);border:3px solid var(--line);font-size:26px;font-weight:700;margin:12px 0;box-shadow:0 4px 0 var(--line)}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.big.go{background:var(--acc);border-color:#e9b224;box-shadow:0 4px 0 #d9a21c;color:#3a2a00}
+.big .e{font-size:40px}
+.buddy{display:flex;align-items:flex-end;gap:12px;margin:6px 0 14px}
+.buddy .face{line-height:0;flex:none}
+.buddy .face.hop{animation:hop .6s ease}
+.bubble{position:relative;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:12px 16px;font-size:22px;font-weight:600;flex:1}
+.bubble:before{content:"";position:absolute;left:-14px;bottom:18px;border:8px solid transparent;border-right:8px solid var(--line)}
+h1{font-size:34px;margin:6px 0 2px}
+h2{font-size:26px;margin:8px 0}
+.sub{color:var(--soft);font-size:18px;margin:0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.top .home{min-height:52px;min-width:52px;border-radius:16px;background:var(--card);border:2px solid var(--line);font-size:26px}
+.top .title{flex:1;font-weight:700;font-size:22px;color:var(--zone)}
+.leaves{display:flex;gap:6px}
+.leaves i{font-style:normal;font-size:24px;opacity:.25;transition:opacity .3s}
+.leaves i.on{opacity:1}
+.q{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:18px;text-align:center;margin-bottom:14px}
+.q .p{font-size:26px;font-weight:700;margin:4px 0 10px}
+.q .show{font-size:96px;line-height:1.1;margin:6px 0}
+.slots{display:flex;justify-content:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.slot{min-width:86px;height:96px;padding:0 10px;border-radius:18px;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:700;background:var(--bg)}
+.slot.blank{border-style:dashed;border-color:var(--zone);color:transparent}
+.slot.fill{background:var(--glow);border-color:#e9b224;animation:pop .4s ease}
+.slot.en{font-family:"Andika","Comic Sans MS",system-ui,sans-serif;font-size:54px;min-width:64px}
+.listen{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:6px 20px;border-radius:999px;background:var(--zone);color:#fff;font-size:22px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.opt{min-height:150px;border-radius:26px;background:var(--card);border:4px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;box-shadow:0 5px 0 var(--line);transition:opacity .3s,transform .15s}
+.opt:active{transform:translateY(3px)}
+.opt .e{font-size:72px;line-height:1.1}
+.opt .w{font-size:32px;font-weight:700}
+.opt.txt .w{font-size:64px}
+.opt.en .w{font-family:"Andika","Comic Sans MS",system-ui,sans-serif;font-size:40px}
+.opt.fade{opacity:.28;pointer-events:none;animation:wob .4s ease}
+.opt.glow{border-color:#e9b224;background:var(--glow);animation:pulse 1.2s ease-in-out infinite}
+.opt.yay{border-color:#e9b224;background:var(--glow);animation:pop .45s ease}
+.praise{display:none;margin-top:14px}
+.praise.on{display:block}
+.story{font-size:28px;line-height:1.9;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:26px;padding:18px 22px}
+.story .scene{text-align:center;font-size:64px;letter-spacing:6px}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.zonebtn{border-radius:28px;min-height:170px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.zonebtn .e{font-size:70px}
+.zonebtn small{font-size:18px;font-weight:600;opacity:.95}
+.zonebtn.forest{background:#2f7d4f}.zonebtn.pond{background:#1f7a8c}.zonebtn.aquarium{background:#2457a6}
+.tabs{display:flex;gap:8px;margin:8px 0 12px}
+.tabs button{flex:1;min-height:58px;border-radius:18px;background:var(--card);border:3px solid var(--line);font-weight:700;font-size:20px}
+.tabs button.on{background:var(--zone);color:#fff;border-color:var(--zone)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.cardmini{min-height:150px;border-radius:22px;background:var(--card);border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cardmini .e{font-size:62px}
+.cardmini .w{font-weight:700}
+.cardmini.no{background:transparent;border-style:dashed;color:var(--soft)}
+.cardmini.no .e{filter:grayscale(1) brightness(0);opacity:.15}
+.star{color:#e0a400;font-size:18px}
+.reveal{text-align:center;background:var(--card);border:4px solid #e9b224;border-radius:30px;padding:22px;margin:10px 0;animation:flip .7s ease}
+.reveal .e{font-size:140px;line-height:1.1}
+.reveal .w{font-size:42px;font-weight:800}
+.reveal .en{font-family:"Andika","Comic Sans MS",system-ui,sans-serif;font-size:30px;color:var(--soft)}
+.reveal .f{font-size:24px;margin-top:8px}
+.rest{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;min-height:64px;padding:8px 20px;border-radius:999px;background:#fff;border:3px solid var(--line);font-size:22px;font-weight:700;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+#over{position:fixed;inset:0;z-index:9;background:#0f3b5c;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center;padding:20px}
+#over.on{display:flex}
+#over .swim{position:absolute;font-size:56px;animation:swim 9s linear infinite}
+#over .breath{width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.18);border:4px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;animation:breath 8s ease-in-out infinite}
+#over .big{max-width:420px;margin-top:40px;color:var(--ink)}
+.parent{color:var(--soft);font-size:16px;text-align:center;margin-top:30px;user-select:none;-webkit-user-select:none}
+.parent button{min-height:48px;padding:6px 16px;border-radius:12px;border:2px dashed var(--line);color:var(--soft);font-size:16px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;font-size:18px}
+.panel h3{margin:0 0 8px;font-size:20px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:18px}
+.seg button.on{background:var(--zone);color:#fff;border-color:var(--zone)}
+.stat{display:grid;grid-template-columns:1fr auto;gap:4px 14px}
+.stat b{text-align:right}
+a.plain{color:var(--zone);font-weight:700}
+.warn{background:#fff3d6;border:2px solid #f0d58a;border-radius:16px;padding:10px 14px;font-size:17px;margin:10px 0}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-18px)}}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes wob{0%,100%{transform:translateX(0)}30%{transform:translateX(-6px)}60%{transform:translateX(6px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(233,178,36,.6)}50%{box-shadow:0 0 0 12px rgba(233,178,36,0)}}
+@keyframes flip{0%{transform:rotateY(90deg) scale(.8);opacity:0}100%{transform:none;opacity:1}}
+@keyframes swim{0%{transform:translateX(-20vw)}100%{transform:translateX(120vw)}}
+@keyframes breath{0%,100%{transform:scale(.75)}50%{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.speed{margin-left:auto;min-height:52px;padding:4px 14px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-size:19px;font-weight:700;white-space:nowrap}
+.top .leaves+.speed{margin-left:8px}
+.q .show svg{display:block;margin:0 auto}
+.bigicon{font-size:90px}
+.opt svg{display:block}
+.opt.long .w{font-size:24px}
+.opt.tile .w{font-size:30px}
+.opt.used{visibility:hidden}
+.opt.wob{animation:wob .4s ease}
+.slot.wide{font-size:28px;min-width:96px;height:72px;padding:0 12px}
+.story .scene{text-align:center;display:flex;justify-content:center;gap:8px}
+.story .ln{margin:6px 0;padding:2px 8px;border-radius:12px;transition:background .3s}
+.story .ln.on{background:var(--glow)}
+.reveal svg,.cardmini svg{display:block;margin:0 auto}
+.hist{line-height:1.1;display:block;text-align:center}
+.cardmini.no svg,.cardmini.no .hist{filter:grayscale(1) brightness(0);opacity:.13}
+.zonebtn.time{background:#8a5cc2}
+body.z-time{--zone:#8a5cc2;--bg:#f4effb}
+#over .swim{font-size:0}
+
+.cardmini.no svg{filter:brightness(0);opacity:.14}
+.cardmini{position:relative;padding:22px 6px 8px}
+.num{font-size:13px;font-weight:700;color:var(--soft);letter-spacing:.5px}
+.cardmini .num{position:absolute;top:6px;left:10px}
+.cardmini.no .w{color:var(--soft)}
+.cardmini.wob{animation:wob .4s ease}
+.tabs{flex-wrap:wrap}
+.tabs button{flex:1 1 30%;min-height:56px;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:4px}
+.dexhead{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px}
+.dexhead b{font-size:22px;color:var(--zone)}.dexhead span{color:var(--soft);font-size:17px}
+.bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.dexpage{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:18px;margin:8px 0}
+.dexpic{display:flex;justify-content:center;background:var(--bg);border-radius:22px;padding:8px}
+.dexname{text-align:center;margin:10px 0}
+.dexname b{display:block;font-size:38px}
+.dexname .en{font-family:"Andika","Comic Sans MS",system-ui,sans-serif;color:var(--soft);font-size:24px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:19px;background:var(--bg);border-radius:18px;padding:12px 16px}
+.facts span{color:var(--soft)}
+.dexfact{font-size:22px;margin:14px 4px}
+.dexpage h3{margin:14px 0 6px;font-size:20px}
+.evo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}
+.evo .stage{display:flex;flex-direction:column;align-items:center;max-width:120px;text-align:center}
+.evo .stage small{font-size:15px;color:var(--soft);line-height:1.25}
+.evo .arrow{font-size:22px;color:var(--soft)}
+.reveal .num{font-size:18px;color:#c08a00}
+.big.unit{min-height:64px;font-size:22px;justify-content:flex-start;padding:0 18px}
+.top .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+@media (max-width:540px){.top .leaves{display:none}.speed{font-size:16px;padding:4px 10px;min-height:48px}.top .title{font-size:20px}}
+.photo{margin:0 0 10px;text-align:center}
+.photo img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:22px;background:var(--bg)}
+.photo figcaption{font-size:13px;color:var(--soft);margin-top:6px;line-height:1.4}
+.photo figcaption a{color:var(--soft)}
+.dexname .mini{display:inline-block;vertical-align:middle}
+.zonebtn.sky{background:#4f9bd9}.zonebtn.land{background:#c98a3d}.zonebtn.aquarium{background:#2457a6}
+body.z-sky{--zone:#3f86c4;--bg:#f0f6fc}body.z-land{--zone:#b0742c;--bg:#fbf4e8}
+</style>
+</head>
+<body class="z-forest">
+<div id="app"></div>
+<button class="rest" id="restBtn" type="button">😌 休息一下</button>
+<div id="over" role="dialog" aria-label="休息一下">
+  <div id="swim"></div>
+  <div class="breath" id="breathT">吸氣</div>
+  <p style="font-size:24px;margin-top:26px;position:relative">跟著圓圈，慢慢吸氣、慢慢吐氣。</p>
+  <button class="big go" id="backBtn" type="button" style="position:relative">我好了，回去探險</button>
+</div>
+<script>
+(function(){
+'use strict';
+/* ---------- Q版角色（自己畫的 SVG） ---------- */
+const OL='#8a6656';
+function eye(x,y,r){return `<ellipse cx="${x}" cy="${y}" rx="${r*.82}" ry="${r}" fill="#2d2424"/><circle cx="${x-r*.28}" cy="${y-r*.38}" r="${r*.36}" fill="#fff"/><circle cx="${x+r*.3}" cy="${y+r*.34}" r="${r*.16}" fill="#fff"/>`}
+function face(x,y,w,r,o){o=o||{};let s='';
+ if(o.e==='o')s+=eye(x-w,y,r)+eye(x+w,y,r);
+ else s+=`<path d="M${x-w-r*.85} ${y+r*.25} Q${x-w} ${y-r*.95} ${x-w+r*.85} ${y+r*.25}" fill="none" stroke="#4a3530" stroke-width="2.6" stroke-linecap="round"/><path d="M${x+w-r*.85} ${y+r*.25} Q${x+w} ${y-r*.95} ${x+w+r*.85} ${y+r*.25}" fill="none" stroke="#4a3530" stroke-width="2.6" stroke-linecap="round"/>`;
+ s+=`<ellipse cx="${x-w-r*1.2}" cy="${y+r*1.3}" rx="${r*.85}" ry="${r*.5}" fill="#ff9fb2" opacity=".7"/><ellipse cx="${x+w+r*1.2}" cy="${y+r*1.3}" rx="${r*.85}" ry="${r*.5}" fill="#ff9fb2" opacity=".7"/>`;
+ const my=y+r*1.1,k=r*.42;
+ if(o.m==='w')s+=`<path d="M${x-2*k} ${my} q${k} ${k*1.4} ${2*k} 0 q${k} ${k*1.4} ${2*k} 0" fill="none" stroke="#4a3530" stroke-width="2" stroke-linecap="round"/>`;
+ else s+=`<path d="M${x-k*1.7} ${my} q${k*1.7} ${k*2.6} ${k*3.4} 0 z" fill="#e8798a" stroke="#4a3530" stroke-width="1.6" stroke-linejoin="round"/>`;
+ return s}
+const st=`stroke="${OL}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+const ant2=(x,y,dx,h)=>`<path d="M${x-dx/3} ${y} Q${x-dx} ${y-h*.6} ${x-dx} ${y-h}" fill="none" ${st}/><path d="M${x+dx/3} ${y} Q${x+dx} ${y-h*.6} ${x+dx} ${y-h}" fill="none" ${st}/><circle cx="${x-dx}" cy="${y-h}" r="4" fill="${OL}"/><circle cx="${x+dx}" cy="${y-h}" r="4" fill="${OL}"/>`;
+const legs=(x,y,w,n,len)=>{let s='';for(let i=0;i<n;i++){const yy=y+i*7;s+=`<path d="M${x-w} ${yy} l${-len} ${4}" ${st} fill="none"/><path d="M${x+w} ${yy} l${len} ${4}" ${st} fill="none"/>`}return s};
+const fish=(c,c2,extra)=>`<path d="M92 60 L112 44 Q106 60 112 76 Z" fill="${c2}" ${st}/><ellipse cx="58" cy="60" rx="40" ry="30" fill="${c}" ${st}/>${extra||''}<path d="M50 32 Q62 18 74 32" fill="${c2}" ${st}/><path d="M52 86 Q60 96 68 86" fill="${c2}" ${st}/>${face(46,58,9,5.5)}`;
+const ART={
+ butterfly:`<ellipse cx="34" cy="44" rx="26" ry="22" fill="#ffb3d1" ${st}/><ellipse cx="86" cy="44" rx="26" ry="22" fill="#c9b6ff" ${st}/><ellipse cx="38" cy="82" rx="18" ry="16" fill="#c9b6ff" ${st}/><ellipse cx="82" cy="82" rx="18" ry="16" fill="#ffb3d1" ${st}/><circle cx="30" cy="42" r="7" fill="#fff" opacity=".8"/><circle cx="90" cy="42" r="7" fill="#fff" opacity=".8"/><rect x="52" y="52" width="16" height="44" rx="8" fill="#8a6650" ${st}/>${ant2(60,34,14,20)}<circle cx="60" cy="40" r="18" fill="#ffe0c2" ${st}/>${face(60,40,7,4.2)}`,
+ ladybug:`${ant2(60,30,12,16)}<circle cx="60" cy="34" r="16" fill="#3b3333" ${st}/><circle cx="60" cy="70" r="38" fill="#ff5a5f" ${st}/><path d="M60 34 L60 108" ${st}/><circle cx="38" cy="58" r="6" fill="#3b3333"/><circle cx="84" cy="56" r="5" fill="#3b3333"/><circle cx="36" cy="88" r="5" fill="#3b3333"/><circle cx="86" cy="90" r="6" fill="#3b3333"/><ellipse cx="60" cy="76" rx="20" ry="14" fill="#ffe7d6"/>${face(60,74,8,4.5)}`,
+ ant:`${legs(60,72,10,3,16)}<ellipse cx="60" cy="96" rx="18" ry="14" fill="#a5674a" ${st}/><ellipse cx="60" cy="74" rx="11" ry="10" fill="#a5674a" ${st}/>${ant2(60,28,16,18)}<circle cx="60" cy="44" r="24" fill="#c47d5a" ${st}/>${face(60,44,9,5)}`,
+ bee:`<ellipse cx="40" cy="34" rx="16" ry="20" fill="#e9f7ff" ${st} transform="rotate(-25 40 34)"/><ellipse cx="80" cy="34" rx="16" ry="20" fill="#e9f7ff" ${st} transform="rotate(25 80 34)"/>${ant2(60,34,14,16)}<ellipse cx="60" cy="68" rx="38" ry="34" fill="#ffd54a" ${st}/><path d="M28 78 Q60 90 92 78" fill="none" stroke="${OL}" stroke-width="8" opacity=".85"/><path d="M34 94 Q60 104 86 94" fill="none" stroke="${OL}" stroke-width="7" opacity=".85"/>${face(60,58,10,5.5)}`,
+ beetle:`<path d="M60 40 Q58 14 72 6 Q66 20 70 34" fill="#7a4a30" ${st}/>${legs(60,74,24,3,12)}<ellipse cx="60" cy="80" rx="32" ry="30" fill="#7a4a30" ${st}/><path d="M60 54 L60 108" ${st}/><ellipse cx="48" cy="72" rx="6" ry="10" fill="#fff" opacity=".25"/><ellipse cx="60" cy="48" rx="24" ry="18" fill="#a8704c" ${st}/>${face(60,48,8,4.5)}`,
+ stag:`<path d="M44 40 Q28 20 40 8 Q40 22 50 32" fill="#6b4630" ${st}/><path d="M76 40 Q92 20 80 8 Q80 22 70 32" fill="#6b4630" ${st}/>${legs(60,74,24,3,12)}<ellipse cx="60" cy="82" rx="30" ry="28" fill="#5e3d2a" ${st}/><path d="M60 58 L60 108" ${st}/><ellipse cx="60" cy="48" rx="24" ry="17" fill="#9a6a4a" ${st}/>${face(60,48,8,4.5)}`,
+ firefly:`<circle cx="60" cy="94" r="22" fill="#fff59d" opacity=".55"/><ellipse cx="60" cy="92" rx="16" ry="14" fill="#ffee58" ${st}/><ellipse cx="38" cy="64" rx="14" ry="22" fill="#e3f2fd" ${st} transform="rotate(-20 38 64)"/><ellipse cx="82" cy="64" rx="14" ry="22" fill="#e3f2fd" ${st} transform="rotate(20 82 64)"/><ellipse cx="60" cy="72" rx="16" ry="20" fill="#5d4a42" ${st}/>${ant2(60,28,12,14)}<circle cx="60" cy="42" r="18" fill="#ff8a65" ${st}/>${face(60,42,7,4)}`,
+ mantis:`<path d="M42 66 Q24 56 30 38 Q36 50 46 54" fill="#8bd46e" ${st}/><path d="M78 66 Q96 56 90 38 Q84 50 74 54" fill="#8bd46e" ${st}/><ellipse cx="60" cy="88" rx="14" ry="24" fill="#8bd46e" ${st}/><path d="M60 20 L28 34 Q60 72 92 34 Z" fill="#a6e38a" ${st}/>${ant2(60,24,10,12)}${face(60,40,13,6)}`,
+ cicada:`<path d="M60 52 Q20 40 16 92 Q40 96 58 70 Z" fill="#e0f7fa" ${st} opacity=".95"/><path d="M60 52 Q100 40 104 92 Q80 96 62 70 Z" fill="#e0f7fa" ${st} opacity=".95"/><ellipse cx="60" cy="74" rx="18" ry="26" fill="#6d8b5a" ${st}/><ellipse cx="60" cy="44" rx="26" ry="16" fill="#86a86f" ${st}/>${face(60,44,11,5)}`,
+ cricket:`<path d="M40 80 L20 56 L16 96" fill="none" ${st}/><path d="M80 80 L100 56 L104 96" fill="none" ${st}/><path d="M50 34 Q30 6 6 10" fill="none" ${st}/><path d="M70 34 Q90 6 114 10" fill="none" ${st}/><ellipse cx="60" cy="80" rx="28" ry="24" fill="#8d6e4f" ${st}/><circle cx="60" cy="50" r="22" fill="#b08a64" ${st}/>${face(60,50,8,4.5)}`,
+ frog:`<ellipse cx="60" cy="80" rx="40" ry="28" fill="#7ccf6a" ${st}/><ellipse cx="60" cy="86" rx="24" ry="16" fill="#e9f8d9"/><circle cx="38" cy="40" r="16" fill="#7ccf6a" ${st}/><circle cx="82" cy="40" r="16" fill="#7ccf6a" ${st}/><ellipse cx="60" cy="60" rx="44" ry="22" fill="#7ccf6a"/>${eye(38,40,8)}${eye(82,40,8)}<ellipse cx="30" cy="64" rx="7" ry="4" fill="#ff9fb2" opacity=".8"/><ellipse cx="90" cy="64" rx="7" ry="4" fill="#ff9fb2" opacity=".8"/><path d="M48 62 Q60 72 72 62" fill="none" stroke="${OL}" stroke-width="2.4" stroke-linecap="round"/>`,
+ turtle:`<ellipse cx="24" cy="92" rx="10" ry="7" fill="#9be08a" ${st}/><ellipse cx="96" cy="92" rx="10" ry="7" fill="#9be08a" ${st}/><circle cx="60" cy="38" r="22" fill="#9be08a" ${st}/>${face(60,40,8,4.5)}<path d="M18 92 Q20 50 60 50 Q100 50 102 92 Z" fill="#c58b4e" ${st}/><path d="M48 60 L60 54 L72 60 L72 74 L60 80 L48 74 Z" fill="#e0a868" ${st}/><path d="M30 82 L40 76 M90 82 L80 76" ${st}/>`,
+ duck:`<ellipse cx="60" cy="80" rx="40" ry="28" fill="#fff59d" ${st}/><path d="M86 74 Q104 70 100 88 Q92 84 86 84" fill="#fff59d" ${st}/><circle cx="54" cy="44" r="26" fill="#fff59d" ${st}/>${face(54,42,9,5)}<ellipse cx="54" cy="58" rx="12" ry="6" fill="#ffa54a" ${st}/>`,
+ carp:fish('#ff9e5e','#ffd0a8',`<circle cx="70" cy="50" r="7" fill="#fff" opacity=".9"/><circle cx="80" cy="70" r="5" fill="#fff" opacity=".9"/>`),
+ dragonfly:`<ellipse cx="34" cy="50" rx="28" ry="9" fill="#e1f5fe" ${st} transform="rotate(-12 34 50)"/><ellipse cx="86" cy="50" rx="28" ry="9" fill="#e1f5fe" ${st} transform="rotate(12 86 50)"/><ellipse cx="36" cy="66" rx="24" ry="8" fill="#e1f5fe" ${st} transform="rotate(10 36 66)"/><ellipse cx="84" cy="66" rx="24" ry="8" fill="#e1f5fe" ${st} transform="rotate(-10 84 66)"/><rect x="55" y="54" width="10" height="56" rx="5" fill="#4fa3e0" ${st}/><circle cx="60" cy="38" r="20" fill="#6ec1f5" ${st}/>${face(60,38,9,6)}`,
+ strider:`<path d="M10 104 Q30 98 50 104 M70 104 Q90 98 110 104" fill="none" stroke="#7cc4e8" stroke-width="3"/><path d="M50 64 L16 50 L8 100 M70 64 L104 50 L112 100 M54 72 L34 96 M66 72 L86 96" fill="none" ${st}/><ellipse cx="60" cy="70" rx="10" ry="20" fill="#6d5a50" ${st}/><circle cx="60" cy="44" r="16" fill="#9a8577" ${st}/>${face(60,44,6,4)}`,
+ egret:`<path d="M52 92 L48 114 M68 92 L72 114" ${st}/><ellipse cx="60" cy="78" rx="30" ry="22" fill="#ffffff" ${st}/><path d="M74 68 Q100 74 104 92 Q88 86 76 84" fill="#fff" ${st}/><circle cx="54" cy="44" r="22" fill="#ffffff" ${st}/>${face(50,44,7,4.2)}<path d="M64 48 L92 52 L64 56 Z" fill="#ffd54a" ${st}/>`,
+ snail:`<path d="M14 98 Q14 80 30 80 L84 80 Q96 80 100 70 L104 58" fill="#ffe0b2" ${st}/><path d="M14 98 L104 98 L104 58" fill="#ffe0b2" stroke="none"/><path d="M14 98 L100 98" ${st}/><path d="M98 60 L94 40 M106 58 L112 40" ${st}/><circle cx="94" cy="40" r="3.5" fill="${OL}"/><circle cx="112" cy="40" r="3.5" fill="${OL}"/><circle cx="50" cy="62" r="30" fill="#f8bbd0" ${st}/><path d="M50 62 m-4 0 a4 4 0 1 1 8 0 a10 10 0 1 1 -18 0 a17 17 0 1 1 30 4" fill="none" ${st}/>${face(90,80,6,3.6)}`,
+ mosquito:`<path d="M48 76 L24 104 M60 80 L60 110 M72 76 L96 104" fill="none" ${st}/><ellipse cx="38" cy="54" rx="22" ry="9" fill="#eceff1" ${st} transform="rotate(-25 38 54)"/><ellipse cx="82" cy="54" rx="22" ry="9" fill="#eceff1" ${st} transform="rotate(25 82 54)"/><ellipse cx="60" cy="72" rx="12" ry="18" fill="#9e9e9e" ${st}/><circle cx="60" cy="44" r="16" fill="#bdbdbd" ${st}/>${face(60,44,6,4)}<path d="M60 56 L60 66" ${st}/>`,
+ kingfisher:`<ellipse cx="60" cy="78" rx="34" ry="28" fill="#ff9e5e" ${st}/><path d="M26 70 Q60 50 94 70 Q92 100 60 106 Q28 100 26 70" fill="#ffb27a"/><path d="M28 62 Q24 92 46 100 Q34 80 40 62 Z" fill="#29a3d6" ${st}/><path d="M92 62 Q96 92 74 100 Q86 80 80 62 Z" fill="#29a3d6" ${st}/><circle cx="60" cy="44" r="26" fill="#29a3d6" ${st}/><ellipse cx="60" cy="52" rx="16" ry="10" fill="#fff3e0"/>${face(60,42,9,5)}<path d="M70 56 L104 60 L70 66 Z" fill="#3b3333" ${st}/>`,
+ clownfish:fish('#ff8a3d','#ff8a3d',`<path d="M34 34 Q42 60 34 86 L44 88 Q52 60 44 32 Z" fill="#fff" ${st}/><path d="M70 32 Q78 60 70 88 L80 86 Q88 60 80 34 Z" fill="#fff" ${st}/>`),
+ octopus:`<path d="M24 74 Q14 100 26 108 Q30 92 38 84 M40 84 Q36 108 48 110 Q48 94 52 86 M68 86 Q72 94 72 110 Q84 108 80 84 M82 84 Q90 92 94 108 Q106 100 96 74" fill="#ffab91" ${st}/><ellipse cx="60" cy="56" rx="38" ry="36" fill="#ffab91" ${st}/><circle cx="44" cy="32" r="6" fill="#fff" opacity=".6"/>${face(60,62,11,6)}`,
+ crab:`<path d="M28 44 Q8 30 18 16 Q22 28 32 26 Q28 18 36 14 Q44 28 38 44" fill="#ff7a6b" ${st}/><path d="M92 44 Q112 30 102 16 Q98 28 88 26 Q92 18 84 14 Q76 28 82 44" fill="#ff7a6b" ${st}/><path d="M24 88 l-12 8 M26 96 l-10 12 M96 88 l12 8 M94 96 l10 12" ${st}/><path d="M48 48 L46 36 M72 48 L74 36" ${st}/><ellipse cx="60" cy="76" rx="40" ry="28" fill="#ff7a6b" ${st}/>${eye(46,34,6)}${eye(74,34,6)}<ellipse cx="38" cy="82" rx="6" ry="3.5" fill="#ff9fb2"/><ellipse cx="82" cy="82" rx="6" ry="3.5" fill="#ff9fb2"/><path d="M52 80 q4 5 8 0 q4 5 8 0" fill="none" stroke="${OL}" stroke-width="2.2" stroke-linecap="round"/>`,
+ shark:`<path d="M96 62 L116 44 Q110 62 116 80 Z" fill="#7fa7c9" ${st}/><path d="M50 36 L64 10 L74 38" fill="#7fa7c9" ${st}/><ellipse cx="56" cy="62" rx="46" ry="28" fill="#7fa7c9" ${st}/><path d="M14 66 Q50 92 92 70 Q60 88 14 66" fill="#eef5fb"/><path d="M20 70 Q56 96 94 72" fill="none" ${st}/>${face(40,58,9,5.5,{m:'o'})}`,
+ whale:`<path d="M56 20 Q56 8 46 6 M56 20 Q56 8 66 6 M56 20 L56 30" fill="none" stroke="#7cc4e8" stroke-width="4" stroke-linecap="round"/><path d="M98 64 Q116 46 116 30 Q104 42 96 50 Z" fill="#5c9bd6" ${st}/><path d="M12 66 Q12 34 56 34 Q100 34 104 66 Q102 96 56 98 Q12 98 12 66" fill="#5c9bd6" ${st}/><path d="M18 76 Q56 100 100 76 Q98 94 56 96 Q20 96 18 76" fill="#d6ecff"/>${face(44,62,10,5.5)}`,
+ puffer:`<g fill="#ffcf4d" ${st}>${[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>{const r=a*Math.PI/180;const x=60+Math.cos(r)*38,y=62+Math.sin(r)*38,x2=60+Math.cos(r)*50,y2=62+Math.sin(r)*50;return `<path d="M${x-Math.sin(r)*5} ${y+Math.cos(r)*5} L${x2} ${y2} L${x+Math.sin(r)*5} ${y-Math.cos(r)*5}"/>`}).join('')}</g><circle cx="60" cy="62" r="40" fill="#ffd96b" ${st}/><ellipse cx="60" cy="80" rx="26" ry="14" fill="#fff8e1"/>${face(60,58,12,6,{m:'o'})}`,
+ seaturtle:`<ellipse cx="20" cy="56" rx="16" ry="8" fill="#a5e6c8" ${st} transform="rotate(-30 20 56)"/><ellipse cx="100" cy="56" rx="16" ry="8" fill="#a5e6c8" ${st} transform="rotate(30 100 56)"/><ellipse cx="34" cy="100" rx="10" ry="6" fill="#a5e6c8" ${st}/><ellipse cx="86" cy="100" rx="10" ry="6" fill="#a5e6c8" ${st}/><ellipse cx="60" cy="72" rx="36" ry="30" fill="#4caf8a" ${st}/><path d="M48 62 L60 56 L72 62 L72 78 L60 84 L48 78 Z" fill="#7fd1ae" ${st}/><circle cx="60" cy="32" r="18" fill="#a5e6c8" ${st}/>${face(60,32,7,4)}`,
+ jellyfish:`<path d="M34 64 Q28 84 38 92 Q32 104 40 112 M50 66 Q46 86 54 96 Q50 106 56 114 M70 66 Q74 86 66 96 Q70 106 64 114 M86 64 Q92 84 82 92 Q88 104 80 112" fill="none" stroke="#e1a6ff" stroke-width="4" stroke-linecap="round"/><path d="M18 64 Q18 18 60 18 Q102 18 102 64 Q94 70 86 64 Q78 72 70 64 Q60 72 50 64 Q42 72 34 64 Q26 70 18 64" fill="#f3d1ff" ${st}/><circle cx="42" cy="34" r="6" fill="#fff" opacity=".7"/>${face(60,46,11,5.5)}`,
+ seahorse:`<path d="M54 26 Q84 22 84 48 Q84 70 66 80 Q56 88 62 100 Q70 110 58 112 Q44 110 48 96 Q52 84 62 74 Q70 64 62 56 Q50 50 46 38 Z" fill="#ffd54a" ${st}/><path d="M48 40 L28 42 L46 50" fill="#ffd54a" ${st}/><path d="M78 40 Q92 46 86 60" fill="#ffb74d" ${st}/><path d="M56 26 L58 16 L64 26 L68 16 L72 26" fill="#ffb74d" ${st}/>${eye(62,40,6)}<ellipse cx="72" cy="50" rx="5" ry="3" fill="#ff9fb2"/>`,
+ starfish:`<path d="M60 10 L73 44 L110 46 L81 68 L92 104 L60 84 L28 104 L39 68 L10 46 L47 44 Z" fill="#ff8a65" ${st}/><circle cx="60" cy="30" r="3" fill="#fff" opacity=".7"/><circle cx="90" cy="52" r="3" fill="#fff" opacity=".7"/><circle cx="30" cy="52" r="3" fill="#fff" opacity=".7"/>${face(60,58,9,5)}`,
+ dog:`<path d="M24 30 L30 62 L48 40 Z" fill="#e9a15f" ${st}/><path d="M96 30 L90 62 L72 40 Z" fill="#e9a15f" ${st}/><ellipse cx="60" cy="98" rx="32" ry="16" fill="#e9a15f" ${st}/><circle cx="60" cy="62" r="36" fill="#e9a15f" ${st}/><path d="M30 70 Q60 108 90 70 Q86 92 60 96 Q34 92 30 70" fill="#fff6e8"/><ellipse cx="60" cy="66" rx="4.5" ry="3.2" fill="#3b3333"/>${face(60,56,13,6)}`,
+ spider:`<path d="M44 60 L18 44 L8 60 M44 66 L14 66 L6 82 M76 60 L102 44 L112 60 M76 66 L106 66 L114 82 M46 74 L22 92 M74 74 L98 92 M50 80 L38 108 M70 80 L82 108" fill="none" ${st}/><circle cx="60" cy="66" r="24" fill="#8e7cc3" ${st}/>${face(60,64,9,5)}`,
+ caterpillar:`${[20,40,60,80].map((x,i)=>`<circle cx="${x}" cy="${80-(i%2)*6}" r="16" fill="${i%2?'#b9e77a':'#9ed65a'}" ${st}/>`).join('')}${ant2(98,46,8,14)}<circle cx="98" cy="62" r="20" fill="#9ed65a" ${st}/>${face(98,62,7,4)}`,
+ dolphin:`<path d="M98 54 L116 36 Q110 54 116 70 Z" fill="#90b8e0" ${st}/><path d="M54 34 L66 16 L72 36" fill="#90b8e0" ${st}/><path d="M10 60 Q10 34 56 34 Q100 36 100 62 Q96 86 56 88 Q20 88 10 66 L2 64 Z" fill="#90b8e0" ${st}/><path d="M10 66 Q56 92 96 70 Q90 86 56 86 Q24 86 10 66" fill="#eef5fb"/>${face(40,56,8,5)}`,
+ shrimp:`<path d="M30 30 Q86 18 96 60 Q100 92 70 100 Q58 104 54 96 Q76 86 74 62 Q70 40 34 42 Z" fill="#ffab91" ${st}/><path d="M54 96 L36 108 L48 112 Z" fill="#ffab91" ${st}/><path d="M30 34 Q10 20 4 30 M32 40 Q14 40 6 50" fill="none" ${st}/>${face(42,38,6,4)}`,
+ bird:`<ellipse cx="60" cy="72" rx="36" ry="32" fill="#90caf9" ${st}/><ellipse cx="60" cy="80" rx="20" ry="16" fill="#fff"/><path d="M28 66 Q14 76 24 88 Q32 82 34 72" fill="#64b5f6" ${st}/>${face(60,60,11,6)}<path d="M54 72 L66 72 L60 80 Z" fill="#ffb74d" ${st}/>`
+};
+/* 動物模板 */
+const wEyes=(x,y,w,r)=>`<path d="M${x-w-r*.85} ${y+r*.25} Q${x-w} ${y-r*.95} ${x-w+r*.85} ${y+r*.25} M${x+w-r*.85} ${y+r*.25} Q${x+w} ${y-r*.95} ${x+w+r*.85} ${y+r*.25}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`;
+const D='#4a3530';
+function mam(o){
+  const c=o.c,c2=o.c2||'#fff6ea',ein=o.ein||'#ffc9c9';let s=o.back||'';
+  if(o.tail)s+=o.tail;
+  if(o.body!==false)s+=`<ellipse cx="60" cy="98" rx="27" ry="17" fill="${c}" ${st}/><ellipse cx="60" cy="101" rx="15" ry="10" fill="${c2}"/><ellipse cx="47" cy="110" rx="7" ry="5" fill="${c}" ${st}/><ellipse cx="73" cy="110" rx="7" ry="5" fill="${c}" ${st}/>`;
+  const E=o.ear||'round',ec=o.ec||c;
+  if(E==='round')s+=`<circle cx="36" cy="32" r="11" fill="${ec}" ${st}/><circle cx="84" cy="32" r="11" fill="${ec}" ${st}/><circle cx="36" cy="33" r="5.5" fill="${ein}"/><circle cx="84" cy="33" r="5.5" fill="${ein}"/>`;
+  if(E==='cat')s+=`<path d="M30 46 L34 16 L56 30 Z" fill="${ec}" ${st}/><path d="M90 46 L86 16 L64 30 Z" fill="${ec}" ${st}/><path d="M35 38 L37 24 L48 31 Z" fill="${ein}"/><path d="M85 38 L83 24 L72 31 Z" fill="${ein}"/>`;
+  if(E==='fox')s+=`<path d="M26 48 L28 8 L56 30 Z" fill="${ec}" ${st}/><path d="M94 48 L92 8 L64 30 Z" fill="${ec}" ${st}/><path d="M33 38 L33 20 L47 31 Z" fill="${ein}"/><path d="M87 38 L87 20 L73 31 Z" fill="${ein}"/>`;
+  if(E==='long')s+=`<ellipse cx="46" cy="18" rx="8" ry="22" fill="${ec}" ${st} transform="rotate(-8 46 18)"/><ellipse cx="74" cy="18" rx="8" ry="22" fill="${ec}" ${st} transform="rotate(8 74 18)"/><ellipse cx="46" cy="20" rx="3.5" ry="15" fill="${ein}" transform="rotate(-8 46 20)"/><ellipse cx="74" cy="20" rx="3.5" ry="15" fill="${ein}" transform="rotate(8 74 20)"/>`;
+  if(E==='drop')s+=`<ellipse cx="31" cy="50" rx="10" ry="18" fill="${ec}" ${st} transform="rotate(18 31 50)"/><ellipse cx="89" cy="50" rx="10" ry="18" fill="${ec}" ${st} transform="rotate(-18 89 50)"/>`;
+  if(E==='small')s+=`<path d="M34 40 L36 22 L52 30 Z" fill="${ec}" ${st}/><path d="M86 40 L84 22 L68 30 Z" fill="${ec}" ${st}/>`;
+  if(E==='side')s+=`<ellipse cx="26" cy="46" rx="13" ry="6.5" fill="${ec}" ${st} transform="rotate(-25 26 46)"/><ellipse cx="94" cy="46" rx="13" ry="6.5" fill="${ec}" ${st} transform="rotate(25 94 46)"/>`;
+  if(E==='tiny')s+=`<circle cx="38" cy="34" r="6" fill="${ec}" ${st}/><circle cx="82" cy="34" r="6" fill="${ec}" ${st}/>`;
+  s+=o.mid||'';
+  if(o.head==='long')s+=`<ellipse cx="60" cy="56" rx="25" ry="31" fill="${c}" ${st}/>`;
+  else s+=`<circle cx="60" cy="56" r="${o.r||30}" fill="${c}" ${st}/>`;
+  s+=o.pat||'';
+  if(o.mz!==false)s+=`<ellipse cx="60" cy="${o.head==='long'?74:68}" rx="${o.mzw||14}" ry="${o.mzh||10}" fill="${c2}"/>`;
+  if(o.nose!==false)s+=`<ellipse cx="60" cy="${o.head==='long'?70:63}" rx="${o.nw||4.5}" ry="3.2" fill="${o.nc||D}"/>`;
+  s+=face(60,o.fy||52,o.fw||12,5,{e:o.e,m:o.m||'o'});
+  if(o.wh)s+=`<path d="M30 64 L42 66 M30 70 L42 69 M90 64 L78 66 M90 70 L78 69" stroke="${OL}" stroke-width="1.6" stroke-linecap="round"/>`;
+  return s+(o.front||'');
+}
+function brd(o){
+  const c=o.c,c2=o.c2||'#fff6ea',w=o.w||c,bk=o.bk||'#ffb74d';let s=o.back||'';
+  if(o.legs)s+=o.legs;else s+=`<path d="M52 98 l-3 12 M68 98 l3 12" stroke="#f0a04b" stroke-width="3.4" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="60" cy="66" rx="${o.rx||32}" ry="${o.ry||32}" fill="${c}" ${st}/>`;
+  s+=`<ellipse cx="60" cy="80" rx="${o.brx||20}" ry="${o.bry||16}" fill="${c2}"/>`;
+  s+=o.pat||'';
+  s+=`<path d="M30 66 Q16 80 28 94 Q38 86 38 72 Z" fill="${w}" ${st}/><path d="M90 66 Q104 80 92 94 Q82 86 82 72 Z" fill="${w}" ${st}/>`;
+  s+=face(60,o.fy||56,o.fw||12,5,{e:o.e,m:'w'});
+  s+=o.beak||`<path d="M53 62 L67 62 L60 72 Z" fill="${bk}" ${st}/>`;
+  return s+(o.front||'');
+}
+Object.assign(ART,{
+ grasshopper:`<path d="M44 80 L22 56 L30 98 M76 80 L98 56 L90 98" fill="none" ${st}/><path d="M52 40 Q44 18 32 12 M68 40 Q76 18 88 12" fill="none" ${st}/><ellipse cx="60" cy="82" rx="18" ry="26" fill="#9fd36b" ${st}/><path d="M50 70 Q60 100 70 70" fill="none" stroke="#7cbf4e" stroke-width="2"/><ellipse cx="60" cy="50" rx="22" ry="20" fill="#b6e07f" ${st}/>${face(60,50,9,4.5)}`,
+ stick:`<path d="M60 20 L60 112" stroke="#a7865c" stroke-width="12" stroke-linecap="round"/><path d="M60 20 L60 112" stroke="${OL}" stroke-width="2" stroke-linecap="round" opacity=".5"/><path d="M58 50 L30 34 M62 50 L90 34 M58 72 L28 86 M62 72 L92 86 M58 92 L34 110 M62 92 L86 110 M56 22 L44 4 M64 22 L76 4" fill="none" stroke="#a7865c" stroke-width="3.4" stroke-linecap="round"/><circle cx="60" cy="26" r="12" fill="#c4a274" ${st}/>${face(60,26,5,3)}`,
+ scarab:`${legs(60,74,22,3,12)}${ant2(60,34,10,10)}<ellipse cx="60" cy="78" rx="32" ry="30" fill="#5cc98a" ${st}/><path d="M60 50 L60 108" ${st}/><ellipse cx="46" cy="68" rx="7" ry="12" fill="#fff" opacity=".45"/><ellipse cx="60" cy="46" rx="20" ry="14" fill="#7fdba5" ${st}/>${face(60,46,7,4)}`,
+ moth:`<path d="M52 36 Q36 16 30 22 Q42 28 50 40 M68 36 Q84 16 90 22 Q78 28 70 40" fill="#d9c3a5" ${st}/><path d="M60 50 Q12 26 10 70 Q30 82 58 64 Z" fill="#cfb08d" ${st}/><path d="M60 50 Q108 26 110 70 Q90 82 62 64 Z" fill="#cfb08d" ${st}/><circle cx="32" cy="58" r="6" fill="#f3e3c8"/><circle cx="88" cy="58" r="6" fill="#f3e3c8"/><ellipse cx="60" cy="78" rx="14" ry="22" fill="#e8d6bb" ${st}/><circle cx="60" cy="50" r="16" fill="#f1e4cf" ${st}/>${face(60,50,6,4)}`,
+ longhorn:`<path d="M52 40 Q20 30 10 70 Q6 96 18 110 M68 40 Q100 30 110 70 Q114 96 102 110" fill="none" stroke="${OL}" stroke-width="3.4" stroke-dasharray="6 3" stroke-linecap="round"/>${legs(60,74,18,3,12)}<ellipse cx="60" cy="82" rx="20" ry="28" fill="#4d4a5c" ${st}/><circle cx="52" cy="72" r="4" fill="#fff"/><circle cx="68" cy="84" r="4" fill="#fff"/><circle cx="54" cy="94" r="3.5" fill="#fff"/><ellipse cx="60" cy="48" rx="18" ry="15" fill="#6c6880" ${st}/>${face(60,48,7,4)}`,
+ sparrow:brd({c:'#c49a6c',c2:'#f3e6d3',w:'#a77b50',pat:`<path d="M34 50 Q60 24 86 50 Q76 40 60 40 Q44 40 34 50" fill="#8a5a3c"/><circle cx="40" cy="66" r="4" fill="#5a4038" opacity=".7"/><circle cx="80" cy="66" r="4" fill="#5a4038" opacity=".7"/>`,bk:'#5a4a40'}),
+ swallow:brd({c:'#3d5a99',c2:'#fff8f0',w:'#2f477a',back:`<path d="M48 92 L30 118 L56 100 M72 92 L90 118 L64 100" fill="#3d5a99" ${st}/>`,pat:`<ellipse cx="60" cy="68" rx="12" ry="7" fill="#e0675a"/>`,bk:'#3b3333'}),
+ owl:brd({c:'#c9a27e',c2:'#f1e0c9',w:'#a98260',back:`<path d="M34 44 L30 18 L48 36 Z M86 44 L90 18 L72 36 Z" fill="#c9a27e" ${st}/>`,pat:`<ellipse cx="46" cy="56" rx="15" ry="14" fill="#f6ead8"/><ellipse cx="74" cy="56" rx="15" ry="14" fill="#f6ead8"/>`,e:'o',fw:14,bk:'#f0b04b'}),
+ penguin:brd({c:'#3f4a5c',c2:'#ffffff',brx:24,bry:26,w:'#3f4a5c',pat:`<path d="M38 60 Q60 40 82 60 Q82 90 60 98 Q38 90 38 60" fill="#fff"/>`,bk:'#ff9e40',legs:`<path d="M48 98 l-6 10 h10 Z M72 98 l6 10 h-10 Z" fill="#ff9e40" ${st}/>`}),
+ parrot:brd({c:'#7ccf6a',c2:'#ffe08a',w:'#3fa0e0',pat:`<path d="M32 54 Q60 22 88 54 Q60 40 32 54" fill="#ff6f61"/>`,beak:`<path d="M52 60 Q62 56 68 64 Q64 76 58 72 Q60 66 52 64 Z" fill="#fff3c4" ${st}/>`,back:`<path d="M54 92 L50 118 L60 110 L70 118 L66 92" fill="#3fa0e0" ${st}/>`}),
+ eagle:brd({c:'#8a5a3c',c2:'#a67554',w:'#6e4630',pat:`<path d="M30 58 Q30 30 60 30 Q90 30 90 58 Q60 70 30 58" fill="#fffaf0"/>`,fy:50,beak:`<path d="M52 56 Q64 52 70 60 Q66 70 60 66 L56 62 Z" fill="#ffd54a" ${st}/>`,legs:`<path d="M50 96 l-4 12 M70 96 l4 12" stroke="#ffd54a" stroke-width="4" stroke-linecap="round"/>`}),
+ flamingo:`<path d="M54 82 L50 114 M66 82 L72 98 L60 104" fill="none" stroke="#f48fb1" stroke-width="4" stroke-linecap="round"/><ellipse cx="62" cy="76" rx="30" ry="18" fill="#ffb3c7" ${st}/><path d="M80 70 Q100 72 104 84 Q90 82 82 80" fill="#f48fb1" ${st}/><path d="M40 72 Q30 52 40 36" fill="none" stroke="#ffb3c7" stroke-width="10" stroke-linecap="round"/><path d="M40 72 Q30 52 40 36" fill="none" stroke="${OL}" stroke-width="2" stroke-dasharray="1 0" opacity=".35"/><circle cx="46" cy="30" r="16" fill="#ffb3c7" ${st}/>${face(46,28,6,3.6,{m:'w'})}<path d="M58 30 Q70 32 66 44 Q62 38 56 36 Z" fill="#3b3333" ${st}/>`,
+ toucan:brd({c:'#3b3a40',c2:'#fff3c4',brx:20,bry:16,w:'#2c2b30',pat:`<ellipse cx="60" cy="58" rx="20" ry="16" fill="#fff8e1"/>`,beak:`<path d="M58 60 Q90 52 104 64 Q90 76 62 70 Z" fill="#ff9e40" ${st}/><path d="M86 56 Q100 58 104 64 Q96 62 88 62 Z" fill="#ff6f61"/>`,fy:54,fw:10}),
+ peacock:brd({c:'#3a8fd6',c2:'#7fc4f0',w:'#2f7ab8',back:[ -60,-36,-12,12,36,60].map(a=>`<g transform="rotate(${a} 60 80)"><ellipse cx="60" cy="30" rx="12" ry="30" fill="#5cbf8a" ${st}/><circle cx="60" cy="16" r="6" fill="#3a8fd6" stroke="#ffd54a" stroke-width="2"/></g>`).join(''),front:`<path d="M54 34 L52 22 M60 34 L60 20 M66 34 L68 22" stroke="#3a8fd6" stroke-width="2.4"/><circle cx="52" cy="21" r="2.6" fill="#3a8fd6"/><circle cx="60" cy="19" r="2.6" fill="#3a8fd6"/><circle cx="68" cy="21" r="2.6" fill="#3a8fd6"/>`}),
+ crow:brd({c:'#55556a',c2:'#66667c',w:'#3b3b47',bk:'#3b3333',front:wEyes(60,56,12,5)}),
+ hen:brd({c:'#ffffff',c2:'#fff5e6',w:'#f4ece0',back:`<path d="M48 36 Q50 22 56 30 Q58 18 64 30 Q68 20 72 34" fill="#ff6f61" ${st}/>`,front:`<path d="M58 72 Q56 82 60 84 Q64 82 62 72" fill="#ff6f61" ${st}/>`}),
+ pigeon:brd({c:'#a9b3c4',c2:'#c9d0db',w:'#8f9aad',pat:`<path d="M34 76 Q60 90 86 76 Q86 66 60 66 Q34 66 34 76" fill="#8fd1b5" opacity=".6"/>`,bk:'#6e6e6e'}),
+ bluemagpie:brd({c:'#4a8fe0',c2:'#7fb3f0',w:'#3a73c0',back:`<path d="M54 92 L44 120 L60 112 L76 120 L66 92" fill="#4a8fe0" ${st}/><path d="M50 114 L44 120 M70 114 L76 120" stroke="#fff" stroke-width="3"/>`,pat:`<path d="M30 60 Q30 32 60 32 Q90 32 90 60 Q60 52 30 60" fill="#3b3b47"/>`,bk:'#ff5a5f'}),
+ woodpecker:brd({c:'#f5efe6',c2:'#fffaf2',w:'#3b3b47',pat:`<path d="M34 46 Q60 22 86 46 Q60 36 34 46" fill="#ff5a5f"/><path d="M28 70 Q30 90 40 96 L40 70 Z M92 70 Q90 90 80 96 L80 70 Z" fill="#3b3b47"/>`,beak:`<path d="M60 62 L90 60 L62 68 Z" fill="#5a4a40" ${st}/>`}),
+ cat:mam({c:'#cfd4dc',c2:'#ffffff',ear:'cat',wh:1,pat:`<path d="M48 28 l4 8 M60 26 v9 M72 28 l-4 8" stroke="#9aa1ad" stroke-width="3" stroke-linecap="round"/>`,tail:`<path d="M84 100 Q108 96 104 72" fill="none" stroke="#cfd4dc" stroke-width="9" stroke-linecap="round"/>`}),
+ rabbit:mam({c:'#ffffff',c2:'#fff1f4',ear:'long',tail:`<circle cx="88" cy="104" r="8" fill="#fff" ${st}/>`,front:`<path d="M80 104 l12 -12" stroke="#ff9e40" stroke-width="6" stroke-linecap="round"/><path d="M92 92 l4 -6 M92 92 l6 -2" stroke="#7ccf6a" stroke-width="3" stroke-linecap="round"/>`}),
+ blackbear:mam({c:'#4a4550',c2:'#c9b8a6',front:`<path d="M48 90 L60 100 L72 90" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,ein:'#8a8090'}),
+ panda:mam({c:'#ffffff',c2:'#ffffff',ec:'#3f3f4a',ein:'#5a5a66',pat:`<ellipse cx="47" cy="54" rx="8" ry="10" fill="#3f3f4a" transform="rotate(-25 47 54)"/><ellipse cx="73" cy="54" rx="8" ry="10" fill="#3f3f4a" transform="rotate(25 73 54)"/>`,front:wEyes(60,52,12,5)+`<ellipse cx="47" cy="110" rx="7" ry="5" fill="#3f3f4a" ${st}/><ellipse cx="73" cy="110" rx="7" ry="5" fill="#3f3f4a" ${st}/><path d="M86 86 L100 70" stroke="#7ccf6a" stroke-width="4" stroke-linecap="round"/><path d="M96 74 l8 -2 M92 80 l8 0" stroke="#7ccf6a" stroke-width="3" stroke-linecap="round"/>`}),
+ fox:mam({c:'#f39a55',c2:'#fff8ee',ear:'fox',ein:'#fff1e0',tail:`<path d="M80 104 Q114 104 106 72 Q96 92 80 92" fill="#f39a55" ${st}/><path d="M104 80 Q110 74 106 72 Q100 78 100 82 Z" fill="#fff"/>`,pat:`<path d="M30 60 Q46 58 54 72 L40 72 Q30 68 30 60 M90 60 Q74 58 66 72 L80 72 Q90 68 90 60" fill="#fff8ee"/>`,mz:false}),
+ raccoon:mam({c:'#a8a8b0',c2:'#f2f2f2',ear:'small',front:wEyes(60,52,12,5),pat:`<path d="M34 52 Q48 42 56 56 Q48 64 36 60 Z M86 52 Q72 42 64 56 Q72 64 84 60 Z" fill="#4a4550"/><path d="M50 36 Q60 30 70 36" stroke="#f2f2f2" stroke-width="5" fill="none"/>`,tail:`<path d="M82 102 Q110 100 106 74" fill="none" stroke="#a8a8b0" stroke-width="12" stroke-linecap="round"/><path d="M97 100 l3 -7 M104 90 l-6 -2 M105 80 l-7 1" stroke="#4a4550" stroke-width="4"/>`}),
+ lion:mam({c:'#f5c26b',c2:'#fff4d6',ear:'tiny',back:[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>{const r=a*Math.PI/180;return `<circle cx="${60+Math.cos(r)*30}" cy="${56+Math.sin(r)*30}" r="13" fill="#d98a3d" ${st}/>`}).join(''),tail:`<path d="M84 104 Q104 104 100 86" fill="none" stroke="#f5c26b" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="84" r="6" fill="#d98a3d"/>`}),
+ tiger:mam({c:'#f7a955',c2:'#fff8ee',ein:'#fff1e0',pat:`<path d="M60 26 v8 M50 28 l3 7 M70 28 l-3 7 M30 54 h8 M30 62 h7 M90 54 h-8 M90 62 h-7" stroke="#4a3530" stroke-width="3.4" stroke-linecap="round"/>`,front:`<path d="M44 92 l5 4 M76 92 l-5 4" stroke="#4a3530" stroke-width="3" stroke-linecap="round"/>`}),
+ pig:mam({c:'#ffc4cf',c2:'#ffc4cf',ear:'small',mz:false,nose:false,front:`<ellipse cx="60" cy="66" rx="10" ry="7" fill="#ff9fb2" ${st}/><circle cx="56" cy="66" r="2" fill="${D}"/><circle cx="64" cy="66" r="2" fill="${D}"/>`,fy:50,m:'w'}),
+ cow:mam({c:'#ffffff',c2:'#ffcfd6',ear:'side',back:`<path d="M42 30 Q38 16 46 14 M78 30 Q82 16 74 14" fill="none" stroke="#e8d3a8" stroke-width="6" stroke-linecap="round"/>`,pat:`<path d="M34 40 Q44 32 50 44 Q44 50 36 48 Z" fill="#4a4550"/><path d="M76 30 Q88 34 86 46 Q78 44 74 38 Z" fill="#4a4550"/>`,mzw:18,mzh:11,nose:false,front:`<circle cx="54" cy="68" r="2.4" fill="${D}"/><circle cx="66" cy="68" r="2.4" fill="${D}"/>`,fy:50}),
+ sheep:mam({c:'#fff9f0',c2:'#ffe9de',ear:'side',ec:'#f2d9c7',back:[0,40,80,120,160,200,240,280,320].map(a=>{const r=a*Math.PI/180;return `<circle cx="${60+Math.cos(r)*28}" cy="${54+Math.sin(r)*28}" r="12" fill="#fffdf8" ${st}/>`}).join(''),mz:false}),
+ monkey:mam({c:'#a5795a',c2:'#f5d7bd',ear:'round',ein:'#f5d7bd',mid:``,pat:`<path d="M38 60 Q36 40 50 42 Q60 46 70 42 Q84 40 82 60 Q82 80 60 82 Q38 80 38 60" fill="#f5d7bd"/>`,mz:false,tail:`<path d="M84 104 Q112 96 98 74" fill="none" stroke="#a5795a" stroke-width="6" stroke-linecap="round"/>`}),
+ koala:mam({c:'#b9bcc4',c2:'#eef0f3',ear:'round',back:`<circle cx="30" cy="36" r="17" fill="#b9bcc4" ${st}/><circle cx="90" cy="36" r="17" fill="#b9bcc4" ${st}/><circle cx="30" cy="38" r="9" fill="#f4f4f4"/><circle cx="90" cy="38" r="9" fill="#f4f4f4"/>`,ear:'none',mz:false,nose:false,front:`<ellipse cx="60" cy="62" rx="7" ry="9" fill="#4a4550"/>`,fy:50}),
+ redpanda:mam({c:'#d9773f',c2:'#fff4ea',ear:'cat',ec:'#fff4ea',ein:'#d9773f',pat:`<ellipse cx="44" cy="44" rx="7" ry="5" fill="#fff4ea"/><ellipse cx="76" cy="44" rx="7" ry="5" fill="#fff4ea"/><path d="M30 64 Q40 76 54 72 M90 64 Q80 76 66 72" fill="none" stroke="#fff4ea" stroke-width="5"/>`,tail:`<path d="M82 102 Q112 100 106 72" fill="none" stroke="#d9773f" stroke-width="12" stroke-linecap="round"/><path d="M97 100 l3 -7 M104 90 l-6 -2 M105 80 l-7 1" stroke="#a5502a" stroke-width="4"/>`}),
+ hedgehog:mam({c:'#f5dcc0',c2:'#fff4e6',ear:'tiny',back:[200,225,250,275,300,325,350,15,40].map(a=>{const r=a*Math.PI/180;const x=60+Math.cos(r)*30,y=60+Math.sin(r)*30,x2=60+Math.cos(r)*46,y2=60+Math.sin(r)*46;return `<path d="M${x-Math.sin(r)*8} ${y+Math.cos(r)*8} L${x2} ${y2} L${x+Math.sin(r)*8} ${y-Math.cos(r)*8}" fill="#a8835c" ${st}/>`}).join(''),mz:false}),
+ mouse:mam({c:'#d6d0cb',c2:'#fff7f7',ear:'round',r:26,back:`<circle cx="32" cy="34" r="16" fill="#d6d0cb" ${st}/><circle cx="88" cy="34" r="16" fill="#d6d0cb" ${st}/><circle cx="32" cy="35" r="9" fill="#ffc9c9"/><circle cx="88" cy="35" r="9" fill="#ffc9c9"/>`,ear:'none',wh:1,nc:'#ff8fa3',tail:`<path d="M84 104 Q108 108 104 86" fill="none" stroke="#ffb3c1" stroke-width="3" stroke-linecap="round"/>`}),
+ squirrel:mam({c:'#c98a55',c2:'#fff1df',ear:'cat',ein:'#e6b088',tail:`<path d="M78 108 Q120 100 104 52 Q100 40 88 50 Q104 70 80 92" fill="#c98a55" ${st}/>`,front:`<ellipse cx="60" cy="96" rx="7" ry="8" fill="#a5734a" ${st}/>`}),
+ deer:mam({c:'#d9a066',c2:'#fff4e6',ear:'side',back:`<path d="M46 32 Q40 14 30 10 M42 22 L34 22 M74 32 Q80 14 90 10 M78 22 L86 22" fill="none" stroke="#a5734a" stroke-width="4" stroke-linecap="round"/>`,pat:`<circle cx="40" cy="40" r="2.6" fill="#fff"/><circle cx="80" cy="40" r="2.6" fill="#fff"/>`,front:`<circle cx="50" cy="96" r="2.4" fill="#fff"/><circle cx="70" cy="94" r="2.4" fill="#fff"/><circle cx="60" cy="104" r="2.4" fill="#fff"/>`}),
+ giraffe:`<rect x="50" y="56" width="20" height="44" rx="8" fill="#f7cf6a" ${st}/><circle cx="56" cy="70" r="4" fill="#d9944a"/><circle cx="64" cy="84" r="4" fill="#d9944a"/><ellipse cx="60" cy="104" rx="26" ry="12" fill="#f7cf6a" ${st}/><path d="M50 22 L48 8 M70 22 L72 8" stroke="${OL}" stroke-width="3"/><circle cx="48" cy="8" r="4" fill="#a5734a"/><circle cx="72" cy="8" r="4" fill="#a5734a"/><ellipse cx="30" cy="30" rx="10" ry="5" fill="#f7cf6a" ${st} transform="rotate(-20 30 30)"/><ellipse cx="90" cy="30" rx="10" ry="5" fill="#f7cf6a" ${st} transform="rotate(20 90 30)"/><ellipse cx="60" cy="38" rx="24" ry="22" fill="#f7cf6a" ${st}/><ellipse cx="60" cy="50" rx="14" ry="8" fill="#ffe9b8"/><circle cx="44" cy="26" r="3" fill="#d9944a"/>${face(60,36,10,4.5)}`,
+ elephant:mam({c:'#b8c2cf',c2:'#b8c2cf',ear:'none',back:`<ellipse cx="26" cy="54" rx="20" ry="24" fill="#b8c2cf" ${st}/><ellipse cx="94" cy="54" rx="20" ry="24" fill="#b8c2cf" ${st}/><ellipse cx="26" cy="54" rx="12" ry="15" fill="#ffc9d3"/><ellipse cx="94" cy="54" rx="12" ry="15" fill="#ffc9d3"/>`,mz:false,nose:false,front:`<path d="M54 64 Q52 86 40 92 Q48 98 58 88 Q66 76 66 64 Z" fill="#b8c2cf" ${st}/>`,fy:48}),
+ horse:mam({c:'#c48a5c',c2:'#e8c3a1',ear:'cat',ein:'#e8c3a1',head:'long',back:`<path d="M48 24 Q60 14 74 26 Q84 40 84 70" fill="none" stroke="#7a4f32" stroke-width="12" stroke-linecap="round"/>`,mzw:16,mzh:12,nose:false,front:`<circle cx="54" cy="76" r="2.4" fill="${D}"/><circle cx="66" cy="76" r="2.4" fill="${D}"/>`,fy:52}),
+ zebra:mam({c:'#ffffff',c2:'#d9d4de',ear:'cat',ein:'#d9d4de',head:'long',back:`<path d="M48 24 Q60 14 74 26 Q84 40 84 70" fill="none" stroke="#3f3f4a" stroke-width="10" stroke-linecap="round" stroke-dasharray="6 4"/>`,pat:`<path d="M38 40 h10 M36 50 h8 M82 40 h-10 M84 50 h-8 M54 28 v8 M66 28 v8" stroke="#3f3f4a" stroke-width="4" stroke-linecap="round"/>`,mzw:16,mzh:12,nose:false,front:`<circle cx="54" cy="76" r="2.4" fill="${D}"/><circle cx="66" cy="76" r="2.4" fill="${D}"/><path d="M44 92 l4 6 M60 90 v8 M76 92 l-4 6" stroke="#3f3f4a" stroke-width="3.6" stroke-linecap="round"/>`,fy:52}),
+ leopardcat:mam({c:'#e3b87a',c2:'#fff6e6',ear:'cat',ein:'#fff6e6',wh:1,pat:`<path d="M52 28 v10 M60 26 v12 M68 28 v10" stroke="#5a4038" stroke-width="2.6" stroke-linecap="round"/><circle cx="38" cy="44" r="2.6" fill="#5a4038"/><circle cx="82" cy="44" r="2.6" fill="#5a4038"/>`,front:`<circle cx="48" cy="96" r="3" fill="#5a4038"/><circle cx="72" cy="96" r="3" fill="#5a4038"/><circle cx="60" cy="104" r="3" fill="#5a4038"/>`,tail:`<path d="M84 100 Q108 96 104 72" fill="none" stroke="#e3b87a" stroke-width="9" stroke-linecap="round"/>`}),
+ hamster:mam({c:'#f2c38f',c2:'#fffaf0',ear:'tiny',r:32,pat:`<ellipse cx="36" cy="66" rx="10" ry="9" fill="#fffaf0"/><ellipse cx="84" cy="66" rx="10" ry="9" fill="#fffaf0"/>`,nc:'#ff8fa3',front:`<ellipse cx="60" cy="94" rx="7" ry="5" fill="#a5734a" ${st}/>`}),
+ otter:mam({c:'#a5795a',c2:'#e8d2bd',ear:'tiny',wh:1,body:false,front:`<ellipse cx="60" cy="98" rx="30" ry="15" fill="#a5795a" ${st}/><ellipse cx="60" cy="96" rx="18" ry="9" fill="#e8d2bd"/><path d="M14 112 Q30 104 46 112 M74 112 Q90 104 106 112" fill="none" stroke="#7cc4e8" stroke-width="3"/>`}),
+ seal:`<path d="M20 98 Q10 112 28 110 L36 100 M100 98 Q110 112 92 110 L84 100" fill="#b5bfcc" ${st}/><ellipse cx="60" cy="82" rx="38" ry="26" fill="#b5bfcc" ${st}/><circle cx="60" cy="52" r="28" fill="#c7d0db" ${st}/>${face(60,50,11,5)}<ellipse cx="60" cy="60" rx="4.5" ry="3" fill="${D}"/><path d="M34 60 L46 62 M34 66 L46 65 M86 60 L74 62 M86 66 L74 65" stroke="${OL}" stroke-width="1.6"/><circle cx="44" cy="84" r="3" fill="#9aa5b4"/><circle cx="74" cy="90" r="3" fill="#9aa5b4"/>`,
+ goldfish:`<path d="M84 60 Q116 30 112 64 Q118 96 84 66 Z" fill="#ffb07a" ${st}/><ellipse cx="54" cy="62" rx="34" ry="28" fill="#ff8a55" ${st}/><path d="M48 34 Q60 22 68 36" fill="#ffb07a" ${st}/><ellipse cx="62" cy="74" rx="14" ry="8" fill="#ffd2b0" opacity=".7"/>${face(42,58,9,5,{e:'o'})}`,
+ catfish:`<path d="M92 62 L114 48 Q108 62 114 76 Z" fill="#8c9a7a" ${st}/><ellipse cx="58" cy="64" rx="42" ry="24" fill="#a3b08f" ${st}/><path d="M20 70 Q60 88 96 70" fill="#d9dcc9"/><path d="M22 66 Q6 64 4 76 M24 72 Q10 80 12 92 M30 64 Q20 52 10 52" fill="none" stroke="${OL}" stroke-width="2.4" stroke-linecap="round"/>${face(42,58,9,5,{m:'w'})}`,
+ crayfish:`<path d="M30 52 Q10 34 20 18 Q26 30 36 30 Q32 22 40 18 Q48 32 40 50" fill="#ff6f5a" ${st}/><path d="M90 52 Q110 34 100 18 Q94 30 84 30 Q88 22 80 18 Q72 32 80 50" fill="#ff6f5a" ${st}/><path d="M50 40 Q30 20 26 6 M70 40 Q90 20 94 6" fill="none" stroke="${OL}" stroke-width="2"/><path d="M48 96 Q60 120 72 96 Z" fill="#ff8a75" ${st}/><ellipse cx="60" cy="72" rx="24" ry="30" fill="#ff7a65" ${st}/><path d="M38 84 h44 M40 94 h40" stroke="${OL}" stroke-width="2"/>${face(60,60,9,5)}`,
+ salamander:`<path d="M60 92 Q80 118 104 104" fill="none" stroke="#a88b5c" stroke-width="12" stroke-linecap="round"/><path d="M40 70 L22 62 M80 70 L98 62 M42 92 L24 104 M78 92 L96 104" stroke="#a88b5c" stroke-width="7" stroke-linecap="round"/><ellipse cx="60" cy="80" rx="20" ry="22" fill="#b89a68" ${st}/><circle cx="52" cy="80" r="3" fill="#7c6440"/><circle cx="66" cy="88" r="3" fill="#7c6440"/><ellipse cx="60" cy="48" rx="26" ry="20" fill="#c7aa78" ${st}/>${face(60,46,11,5)}`,
+ bluetang:`<path d="M92 60 L112 44 Q106 60 112 76 Z" fill="#ffd54a" ${st}/><ellipse cx="56" cy="60" rx="40" ry="30" fill="#4a7fe0" ${st}/><path d="M30 46 Q60 30 86 52 Q60 44 40 60 Q60 66 84 66" fill="none" stroke="#2c3e7a" stroke-width="5" stroke-linecap="round"/><path d="M48 32 Q62 18 76 32" fill="#4a7fe0" ${st}/>${face(40,58,8,5)}`,
+ hermitcrab:`<path d="M26 72 Q10 64 16 50 Q24 58 30 56" fill="#ff8a75" ${st}/><path d="M26 92 l-12 8 M30 98 l-8 12" ${st}/><circle cx="72" cy="66" r="34" fill="#f5d6b0" ${st}/><path d="M72 66 m-5 0 a5 5 0 1 1 10 0 a12 12 0 1 1 -22 0 a20 20 0 1 1 36 4" fill="none" stroke="${OL}" stroke-width="2.6"/><ellipse cx="38" cy="78" rx="18" ry="16" fill="#ff8a75" ${st}/><path d="M34 62 L32 50 M44 62 L46 50" ${st}/>${eye(32,48,4)}${eye(46,48,4)}<path d="M34 82 q3 4 6 0" fill="none" stroke="${D}" stroke-width="2"/>`,
+ stingray:`<path d="M60 80 Q66 104 80 116" fill="none" stroke="#8fa6c4" stroke-width="5" stroke-linecap="round"/><path d="M60 22 Q104 40 112 66 Q82 66 60 90 Q38 66 8 66 Q16 40 60 22 Z" fill="#a9bdd8" ${st}/><ellipse cx="60" cy="60" rx="16" ry="12" fill="#c7d6ea"/>${face(60,52,9,4.5)}`,
+ tadpole:`<path d="M66 64 Q96 50 110 66 Q96 64 92 74 Q82 78 66 72" fill="#5a6e5a" ${st}/><circle cx="50" cy="64" r="26" fill="#6e826a" ${st}/>${face(48,60,8,4.5)}`,
+ tadlegs:`<path d="M66 64 Q90 56 100 66 Q90 66 86 72 Q78 76 66 72" fill="#5f8a5a" ${st}/><path d="M48 86 L40 100 M58 88 L62 102" stroke="#5f8a5a" stroke-width="5" stroke-linecap="round"/><circle cx="52" cy="64" r="26" fill="#78a66e" ${st}/>${face(50,60,8,4.5)}`
+});
+/* 成長過程的小圖 */
+function stEgg(c){return `<ellipse cx="44" cy="74" rx="14" ry="18" fill="${c}" ${st}/><ellipse cx="72" cy="78" rx="13" ry="16" fill="${c}" ${st}/><ellipse cx="58" cy="50" rx="13" ry="16" fill="${c}" ${st}/><ellipse cx="40" cy="68" rx="4" ry="6" fill="#fff" opacity=".7"/><ellipse cx="54" cy="44" rx="4" ry="5" fill="#fff" opacity=".7"/>${face(72,78,5,3)}`}
+function stLarva(k,c,c2){
+  if(k==='cater')return `${[24,42,60,78].map((x,i)=>`<circle cx="${x}" cy="${80-(i%2)*5}" r="15" fill="${i%2?c2:c}" ${st}/>`).join('')}<circle cx="96" cy="64" r="19" fill="${c}" ${st}/>${face(96,62,6,3.6)}`;
+  if(k==='grub')return `<path d="M30 60 Q30 22 66 26 Q100 32 98 66 Q96 96 66 98 Q48 98 46 84 Q62 86 70 76 Q80 60 66 50 Q48 44 44 66 Z" fill="${c}" ${st}/><path d="M60 30 Q66 46 60 60 M78 36 Q76 56 70 70 M92 52 Q84 70 74 82" fill="none" stroke="${OL}" stroke-width="1.6" opacity=".5"/><circle cx="42" cy="64" r="16" fill="${c2}" ${st}/>${face(42,62,5,3)}`;
+  if(k==='wrig')return `<path d="M60 52 Q52 80 64 96 Q70 106 60 116" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/><path d="M60 52 Q52 80 64 96 Q70 106 60 116" fill="none" stroke="${OL}" stroke-width="1.6" opacity=".4"/><circle cx="60" cy="38" r="18" fill="${c2}" ${st}/>${face(60,36,6,3.6)}`;
+  if(k==='long')return `<path d="M30 92 L22 104 M44 92 L40 106 M58 92 L58 106" stroke="${OL}" stroke-width="2.6"/><rect x="22" y="70" width="70" height="24" rx="12" fill="${c}" ${st}/><circle cx="40" cy="82" r="3" fill="${c2}"/><circle cx="56" cy="82" r="3" fill="${c2}"/><circle cx="72" cy="82" r="3" fill="${c2}"/><circle cx="96" cy="76" r="16" fill="${c}" ${st}/>${face(96,74,5,3.4)}`;
+  return `${legs(60,72,16,3,12)}<ellipse cx="60" cy="84" rx="18" ry="24" fill="${c}" ${st}/><circle cx="60" cy="52" r="18" fill="${c2}" ${st}/>${face(60,50,7,4)}`;
+}
+function stPupa(k,c){
+  if(k==='chrys')return `<path d="M60 8 L60 24" stroke="${OL}" stroke-width="2.4"/><path d="M60 22 Q86 34 80 70 Q74 104 60 112 Q46 104 40 70 Q34 34 60 22" fill="${c}" ${st}/><path d="M48 56 Q60 62 72 56 M46 76 Q60 82 74 76" fill="none" stroke="${OL}" stroke-width="1.6" opacity=".5"/>${face(60,44,7,3.6,{m:'w'})}`;
+  if(k==='soil')return `<ellipse cx="60" cy="70" rx="48" ry="40" fill="#c9a77e" ${st}/><ellipse cx="60" cy="70" rx="30" ry="26" fill="#e6cfa8"/><ellipse cx="60" cy="70" rx="18" ry="22" fill="${c}" ${st}/>${face(60,64,6,3.4,{m:'w'})}`;
+  if(k==='cocoon')return `<ellipse cx="60" cy="64" rx="26" ry="40" fill="${c}" ${st}/><path d="M38 44 Q60 54 82 44 M36 64 Q60 74 84 64 M38 84 Q60 94 82 84" fill="none" stroke="#e0d6c6" stroke-width="2"/>${face(60,58,7,3.6,{m:'w'})}`;
+  if(k==='comma')return `<path d="M44 92 Q40 104 52 110" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><circle cx="58" cy="60" r="28" fill="${c}" ${st}/>${face(58,58,8,4,{m:'w'})}`;
+  return `<ellipse cx="60" cy="64" rx="24" ry="36" fill="${c}" ${st}/><path d="M42 60 Q60 66 78 60 M42 78 Q60 84 78 78" fill="none" stroke="${OL}" stroke-width="1.6" opacity=".5"/>${face(60,48,7,3.6,{m:'w'})}`;
+}
+function stNymph(c,c2){return `<path d="M40 70 L22 60 M40 82 L20 86 M44 94 L28 108 M80 70 L98 60 M80 82 L100 86 M76 94 L92 108" fill="none" ${st}/><ellipse cx="60" cy="82" rx="22" ry="26" fill="${c}" ${st}/><circle cx="60" cy="48" r="20" fill="${c2}" ${st}/>${face(60,46,8,4)}`}
+function art(id,size,cls){size=size||96;const a=ART[id];if(!a)return '';return `<svg class="cp ${cls||''}" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true" focusable="false">${a}</svg>`}
+function svgOf(inner,size){return `<svg class="cp" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true" focusable="false">${inner}</svg>`}
+/* ---------- 圖鑑資料：[中文, 英文, 住在哪裡, 大小, 小知識, 特徵題] ---------- */
+const RAW={
+forest:{
+ butterfly:['蝴蝶','butterfly','花園、草地','翅膀張開大約 5 到 10 公分','蝴蝶用長長的口器吸花蜜，不用的時候會捲起來。','誰有一對很大的彩色翅膀，會吸花蜜？'],
+ moth:['蛾','moth','樹林、草叢，晚上常飛到燈旁邊','大小差很多','蛾的觸角常常像羽毛，大多在晚上活動。','誰常常在晚上飛到燈旁邊？'],
+ ladybug:['瓢蟲','ladybug','花園、菜園','大約 0.5 到 1 公分','很多瓢蟲愛吃蚜蟲，是農夫的好朋友。','誰的紅色背上有黑點點？'],
+ ant:['螞蟻','ant','土裡、草地、家裡','大多不到 1 公分','螞蟻一大群住在一起，會互相幫忙搬食物。','誰一大群住在一起，會一起搬食物？'],
+ bee:['蜜蜂','bee','花園、樹林','大約 1 到 1.5 公分','蜜蜂會採花蜜，帶回家做成蜂蜜。','誰會採花蜜，做成蜂蜜？'],
+ beetle:['獨角仙','beetle','樹林裡的樹上','大約 4 到 8 公分（含角）','公的獨角仙頭上有一支大角，晚上會出來吸樹汁。','誰的頭上有一支大角？'],
+ stag:['鍬形蟲','stag beetle','樹林裡的樹上','大約 2 到 8 公分','鍬形蟲頭上有一對像大夾子的大顎。','誰的頭上有一對像大夾子的大顎？'],
+ scarab:['金龜子','scarab beetle','樹林、果園','大約 1 到 3 公分','很多金龜子的背亮亮的，像寶石一樣。','誰的背亮亮的，像綠色的寶石？'],
+ longhorn:['天牛','longhorn beetle','樹林裡的樹上','大約 2 到 5 公分','天牛的觸角很長，常常比身體還長。','誰有兩根比身體還長的觸角？'],
+ firefly:['螢火蟲','firefly','乾淨的溪流和草地旁邊','大約 0.5 到 2 公分','螢火蟲的尾巴會發出亮光，用來找朋友。','誰的尾巴會發光？'],
+ mantis:['螳螂','mantis','草叢、花園','大約 5 到 10 公分','螳螂的前腳像鐮刀，可以抓小蟲。','誰的前腳像鐮刀？'],
+ cicada:['蟬','cicada','樹林裡的樹上','大約 3 到 5 公分','公蟬會大聲鳴叫，蟬的幼蟲在土裡住很久。','夏天誰在樹上大聲叫？'],
+ cricket:['蟋蟀','cricket','草叢、石頭下','大約 1.5 到 3 公分','公蟋蟀用翅膀互相摩擦，發出唧唧的聲音。','誰用翅膀摩擦，發出唧唧聲？'],
+ grasshopper:['蚱蜢','grasshopper','草地','大約 2 到 5 公分','蚱蜢的後腳又長又有力，一跳就跳得很遠。','誰有一雙很會跳的大後腳，愛吃草？'],
+ stick:['竹節蟲','stick insect','樹林裡的樹葉間','常見的大約 5 到 15 公分','竹節蟲長得像樹枝，躲在樹上很難被發現。','誰長得像一根樹枝？'],
+ dragonfly:['蜻蜓','dragonfly','池塘、溪流旁邊','身體大約 4 到 8 公分','蜻蜓的寶寶叫水蠆，住在水裡。','誰有四片透明的長翅膀，小時候住在水裡？'],
+ strider:['水黽','water strider','池塘、水溝的水面上','大約 1 到 2 公分','水黽的腳很輕、有細毛，可以在水面上走。','誰可以在水面上走路？'],
+ mosquito:['蚊子','mosquito','有積水的地方','大約 0.5 公分','蚊子的寶寶叫孑孓，住在水裡。','誰的母蟲會叮人吸血？']
+},
+sky:{
+ sparrow:['麻雀','sparrow','城市、公園、田裡','大約 14 公分','麻雀常常一群一群在地上跳來跳去找東西吃。','誰小小的、褐色的，常在地上跳來跳去？'],
+ swallow:['燕子','swallow','屋簷下、田野','大約 17 到 20 公分','燕子用泥土在屋簷下做窩，尾巴像剪刀。','誰的尾巴像剪刀，常在屋簷下做窩？'],
+ owl:['貓頭鷹','owl','樹林','台灣的領角鴞大約 25 公分','貓頭鷹晚上出來找食物，頭可以轉很大一圈。','誰晚上睜大眼睛找食物，頭可以轉一大圈？'],
+ penguin:['企鵝','penguin','大多住在南半球的海邊','最大的皇帝企鵝超過 1 公尺','企鵝不會飛，但是很會游泳。','誰不會飛，但是很會游泳？'],
+ parrot:['鸚鵡','parrot','熱帶的森林','大小差很多','有些鸚鵡會學人說話。','誰會學人說話？'],
+ eagle:['老鷹','eagle','天空、山區、海邊','台灣的黑鳶大約 60 公分','老鷹在天空盤旋，用銳利的爪子抓獵物。','誰在天空盤旋，用銳利的爪子抓獵物？'],
+ flamingo:['紅鶴','flamingo','溫暖的湖邊和海邊','大約 1.2 公尺高','紅鶴的粉紅色來自牠吃的食物，常常用一隻腳站著。','誰全身粉紅色，常常用一隻腳站著？'],
+ toucan:['大嘴鳥','toucan','南美洲的熱帶森林','大約 50 到 60 公分','大嘴鳥的嘴巴又大又彩色，但是很輕。','誰有一張又大又彩色的嘴？'],
+ peacock:['孔雀','peacock','樹林、公園','公孔雀含尾巴大約 2 公尺','公孔雀會打開美麗的大尾巴給母孔雀看。','誰的公鳥會打開美麗的大尾巴？'],
+ crow:['烏鴉','crow','樹林、城市','大約 50 公分','烏鴉非常聰明，還會用小工具找食物。','誰全身黑黑的，非常聰明？'],
+ hen:['母雞','hen','農場','大約 40 公分','母雞會生蛋，還會孵出小雞。','誰會生蛋，咕咕咕的叫？'],
+ pigeon:['鴿子','pigeon','公園、廣場','大約 30 公分','鴿子很會認路，飛很遠也能回家。','誰很會認路，飛很遠也能回家？'],
+ bluemagpie:['台灣藍鵲','Taiwan blue magpie','台灣的低海拔山區','含尾巴大約 65 公分','台灣藍鵲是台灣特有的鳥，常常一家一起行動。','誰是台灣特有的鳥，身體藍色、尾巴長長的？'],
+ woodpecker:['啄木鳥','woodpecker','樹林','大約 15 到 25 公分','啄木鳥用嘴巴咚咚咚敲樹幹，找樹裡的蟲吃。','誰用嘴巴咚咚咚敲樹幹找蟲吃？'],
+ duck:['鴨子','duck','池塘、河邊、農場','大約 50 到 60 公分','鴨子的腳有蹼，像划槳一樣游泳。','誰有扁扁的嘴，會呱呱叫？'],
+ egret:['白鷺鷥','egret','水田、池塘、河邊','大約 60 公分','白鷺鷥常常站在水邊，用尖嘴抓小魚。','誰全身白白的，腳又細又長？'],
+ kingfisher:['翠鳥','kingfisher','溪流、池塘旁邊','大約 16 公分','翠鳥會從樹枝上衝進水裡抓魚。','誰會從樹枝衝進水裡抓魚，羽毛藍藍的？']
+},
+land:{
+ cat:['貓','cat','家裡','身體大約 45 公分','貓的鬍鬚可以感覺旁邊的東西。','誰會喵喵叫，用鬍鬚感覺旁邊的東西？'],
+ dog:['柴犬','dog','家裡','肩高大約 35 到 40 公分','狗的鼻子很靈，可以聞到很遠的味道。','誰會汪汪叫，鼻子很靈？'],
+ rabbit:['兔子','rabbit','草地、家裡','大約 40 公分','兔子的長耳朵可以聽得很遠。','誰有長長的耳朵，跳得很快？'],
+ hamster:['倉鼠','hamster','家裡','大約 10 到 15 公分','倉鼠會把食物塞進臉頰的袋子裡帶回家。','誰會把食物塞進臉頰裡？'],
+ mouse:['老鼠','mouse','田野、房子附近','身體大約 7 到 10 公分','老鼠的門牙會一直長，所以要常常咬東西。','誰小小的，會吱吱叫，門牙一直長？'],
+ squirrel:['松鼠','squirrel','樹林、公園','身體大約 20 公分','松鼠有蓬鬆的大尾巴，很會爬樹。','誰有蓬鬆的大尾巴，在樹上找果實？'],
+ blackbear:['台灣黑熊','Formosan black bear','台灣的高山森林','身長大約 1.2 到 1.8 公尺','台灣黑熊胸前有白色的 V 字，是台灣最大的野生動物。','誰的胸前有白色的 V 字？'],
+ deer:['梅花鹿','sika deer','草原、樹林','肩高大約 90 公分','梅花鹿身上有白色斑點，公鹿有鹿角。','誰身上有白色斑點，公的頭上有鹿角？'],
+ leopardcat:['石虎','leopard cat','台灣的淺山樹林','身長大約 45 到 65 公分','石虎是台灣的野生小貓，耳朵後面有白色斑點。','誰是台灣的野生小貓，耳朵後面有白斑？'],
+ monkey:['台灣獼猴','Formosan macaque','台灣的山區','身長大約 40 到 55 公分','台灣獼猴是台灣特有的猴子，很會爬樹。','誰是台灣特有的猴子，很會爬樹？'],
+ panda:['貓熊','panda','中國的高山竹林','身長大約 1.2 到 1.8 公尺','貓熊最愛吃竹子，一天要吃很多。','誰黑白相間，最愛吃竹子？'],
+ redpanda:['小貓熊','red panda','高山的森林','身體大約 50 到 60 公分','小貓熊的尾巴有一圈一圈的花紋。','誰紅褐色，尾巴有一圈一圈的花紋？'],
+ koala:['無尾熊','koala','澳洲的尤加利樹上','大約 60 到 85 公分','無尾熊吃尤加利樹葉，一天大部分時間都在睡覺。','誰住在尤加利樹上，大部分時間都在睡覺？'],
+ fox:['狐狸','fox','森林、草原','身體大約 60 公分','狐狸有一條毛茸茸的大尾巴，耳朵很靈。','誰有毛茸茸的大尾巴，耳朵尖尖的？'],
+ raccoon:['浣熊','raccoon','森林、水邊','身體大約 50 到 60 公分','浣熊的臉好像戴了黑色的眼罩。','誰的臉好像戴了黑色眼罩？'],
+ hedgehog:['刺蝟','hedgehog','樹林、草叢','大約 15 到 30 公分','刺蝟遇到危險會捲成一顆刺球。','誰遇到危險會捲成一顆刺球？'],
+ pig:['豬','pig','農場','大小差很多','豬的鼻子很靈，會用鼻子在土裡找食物。','誰有一個圓圓的鼻子，會呼嚕呼嚕叫？'],
+ cow:['乳牛','cow','農場','肩高大約 1.4 公尺','乳牛身上有黑白花紋，可以產牛奶。','誰身上有黑白花紋，可以產牛奶？'],
+ sheep:['綿羊','sheep','農場、草原','大約 1 公尺長','綿羊的毛捲捲的，可以做成毛衣。','誰全身是捲捲的羊毛？'],
+ horse:['馬','horse','農場、草原','肩高大約 1.5 公尺','馬跑得很快，脖子上有長長的鬃毛。','誰跑得很快，脖子上有長長的鬃毛？'],
+ zebra:['斑馬','zebra','非洲的草原','肩高大約 1.3 公尺','每一隻斑馬的條紋都不一樣。','誰全身黑白條紋，長得像馬？'],
+ giraffe:['長頸鹿','giraffe','非洲的草原','大約 5 公尺高','長頸鹿是最高的動物，可以吃到高高的樹葉。','誰的脖子最長，是最高的動物？'],
+ elephant:['大象','elephant','非洲和亞洲的草原、森林','肩高大約 3 公尺','大象用長鼻子喝水、拿東西，還會打招呼。','誰有長長的鼻子和大大的耳朵？'],
+ lion:['獅子','lion','非洲的草原','公獅身長大約 2 公尺','公獅子有一大圈鬃毛，獅子會一群一起生活。','誰的公的有一大圈鬃毛？'],
+ tiger:['老虎','tiger','亞洲的森林','含尾巴大約 2 到 3 公尺','老虎是最大的貓科動物，身上有黑色條紋。','誰身上有黑色條紋，是最大的貓科動物？']
+},
+pond:{
+ frog:['青蛙','frog','池塘、水田','大約 5 到 10 公分','青蛙小時候是蝌蚪，住在水裡。','誰小時候是蝌蚪，長大會呱呱叫？'],
+ turtle:['烏龜','turtle','池塘、河邊','殼大約 20 公分','烏龜有硬硬的殼，很多烏龜可以把頭縮進去。','誰背著硬硬的殼，可以把頭縮進去？'],
+ carp:['鯉魚','carp','池塘、湖','可以長到 60 公分以上','鯉魚的嘴邊有短短的鬚。','誰的嘴邊有短短的鬚，常在池塘裡游？'],
+ goldfish:['金魚','goldfish','魚缸、池塘','大約 5 到 20 公分','金魚是很久以前人們從野生的魚養出來的。','誰是金色或紅色，常常養在魚缸裡？'],
+ catfish:['鯰魚','catfish','河流、池塘的水底','大小差很多','鯰魚的嘴邊有長長的鬚，像貓的鬍鬚。','誰的嘴邊有長長的鬍鬚，像貓一樣？'],
+ snail:['蝸牛','snail','潮濕的草叢、水邊','殼大約 2 到 5 公分','蝸牛背著殼慢慢爬，喜歡潮濕的地方。','誰背著螺旋形的殼，慢慢爬？'],
+ crayfish:['螯蝦','crayfish','水溝、池塘','大約 8 到 12 公分','螯蝦有一對紅紅的大鉗子。','誰有一對紅紅的大鉗子，住在水溝和池塘？'],
+ otter:['水獺','otter','河流、湖邊','身長大約 60 到 80 公分','水獺很會游泳，用前腳抓魚吃。','誰很會游泳，會用前腳抓魚吃？'],
+ salamander:['山椒魚','salamander','台灣高山的溪流旁','大約 10 公分','台灣的山椒魚住在高山上，是很珍貴的動物。','誰住在台灣高山的溪邊，長得像小蜥蜴？']
+},
+aquarium:{
+ clownfish:['小丑魚','clownfish','溫暖的海裡，住在海葵中','大約 8 到 11 公分','小丑魚住在海葵裡，海葵會保護牠。','誰住在海葵裡，身上有白色條紋？'],
+ bluetang:['藍倒吊','blue tang','溫暖的珊瑚礁','大約 25 到 30 公分','藍倒吊全身藍色，尾巴附近是黃色。','誰全身藍色，尾巴附近是黃色？'],
+ puffer:['河豚','puffer fish','海裡','大小差很多','河豚遇到危險，會把身體脹得圓圓的。','誰遇到危險會把身體脹得圓圓的？'],
+ seahorse:['海馬','seahorse','海草和珊瑚旁邊','大多十幾公分以下','小海馬是從海馬爸爸的育兒袋生出來的。','誰用尾巴勾住海草，爸爸會生寶寶？'],
+ octopus:['章魚','octopus','海底的石頭縫','大小差很多','章魚有八隻腳，遇到危險會噴墨汁逃跑。','誰有八隻腳，會噴墨汁？'],
+ jellyfish:['水母','jellyfish','大海裡','大小差很多','水母沒有骨頭，身體軟軟的。','誰沒有骨頭，身體像透明的傘？'],
+ starfish:['海星','starfish','海底、礁石','大多手掌大小','很多海星斷了腳，可以慢慢長回來。','誰長得像星星，常常有五隻腳？'],
+ crab:['螃蟹','crab','海邊、礁石','大小差很多','螃蟹常常橫著走，還有兩隻大鉗子。','誰常常橫著走，有兩隻大鉗子？'],
+ hermitcrab:['寄居蟹','hermit crab','海邊的沙灘','大多幾公分','寄居蟹住在別人的空殼裡，長大了就換一個大殼。','誰住在別人的空殼裡，長大就換殼？'],
+ shrimp:['蝦子','shrimp','海裡、河裡','大小差很多','蝦子遇到危險會用尾巴往後一彈逃走。','誰身體彎彎的，會用尾巴往後彈著逃走？'],
+ seaturtle:['海龜','sea turtle','溫暖的大海','殼大約 1 公尺','海龜媽媽會爬到沙灘上生蛋。','誰的腳像船槳，媽媽會到沙灘生蛋？'],
+ stingray:['魟魚','stingray','海底的沙地','大小差很多','魟魚的身體扁扁的，游泳好像在水裡飛。','誰的身體扁扁的，游泳好像在飛？'],
+ seal:['海豹','seal','冷冷的海邊','大約 1.5 到 2 公尺','海豹在岸上用肚子挪來挪去，在水裡游得很快。','誰在岸上用肚子挪來挪去，在水裡游得很快？'],
+ dolphin:['海豚','dolphin','大海裡','大約 2 到 4 公尺','海豚很聰明，會用聲音跟同伴說話。','誰很聰明，會用聲音跟同伴說話？'],
+ shark:['鯊魚','shark','大海裡','大小差很多','鯊魚的牙齒掉了，會再長出新的。','誰的牙齒掉了會再長出新的？'],
+ whale:['鯨魚','whale','大海裡','最大的藍鯨可以長到 30 公尺','鯨魚不是魚，牠要浮上水面用肺呼吸。','誰是最大的動物，要浮上水面呼吸？']
+}};
+const TYPE={forest:'昆蟲',sky:'鳥類',land:'陸上動物',pond:'池塘小溪',aquarium:'海洋生物'};
+const C={};let NO=0;const ORDER=[];
+Object.keys(RAW).forEach(z=>Object.keys(RAW[z]).forEach(id=>{const r=RAW[z][id];NO++;ORDER.push(id);C[id]={zh:r[0],en:r[1],home:r[2],size:r[3],fact:r[4],q:r[5],zone:z,no:NO}}));
+C.spider={zh:'蜘蛛',en:'spider',x:1};C.caterpillar={zh:'毛毛蟲',en:'caterpillar',x:1};
+/* 成長過程（像進化的樣子）：[名稱, 圖] */
+const LIFE={
+ butterfly:{k:'完全變態',s:[['卵',()=>stEgg('#fff1a8')],['幼蟲（毛毛蟲）',()=>stLarva('cater','#9ed65a','#b9e77a')],['蛹',()=>stPupa('chrys','#b9d98a')]]},
+ moth:{k:'完全變態',s:[['卵',()=>stEgg('#f3e6c8')],['幼蟲',()=>stLarva('cater','#d9c3a5','#e8d6bb')],['繭和蛹',()=>stPupa('cocoon','#fbf6ec')]]},
+ ladybug:{k:'完全變態',s:[['卵',()=>stEgg('#ffe082')],['幼蟲',()=>stLarva('long','#5a5866','#ff9e40')],['蛹',()=>stPupa('plain','#ffb36b')]]},
+ ant:{k:'完全變態',s:[['卵',()=>stEgg('#fffaf0')],['幼蟲',()=>stLarva('grub','#fffaf0','#fff1dc')],['蛹',()=>stPupa('plain','#f5e6cc')]]},
+ bee:{k:'完全變態',s:[['卵',()=>stEgg('#fffaf0')],['幼蟲',()=>stLarva('grub','#fff8e8','#fff1dc')],['蛹',()=>stPupa('plain','#fff3d6')]]},
+ beetle:{k:'完全變態',s:[['卵',()=>stEgg('#fffaf0')],['幼蟲',()=>stLarva('grub','#fff3dc','#f0b86a')],['蛹',()=>stPupa('soil','#c08a50')]]},
+ stag:{k:'完全變態',s:[['卵',()=>stEgg('#fffaf0')],['幼蟲',()=>stLarva('grub','#fff3dc','#f0b86a')],['蛹',()=>stPupa('soil','#d9a066')]]},
+ scarab:{k:'完全變態',s:[['卵',()=>stEgg('#fffaf0')],['幼蟲',()=>stLarva('grub','#fff3dc','#e8a95a')],['蛹',()=>stPupa('soil','#e0b87a')]]},
+ longhorn:{k:'完全變態',s:[['卵',()=>stEgg('#fffaf0')],['幼蟲（住在樹幹裡）',()=>stLarva('grub','#fff8ea','#f0c890')],['蛹',()=>stPupa('plain','#f5e6cc')]]},
+ firefly:{k:'完全變態',s:[['卵',()=>stEgg('#fff59d')],['幼蟲',()=>stLarva('long','#6d5a50','#fff59d')],['蛹',()=>stPupa('plain','#ffd180')]]},
+ mosquito:{k:'完全變態',s:[['卵',()=>stEgg('#9e9e9e')],['幼蟲（孑孓）',()=>stLarva('wrig','#9e9e9e','#bdbdbd')],['蛹',()=>stPupa('comma','#8d8d99')]]},
+ dragonfly:{k:'不完全變態',s:[['卵',()=>stEgg('#e0f2c8')],['稚蟲（水蠆，住在水裡）',()=>stNymph('#8a8a5a','#a3a370')]]},
+ cicada:{k:'不完全變態',s:[['卵',()=>stEgg('#fffaf0')],['若蟲（住在土裡）',()=>stNymph('#a5795a','#c49a6c')]]},
+ mantis:{k:'不完全變態',s:[['卵（卵鞘）',()=>stPupa('cocoon','#e8d6bb')],['若蟲',()=>svgIn('mantis',.7)]]},
+ cricket:{k:'不完全變態',s:[['卵',()=>stEgg('#fffaf0')],['若蟲',()=>svgIn('cricket',.7)]]},
+ grasshopper:{k:'不完全變態',s:[['卵',()=>stEgg('#f3e6c8')],['若蟲',()=>svgIn('grasshopper',.7)]]},
+ stick:{k:'不完全變態',s:[['卵',()=>stEgg('#c4a274')],['若蟲',()=>svgIn('stick',.7)]]},
+ frog:{k:'兩棲類的成長',s:[['卵',()=>stEgg('#3f4a3f')],['蝌蚪',()=>ART.tadpole],['長出腳的蝌蚪',()=>ART.tadlegs]]}
+};
+function svgIn(id,k){const o=60-60*k;return `<g transform="translate(${o},${o}) scale(${k})">${ART[id]}</g>`}
+const HIST={
+ tamsui:{e:'🏰',zh:'紅毛城',fact:'紅毛城在淡水，已經有快四百年的歷史。',
+  text:['很久很久以前，有人坐著大船，從很遠的地方來到淡水。','西班牙人先在淡水河邊的小山上，蓋了一座城堡。','後來荷蘭人來了，又把城堡蓋得更堅固。','那時候大家叫荷蘭人「紅毛」，所以這座城堡就叫做紅毛城。','現在它還站在淡水，我們可以去參觀。'],
+  qs:[{p:'紅毛城在哪裡？',t:['淡水','九份','鶯歌'],a:'淡水',ok:'對！紅毛城在淡水。'},{p:'為什麼叫紅毛城？',t:['大家叫荷蘭人紅毛','城牆是紅色的','城裡養紅色的貓'],a:'大家叫荷蘭人紅毛',ok:'對！那時候大家叫荷蘭人「紅毛」。'}]},
+ mackay:{e:'🦷',zh:'馬偕博士',fact:'馬偕博士在 1872 年來到淡水。',
+  text:['一百多年前，有一位從加拿大來的馬偕博士，坐船來到淡水。','那時候很多人牙齒痛，卻找不到醫生。','馬偕博士幫很多人拔掉痛痛的蛀牙。','他還在淡水蓋了學校，讓孩子可以讀書。','大家都很感謝這位遠道而來的好朋友。'],
+  qs:[{p:'馬偕博士從哪個國家來？',t:['加拿大','日本','荷蘭'],a:'加拿大',ok:'對！他從加拿大來。'},{p:'馬偕博士幫大家做什麼？',t:['拔蛀牙','蓋鐵路','放天燈'],a:'拔蛀牙',ok:'對！他幫很多人拔掉蛀牙，還蓋了學校。'}]},
+ jiufen:{e:'⛏️',zh:'九份',fact:'九份以前是挖金礦的熱鬧小鎮。',
+  text:['聽說從前，山上有一個小村子，只住了九戶人家。','大家一起下山買東西時，每樣都要買九份。','所以這個地方就叫做九份。','後來有人在附近發現了金子，很多人搬來挖金礦，九份變得好熱鬧。','現在的九份有彎彎的山路，還有好多小吃店。'],
+  qs:[{p:'九份這個名字是怎麼來的？',t:['買東西都要買九份','山上有九座山','村子有九條河'],a:'買東西都要買九份',ok:'對！聽說九戶人家買東西都要買九份。'},{p:'後來很多人到九份做什麼？',t:['挖金礦','種稻米','抓螃蟹'],a:'挖金礦',ok:'對！有人發現金子，大家來挖金礦。'}]},
+ yingge:{e:'🏺',zh:'鶯歌陶瓷',fact:'鶯歌是有名的陶瓷之都。',
+  text:['鶯歌的山上有一塊大石頭，看起來像一隻鳥。','所以這個地方叫做鶯歌。','鶯歌的土很適合做陶瓷，很多人在這裡做碗、盤子和花瓶。','現在大家叫鶯歌「陶瓷的故鄉」，還可以去體驗捏陶土。'],
+  qs:[{p:'鶯歌的名字跟什麼有關？',t:['像鳥的大石頭','一首好聽的歌','一條大河'],a:'像鳥的大石頭',ok:'對！山上有一塊像鳥的大石頭。'},{p:'鶯歌最有名的是什麼？',t:['陶瓷','金礦','天燈'],a:'陶瓷',ok:'對！鶯歌是陶瓷的故鄉。'}]},
+ pingxi:{e:'🏮',zh:'平溪天燈',fact:'平溪天燈在元宵節最熱鬧。',
+  text:['以前平溪山區的人，有時候要躲到山裡避難。','等到平安了，村子裡的人就放天燈，告訴山裡的家人：「可以回家囉！」','後來，放天燈變成祈福的活動。','每年元宵節，平溪的夜空會飄滿天燈，好像星星一樣。'],
+  qs:[{p:'以前的人放天燈，是為了什麼？',t:['報平安','抓魚','看月亮'],a:'報平安',ok:'對！放天燈告訴家人已經平安了。'},{p:'平溪什麼時候會放很多天燈？',t:['元宵節','端午節','中秋節'],a:'元宵節',ok:'對！元宵節的夜空飄滿天燈。'}]},
+ sanxia:{e:'🧱',zh:'三峽老街',fact:'三峽老街有漂亮的紅磚拱廊。',
+  text:['三峽有一條老街，兩邊是紅紅的磚頭房子。','房子前面有一個一個拱形的走廊，下雨天走在下面也不會淋濕。','以前這裡賣布、賣茶葉，非常熱鬧。','街的附近，還有一座雕刻得很漂亮的祖師廟。'],
+  qs:[{p:'三峽老街的房子是用什麼蓋的？',t:['紅磚','木頭','玻璃'],a:'紅磚',ok:'對！是紅紅的磚頭房子。'},{p:'拱形走廊有什麼好處？',t:['下雨不會淋濕','可以看星星','可以游泳'],a:'下雨不會淋濕',ok:'對！下雨天走在下面不會淋濕。'}]},
+ linfamily:{e:'🏯',zh:'林家花園',fact:'板橋林家花園是台灣有名的古老花園。',
+  text:['一百多年前，板橋有一個姓林的大家族。','他們蓋了一座很大的花園，裡面有池塘、假山、小橋和亭子。','花園裡還有好多不同形狀的門和窗。','現在林家花園開放給大家參觀，是台灣有名的古老花園。'],
+  qs:[{p:'林家花園在哪裡？',t:['板橋','淡水','平溪'],a:'板橋',ok:'對！林家花園在板橋。'},{p:'花園裡有什麼？',t:['池塘和小橋','火車站','金礦'],a:'池塘和小橋',ok:'對！有池塘、假山、小橋和亭子。'}]},
+ railway:{e:'🚂',zh:'第一條鐵路',fact:'台灣第一段鐵路從基隆通到台北。',
+  text:['清朝的時候，台灣巡撫劉銘傳想讓大家出門更方便。','他找人蓋了台灣的第一條鐵路。','火車從基隆開到台北，噗噗噗的冒著白煙。','以前要走很久的路，坐火車一下子就到了。'],
+  qs:[{p:'誰找人蓋了台灣第一條鐵路？',t:['劉銘傳','馬偕博士','荷蘭人'],a:'劉銘傳',ok:'對！是劉銘傳。'},{p:'第一段火車從哪裡開到哪裡？',t:['基隆到台北','淡水到九份','鶯歌到平溪'],a:'基隆到台北',ok:'對！從基隆開到台北。'}]}
+};
+const Z={
+ forest:{name:'昆蟲森林',icon:'🌳',hello:'我們到昆蟲森林了！聽，樹葉沙沙響。'},
+ sky:{name:'鳥兒天空',icon:'☁️',hello:'我們到鳥兒天空了！抬頭看，好多鳥在飛。'},
+ land:{name:'動物草原',icon:'🌾',hello:'我們到動物草原了！草地好軟，動物們在散步。'},
+ pond:{name:'池塘小溪',icon:'💧',hello:'我們到池塘小溪了！水面上有好多小漣漪。'},
+ aquarium:{name:'海洋水族館',icon:'🐳',hello:'我們到海洋水族館了！大水缸好藍好漂亮。'},
+ time:{name:'時光隧道',icon:'⏳',cards:Object.keys(HIST),hello:'我們坐上時光機，回到很久以前的新北！',hist:1}
+};
+Object.keys(RAW).forEach(z=>Z[z].cards=Object.keys(RAW[z]));
+const BUDDIES=[{id:'beetle',n:'小獨角仙'},{id:'clownfish',n:'小丑魚'},{id:'frog',n:'小青蛙'},{id:'dog',n:'小柴犬'},{id:'panda',n:'小貓熊'},{id:'owl',n:'小貓頭鷹'},{id:'rabbit',n:'小兔子'},{id:'otter',n:'小水獺'}];
+/* 生物知識（我最拿手） */
+const FACTQ={
+ forest:[
+  {p:'哪一隻是昆蟲？',o:['ant','spider','snail'],a:'ant',ok:'對！螞蟻有六隻腳，是昆蟲。蜘蛛有八隻腳，不是昆蟲喔。'},
+  {p:'誰會做蜂蜜？',o:['bee','ant','beetle'],a:'bee',ok:'對！蜜蜂把花蜜帶回家，做成蜂蜜。'},
+  {p:'昆蟲有幾隻腳？',t:['6 隻','8 隻','4 隻'],a:'6 隻',ok:'對！昆蟲都有六隻腳。'},
+  {p:'誰的尾巴會發光？',o:['firefly','cicada','ladybug'],a:'firefly',ok:'對！螢火蟲的尾巴會發光。'},
+  {p:'誰的前腳像鐮刀？',o:['mantis','butterfly','ant'],a:'mantis',ok:'對！螳螂用鐮刀一樣的前腳抓小蟲。'},
+  {p:'誰頭上有一對大夾子？',o:['stag','bee','cricket'],a:'stag',ok:'對！鍬形蟲的大顎像大夾子。'},
+  {p:'很多毛毛蟲長大會變成什麼？',o:['butterfly','bee','ant'],a:'butterfly',ok:'對！毛毛蟲會先變成蛹，再變成蝴蝶或蛾。'},
+  {p:'夏天在樹上大聲叫的是誰？',o:['cicada','ladybug','ant'],a:'cicada',ok:'對！是公蟬在叫。'}
+ ],
+ pond:[
+  {p:'青蛙小時候叫什麼？',t:['蝌蚪','毛毛蟲','小魚'],a:'蝌蚪',ok:'對！蝌蚪慢慢長出腳，就變成青蛙。'},
+  {p:'誰的腳有蹼，很會游泳？',o:['duck','snail','mosquito'],a:'duck',ok:'對！鴨子的腳有蹼，像划槳一樣。'},
+  {p:'誰可以在水面上走路？',o:['strider','snail','turtle'],a:'strider',ok:'對！水黽的腳很輕，可以站在水面上。'},
+  {p:'誰會衝進水裡抓魚？',o:['kingfisher','duck','frog'],a:'kingfisher',ok:'對！翠鳥從樹枝上衝進水裡抓魚。'},
+  {p:'蚊子的寶寶住在哪裡？',t:['水裡','樹上','土裡'],a:'水裡',ok:'對！蚊子的寶寶叫孑孓，住在水裡。'},
+  {p:'誰可以把頭縮進殼裡？',o:['turtle','duck','egret'],a:'turtle',ok:'對！烏龜害怕時會把頭縮進殼裡。'},
+  {p:'誰的嘴邊有短短的鬚？',o:['carp','frog','egret'],a:'carp',ok:'對！鯉魚嘴邊有鬚。'},
+  {p:'誰的寶寶叫水蠆？',o:['dragonfly','mosquito','frog'],a:'dragonfly',ok:'對！蜻蜓的寶寶叫水蠆。'}
+ ],
+ aquarium:[
+  {p:'誰有八隻腳？',o:['octopus','shark','puffer'],a:'octopus',ok:'對！章魚有八隻腳，上面還有吸盤。'},
+  {p:'鯨魚用什麼呼吸？',t:['肺','鰓','皮膚'],a:'肺',ok:'對！鯨魚要浮上水面，用肺呼吸。'},
+  {p:'誰常常橫著走？',o:['crab','whale','puffer'],a:'crab',ok:'對！螃蟹常常橫著走。'},
+  {p:'誰遇到危險會脹成圓球？',o:['puffer','octopus','clownfish'],a:'puffer',ok:'對！河豚會把身體脹得圓圓的。'},
+  {p:'誰住在海葵裡？',o:['clownfish','shark','crab'],a:'clownfish',ok:'對！小丑魚住在海葵裡。'},
+  {p:'誰沒有骨頭，身體軟軟的？',o:['jellyfish','turtle','shark'],a:'jellyfish',ok:'對！水母沒有骨頭。'},
+  {p:'誰的爸爸會生寶寶？',o:['seahorse','whale','starfish'],a:'seahorse',ok:'對！小海馬從海馬爸爸的育兒袋出生。'},
+  {p:'誰的牙齒掉了，會再長出新的？',o:['shark','whale','jellyfish'],a:'shark',ok:'對！鯊魚的牙齒掉了會再長。'}
+ ]
+};
+/* 自然小學堂（三、四年級自然常見主題，題目自己寫） */
+const SCIQ={
+ sky:[
+  {p:'鳥的身上長著什麼？',t:['羽毛','鱗片','殼'],a:'羽毛',ok:'對！鳥的身上長著羽毛。'},
+  {p:'鳥寶寶是怎麼出生的？',t:['從蛋裡孵出來','從土裡長出來','從樹上掉下來'],a:'從蛋裡孵出來',ok:'對！鳥寶寶從蛋裡孵出來。'},
+  {p:'哪一種鳥不會飛？',o:['penguin','sparrow','eagle'],a:'penguin',ok:'對！企鵝不會飛，可是很會游泳。'},
+  {say:'把小鳥長大的順序排好',p:'把小鳥長大的順序排好',order:['媽媽生蛋','孵蛋','小鳥破殼','學會飛'],ok:'對！生蛋、孵蛋、破殼，最後學會飛。'},
+  {p:'鳥用什麼吃東西？',t:['嘴巴（喙）','手','牙齒'],a:'嘴巴（喙）',ok:'對！鳥用喙吃東西，鳥沒有牙齒。'}
+ ],
+ land:[
+  {p:'哪一種動物是吃草的？',o:['cow','lion','tiger'],a:'cow',ok:'對！乳牛吃草。'},
+  {p:'哺乳類的寶寶喝什麼長大？',t:['媽媽的奶','花蜜','海水'],a:'媽媽的奶',ok:'對！哺乳類的寶寶喝媽媽的奶。'},
+  {p:'獅子和老虎吃什麼？',t:['肉','竹子','草'],a:'肉',ok:'對！牠們是吃肉的動物。'},
+  {p:'無尾熊的寶寶住在哪裡長大？',t:['媽媽的育兒袋','鳥巢','水裡'],a:'媽媽的育兒袋',ok:'對！無尾熊寶寶在媽媽的育兒袋裡長大。'},
+  {p:'刺蝟身上的刺是什麼變的？',t:['毛','骨頭','指甲'],a:'毛',ok:'對！刺蝟的刺是毛變硬的。'}
+ ],
+ forest:[
+  {p:'昆蟲的身體分成哪三部分？',t:['頭、胸、腹','頭、身、尾','上、中、下'],a:'頭、胸、腹',ok:'對！昆蟲的身體分成頭、胸、腹。'},
+  {p:'昆蟲的腳長在哪裡？',t:['胸部','頭部','腹部'],a:'胸部',ok:'對！六隻腳都長在胸部。'},
+  {say:'把蝴蝶長大的順序排好',p:'把蝴蝶長大的順序排好',order:['卵','幼蟲','蛹','蝴蝶'],ok:'對！卵、幼蟲、蛹，最後變成蝴蝶。'},
+  {p:'獨角仙的幼蟲吃什麼？',t:['腐葉土','花蜜','小魚'],a:'腐葉土',ok:'對！牠吃腐爛的葉子變成的土。'},
+  {p:'昆蟲用什麼聞味道、摸東西？',t:['觸角','尾巴','翅膀'],a:'觸角',ok:'對！觸角就像昆蟲的鼻子和手。'}
+ ],
+ pond:[
+  {say:'把青蛙長大的順序排好',p:'把青蛙長大的順序排好',order:['卵','蝌蚪','長出後腳','小青蛙'],ok:'對！蝌蚪先長出後腳，最後變成小青蛙。'},
+  {p:'布袋蓮為什麼可以浮在水面上？',t:['葉柄裡有空氣','它會游泳','它被線綁著'],a:'葉柄裡有空氣',ok:'對！胖胖的葉柄裡有空氣，像游泳圈。'},
+  {p:'魚用什麼游泳？',t:['鰭和尾巴','腳','翅膀'],a:'鰭和尾巴',ok:'對！魚擺動尾巴和鰭來游泳。'},
+  {p:'魚用什麼呼吸？',t:['鰓','鼻子','耳朵'],a:'鰓',ok:'對！魚用鰓在水裡呼吸。'},
+  {p:'白鷺鷥常常吃什麼？',t:['小魚和小蟲','青草','樹葉'],a:'小魚和小蟲',ok:'對！牠在水邊抓小魚和小蟲。'}
+ ],
+ aquarium:[
+  {p:'鯨魚是哪一類動物？',t:['哺乳類','魚類','鳥類'],a:'哺乳類',ok:'對！鯨魚和我們一樣是哺乳類。'},
+  {p:'海龜媽媽在哪裡生蛋？',t:['沙灘上','海底','樹上'],a:'沙灘上',ok:'對！海龜媽媽爬上沙灘生蛋。'},
+  {say:'把小海龜回到大海的順序排好',p:'把小海龜回到大海的順序排好',order:['媽媽生蛋','蛋孵化','小海龜爬向大海'],ok:'對！蛋孵化以後，小海龜會爬向大海。'},
+  {p:'海星斷了一隻腳，常常會怎麼樣？',t:['慢慢長回來','馬上死掉','變成魚'],a:'慢慢長回來',ok:'對！很多海星的腳可以再長回來。'},
+  {p:'哪一個是哺乳類？',o:['dolphin','shark','clownfish'],a:'dolphin',ok:'對！海豚是哺乳類，要浮上來呼吸。'}
+ ]
+};
+const STORY={
+ sky:{scene:['owl','sparrow'],text:['晚上，森林裡安安靜靜的。','貓頭鷹睜開圓圓的大眼睛，頭轉了一大圈，看看四周。','牠聽到草叢裡有小小的聲音，就輕輕的飛過去。','天亮了，貓頭鷹回到樹洞裡睡覺，換小麻雀起床唱歌。'],
+  qs:[{p:'貓頭鷹什麼時候出來找食物？',t:['晚上','早上','中午'],a:'晚上',ok:'對！貓頭鷹晚上出來找食物。'},{p:'天亮以後，貓頭鷹去哪裡？',t:['回樹洞睡覺','去海邊','去上學'],a:'回樹洞睡覺',ok:'對！牠回到樹洞裡睡覺。'}]},
+ land:{scene:['blackbear','deer'],text:['台灣的高山上，住著一隻台灣黑熊。','牠的胸前有一個白色的 V 字，好像戴著一條項鍊。','秋天到了，牠爬上樹，吃了好多樹上的果實。','吃得飽飽的，才有力氣度過冷冷的冬天。'],
+  qs:[{p:'台灣黑熊的胸前有什麼？',t:['白色的 V 字','紅色的圓點','藍色的條紋'],a:'白色的 V 字',ok:'對！胸前有白色的 V 字。'},{p:'秋天台灣黑熊吃什麼？',t:['樹上的果實','海裡的魚','花蜜'],a:'樹上的果實',ok:'對！牠爬上樹吃果實。'}]},
+ forest:{scene:['ladybug','butterfly'],text:['早上，小瓢蟲在葉子上醒來。','牠的紅色背上，有黑色的點點。','牠肚子餓了，就去找蚜蟲當早餐。','吃飽以後，牠打開翅膀，飛到花朵上曬太陽。'],
+  qs:[{p:'小瓢蟲的背是什麼顏色？',t:['紅色','藍色','綠色'],a:'紅色',ok:'對！紅色的背，上面有黑點點。'},{p:'小瓢蟲吃飽以後飛到哪裡？',t:['🌸 花朵','🌳 樹洞','💧 水裡'],a:'🌸 花朵',ok:'對！牠飛到花朵上曬太陽。'}]},
+ pond:{scene:['frog','dragonfly'],text:['池塘裡有一顆一顆的小黑點，那是青蛙的卵。','過了幾天，卵變成小蝌蚪，在水裡游來游去。','蝌蚪慢慢長出腳，尾巴越來越短。','最後，牠變成小青蛙，跳上了荷葉。'],
+  qs:[{p:'青蛙的卵會先變成什麼？',t:['蝌蚪','小魚','毛毛蟲'],a:'蝌蚪',ok:'對！卵先變成小蝌蚪。'},{p:'小青蛙最後跳到哪裡？',t:['荷葉','樹上','石頭'],a:'荷葉',ok:'對！牠跳上了荷葉。'}]},
+ aquarium:{scene:['puffer','jellyfish'],text:['水族館的大水缸裡，河豚慢慢游著。','忽然，牠覺得有危險，','馬上把身體脹得圓圓的，像一顆有刺的球。','危險走了，牠又變回原來的樣子，繼續找東西吃。'],
+  qs:[{p:'河豚覺得危險時，會怎麼樣？',t:['脹成圓球','變成綠色','躲進殼裡'],a:'脹成圓球',ok:'對！牠把身體脹得圓圓的。'},{p:'脹起來的河豚像什麼？',t:['有刺的球','西瓜','石頭'],a:'有刺的球',ok:'對！像一顆有刺的球。'}]}
+};
+/* 國語：認字 */
+const ZHQ={
+ sky:[
+  {say:'小鳥的鳥',p:'聽一聽，點出這個字',t:['鳥','島','魚'],a:'鳥',ok:'對！小鳥的鳥。',hint:'鳥的下面有四個點，像牠的腳和尾巴。'},
+  {say:'哪一個字有鳥？',p:'哪一個字有「鳥」？',t:['鴨','狗','花'],a:'鴨',ok:'對！鴨子的「鴨」右邊有一個鳥。',hint:'找找看有「鳥」的字。'},
+  {say:'孔雀',p:'點一張字卡，拼出「孔雀」',slots:['孔',null],t:['雀','狗','花'],a:'雀',ok:'對！孔雀。'},
+  {say:'一什麼鳥？',p:'一（　）鳥',t:['隻','條','本'],a:'隻',ok:'對！一隻鳥。'},
+  {say:'燕',p:'點一張注音卡，拼出「燕」',slots:['ㄧ',null,'ˋ'],t:['ㄢ','ㄚ','ㄡ'],a:'ㄢ',ok:'對！ㄧㄢˋ，燕。'},
+  {say:'羽毛的羽',p:'聽一聽，點出這個字',t:['羽','木','火'],a:'羽',ok:'對！羽毛的羽，像兩片羽毛。'}
+ ],
+ land:[
+  {say:'大象的象',p:'聽一聽，點出這個字',t:['象','貓','牛'],a:'象',ok:'對！大象的象。'},
+  {say:'哪一個字是犬字旁？',p:'哪一個字是「犭」犬字旁？',t:['狗','鳥','魚'],a:'狗',ok:'對！小狗的「狗」是犬字旁。',hint:'看看字的左邊。'},
+  {say:'貓熊',p:'點一張字卡，拼出「貓熊」',slots:['貓',null],t:['熊','鳥','魚'],a:'熊',ok:'對！貓熊。'},
+  {say:'一什麼大象？',p:'一（　）大象',t:['頭','條','本'],a:'頭',ok:'對！一頭大象。'},
+  {say:'一什麼馬？',p:'一（　）馬',t:['匹','本','朵'],a:'匹',ok:'對！一匹馬。'},
+  {say:'羊',p:'點一張注音卡，拼出「羊」',slots:['ㄧ',null,'ˊ'],t:['ㄤ','ㄚ','ㄡ'],a:'ㄤ',ok:'對！ㄧㄤˊ，羊。'}
+ ],
+ forest:[
+  {say:'蝴蝶的蝶',p:'聽一聽，點出這個字',t:['蝶','林','花'],a:'蝶',ok:'對！「蝶」是虫字旁，因為蝴蝶是昆蟲。',hint:'找找看左邊有「虫」的字。'},
+  {say:'哪一個字是虫字旁？',p:'哪一個字是「虫」字旁？',t:['蜂','樹','草'],a:'蜂',ok:'對！蜜蜂的「蜂」是虫字旁。',hint:'看看字的左邊。'},
+  {say:'螳螂',p:'點一張字卡，拼出「螳螂」',slots:['螳',null],t:['螂','林','花'],a:'螂',ok:'對！螳螂兩個字都是虫字旁。'},
+  {say:'一什麼蝴蝶？',p:'一（　）蝴蝶',t:['隻','本','張'],a:'隻',ok:'對！一隻蝴蝶。'},
+  {say:'蜂',p:'點一張注音卡，拼出「蜂」',slots:['ㄈ',null],t:['ㄥ','ㄚ','ㄡ'],a:'ㄥ',ok:'對！ㄈㄥ，蜂。'},
+  {say:'螢火蟲的螢',p:'聽一聽，點出這個字',t:['螢','鳥','雲'],a:'螢',ok:'對！「螢」下面有一個虫。',hint:'找找看下面有「虫」的字。'}
+ ],
+ pond:[
+  {say:'池塘的池',p:'聽一聽，點出這個字',t:['池','森','鳥'],a:'池',ok:'對！「池」是三點水，因為池塘裡有水。',hint:'找找看左邊有三點水的字。'},
+  {say:'哪一個字是三點水？',p:'哪一個字是「氵」三點水？',t:['湖','林','蛙'],a:'湖',ok:'對！湖裡有水，所以是三點水。',hint:'看看字的左邊有沒有三個點。'},
+  {say:'蜻蜓',p:'點一張字卡，拼出「蜻蜓」',slots:['蜻',null],t:['蜓','鳥','花'],a:'蜓',ok:'對！蜻蜓。'},
+  {say:'一什麼魚？',p:'一（　）魚',t:['條','本','張'],a:'條',ok:'對！一條魚。'},
+  {say:'魚',p:'點一張注音卡，拼出「魚」',slots:[null,'ˊ'],t:['ㄩ','ㄚ','ㄠ'],a:'ㄩ',ok:'對！ㄩˊ，魚。'},
+  {say:'鷺鷥的鷺',p:'聽一聽，點出這個字',t:['鷺','路','露'],a:'鷺',ok:'對！「鷺」下面有一個鳥，因為白鷺鷥是鳥。',hint:'找找看下面有「鳥」的字。'}
+ ],
+ aquarium:[
+  {say:'鯨魚的鯨',p:'聽一聽，點出這個字',t:['鯨','海','貝'],a:'鯨',ok:'對！「鯨」是魚字旁。不過鯨魚其實不是魚喔。',hint:'找找看左邊有「魚」的字。'},
+  {say:'哪一個字是魚字旁？',p:'哪一個字是「魚」字旁？',t:['鯊','蝦','海'],a:'鯊',ok:'對！鯊魚的「鯊」是魚字旁。',hint:'看看字的左邊。'},
+  {say:'螃蟹',p:'點一張字卡，拼出「螃蟹」',slots:['螃',null],t:['蟹','海','魚'],a:'蟹',ok:'對！螃蟹兩個字都是虫字旁。'},
+  {say:'一什麼鯊魚？',p:'一（　）鯊魚',t:['條','朵','本'],a:'條',ok:'對！一條鯊魚。'},
+  {say:'蝦',p:'點一張注音卡，拼出「蝦」',slots:['ㄒ','ㄧ',null],t:['ㄚ','ㄡ','ㄢ'],a:'ㄚ',ok:'對！ㄒㄧㄚ，蝦。'},
+  {say:'海星的星',p:'聽一聽，點出這個字',t:['星','早','是'],a:'星',ok:'對！海星的星，就是天上星星的星。'}
+ ]
+};
+/* 國語：詞語和造句（三年級程度） */
+const WORDQ={
+ sky:[
+  {say:'展翅高飛是什麼意思？',p:'「展翅高飛」是什麼意思？',t:['張開翅膀飛得很高','收起翅膀睡覺','在水裡游泳'],a:'張開翅膀飛得很高',ok:'對！老鷹展翅高飛。'},
+  {say:'嘰嘰喳喳是什麼意思？',p:'「嘰嘰喳喳」是什麼聲音？',t:['鳥叫的聲音','下雨的聲音','汽車的聲音'],a:'鳥叫的聲音',ok:'對！麻雀嘰嘰喳喳的叫。'},
+  {say:'排一排，變成一個句子',p:'排一排，變成一個句子',order:['燕子','在屋簷下','做窩'],pre:1,ok:'對！燕子在屋簷下做窩。'},
+  {say:'排一排，變成一個句子',p:'排一排，變成一個句子',order:['貓頭鷹','在晚上','找食物'],pre:1,ok:'對！貓頭鷹在晚上找食物。'}
+ ],
+ land:[
+  {say:'毛茸茸是什麼意思？',p:'「毛茸茸」是什麼意思？',t:['毛很多很軟','很硬','很濕'],a:'毛很多很軟',ok:'對！小兔子毛茸茸的。'},
+  {say:'活蹦亂跳是什麼意思？',p:'「活蹦亂跳」是什麼意思？',t:['很有精神的跳來跳去','生病躺著','慢慢走'],a:'很有精神的跳來跳去',ok:'對！小兔子活蹦亂跳。'},
+  {say:'排一排，變成一個句子',p:'排一排，變成一個句子',order:['貓熊','坐在地上','吃竹子'],pre:1,ok:'對！貓熊坐在地上吃竹子。'},
+  {say:'排一排，變成一個句子',p:'排一排，變成一個句子',order:['小兔子','活蹦亂跳的','吃紅蘿蔔'],pre:1,ok:'對！小兔子活蹦亂跳的吃紅蘿蔔。'}
+ ],
+ forest:[
+  {say:'閃閃發光是什麼意思？',p:'「閃閃發光」是什麼意思？',t:['一直發出亮光','跑得很快','很生氣'],a:'一直發出亮光',ok:'對！螢火蟲的尾巴閃閃發光。'},
+  {say:'成群結隊是什麼意思？',p:'「成群結隊」是什麼意思？',t:['很多一起行動','一個人走','躲起來'],a:'很多一起行動',ok:'對！螞蟻常常成群結隊去搬食物。'},
+  {say:'小心翼翼是什麼意思？',p:'「小心翼翼」是什麼意思？',t:['非常小心','非常快','非常大聲'],a:'非常小心',ok:'對！小心翼翼就是非常小心。'},
+  {say:'排一排，變成一個句子',p:'排一排，變成一個句子',order:['螢火蟲','在晚上','閃閃發光'],pre:1,ok:'對！螢火蟲在晚上閃閃發光。'},
+  {say:'排一排，變成一個句子',p:'排一排，變成一個句子',order:['蜜蜂','忙著','採花蜜'],pre:1,ok:'對！蜜蜂忙著採花蜜。'},
+  {say:'排一排，變成一個句子',p:'排一排，變成一個句子',order:['螞蟻','成群結隊的','搬食物','回家'],pre:1,ok:'對！螞蟻成群結隊的搬食物回家。'}
+ ],
+ pond:[
+  {say:'一動也不動是什麼意思？',p:'「一動也不動」是什麼意思？',t:['完全不動','一直跳','動得很快'],a:'完全不動',ok:'對！白鷺鷥一動也不動的等小魚。'},
+  {say:'慢吞吞是什麼意思？',p:'「慢吞吞」是什麼意思？',t:['很慢','很快','很高'],a:'很慢',ok:'對！烏龜慢吞吞的爬。'},
+  {say:'游來游去是什麼意思？',p:'「游來游去」是什麼意思？',t:['在水裡到處游','在天上飛','躺著睡覺'],a:'在水裡到處游',ok:'對！小魚在池塘裡游來游去。'},
+  {say:'排一排，變成一個句子',p:'排一排，變成一個句子',order:['小青蛙','跳上','荷葉'],pre:1,ok:'對！小青蛙跳上荷葉。'},
+  {say:'排一排，變成一個句子',p:'排一排，變成一個句子',order:['烏龜','慢吞吞的','爬上岸'],pre:1,ok:'對！烏龜慢吞吞的爬上岸。'},
+  {say:'排一排，變成一個句子',p:'排一排，變成一個句子',order:['白鷺鷥','站在水邊','抓','小魚'],pre:1,ok:'對！白鷺鷥站在水邊抓小魚。'}
+ ],
+ aquarium:[
+  {say:'五顏六色是什麼意思？',p:'「五顏六色」是什麼意思？',t:['顏色很多','只有黑色','看不見'],a:'顏色很多',ok:'對！熱帶魚五顏六色，很漂亮。'},
+  {say:'興高采烈是什麼意思？',p:'「興高采烈」是什麼意思？',t:['非常開心','非常難過','非常累'],a:'非常開心',ok:'對！我們興高采烈的去水族館。'},
+  {say:'軟綿綿是什麼意思？',p:'「軟綿綿」是什麼意思？',t:['很軟','很硬','很燙'],a:'很軟',ok:'對！水母的身體軟綿綿的。'},
+  {say:'排一排，變成一個句子',p:'排一排，變成一個句子',order:['小丑魚','躲在','海葵裡'],pre:1,ok:'對！小丑魚躲在海葵裡。'},
+  {say:'排一排，變成一個句子',p:'排一排，變成一個句子',order:['鯨魚','浮上水面','呼吸'],pre:1,ok:'對！鯨魚浮上水面呼吸。'},
+  {say:'排一排，變成一個句子',p:'排一排，變成一個句子',order:['我們','興高采烈的','去','水族館'],pre:1,ok:'對！我們興高采烈的去水族館。'}
+ ]
+};
+/* 國語：短文 */
+const DUAN={
+ forest:{title:'螢火蟲的燈',art:'firefly',text:['夏天的晚上，草叢裡亮起一點一點的小光。','那是螢火蟲在打招呼。','螢火蟲的尾巴會發光，閃一閃，好像在說：「我在這裡！」','螢火蟲很怕強光，也需要乾淨的水和草地。','所以看螢火蟲的時候，不要用手電筒照牠們。'],
+  qs:[{p:'螢火蟲哪裡會發光？',t:['尾巴','頭','翅膀'],a:'尾巴',ok:'對！螢火蟲的尾巴會發光。'},{p:'看螢火蟲的時候，不要做什麼？',t:['用手電筒照牠們','小聲說話','慢慢走'],a:'用手電筒照牠們',ok:'對！螢火蟲很怕強光。'},{p:'螢火蟲需要什麼樣的地方？',t:['乾淨的水和草地','很亮的燈','很吵的馬路'],a:'乾淨的水和草地',ok:'對！要有乾淨的水和草地。'}]},
+ pond:{title:'白鷺鷥抓魚',art:'egret',text:['池塘邊站著一隻白鷺鷥，牠的羽毛白白的，腳又細又長。','牠一動也不動，眼睛盯著水面。','忽然，一條小魚游過來，白鷺鷥把尖尖的嘴巴往水裡一啄，就抓到了午餐。','吃飽以後，牠張開翅膀，飛到樹上休息。'],
+  qs:[{p:'白鷺鷥的腳長什麼樣子？',t:['又細又長','又短又胖','有蹼'],a:'又細又長',ok:'對！腳又細又長。'},{p:'白鷺鷥用什麼抓魚？',t:['尖尖的嘴巴','腳','翅膀'],a:'尖尖的嘴巴',ok:'對！用尖尖的嘴巴一啄。'},{p:'吃飽以後，白鷺鷥去哪裡？',t:['飛到樹上休息','跳進水裡','回到海邊'],a:'飛到樹上休息',ok:'對！牠飛到樹上休息。'}]},
+ aquarium:{title:'海馬爸爸',art:'seahorse',text:['在海草之間，住著一隻海馬爸爸。','海馬游泳游得很慢，常常用捲捲的尾巴勾住海草，免得被海水沖走。','海馬爸爸的肚子上有一個育兒袋。','海馬媽媽把卵放進袋子裡，過了一段時間，小海馬就從爸爸的袋子裡游出來了。'],
+  qs:[{p:'海馬用什麼勾住海草？',t:['尾巴','嘴巴','鰭'],a:'尾巴',ok:'對！用捲捲的尾巴。'},{p:'小海馬從哪裡游出來？',t:['爸爸的育兒袋','媽媽的嘴巴','海草裡'],a:'爸爸的育兒袋',ok:'對！從爸爸的育兒袋游出來。'},{p:'海馬游泳游得怎麼樣？',t:['很慢','很快','不會游'],a:'很慢',ok:'對！海馬游得很慢。'}]}
+};
+/* 英語（三年級程度的句型） */
+const MISS={cat:[1,'a','o','u'],dog:[1,'o','a','i'],pig:[1,'i','a','o'],cow:[1,'o','a','e'],hen:[1,'e','a','o'],fox:[1,'o','a','i'],lion:[1,'i','a','o'],ant:[1,'n','m','r'],bee:[1,'e','a','o'],frog:[2,'o','a','u'],duck:[1,'u','a','o'],crab:[2,'a','o','i'],shark:[2,'a','o','e'],whale:[2,'a','o','i'],snail:[2,'a','o','e'],turtle:[1,'u','a','i']};
+const ENZONE={sky:['duck','owl','penguin','parrot','hen','eagle'],land:['cat','dog','pig','cow','lion','fox','rabbit'],forest:['ant','bee','butterfly','ladybug','firefly'],pond:['frog','turtle','snail','goldfish','otter'],aquarium:['crab','shark','whale','octopus','jellyfish']};
+const ENS={
+ sky:[{s:'I see an owl.',a:'owl',o:['owl','parrot','hen']},{s:'The duck can swim.',a:'duck',o:['duck','eagle','owl']},{q:'Can a penguin fly?',show:'penguin',a:"No, it can't."},{q:'Is it a duck?',show:'hen',a:"No, it isn't."}],
+ land:[{s:'I like cats.',a:'cat',o:['cat','dog','pig']},{s:'The rabbit can jump.',a:'rabbit',o:['rabbit','cow','pig']},{q:'Can a dog run?',show:'dog',a:'Yes, it can.'},{q:'Is it a lion?',show:'tiger',a:"No, it isn't."}],
+ forest:[{s:'I see a bee.',a:'bee',o:['bee','ant','butterfly']},{s:"It's a ladybug.",a:'ladybug',o:['ladybug','bee','ant']},{q:'Can a bee fly?',show:'bee',a:'Yes, it can.'},{q:'Is it a butterfly?',show:'ant',a:"No, it isn't."}],
+ pond:[{s:'The frog can jump.',a:'frog',o:['frog','duck','snail']},{s:'The turtle can swim.',a:'turtle',o:['turtle','frog','snail']},{q:'Can a turtle fly?',show:'turtle',a:"No, it can't."},{q:'Is it a frog?',show:'frog',a:'Yes, it is.'}],
+ aquarium:[{s:"It's a crab.",a:'crab',o:['crab','shark','whale']},{s:'I see a big whale.',a:'whale',o:['whale','crab','octopus']},{q:'Can a shark swim?',show:'shark',a:'Yes, it can.'},{q:'Is it a crab?',show:'octopus',a:"No, it isn't."}]
+};
+const MNAME={unit:'課本小學堂',life:'成長變身',know:'我最拿手',story:'聽故事',sci:'自然小學堂',zh:'認字關',word:'詞語造句',duan:'讀短文',en:'英語關',hist:'時光故事'};
+const MICON={unit:'📚',life:'🐛',know:'⭐',story:'🎧',sci:'🔬',zh:'🈶',word:'🧩',duan:'📜',en:'🔤',hist:'⏳'};
+/* 課本小學堂：照康軒四年級自然、社會的單元主題，題目自己寫 */
+const UNITS=[
+ {id:'n1',sub:'自然',sem:'四上',name:'地表的靜與動',zone:'land',intro:['地球的表面有岩石、沙和土壤。','大雨、河水和風，會慢慢改變地表的樣子。','地震來的時候，要記得趴下、掩護、穩住。'],qs:[
+  {p:'河邊圓圓滑滑的石頭，是被什麼磨圓的？',t:['流水','火','電風扇'],a:'流水',ok:'對！石頭被流水沖來沖去，慢慢磨圓了。'},
+  {p:'土壤是怎麼來的？',t:['岩石慢慢碎掉變成的','從天上掉下來的','工廠做出來的'],a:'岩石慢慢碎掉變成的',ok:'對！岩石慢慢碎掉，再加上腐爛的動植物，就變成土壤。'},
+  {p:'地震的時候要怎麼做？',t:['趴下、掩護、穩住','馬上搭電梯','站在窗戶旁邊'],a:'趴下、掩護、穩住',ok:'對！趴下、掩護、穩住，保護好自己的頭。'},
+  {say:'把地震時保護自己的動作排好',p:'把地震時保護自己的動作排好',order:['趴下','掩護','穩住'],ok:'對！趴下、掩護、穩住。'},
+  {p:'連續下大雨以後，山坡可能會發生什麼？',t:['山崩或土石流','下雪','長出新的山'],a:'山崩或土石流',ok:'對！大雨後要小心山崩和土石流。'}]},
+ {id:'n2',sub:'自然',sem:'四上',name:'水生生物與環境',zone:'pond',intro:['有的生物住在水裡，有的住在陸地上。','水生植物有的浮在水面，有的挺出水面，有的整株沉在水裡。','魚用鰓呼吸，用鰭和尾巴游泳。'],qs:[
+  {p:'布袋蓮是哪一種水生植物？',t:['漂浮在水面','整株沉在水底','長在樹上'],a:'漂浮在水面',ok:'對！布袋蓮漂浮在水面上。'},
+  {p:'荷花的葉子和花長在哪裡？',t:['挺出水面','沉在水底','埋在土裡'],a:'挺出水面',ok:'對！荷花是挺水植物。'},
+  {p:'金魚藻長在哪裡？',t:['整株沉在水裡','浮在水面','長在岸上'],a:'整株沉在水裡',ok:'對！金魚藻是沉水植物。'},
+  {p:'魚靠什麼保持平衡和轉彎？',t:['鰭','鬍鬚','眼睛'],a:'鰭',ok:'對！魚用鰭保持平衡和轉彎。'},
+  {p:'怎樣做可以愛護水邊的生物？',t:['不亂丟垃圾','把垃圾丟進河裡','把小魚都抓回家'],a:'不亂丟垃圾',ok:'對！保持水邊乾淨，生物才能好好生活。'}]},
+ {id:'n3',sub:'自然',sem:'四上',name:'有趣的聲光現象',intro:['聲音是東西振動產生的。','聲音可以在空氣、水和牆壁裡傳過去。','光會直直的前進，遇到鏡子會反射回來。'],qs:[
+  {p:'聲音是怎麼產生的？',t:['東西振動','東西變冷','東西變大'],a:'東西振動',ok:'對！東西振動就會產生聲音。'},
+  {p:'用手按住正在響的鈴，聲音會怎麼樣？',t:['變小或停止','變更大','變成光'],a:'變小或停止',ok:'對！不振動了，聲音就停了。'},
+  {p:'光遇到鏡子會怎麼樣？',t:['反射回來','被吃掉','變成聲音'],a:'反射回來',ok:'對！鏡子會把光反射回來。'},
+  {p:'光是怎麼前進的？',t:['直直的前進','彎彎曲曲的前進','跳著前進'],a:'直直的前進',ok:'對！光會直直的前進，所以會有影子。'},
+  {p:'隔壁房間的聲音，是靠什麼傳過來的？',t:['空氣和牆壁','手電筒','電視遙控器'],a:'空氣和牆壁',ok:'對！聲音可以穿過空氣和牆壁。'}]},
+ {id:'n4',sub:'自然',sem:'四上',name:'好玩的電路',intro:['電池、電線和燈泡接成一個完整的圈，','電才會流動，燈泡就會亮。','這一個圈，叫做電路。'],qs:[
+  {p:'燈泡要亮，電路要怎麼接？',t:['接成一個完整的圈','中間剪斷','泡在水裡'],a:'接成一個完整的圈',ok:'對！要接成完整的電路。'},
+  {p:'下面哪一個東西會導電？',t:['鐵做的迴紋針','橡皮擦','木頭筷子'],a:'鐵做的迴紋針',ok:'對！金屬通常會導電。'},
+  {p:'用濕濕的手摸插座安全嗎？',t:['不安全','很安全'],a:'不安全',ok:'對！濕手碰插座很危險，一定不要。'},
+  {p:'兩顆電池串在一起，燈泡會怎麼樣？',t:['變得比較亮','變得比較暗','不會亮'],a:'變得比較亮',ok:'對！兩顆電池串聯，燈泡會比較亮。'},
+  {p:'離開房間時怎麼做可以省電？',t:['隨手關燈','把燈全部打開','開著冰箱門'],a:'隨手關燈',ok:'對！隨手關燈就能省電。'}]},
+ {id:'n7',sub:'自然',sem:'四下',name:'昆蟲大解密',zone:'forest',intro:['昆蟲的身體分成頭、胸、腹，有六隻腳。','有蛹的昆蟲叫做完全變態，沒有蛹的叫做不完全變態。','昆蟲會用顏色和形狀保護自己。'],qs:[
+  {p:'昆蟲的身體分成哪三部分？',t:['頭、胸、腹','頭、身、尾','上、中、下'],a:'頭、胸、腹',ok:'對！頭、胸、腹。'},
+  {p:'下面誰是不完全變態？',o:['dragonfly','butterfly','bee'],a:'dragonfly',ok:'對！蜻蜓沒有蛹，是不完全變態。'},
+  {p:'竹節蟲長得像樹枝，有什麼好處？',t:['不容易被天敵發現','比較好吃','飛得比較快'],a:'不容易被天敵發現',ok:'對！牠躲在樹上，天敵很難發現。'},
+  {p:'蜜蜂和蝴蝶可以幫植物做什麼？',t:['傳花粉','澆水','剪葉子'],a:'傳花粉',ok:'對！牠們幫植物傳花粉，植物才能結果。'},
+  {say:'把蝴蝶長大的順序排好',p:'把蝴蝶長大的順序排好',order:['卵','幼蟲','蛹','蝴蝶'],ok:'對！卵、幼蟲、蛹、蝴蝶。'}]},
+ {id:'s1',sub:'社會',sem:'四上',name:'家鄉的自然環境',intro:['家鄉的地形，有山地、丘陵、台地和平原。','新北市有山也有海，淡水河從這裡流進大海。','夏天常常有颱風，我們要做好準備。'],qs:[
+  {p:'看地圖的時候，上方通常是哪一個方位？',t:['北','南','西'],a:'北',ok:'對！地圖上方通常是北方。'},
+  {p:'又高又陡的地形叫做什麼？',t:['山地','平原','海洋'],a:'山地',ok:'對！又高又陡的是山地。'},
+  {p:'又低又平、適合種稻子的地形叫做什麼？',t:['平原','山地','丘陵'],a:'平原',ok:'對！平原又低又平。'},
+  {p:'颱風來的時候要怎麼做？',t:['待在安全的室內','去海邊看浪','爬到屋頂上'],a:'待在安全的室內',ok:'對！颱風天要待在安全的室內。'},
+  {p:'怎樣做可以節約用水？',t:['水龍頭隨手關緊','一直開著水龍頭','用水洗馬路玩'],a:'水龍頭隨手關緊',ok:'對！隨手關緊水龍頭。'}]},
+ {id:'s2',sub:'社會',sem:'四上',name:'家鄉的傳統住屋與器物',intro:['以前很多人住在三合院。','三合院的房子圍成像注音ㄇ的形狀，中間的空地可以曬穀子。','以前的人用灶煮飯，用扁擔挑東西。'],qs:[
+  {p:'三合院的形狀像哪一個注音符號？',t:['ㄇ','ㄅ','ㄆ'],a:'ㄇ',ok:'對！三合院像注音ㄇ。'},
+  {p:'三合院中間的空地，以前常用來做什麼？',t:['曬穀子','停汽車','游泳'],a:'曬穀子',ok:'對！以前在這裡曬穀子。'},
+  {p:'以前的人用什麼煮飯？',t:['灶','微波爐','烤麵包機'],a:'灶',ok:'對！以前用灶燒柴煮飯。'},
+  {p:'扁擔是用來做什麼的？',t:['挑東西','寫字','釣魚'],a:'挑東西',ok:'對！扁擔放在肩膀上挑東西。'}]},
+ {id:'s3',sub:'社會',sem:'四上',name:'家鄉的傳統信仰與老街',intro:['廟是大家拜拜、聚會的地方。','老街有很久以前的房子和小店。','三峽老街有漂亮的紅磚拱廊，淡水老街就在河邊。'],qs:[
+  {p:'以前的人常常在哪裡拜拜、聚會？',t:['廟','電影院','游泳池'],a:'廟',ok:'對！廟是大家聚會的地方。'},
+  {p:'三峽老街的房子是用什麼蓋的？',t:['紅磚','玻璃','冰塊'],a:'紅磚',ok:'對！是紅磚房子。'},
+  {p:'參觀古蹟的時候要怎麼做？',t:['不亂畫、不亂摸','在牆上寫名字','大聲吵鬧'],a:'不亂畫、不亂摸',ok:'對！一起保護古蹟。'},
+  {p:'為什麼要保存老街？',t:['可以知道以前的生活','因為它很新','因為不能走路'],a:'可以知道以前的生活',ok:'對！老街讓我們認識以前的生活。'}]},
+ {id:'s4',sub:'社會',sem:'四上',name:'家鄉的作息、節慶與節日',intro:['過年要大掃除、吃年夜飯、拿紅包。','元宵節提燈籠，端午節吃粽子、划龍舟。','中秋節賞月、吃月餅。'],qs:[
+  {p:'端午節吃什麼？',t:['粽子','月餅','湯圓'],a:'粽子',ok:'對！端午節吃粽子。'},
+  {p:'中秋節常做什麼？',t:['賞月、吃月餅','划龍舟','放鞭炮拜年'],a:'賞月、吃月餅',ok:'對！中秋節賞月、吃月餅。'},
+  {p:'元宵節常做什麼？',t:['提燈籠','吃粽子','吃月餅'],a:'提燈籠',ok:'對！元宵節提燈籠、猜燈謎。'},
+  {say:'把這些節日照一年的順序排好',p:'把這些節日照一年的順序排好',order:['春節','元宵節','端午節','中秋節'],ok:'對！春節、元宵節、端午節，然後是中秋節。'},
+  {p:'母親節在幾月？',t:['五月','八月','十二月'],a:'五月',ok:'對！母親節在五月。'}]}
+];
+/* ---------- 工具 ---------- */
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pickN=(a,n)=>shuf(a).slice(0,n);
+const SIMPLE=Object.keys(C).filter(k=>!/ /.test(C[k].en));
+const others=(id,n,pool)=>pickN((pool||Object.keys(C)).filter(k=>k!==id),n);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const cardName=id=>C[id]?C[id].zh:HIST[id].zh;
+const cardFact=id=>C[id]?C[id].fact:HIST[id].fact;
+const cardPic=(id,size)=>C[id]?art(id,size):`<span class="hist" style="font-size:${Math.round((size||96)*.8)}px">${HIST[id].e}</span>`;
+
+/* ---------- 進度 ---------- */
+const KEY='explorer4';
+let S={buddy:null,cards:{},visits:{},trips:0,days:[],done:{},rate:'s',last:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(typeof S.buddy==='number')S.buddy=null;
+if(!S.visits)S.visits={};if(!S.done)S.done={};
+if(['vs','s','n'].indexOf(S.rate)<0)S.rate='s';
+Object.keys(S.cards).forEach(k=>{if(!C[k]&&!HIST[k])delete S.cards[k]});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const buddy=()=>BUDDIES.find(b=>b.id===S.buddy)||BUDDIES[0];
+const TOTAL=Object.keys(Z).reduce((n,k)=>n+Z[k].cards.length,0);
+
+/* ---------- 聲音 ---------- */
+const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
+let voices=[];const HELD=new Set();
+function loadV(){try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}}
+const vZh=()=>voices.find(v=>/^zh[-_]TW/i.test(v.lang))||voices.find(v=>/^zh[-_]Hant/i.test(v.lang))||voices.find(v=>/^zh[-_]HK/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang));
+const vEn=()=>{const us=voices.filter(v=>/^en[-_]US/i.test(v.lang));return us.find(v=>/Samantha|Ava|Allison|Google US/i.test(v.name))||us[0]||voices.find(v=>/^en/i.test(v.lang))};
+const RATE={vs:{zh:.62,en:.55,n:'很慢',e:'🐢'},s:{zh:.76,en:.68,n:'慢',e:'🐌'},n:{zh:.9,en:.82,n:'正常',e:'🐇'}};
+let sayRun=0;
+function stopSay(){sayRun++;try{synth&&synth.cancel()}catch(e){}HELD.clear()}
+function say1(text,lang){
+  return new Promise(res=>{
+    if(!synth)return setTimeout(res,200);
+    const v=lang==='en'?vEn():vZh();
+    const u=new SpeechSynthesisUtterance(text);
+    if(v){u.voice=v;u.lang=v.lang}else{u.lang=lang==='en'?'en-US':'zh-TW'}
+    u.rate=RATE[S.rate][lang==='en'?'en':'zh'];
+    let done=false;const fin=()=>{if(!done){done=true;clearTimeout(tm);HELD.delete(u);res()}};
+    const tm=setTimeout(fin,3000+text.length*(lang==='en'?160:420)/u.rate);
+    u.onend=fin;u.onerror=fin;HELD.add(u);
+    try{if(synth.paused)synth.resume()}catch(e){}
+    synth.speak(u);
+  });
+}
+async function say(segs){
+  stopSay();const my=sayRun;
+  for(const s of segs){if(my!==sayRun)return;await say1(s[0],s[1]);if(my!==sayRun)return;await new Promise(r=>setTimeout(r,220))}
+}
+let ac=null;
+function chime(){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const t=ac.currentTime;[523.25,659.25,783.99].forEach((f,i)=>{
+      const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0,t+i*.11);g.gain.linearRampToValueAtTime(.12,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.11+.35);
+      o.connect(g);g.connect(ac.destination);o.start(t+i*.11);o.stop(t+i*.11+.4);
+    });
+  }catch(e){}
+}
+
+/* ---------- 題目產生 ---------- */
+function optIds(ids,mode){return ids.map(id=>({k:id,pic:mode==='en'||mode==='name'?'':id,w:mode==='pic'?'':(mode==='en'?C[id].en:C[id].zh),cls:mode==='en'?'en':(mode==='name'?'txt':'')}))}
+function optText(arr,cls){return arr.map(t=>({k:t,w:t,cls:cls||(t.length<=2?'txt':(t.length>8?'long':''))}))}
+function itHearPic(id){const ids=shuf([id,...others(id,2)]);return {say:[['聽一聽，誰是'+C[id].zh+'？','zh']],p:'聽一聽，誰是「'+C[id].zh+'」？',opts:optIds(ids,'both'),a:id,ok:[['對！這是'+C[id].zh+'。','zh']]}}
+function itSeeName(id){const ids=shuf([id,...others(id,2)]);return {say:[['這是誰？點出牠的名字。','zh']],p:'這是誰？點出牠的名字',show:art(id,150),opts:optIds(ids,'name'),a:id,ok:[['對！這是'+C[id].zh+'。'+(C[id].fact||''),'zh']]}}
+function itQ(q){
+  if(q.order)return {say:[[q.say||q.p,'zh']],p:q.p,order:q.order,pre:q.pre||0,ok:[[q.ok,'zh']]};
+  const it={say:[[q.say||q.p,'zh']],p:q.p,a:q.a,ok:[[q.ok,'zh']],hint:q.hint,slots:q.slots};
+  it.opts=q.o?optIds(shuf(q.o),'both'):optText(shuf(q.t),q.slots||q.t.every(t=>t.length===1)?'txt':'');
+  return it;
+}
+const DZ={forest:['sky','land'],sky:['land','forest'],land:['sky','forest'],pond:['sky','forest'],aquarium:['land','sky']};
+function itTrait(id){const z=C[id].zone;const pool=[].concat(...DZ[z].map(k=>Z[k].cards));const ids=shuf([id,...pickN(pool,2)]);return {say:[[C[id].q,'zh']],p:C[id].q,opts:optIds(ids,'both'),a:id,ok:[['對！是'+C[id].zh+'。'+C[id].fact,'zh']]}}
+function lifeNames(id){const L=LIFE[id];return L.s.map(x=>x[0].replace(/（.*）/,'')).concat([id==='frog'?'青蛙':C[id].zh])}
+function itLife(id){return {life:id}}
+function itLifeOrder(id){const n=lifeNames(id);return {say:[['把'+C[id].zh+'長大的順序排好','zh']],p:'把'+C[id].zh+'長大的順序排好',order:n,pre:0,ok:[['對！'+n.join('、')+'。','zh']]}}
+function itPupa(id){const has=LIFE[id].k==='完全變態';return {say:[[C[id].zh+'長大的過程中，有沒有蛹？','zh']],p:C[id].zh+'長大的過程中，有沒有「蛹」？',opts:optText(['有蛹','沒有蛹']),a:has?'有蛹':'沒有蛹',ok:[[has?'對！'+C[id].zh+'有蛹，這叫做完全變態。':'對！'+C[id].zh+'沒有蛹，這叫做不完全變態。','zh']]}}
+function itStory(text,scene,title){return {story:1,text:text,scene:scene,title:title}}
+function itEnHear(id){const ids=shuf([id,...others(id,2,SIMPLE)]);return {say:[[C[id].en,'en']],p:'聽英文，點出牠',opts:optIds(ids,'pic'),a:id,ok:[['Yes! '+C[id].en+'!','en'],['對，'+C[id].zh+'的英文是','zh'],[C[id].en,'en']]}}
+function itEnSee(id){const ids=shuf([id,...others(id,2,SIMPLE)]);return {say:[['牠的英文是哪一個？','zh']],p:'牠的英文是哪一個？',show:art(id,150),opts:optIds(ids,'en'),a:id,ok:[['Great! '+C[id].en+'.','en']],hint:'聽聽看第一個字母的聲音。',hintSay:[[C[id].en,'en']]}}
+function itEnTile(id){const m=MISS[id],w=C[id].en;return {say:[[w,'en']],p:'少了哪一個字母？',show:art(id,130),slots:w.split('').map((ch,i)=>i===m[0]?null:ch),slotEn:1,opts:optText(shuf(m.slice(1)),'en'),a:m[1],ok:[['Yes! '+w+'.','en']]}}
+function itEnS(q){
+  if(q.q){const opts=q.a.indexOf('Yes')===0?[q.a,q.a.indexOf('can')>0?"No, it can't.":"No, it isn't."]:[q.a,q.a.indexOf('can')>0?'Yes, it can.':'Yes, it is.'];
+    return {say:[[q.q,'en']],p:'🎧 '+q.q,show:art(q.show,130),opts:optText(shuf(opts),'en'),a:q.a,ok:[[q.a,'en'],['你會用英文回答問題了！','zh']]}}
+  return {say:[[q.s,'en']],p:'🎧 聽句子，點出牠',opts:optIds(shuf(q.o),'pic'),a:q.a,ok:[[q.s,'en'],['你聽懂整句英文了！','zh']]};
+}
+function buildMission(type,zone){
+  const cards=Z[zone].cards;
+  if(type==='know'){const [a,b,c,d]=pickN(cards,4);return shuf([itHearPic(a),itSeeName(b)]).concat([FACTQ[zone]?itQ(rnd(FACTQ[zone])):itTrait(c),itTrait(d)])}
+  if(type==='life'){const ids=cards.filter(k=>LIFE[k]);const id=rnd(ids);trip.lifeId=id;return [itLife(id),itLifeOrder(id),id==='frog'?itTrait(id):itPupa(id),itSeeName(id)]}
+  if(type==='story'){const st=STORY[zone];return [itStory(st.text,st.scene),itQ(st.qs[0]),itQ(st.qs[1]),itSeeName(rnd(cards))]}
+  if(type==='sci')return pickN(SCIQ[zone],4).map(itQ);
+  if(type==='zh'&&!ZHQ[zone])type='know';
+  if(type==='zh')return pickN(ZHQ[zone],4).map(itQ);
+  if(type==='word'){const w=WORDQ[zone];if(w.length<5)return shuf(w).map(itQ);return shuf(pickN(w.filter(q=>!q.order),2)).concat(pickN(w.filter(q=>q.order),2)).map(itQ)}
+  if(type==='duan'){const d=DUAN[zone];return [itStory(d.text,[d.art],d.title)].concat(d.qs.map(itQ))}
+  if(type==='en'){const pool=ENZONE[zone];const t=pickN(pool.filter(k=>MISS[k]),1)[0];const rest=pickN(pool.filter(k=>k!==t),2);
+    return [itEnHear(rest[0]),itEnSee(rest[1]),itEnTile(t),itEnS(rnd(ENS[zone]))]}
+  if(type==='unit'){const u=UNITS.find(x=>x.id===trip.unitId);return [itStory(u.intro,null,u.name)].concat(pickN(u.qs,4).map(itQ))}
+  if(type==='hist'){const h=HIST[trip.histId];return [itStory(h.text,null,h.zh)].concat(h.qs.map(itQ))}
+}
+
+/* ---------- 畫面 ---------- */
+let PH={};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(window.fetch)fetch('photos/credits.json').then(r=>r.ok?r.json():{}).then(j=>{PH=j||{}}).catch(()=>{});
+function photoHTML(id){const p=PH[id];if(!p)return '';const src=/^https:\/\/commons\.wikimedia\.org\//.test(p.src||'')?p.src:'https://commons.wikimedia.org/';
+  return '<figure class="photo"><img src="photos/'+encodeURIComponent(id)+'.jpg" alt="'+esc(cardName(id))+'的照片" loading="lazy"><figcaption>真實照片：'+esc(p.by)+'，'+esc(p.lic)+'，來自 <a href="'+esc(src)+'">Wikimedia Commons</a></figcaption></figure>'}
+const app=$('app');
+let trip=null;
+function setZone(z){document.body.className='z-'+(z||'forest')}
+function buddyHTML(text,hop){return '<div class="buddy"><div class="face'+(hop?' hop':'')+'" id="bf">'+art(buddy().id,84)+'</div><div class="bubble" id="bb">'+text+'</div></div>'}
+function hopBuddy(){const f=$('bf');if(!f)return;f.classList.remove('hop');void f.offsetWidth;f.classList.add('hop')}
+function render(h){app.innerHTML=h;window.scrollTo(0,0)}
+const speedBtn=()=>'<button class="speed" data-act="speed" aria-label="說話速度">'+RATE[S.rate].e+' '+RATE[S.rate].n+'</button>';
+function top(title){return '<div class="top"><button class="home" data-act="home" aria-label="回首頁">🏠</button><div class="title">'+title+'</div>'+speedBtn()+'</div>'}
+
+function home(){
+  trip=null;setZone('forest');stopSay();
+  if(S.buddy==null)return pickBuddy(true);
+  const n=Object.keys(S.cards).length;
+  render(
+    '<div class="top"><div class="title" style="font-size:30px;color:var(--ink)">小小探險家</div>'+speedBtn()+'</div><p class="sub">圖鑑已經收集 '+n+' / '+TOTAL+' 張</p>'+
+    buddyHTML('嗨，探險家！今天想去哪裡探險？')+
+    '<button class="big go" data-act="trip"><span class="e">🧭</span>今天的探險</button>'+
+    '<button class="big" data-act="strong"><span class="e">⭐</span>我最拿手</button>'+
+    '<button class="big" data-act="book"><span class="e">📖</span>我的圖鑑</button>'+
+    '<button class="big" data-act="units"><span class="e">📚</span>課本小學堂</button>'+
+    '<div class="parent"><button data-hold="parent">家長區（按住 2 秒）</button></div>'
+  );
+}
+function pickBuddy(first){
+  render('<h1>'+(first?'選一個探險夥伴':'換一個夥伴')+'</h1><p class="sub">牠會一直陪著你。</p>'+
+    '<div class="opts" style="margin-top:14px">'+BUDDIES.map(b=>'<button class="opt" data-act="buddy" data-id="'+b.id+'">'+art(b.id,110)+'<span class="w">'+b.n+'</span></button>').join('')+'</div>');
+  say([['選一個探險夥伴，牠會一直陪著你。','zh']]);
+}
+function chooseZone(strong){
+  const zs=Object.keys(Z).filter(k=>!(strong&&Z[k].hist));
+  render(top(strong?'⭐ 我最拿手':'🧭 今天的探險')+buddyHTML('今天要去哪裡？你選！')+
+    '<div class="zones">'+zs.map(k=>{const got=Z[k].cards.filter(c=>S.cards[c]).length;return '<button class="zonebtn '+k+'" data-act="zone" data-z="'+k+'" data-strong="'+(strong?1:0)+'"><span class="e">'+Z[k].icon+'</span>'+Z[k].name+'<small>圖鑑 '+got+' / '+Z[k].cards.length+'</small></button>'}).join('')+'</div>');
+  say([['今天要去哪裡？你選！','zh']]);
+}
+function unitsPage(){
+  trip=null;setZone('forest');stopSay();if(!S.units)S.units={};
+  const grp=(sub,sem)=>UNITS.filter(u=>u.sub===sub&&u.sem===sem).map(u=>'<button class="big unit" data-act="unit" data-id="'+u.id+'"><span class="e">'+(S.units[u.id]?'✅':(sub==='自然'?'🔬':'🏮'))+'</span>'+u.name+'</button>').join('');
+  render(top('📚 課本小學堂')+buddyHTML('選一個課本的單元，聽一聽、答一答，還可以收集卡片喔！')+
+    '<h2>自然（四上）</h2>'+grp('自然','四上')+'<h2>自然（四下先玩）</h2>'+grp('自然','四下')+'<h2>社會（四上）</h2>'+grp('社會','四上'));
+  say([['選一個課本的單元，聽一聽、答一答。','zh']]);
+}
+function startUnit(id){
+  const u=UNITS.find(x=>x.id===id);const z=u.zone||rnd(['forest','sky','land','pond','aquarium']);
+  trip={zone:z,list:['unit'],mi:0,collected:[],unitId:id};setZone(z);startMission();
+}
+function startTrip(zone,strong){
+  const v=S.visits[zone]||0;
+  let list;
+  if(Z[zone].hist)list=['hist','hist'];
+  else if(strong)list=['know'];
+  else{const m1=zone==='forest'?['life','story','know','sci']:zone==='pond'?['story','life','know','sci']:['story','know','sci'];const m2=DUAN[zone]?['zh','word','duan']:['zh','word'];list=[m1[v%m1.length],m2[v%m2.length],'en']}
+  trip={zone,list,mi:0,collected:[],strong};
+  setZone(zone);preview(true);
+}
+function preview(first){
+  const t=trip.list[trip.mi],total=trip.list.length;
+  const line=first?(Z[trip.zone].hello+(total>1?' 今天有 '+total+' 關，第一關是'+MNAME[t]+'。':' 我們來玩'+MNAME[t]+'！')):('下一關是'+MNAME[t]+'，準備好了就按出發。');
+  render(top(Z[trip.zone].icon+' '+Z[trip.zone].name)+buddyHTML(line,true)+
+    '<div class="q"><div class="show bigicon">'+MICON[t]+'</div><div class="p">第 '+(trip.mi+1)+' 關（共 '+total+' 關）：'+MNAME[t]+'</div></div>'+
+    '<button class="big go" data-act="go">出發！</button>');
+  say([[line,'zh']]);
+}
+function startMission(){
+  const t=trip.list[trip.mi];
+  if(t==='hist'){const h=Z.time.cards;const fresh=h.filter(c=>!S.cards[c]&&trip.collected.indexOf(c)<0);trip.histId=fresh.length?fresh[0]:rnd(h.filter(c=>trip.collected.indexOf(c)<0))}
+  trip.items=buildMission(t,trip.zone);trip.qi=0;trip.type=t;showItem();
+}
+function topBar(){
+  const n=trip.items.length;let l='';for(let i=0;i<n;i++)l+='<i class="'+(i<trip.qi?'on':'')+'">🍃</i>';
+  return '<div class="top"><button class="home" data-act="home" aria-label="回首頁">🏠</button><div class="title">'+MICON[trip.type]+' '+MNAME[trip.type]+'</div><div class="leaves">'+l+'</div>'+speedBtn()+'</div>';
+}
+function showItem(){
+  const it=trip.items[trip.qi];trip.tries=0;trip.answered=false;trip.placed=0;
+  if(it.life){
+    const id=it.life,L=LIFE[id],names=lifeNames(id);
+    const pics=L.s.map(x=>svgOf(x[1](),96)).concat([art(id,96)]);
+    render(topBar()+'<div class="story"><h2 style="text-align:center">'+C[id].zh+'的成長變身</h2>'+lifeRow(id,96)+'<p class="sub" style="text-align:center">'+L.k+'</p></div>'+
+      '<p style="text-align:center;margin:14px 0"><button class="listen" data-act="again">🔊 再聽一次</button></p><button class="big go" data-act="next">看懂了，回答問題 →</button>');
+    readLife(id);return;
+  }
+  if(it.story){
+    const sc=it.scene?'<div class="scene">'+it.scene.map(id=>art(id,96)).join('')+'</div>':(trip.histId?'<div class="scene"><span class="hist" style="font-size:80px">'+HIST[trip.histId].e+'</span></div>':'');
+    render(topBar()+'<div class="story">'+sc+(it.title?'<h2 style="text-align:center">'+it.title+'</h2>':'')+it.text.map((s,i)=>'<p class="ln" id="ln'+i+'">'+s+'</p>').join('')+'</div>'+
+      '<p style="text-align:center;margin:14px 0"><button class="listen" data-act="again">🔊 再聽一次</button></p>'+
+      '<button class="big go" data-act="next">聽完了，回答問題 →</button>');
+    readStory(it);return;
+  }
+  let mid='';
+  if(it.order){
+    trip.placed=it.pre;
+    mid='<div class="slots">'+it.order.map((w,i)=>'<div class="slot wide'+(i<it.pre?' fill':' blank')+'" id="os'+i+'">'+(i<it.pre?w:'？')+'</div>').join('')+'</div>';
+    it.opts=optText(shuf(it.order.slice(it.pre)),'tile');
+  }else if(it.slots)mid='<div class="slots">'+it.slots.map(s=>'<div class="slot'+(it.slotEn?' en':'')+(s==null?' blank" id="blank">？':'">'+s)+'</div>').join('')+'</div>';
+  render(topBar()+
+    '<div class="q">'+(it.show?'<div class="show">'+it.show+'</div>':'')+mid+'<div class="p">'+it.p+'</div>'+
+    '<button class="listen" data-act="again">🔊 再聽一次</button></div>'+
+    '<div class="opts" id="opts">'+it.opts.map((o,i)=>'<button class="opt '+(o.cls||'')+'" data-act="ans" data-i="'+i+'">'+(o.pic?art(o.pic,o.w?84:110):'')+(o.w?'<span class="w">'+o.w+'</span>':'')+'</button>').join('')+'</div>'+
+    '<div class="praise" id="praise">'+buddyHTML('')+'<button class="big go" data-act="next">'+(trip.qi+1<trip.items.length?'下一題 →':'收集卡片！')+'</button></div>');
+  say(it.say);
+}
+async function readStory(it){
+  stopSay();const my=sayRun;
+  await say1(it.title?'我們來讀一篇短文，'+it.title+'。':'我們來聽一個故事。','zh');
+  for(let i=0;i<it.text.length;i++){
+    if(my!==sayRun)return;
+    document.querySelectorAll('.ln').forEach(e=>e.classList.toggle('on',e.id==='ln'+i));
+    await say1(it.text[i],'zh');await new Promise(r=>setTimeout(r,250));
+  }
+  if(my===sayRun)document.querySelectorAll('.ln').forEach(e=>e.classList.remove('on'));
+}
+function lifeRow(id,size){const L=LIFE[id];const st=L.s.map(x=>[x[0],svgOf(x[1](),size)]).concat([[id==='frog'?'青蛙':'成蟲',art(id,size)]]);
+  return '<div class="evo">'+st.map((x,i)=>(i?'<span class="arrow">➜</span>':'')+'<div class="stage">'+x[1]+'<small>'+x[0]+'</small></div>').join('')+'</div>'}
+function readLife(id){const L=LIFE[id];say([[C[id].zh+'是怎麼長大的呢？'+L.s.map(x=>x[0].replace(/（|）/g,'，')).join('，然後變成')+'，最後變成'+(id==='frog'?'青蛙':C[id].zh)+'。'+(L.k==='兩棲類的成長'?'':'這叫做'+L.k+'。'),'zh']])}
+function correct(it,btn){
+  trip.answered=true;chime();
+  if(btn){btn.classList.remove('glow');btn.classList.add('yay')}
+  document.querySelectorAll('.opt').forEach(b=>{if(b!==btn&&!b.classList.contains('used'))b.classList.add('fade')});
+  S.done[trip.type]=(S.done[trip.type]||0)+1;save();
+  $('praise').classList.add('on');$('bb').textContent=it.ok.map(s=>s[0]).join(' ');hopBuddy();
+  setTimeout(()=>{const p=$('praise');if(p)p.scrollIntoView({behavior:'smooth',block:'center'})},80);
+  say(it.ok);
+}
+function answer(i,btn){
+  const it=trip.items[trip.qi];if(trip.answered)return;
+  const o=it.opts[i];
+  if(it.order){
+    const need=it.order[trip.placed];
+    if(o.k===need){
+      const s=$('os'+trip.placed);s.textContent=o.w;s.classList.remove('blank');s.classList.add('fill');
+      btn.classList.remove('glow');btn.classList.add('used');trip.placed++;trip.tries=0;
+      if(trip.placed>=it.order.length)return correct(it,null);
+      say1(o.w,'zh');return;
+    }
+    trip.tries++;btn.classList.add('wob');setTimeout(()=>btn.classList.remove('wob'),450);
+    if(trip.tries>=2){document.querySelectorAll('.opt').forEach((b,j)=>{if(it.opts[j].k===need)b.classList.add('glow')});say([['差一點！下一張是發亮的這張。','zh']])}
+    else say([['差一點！想一想，接下來是哪一張？','zh']]);
+    return;
+  }
+  if(o.k===it.a){
+    const bl=$('blank');if(bl){bl.textContent=o.w;bl.classList.remove('blank');bl.classList.add('fill')}
+    return correct(it,btn);
+  }
+  trip.tries++;btn.classList.add('fade');
+  const left=[...document.querySelectorAll('.opt')].filter(b=>!b.classList.contains('fade'));
+  if(trip.tries>=2||left.length<=1){left.forEach(b=>b.classList.add('glow'));say([['差一點！答案在發亮的這一張，點點看。','zh']])}
+  else say([['差一點！'+(it.hint||'沒關係，我們再聽一次。'),'zh']].concat(it.hintSay||it.say));
+}
+function finishMission(){
+  const id=trip.type==='hist'?trip.histId:nextCard(trip.zone);
+  if(trip.type==='hist'){S.cards[id]=(S.cards[id]||0)+1;save()}
+  trip.collected.push(id);
+  const lvl=S.cards[id];
+  render(topBar()+
+    '<div class="reveal"><div class="num">'+numTag(id)+(S.cards[id]===1?' 新發現！':'')+'</div>'+cardPic(id,170)+'<div class="w">'+cardName(id)+'</div>'+(C[id]?'<div class="en">'+C[id].en+'</div>':'')+'<div class="f">'+cardFact(id)+'</div>'+(lvl>1?'<div class="star">'+'⭐'.repeat(Math.min(lvl-1,5))+' 閃亮卡升級！</div>':'')+'</div>'+
+    '<p style="text-align:center"><button class="listen" data-act="cardsay" data-id="'+id+'">🔊 聽介紹</button></p>'+
+    '<button class="big go" data-act="after">收進圖鑑 →</button>');
+  chime();
+  say([['你收集到了'+cardName(id)+'！'+cardFact(id),'zh']].concat(C[id]?[[C[id].en,'en']]:[]));
+}
+function nextCard(zone){
+  const cards=Z[zone].cards,fresh=cards.filter(c=>!S.cards[c]);
+  const id=fresh.length?rnd(fresh):cards.slice().sort((a,b)=>(S.cards[a]||0)-(S.cards[b]||0))[0];
+  S.cards[id]=(S.cards[id]||0)+1;save();return id;
+}
+function afterCard(){trip.mi++;if(trip.mi<trip.list.length)return preview(false);endTrip()}
+function endTrip(){
+  if(trip.unitId){if(!S.units)S.units={};S.units[trip.unitId]=1}
+  S.trips++;S.visits[trip.zone]=(S.visits[trip.zone]||0)+1;const d=today();if(S.days.indexOf(d)<0)S.days.push(d);S.days=S.days.slice(-60);S.last=d;save();
+  const names=trip.collected.map(cardName);
+  const line='今天的探險完成了！你收集到'+names.join('、')+'。'+(Z[trip.zone].hist?'你記住好多以前的故事！':'你真的很會記生物！');
+  render(top('🎉 探險完成')+buddyHTML(line,true)+
+    '<div class="grid">'+trip.collected.map(id=>'<div class="cardmini">'+cardPic(id,90)+'<span class="w">'+cardName(id)+'</span></div>').join('')+'</div>'+
+    '<button class="big go" data-act="book" style="margin-top:18px"><span class="e">📖</span>看我的圖鑑</button>'+
+    '<button class="big" data-act="home"><span class="e">🏠</span>回首頁</button>');
+  chime();say([[line,'zh']]);if(!Z[trip.zone].hist)bookZone=trip.zone;trip=null;
+}
+let bookZone='forest';
+const numTag=id=>C[id]?'No.'+String(C[id].no).padStart(3,'0'):'H'+String(Z.time.cards.indexOf(id)+1).padStart(2,'0');
+function book(z){
+  trip=null;bookZone=z||bookZone;setZone(bookZone);stopSay();
+  const cs=Z[bookZone].cards,got=cs.filter(c=>S.cards[c]).length;
+  render(top('📖 我的圖鑑')+
+    '<div class="tabs">'+Object.keys(Z).map(k=>'<button class="'+(k===bookZone?'on':'')+'" data-act="tab" data-z="'+k+'">'+Z[k].icon+'<span>'+Z[k].name+'</span></button>').join('')+'</div>'+
+    '<div class="dexhead"><b>'+Z[bookZone].name+'</b><span>已經發現 '+got+' / '+cs.length+'</span></div>'+
+    '<div class="bar"><i style="width:'+Math.round(100*got/cs.length)+'%"></i></div>'+
+    '<div class="grid">'+cs.map(id=>{const l=S.cards[id];return '<button class="cardmini'+(l?'':' no')+'" data-act="dex" data-id="'+id+'"><span class="num">'+numTag(id)+'</span>'+cardPic(id,84)+'<span class="w">'+(l?cardName(id):'？？？')+'</span>'+(l>1?'<span class="star">'+'⭐'.repeat(Math.min(l-1,5))+'</span>':'')+'</button>'}).join('')+'</div>'+
+    '<p class="sub" style="margin-top:14px">點一張卡，打開牠的圖鑑頁。同一張卡再收集，會變成閃亮卡。</p>');
+}
+function dex(id){
+  stopSay();
+  if(!S.cards[id]){const z=C[id]?C[id].zone:'time';say([['還沒發現喔！去'+Z[z].name+'探險，就有機會遇到。','zh']]);const b=document.querySelector('[data-id="'+id+'"]');if(b){b.classList.remove('wob');void b.offsetWidth;b.classList.add('wob')}return}
+  const h=!C[id],c=C[id];
+  render(top('📖 '+numTag(id))+
+    '<div class="dexpage">'+(PH[id]?photoHTML(id):'<div class="dexpic">'+cardPic(id,190)+'</div>')+'<div class="dexname">'+(PH[id]?'<span class="mini">'+cardPic(id,72)+'</span>':'')+'<span class="num">'+numTag(id)+'</span><b>'+cardName(id)+'</b>'+(c?'<span class="en">'+c.en+'</span>':'')+'</div>'+
+    (c?'<div class="facts"><span>分類</span><b>'+TYPE[c.zone]+'</b><span>住在哪裡</span><b>'+c.home+'</b><span>大小</span><b>'+c.size+'</b></div>':'')+
+    '<p class="dexfact">💡 '+cardFact(id)+'</p>'+
+    (h?'<div class="story" style="font-size:22px">'+HIST[id].text.map(t=>'<p class="ln">'+t+'</p>').join('')+'</div>':'')+
+    (LIFE[id]?'<h3>成長變身（'+LIFE[id].k+'）</h3>'+lifeRow(id,72):'')+
+    (S.cards[id]>1?'<p class="star" style="text-align:center">'+'⭐'.repeat(Math.min(S.cards[id]-1,5))+' 閃亮卡</p>':'')+
+    '</div><p style="text-align:center"><button class="listen" data-act="cardsay" data-id="'+id+'">🔊 聽介紹</button></p>'+
+    '<button class="big" data-act="book"><span class="e">📖</span>回到圖鑑</button>');
+  const words=c?[[c.zh+'。住在'+c.home+'。'+c.fact,'zh'],[c.en,'en']]:[[cardName(id)+'。'+cardFact(id),'zh']];
+  say(words);
+}
+function parent(){
+  trip=null;setZone('forest');stopSay();
+  const n=Object.keys(S.cards).length,D=S.done;
+  const noZh=synth&&voices.length&&!vZh();
+  render(top('家長區')+
+    (noZh?'<div class="warn">這台平板找不到中文語音，題目只會顯示文字。請到平板的「設定 → 輔助使用 → 語音內容」加入中文（台灣）語音。</div>':'')+
+    (!synth?'<div class="warn">這個瀏覽器不能朗讀。請改用 iPad 的 Safari 或 Android 的 Chrome。</div>':'')+
+    '<div class="panel"><h3>他收集到的</h3><div class="stat">'+
+    '<span>圖鑑</span><b>'+n+' / '+TOTAL+' 張</b><span>完成的探險</span><b>'+S.trips+' 次</b><span>有玩的天數</span><b>'+S.days.length+' 天</b><span>最近一次</span><b>'+(S.last||'還沒開始')+'</b>'+
+    '<span>生物知識、聽故事、成長變身</span><b>'+((D.know||0)+(D.story||0)+(D.life||0))+' 題</b><span>自然小學堂</span><b>'+(D.sci||0)+' 題</b>'+
+    '<span>認字、詞語造句、短文</span><b>'+((D.zh||0)+(D.word||0)+(D.duan||0))+' 題</b><span>英語</span><b>'+(D.en||0)+' 題</b><span>時光故事</span><b>'+(D.hist||0)+' 題</b>'+
+    '</div><p class="sub" style="margin-top:8px">這裡只記他做到的，不記錯幾次。進度只存在這台平板上。「課本小學堂」照康軒四年級自然、社會的單元主題出題，題目都是自己寫的。</p></div>'+
+    '<div class="panel"><h3>說話速度</h3><div class="seg">'+Object.keys(RATE).map(k=>'<button data-act="rate" data-v="'+k+'" class="'+(S.rate===k?'on':'')+'">'+RATE[k].e+' '+RATE[k].n+'</button>').join('')+'</div><p class="sub" style="margin-top:6px">他自己也能按畫面右上角的按鈕切換。</p></div>'+
+    '<div class="panel"><h3>探險夥伴</h3><button class="big" data-act="rebuddy" style="margin:0">'+art(buddy().id,56)+'換一個夥伴</button></div>'+
+    '<div class="panel"><h3>其他</h3><p><a class="plain" href="./">回到網站首頁</a></p>'+
+    '<button class="big" data-act="reset1" style="margin:0;font-size:20px">重新開始（清除這台平板的圖鑑）</button></div>');
+}
+
+/* ---------- 事件 ---------- */
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act;
+  if(a==='home')return home();
+  if(a==='trip')return chooseZone(false);
+  if(a==='strong')return chooseZone(true);
+  if(a==='units')return unitsPage();
+  if(a==='unit')return startUnit(b.dataset.id);
+  if(a==='book')return book(trip&&trip.zone||undefined);
+  if(a==='tab')return book(b.dataset.z);
+  if(a==='zone')return startTrip(b.dataset.z,b.dataset.strong==='1');
+  if(a==='go')return startMission();
+  if(a==='buddy'){S.buddy=b.dataset.id;save();return home()}
+  if(a==='rebuddy')return pickBuddy(false);
+  if(a==='speed'){const ks=Object.keys(RATE);S.rate=ks[(ks.indexOf(S.rate)+1)%ks.length];save();document.querySelectorAll('.speed').forEach(x=>x.textContent=RATE[S.rate].e+' '+RATE[S.rate].n);return say([['現在是'+RATE[S.rate].n+'的速度。','zh']])}
+  if(a==='again'){const it=trip&&trip.items&&trip.items[trip.qi];if(!it)return;return it.life?readLife(it.life):it.story?readStory(it):say(it.say)}
+  if(a==='ans')return answer(+b.dataset.i,b);
+  if(a==='next'){stopSay();trip.qi++;if(trip.qi<trip.items.length)return showItem();return finishMission()}
+  if(a==='after')return afterCard();
+  if(a==='dex')return dex(b.dataset.id);
+  if(a==='cardsay'){const id=b.dataset.id;return say([[cardName(id)+'。'+cardFact(id),'zh']].concat(C[id]?[[C[id].en,'en']]:[]))}
+  if(a==='rate'){S.rate=b.dataset.v;save();say([['這是'+RATE[S.rate].n+'的速度。','zh']]);return parent()}
+  if(a==='reset1'){b.dataset.act='reset2';b.textContent='再按一次就會清除';b.style.borderColor='#e0a400';return}
+  if(a==='reset2'){S={buddy:S.buddy,cards:{},visits:{},trips:0,days:[],done:{},rate:S.rate,last:null};save();return home()}
+});
+let holdT=null;
+app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hold]');if(!b)return;b.textContent='繼續按住…';holdT=setTimeout(()=>{holdT=null;parent()},2000)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>app.addEventListener(ev,()=>{if(holdT){clearTimeout(holdT);holdT=null;const b=app.querySelector('[data-hold]');if(b)b.textContent='家長區（按住 2 秒）'}}));
+let breathI=null;
+$('restBtn').onclick=()=>{
+  stopSay();$('over').classList.add('on');let inh=true;$('breathT').textContent='吸氣';
+  breathI=setInterval(()=>{inh=!inh;$('breathT').textContent=inh?'吸氣':'吐氣'},4000);
+  say([['休息一下。看小魚游泳，跟著圓圈，慢慢吸氣，慢慢吐氣。','zh']]);
+};
+$('backBtn').onclick=()=>{
+  stopSay();clearInterval(breathI);$('over').classList.remove('on');
+  if(trip&&trip.items&&!trip.answered){const it=trip.items[trip.qi];if(it)say([['歡迎回來！我們接著玩。','zh']].concat(it.story?[]:it.say))}
+};
+$('swim').innerHTML=['clownfish','puffer','seaturtle'].map((id,i)=>'<div class="swim" style="top:'+[14,70,44][i]+'%;animation-duration:'+[11,8,14][i]+'s;animation-delay:-'+[0,3,6][i]+'s">'+art(id,70)+'</div>').join('');
+loadV();if(synth){try{synth.onvoiceschanged=loadV}catch(e){}setTimeout(loadV,800)}
+home();
+
+})();
+</script>
+</body>
+</html>
