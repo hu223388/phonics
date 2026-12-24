@@ -266,7 +266,7 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:7px;z-index:4;
 .pzbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .pzarea{position:relative;margin:0 auto;user-select:none;-webkit-user-select:none}
 .pzboard{position:absolute;left:0;top:0;outline:3px dashed var(--zone);background-image:linear-gradient(to right,rgba(0,0,0,.1) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,.1) 1px,transparent 1px);background-color:#fff}
-.pzghost{position:absolute;inset:0;opacity:0;transition:opacity .3s}.pzghost.on{opacity:.22}
+.pzghost{position:absolute;inset:0;opacity:0;transition:opacity .3s}.pzghost.on{opacity:.18}
 .pztray{position:absolute;left:0;right:0;background:rgba(0,0,0,.05);border-radius:16px}
 .pzp{position:absolute;touch-action:none;box-shadow:0 2px 6px rgba(0,0,0,.35);border-radius:3px;cursor:grab;z-index:2;background-repeat:no-repeat}
 .pzp.drag{box-shadow:0 8px 16px rgba(0,0,0,.4);transform:scale(1.06)}.pzp.ok{box-shadow:none;border-radius:0;cursor:default}
@@ -2328,7 +2328,7 @@ function shade(h,k){const n=parseInt(h.slice(1),16);const f=x=>Math.max(0,Math.m
 function inPoly(x,y,P){let o=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])o=!o}return o}
 function segD(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1];const t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)}
 function View3(cv,o){
-  const V={cv,ax:o.ax==null?-.45:o.ax,ay:o.ay==null?.65:o.ay,sc:o.sc||70,ctr:o.ctr||[0,0,0],faces:[],two:false,see:false,dots:[],segs:[],auto:false,onTap:null,onDraw:null};
+  const V={cv,ax:o.ax==null?.45:o.ax,ay:o.ay==null?.65:o.ay,sc:o.sc||70,ctr:o.ctr||[0,0,0],faces:[],two:false,see:false,dots:[],segs:[],auto:false,onTap:null,onDraw:null};
   const dpr=Math.min(2,window.devicePixelRatio||1);const W=cv.width,H=cv.height;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
   const ctx=cv.getContext&&cv.getContext('2d');V.W=W;V.H=H;
   V.pr=p=>{const q=rot2(v3.s(p,V.ctr),V.ax,V.ay);return [W/2+q[0]*V.sc,H/2-q[1]*V.sc,q[2]]};
@@ -2408,7 +2408,7 @@ function solidView(k){
     '<button class="t3" data-act="ssee">👓 看透透</button><button class="t3" data-act="sspin">🔄 自己轉</button>'+(s.round?'':'<button class="t3 go" data-act="squiz">❓ 考考我</button>')+'</div>'+
     '<div class="note3" id="n3">'+(s.round?s.txt:'選上面的按鈕：一個一個點，數數看。')+'</div><div id="qz3"></div>');
   const F=solidFaces(k),G=s.round?null:solidGraph(F);
-  SV={k,F,G,mode:null,cnt:new Set(),unf:0,v:View3($('cv3'),{sc:W/(s.round?4.4:5),ax:-.42,ay:.6})};SV.base=F.map(f=>f.pts);SV.v.faces=F;SV.v.draw();SV.v.spin();
+  SV={k,F,G,mode:null,cnt:new Set(),unf:0,v:View3($('cv3'),{sc:W/(s.round?4.4:5),ax:.42,ay:.6})};SV.base=F.map(f=>f.pts);SV.v.faces=F;SV.v.draw();SV.v.spin();
   SV.v.onTap=solidTap;say([[s.n+'，生活裡像'+s.life+'。'+(s.round?s.txt:'用手指轉一轉，也可以數一數它有幾個面。'),'zh']]);
 }
 function solidMode(m){if(!SV)return;const s=SOL[SV.k];SV.mode=m;SV.cnt=new Set();if(SV.unf)solidUnfold(true);SV.v.faces.forEach(f=>{f.hl=null;f.label=null});SV.v.dots=[];SV.v.segs=[];
@@ -2429,15 +2429,15 @@ function solidUnfold(close){if(!SV||SOL[SV.k].round)return;const s=SOL[SV.k],F=S
   const flap=(pts,a,b,rep,target,k)=>{const u=v3.n(v3.s(b,a));const foot=v3.a(a,v3.m(u,v3.d(v3.s(rep,a),u)));const w=v3.n(v3.s(rep,foot));const tg=v3.n(target);let th=Math.acos(Math.max(-1,Math.min(1,v3.d(w,tg))));
     const sg=v3.d(v3.n(v3.s(rotAx(rep,foot,u,.01),foot)),tg)>v3.d(w,tg)?1:-1;return pts.map(p=>rotAx(p,a,u,sg*th*k))};
   const out=(a,b)=>{const m=v3.c([a,b]);const o=v3.s(m,ctr);o[1]=0;return o};
-  SV.v.two=true;const t0=performance.now(),ms=1600,my=++SV.v.tok;SV.v.auto=false;
-  const step=t=>{if(my!==SV.v.tok||!document.body.contains(SV.v.cv))return;const kk=Math.min(1,(t-t0)/ms),k=from+(to-from)*(kk<.5?2*kk*kk:1-Math.pow(-2*kk+2,2)/2);
+  SV.v.two=true;const t0=performance.now(),ms=1600,my=SV.utok=(SV.utok||0)+1;SV.v.auto=false;
+  const step=t=>{if(my!==SV.utok||!document.body.contains(SV.v.cv))return;const kk=Math.min(1,(t-t0)/ms),k=from+(to-from)*(kk<.5?2*kk*kk:1-Math.pow(-2*kk+2,2)/2);
     const yb=B[0][1],eg=(P,y)=>P.filter(q=>Math.abs(q[1]-y)<1e-6);
     if(s.apex){for(let i=1;i<=n;i++){const P=base[i],e=eg(P,yb);F[i].pts=flap(P,e[0],e[1],v3.c(P),out(e[0],e[1]),k)}}
     else{const yt=base[1][0][1];for(let i=0;i<n;i++){const P=base[i+2],e=eg(P,yb);F[i+2].pts=flap(P,e[0],e[1],v3.c(P),out(e[0],e[1]),k)}
       const S0=base[2],T=base[1],e=eg(S0,yb),et=eg(S0,yt);const tp=flap(T,et[0],et[1],v3.c(T),[0,1,0],k);F[1].pts=flap(tp,e[0],e[1],v3.c(S0),out(e[0],e[1]),k)}
     SV.v.draw();if(kk<1)requestAnimationFrame(step);else if(!to)SV.v.two=false};
-  requestAnimationFrame(step);if(!close){SV.sc0=SV.sc0||SV.v.sc;SV.v.anim({ax:-1.45,ay:0,sc:SV.sc0*.48},1600);$('n3').textContent=s.n+'攤開來，變成平平的展開圖。再按一次「攤開」會合起來。';say([['攤開來，變成平平的展開圖。數一數，有幾塊？','zh']])}
-  else{SV.v.anim({ax:-.42,ay:.6,sc:SV.sc0||SV.v.sc},1200)}}
+  requestAnimationFrame(step);if(!close){SV.sc0=SV.sc0||SV.v.sc;SV.v.anim({ax:1.45,ay:0,sc:SV.sc0*.48},1600);$('n3').textContent=s.n+'攤開來，變成平平的展開圖。再按一次「攤開」會合起來。';say([['攤開來，變成平平的展開圖。數一數，有幾塊？','zh']])}
+  else{SV.v.anim({ax:.42,ay:.6,sc:SV.sc0||SV.v.sc},1200)}}
 function solidQuiz(){if(!SV)return;const s=SOL[SV.k];const qs=shuf([['面',s.F],['邊',s.E],['頂點',s.Vx]]);SV.q={qs,i:0};solidQ()}
 function solidQ(){const q=SV.q,c=q.qs[q.i],s=SOL[SV.k];if(!c){$('qz3').innerHTML='';$('n3').textContent='三題都答完了，你好厲害！';chime();return say([['三題都答完了，你好厲害！','zh']])}
   const opts=shuf([...new Set([c[1],c[1]+1,c[1]-1,c[1]+2].filter(x=>x>0))].slice(0,3));
@@ -2463,7 +2463,7 @@ function blkPage(){trip=null;BK=spacePage;setZone('pond');stopSay();if(!S.blk)S.
     '<div class="cvwrap"><canvas id="cv3" width="'+W+'" height="'+H+'"></canvas></div>'+
     '<div class="tools3"><button class="t3" data-act="btop">👆 從上面看</button><button class="t3" data-act="bfront">👀 從前面看</button><button class="t3" data-act="blayer">🔢 一層一層數</button><button class="t3" data-act="bsee">👓 看透透</button></div><div class="note3" id="n3">'+(lv>=3?'小提醒：上面的積木，下面一定有積木撐著喔。':'用手指轉一轉。')+'</div>'+
     '<div class="q"><div class="p">'+(qt==='n'?'一共有幾塊積木？':'從上面看，是哪一個？')+'</div><div class="opts" id="bo"></div></div>');
-  const v=View3($('cv3'),{sc:W/6.2,ax:-.5,ay:.7,ctr:[1.5,1,1.5]});BQ.v=v;v.faces=[];cubes.forEach((c,i)=>v.faces.push(...boxFaces(c[0],c[1],c[2],c[0]+1,c[1]+1,c[2]+1,BCOL[c[1]%BCOL.length],'c'+i)));v.draw();
+  const v=View3($('cv3'),{sc:W/6.2,ax:.5,ay:.7,ctr:[1.5,1,1.5]});BQ.v=v;v.faces=[];cubes.forEach((c,i)=>v.faces.push(...boxFaces(c[0],c[1],c[2],c[0]+1,c[1]+1,c[2]+1,BCOL[c[1]%BCOL.length],'c'+i)));v.draw();
   let opts;if(qt==='n'){const n=cubes.length;opts=shuf([...new Set([n,n+1,n-1>0?n-1:n+2,n+2])].slice(0,3)).map(x=>({v:String(x),h:'<span class="w">'+x+'</span>'}))}
   else{const tv=c=>{const s=new Set(c.map(q=>q[0]+','+q[2]));return s};const right=tv(cubes);const key=s=>[...s].sort().join(';');const cand=[right];
     for(let t=0;t<40&&cand.length<3;t++){const s=new Set(right);const arr=[...s];if(Math.random()<.5&&arr.length>1)s.delete(rnd(arr));else s.add(Math.floor(Math.random()*3)+','+Math.floor(Math.random()*3));if(s.size&&!cand.some(c=>key(c)===key(s)))cand.push(s)}
@@ -2471,7 +2471,7 @@ function blkPage(){trip=null;BK=spacePage;setZone('pond');stopSay();if(!S.blk)S.
   BQ.ans=qt==='n'?String(cubes.length):'R';$('bo').innerHTML=opts.map(o=>'<button class="opt'+(qt==='n'?' txt':'')+'" data-act="bans" data-v="'+o.v+'">'+o.h+'</button>').join('');
   say([[qt==='n'?'一共有幾塊積木？可以用手指轉一轉。':'從上面往下看，會是哪一個樣子？可以按從上面看。','zh']])}
 function topSVG(s){let h='<svg viewBox="0 0 96 96" width="110" height="110">';for(let x=0;x<3;x++)for(let z=0;z<3;z++)h+='<rect x="'+(x*30+3)+'" y="'+(z*30+3)+'" width="28" height="28" rx="4" fill="'+(s.has(x+','+z)?'#7fb8e6':'#f1f1f1')+'" stroke="#4a3530" stroke-width="'+(s.has(x+','+z)?2:.6)+'"/>';return h+'</svg>'}
-PLUS.btop=()=>{if(BQ)BQ.v.anim({ax:-1.5707,ay:0},900)};PLUS.bfront=()=>{if(BQ)BQ.v.anim({ax:0,ay:0},900)};
+PLUS.btop=()=>{if(BQ)BQ.v.anim({ax:1.5707,ay:0},900)};PLUS.bfront=()=>{if(BQ)BQ.v.anim({ax:0,ay:0},900)};
 PLUS.bsee=()=>{if(!BQ)return;BQ.v.see=!BQ.v.see;BQ.v.draw()};
 PLUS.blayer=async()=>{if(!BQ)return;const v=BQ.v,c=BQ.cubes;v.faces.forEach(f=>f.hl=null);v.draw();let tot=0;const my=++BQ.tk||(BQ.tk=1);
   for(let y=0;y<3;y++){const ids=c.map((q,i)=>q[1]===y?'c'+i:null).filter(Boolean);if(!ids.length)break;v.faces.forEach(f=>{f.hl=ids.includes(f.id)?'#ffd23f':null});v.draw();tot+=ids.length;
@@ -2497,11 +2497,11 @@ function brickFaces(b,id,hl){const [x,y,z,w,d,c]=b;const col=hl||BRC[c];const F=
     ring.forEach((p,k)=>{const q=ring[(k+1)%10];F.push({pts:[[cx+p[0],y1,cz+p[1]],[cx+q[0],y1,cz+q[1]],[cx+q[0],y1+.22,cz+q[1]],[cx+p[0],y1+.22,cz+p[1]]],fill:col,id,noEdge:1})})}
   return fixOut(F.slice(0,6),[x+w/2,y*BH+BH/2,z+d/2]).concat(F.slice(6).map(f=>{const n=v3.x(v3.s(f.pts[1],f.pts[0]),v3.s(f.pts[2],f.pts[0]));const cc=v3.c(f.pts);const o=f.pts.length===10?[0,1,0]:v3.s(cc,[cc[0]-(cc[0]-Math.floor(cc[0])-.5),cc[1],cc[2]-(cc[2]-Math.floor(cc[2])-.5)]);if(v3.d(n,o)<0)f.pts=f.pts.slice().reverse();return f}))}
 function modelCtr(m){const xs=m.b.flatMap(b=>[b[0],b[0]+b[3]]),zs=m.b.flatMap(b=>[b[2],b[2]+b[4]]),ys=m.b.map(b=>(b[1]+1)*BH);return [(Math.min(...xs)+Math.max(...xs))/2,Math.max(...ys)/2,(Math.min(...zs)+Math.max(...zs))/2]}
-function renderModel(m,upto,hlLast,size){const cv=document.createElement('canvas');cv.width=size;cv.height=Math.round(size*.8);const v=View3(cv,{sc:size/8,ax:-.55,ay:.75,ctr:modelCtr(m)});
+function renderModel(m,upto,hlLast,size){const cv=document.createElement('canvas');cv.width=size;cv.height=Math.round(size*.8);const v=View3(cv,{sc:size/8,ax:.55,ay:.75,ctr:modelCtr(m)});
   m.b.slice(0,upto).forEach((b,i)=>v.faces.push(...brickFaces(b,'b'+i)));v.draw();
   if(hlLast&&upto){const b=m.b[upto-1];const g=boxFaces(b[0]-.06,b[1]*BH-.06,b[2]-.06,b[0]+b[3]+.06,b[1]*BH+BH+.3,b[2]+b[4]+.06,'#ffe14d','g');g.forEach(f=>{f.strokeC='#ff3b6b';f.lw=4});v.faces=g;v.see=true;v.draw(true)}
   return cv}
-function brickPic(b,size){const cv=document.createElement('canvas');cv.width=size;cv.height=size;const v=View3(cv,{sc:size/(Math.max(b[3],b[4])+2.4),ax:-.6,ay:.6,ctr:[b[3]/2,.7,b[4]/2]});v.faces=brickFaces([0,0,0,b[3],b[4],b[5]],'p');v.draw();return cv}
+function brickPic(b,size){const cv=document.createElement('canvas');cv.width=size;cv.height=size;const v=View3(cv,{sc:size/(Math.max(b[3],b[4])+2.4),ax:.6,ay:.6,ctr:[b[3]/2,.7,b[4]/2]});v.faces=brickFaces([0,0,0,b[3],b[4],b[5]],'p');v.draw();return cv}
 let BD=null;
 function buildPage(){trip=null;BK=spacePage;setZone('forest');stopSay();
   render(top('🐞 照圖拼一隻')+buddyHTML('選一隻動物，一步放一塊積木。')+'<div class="seg" style="margin-bottom:12px"><button class="'+(S.bmode!=='card'?'on':'')+'" data-act="bmode" data-m="easy">⭐ 跟著亮亮的放</button><button class="'+(S.bmode==='card'?'on':'')+'" data-act="bmode" data-m="card">⭐⭐ 看說明圖找位置</button></div>'+
@@ -2510,7 +2510,7 @@ function buildPage(){trip=null;BK=spacePage;setZone('forest');stopSay();
 PLUS.bmode=b=>{S.bmode=b.dataset.m;save();buildPage()};
 function buildGo(k){const m=MODELS.find(x=>x.k===k);BK=buildPage;stopSay();const W=Math.min(520,(app.clientWidth||540)-8),H=Math.round(W*.8);
   render(top(m.e+' 拼'+m.n)+'<div class="bstep" id="bs"></div><div class="cvwrap"><canvas id="cv3" width="'+W+'" height="'+H+'"></canvas></div><div class="note3" id="n3"></div><div id="bdone"></div>');
-  BD={m,i:0,card:S.bmode==='card',v:View3($('cv3'),{sc:W/8,ax:-.55,ay:.75,ctr:modelCtr(m)})};BD.v.onTap=buildTap;buildStep()}
+  BD={m,i:0,card:S.bmode==='card',v:View3($('cv3'),{sc:W/8,ax:.55,ay:.75,ctr:modelCtr(m)})};BD.v.onTap=buildTap;buildStep()}
 function buildStep(){const {m,i,v}=BD;v.faces=[];m.b.slice(0,i).forEach((b,j)=>v.faces.push(...brickFaces(b,'b'+j)));
   if(i>=m.b.length){v.draw();v.spin();chime();if(!S.built)S.built={};S.built[m.k]=1;save();const nb=checkBadges();$('bs').innerHTML='';$('n3').textContent='';
     $('bdone').innerHTML=buddyHTML(m.n+'拼好了！你一步一步都做到了。'+(nb.length?' 新徽章：'+nb.map(b=>b.n).join('、'):''),true)+'<button class="big go" data-act="lego" data-k="'+m.k+'"><span class="e">🖨️</span>做成樂高任務卡</button><button class="big" data-act="build"><span class="e">🐞</span>再拼一隻</button>';
