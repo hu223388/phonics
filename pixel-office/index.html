@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 像素小人辦公室</title>
-<meta name="claude:search" content="A cozy pixel-art office with four little original characters at their desks, one for each AI assistant. Each open desk has a job: Gemini is the planner who brainstorms and writes first drafts, Claude is the editor who checks and polishes them. Click a character to chat with that AI using your own API key, which stays in your browser. A button under each answer hands it to the other desk, so the editor can review the planner's draft. Job titles and job notes can be changed in settings. Chats stay on this device after a refresh, with a button to clear them, and a sync code lets a phone and a computer share the same chats and job settings (keys are never synced). The other desks sleep under a coming-soon sign. Retro game style, like a tiny pixel office sim.">
+<meta name="claude:search" content="A cozy pixel-art office with four little original characters at their desks, one for each AI assistant. Each open desk has a job: Gemini is the planner who brainstorms and writes first drafts, Claude is the editor who checks and polishes them. Click a character to chat with that AI using your own API key, which stays in your browser. A button under each answer hands it to the other desk, so the editor can review the planner's draft, and a one-press cross-check button runs the whole loop: the planner drafts, the editor lists what to fix, and the planner returns a final version. Job titles and job notes can be changed in settings. Chats stay on this device after a refresh, with a button to clear them, and a sync code lets a phone and a computer share the same chats and job settings (keys are never synced). The other desks sleep under a coming-soon sign. Retro game style, like a tiny pixel office sim.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -62,7 +62,13 @@ button.pix:focus-visible,input:focus-visible,textarea:focus-visible,select:focus
 .msg.err{align-self:center;background:#4a2424;border-color:#a5534b;color:#ffd7d0;font-size:14px;max-width:100%}
 form.ask{display:flex;gap:8px;padding:10px;border-top:4px solid #0c121c;background:var(--panel2)}
 textarea,input,select{font:16px "Noto Sans TC",sans-serif;background:#0f1724;color:var(--ink);border:2px solid var(--line);padding:8px 10px;border-radius:0}
-form.ask textarea{flex:1;resize:none;height:60px}
+form.ask textarea{flex:1;resize:none;height:96px}
+form.ask .btns{display:flex;flex-direction:column;gap:6px}
+form.ask .btns button{min-height:45px}
+button.pix.cc{background:#7fd6a8;box-shadow:inset -4px -4px 0 #3f9e6e;white-space:nowrap}
+.cchint{margin:0;padding:6px 12px 10px;background:var(--panel2);color:var(--soft);font-size:13px}
+.msg.ai.fin{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.msg.sys.ccstep{border-style:solid;border-color:#7fd6a8;color:#bff0d4}
 dialog{background:var(--panel);color:var(--ink);border:4px solid #0c121c;box-shadow:0 0 0 4px var(--line);padding:0;max-width:min(560px,94vw);width:100%}
 dialog::backdrop{background:#000a}
 .dlg{padding:18px 18px 16px;display:grid;gap:12px}
@@ -90,7 +96,7 @@ footer a{color:var(--gem)}
 <header>
   <div>
     <h1>AI 像素小人辦公室</h1>
-    <p>每個小人都有自己的工作：Gemini 是企劃員，負責想點子、寫初稿；Claude 是審稿主管，負責檢查、修順、定稿。先問 Gemini，覺得可以了再按「轉給 Claude」請它把關。對話會留在這台裝置上；開啟「手機電腦同步」後，手機和電腦會看到同一份對話。</p>
+    <p>每個小人都有自己的工作：Gemini 是企劃員，負責想點子、寫初稿；Claude 是審稿主管，負責檢查、修順、定稿。先問 Gemini，覺得可以了再按「轉給 Claude」請它把關；或打好問題後按「🔁 互相檢查」，讓兩個小人一次幫你寫好、檢查好、改好。對話會留在這台裝置上；開啟「手機電腦同步」後，手機和電腦會看到同一份對話。</p>
   </div>
   <div class="hbtns">
     <button class="pix ghost" id="openSync" type="button">🔄 手機電腦同步</button>
@@ -113,8 +119,12 @@ footer a{color:var(--gem)}
     <div class="log" id="log" aria-live="polite"></div>
     <form class="ask" id="ask">
       <textarea id="draft" placeholder="想問什麼？（Enter 送出，Shift+Enter 換行）" aria-label="輸入訊息"></textarea>
-      <button class="pix" id="send" type="submit">送出</button>
+      <div class="btns">
+        <button class="pix" id="send" type="submit">送出</button>
+        <button class="pix cc" id="cross" type="button" title="Gemini 寫初稿 → Claude 挑錯 → Gemini 改好定稿">🔁 互相檢查</button>
+      </div>
     </form>
+    <p class="cchint">🔁 互相檢查：按一次就自動跑完「Gemini 寫初稿 → Claude 挑錯 → Gemini 改好」，定稿會出現在 Gemini 這邊。每按一次會用到一小段 Claude 的額度（和拼音網站共用每月 5 美金）。</p>
   </section>
 </main>
 
@@ -236,9 +246,9 @@ const PROVIDERS = {
     models:[['gemini-3.5-flash-lite','gemini-3.5-flash-lite（推薦，快又省）'],['gemini-3.8-flash','gemini-3.8-flash（比較聰明）'],['gemini-3.6-flash','gemini-3.6-flash']],
     prefer:['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-3.6-flash','gemini-3.1-flash-lite'],
     stale:/^gemini-(1|2)\./,
-    async ask(key, model, msgs){
+    async ask(key, model, msgs, o={}){
       const body = {
-        systemInstruction:{ parts:[{ text:SYSTEM('gemini') }] },
+        systemInstruction:{ parts:[{ text:SYSTEM('gemini')+(o.extra?'\n'+o.extra:'') }] },
         contents: msgs.slice(-20).map(m=>({ role:m.role==='user'?'user':'model', parts:[{text:m.text}] }))
       };
       const res = await net(GEMINI_API+'models/'+encodeURIComponent(model)+':generateContent', {
@@ -281,10 +291,10 @@ const PROVIDERS = {
     models:[['claude-haiku-5-5','Claude Haiku 5.5（推薦，最便宜、最快）'],['claude-sonnet-5-6','Claude Sonnet 5.6（中等）'],['claude-opus-5-6','Claude Opus 5.6（最聰明，比較貴）']],
     prefer:['claude-haiku-5-5','claude-sonnet-5-6','claude-opus-5-6','claude-sonnet-5-5','claude-opus-5-5'],
     stale:/^claude-(instant|[123]|.*-3-)/,
-    async ask(key, model, msgs, noFb){
-      const fallback = !noFb && /^claude-(opus-5|sonnet-5-[56]|fable-5)/.test(model);
+    async ask(key, model, msgs, o={}){
+      const fallback = !o.noFb && /^claude-(opus-5|sonnet-5-[56]|fable-5)/.test(model);
       const body = {
-        model, max_tokens:2048, system:SYSTEM('claude'),
+        model, max_tokens:o.max||2048, system:SYSTEM('claude')+(o.extra?'\n'+o.extra:''),
         output_config:{ effort:'low' },
         messages: msgs.slice(-20).map(m=>({ role:m.role==='user'?'user':'assistant', content:m.text }))
       };
@@ -294,7 +304,7 @@ const PROVIDERS = {
       let data={}; try{ data=await res.json(); }catch{}
       if(!res.ok){
         const m = data?.error?.message || ('HTTP '+res.status);
-        if(res.status===400 && fallback && /fallback/i.test(m)) return this.ask(key, model, msgs, true);
+        if(res.status===400 && fallback && /fallback/i.test(m)) return this.ask(key, model, msgs, {...o, noFb:true});
         if(res.status===401) throw new Error('Claude 金鑰好像不對，請到「金鑰設定」重新貼上。');
         if(res.status===403) throw new Error('這把金鑰沒有權限使用 Claude，請到 Claude Console 確認金鑰。');
         if(res.status===404) throw notFound();
@@ -322,6 +332,18 @@ async function net(url, opt, who){
   catch{ throw new Error('連不上 '+who+'。如果你是在 Claude 的預覽頁打開，這裡不允許對外連線，請改用網站網址打開；否則請檢查網路。'); }
 }
 function currentModel(pid){ const P=PROVIDERS[pid], m=store.get(P.MODEL); return (m && !P.stale.test(m)) ? m : P.def; }
+async function askAuto(pid, key, msgs, o){
+  const P=PROVIDERS[pid];
+  try{ return await P.ask(key, currentModel(pid), msgs, o); }
+  catch(err){
+    if(err.code!==404) throw err;
+    const alt = await pickModel(pid, key, currentModel(pid));
+    if(!alt) throw new Error('你的金鑰目前找不到可以聊天的 '+P.name+' 模型，請確認金鑰。');
+    store.set(P.MODEL, alt, true);
+    if(state.cur===pid) addMsg('sys','原本的模型用不了，已自動改用 '+alt+'。');
+    return await P.ask(key, alt, msgs, o);
+  }
+}
 async function pickModel(pid, key, bad){
   const P=PROVIDERS[pid];
   let ids=[]; try{ ids = (await P.list(key)).filter(id=>id!==bad); }catch{ return null; }
@@ -464,6 +486,7 @@ function renderLog(){
   whoState();
   addMsg('sys','嗨！我是像素辦公室的 '+P.name+(R.title?'，職位是'+R.title:'')+'。有什麼想問的都可以問我。');
   state.msgs[state.cur].forEach((m,i)=> m.role==='user' ? addMe(m) : addAi(m.text, i));
+  ccShow();
 }
 function addMe(m){
   if(!m.from) return addMsg('me', m.text);
@@ -476,7 +499,7 @@ function addMe(m){
 const FWD_Q=400, FWD_A=1200;
 const cut=(t,n)=> t.length>n ? t.slice(0,n)+'…（後面省略）' : t;
 function addAi(text, idx){
-  addMsg('ai', text);
+  const d=addMsg('ai', text); if(text.startsWith(CC_FIN)) d.classList.add('fin');
   const others = Object.keys(PROVIDERS).filter(id=>id!==state.cur);
   if(!others.length) return;
   const row=document.createElement('div'); row.className='fwd';
@@ -517,7 +540,7 @@ function openChat(pid, quiet){
 let clearArm=0;
 function resetClear(){ clearTimeout(clearArm); clearArm=0; $('clearChat').textContent='清除對話'; }
 $('clearChat').addEventListener('click',()=>{
-  if(state.busy===state.cur) return;
+  if(state.busy===state.cur || state.cc) return;
   if(!clearArm){ $('clearChat').textContent='確定清除？'; clearArm=setTimeout(resetClear,3000); return; }
   resetClear(); state.msgs[state.cur]=[]; cleared[state.cur]=Date.now(); renderLog(); save(); sync.push();
   addMsg('sys','和 '+PROVIDERS[state.cur].name+' 的對話已經清除了。');
@@ -544,16 +567,7 @@ async function send(pid, text, extra){
   setBusy(pid); save();
   const here = () => state.cur===pid;
   try{
-    let reply;
-    try{ reply = await P.ask(key, currentModel(pid), msgs); }
-    catch(err){
-      if(err.code!==404) throw err;
-      const alt = await pickModel(pid, key, currentModel(pid));
-      if(!alt) throw new Error('你的金鑰目前找不到可以聊天的 '+P.name+' 模型，請確認金鑰。');
-      store.set(P.MODEL, alt, true);
-      if(here()) addMsg('sys','原本的模型用不了，已自動改用 '+alt+'。');
-      reply = await P.ask(key, alt, msgs);
-    }
+    const reply = await askAuto(pid, key, msgs);
     msgs.push(stamp({role:'model',text:reply})); if(here()) addAi(reply, msgs.length-1);
   }catch(err){
     msgs.pop();
@@ -563,8 +577,62 @@ async function send(pid, text, extra){
     }
   }finally{ setBusy(''); save(); sync.push(); sync.later(); }
 }
+/* ---------- 互相檢查: Gemini drafts -> Claude lists fixes -> Gemini revises (one press, three calls) ---------- */
+const CC_FIN='✅ 互相檢查後的定稿\n\n', CC_DRAFT=1500, CC_REVIEW=1500, CC_MAX=700;
+const CC_STEP=['','企劃員 Gemini 寫初稿','審稿主管 Claude 挑錯','企劃員 Gemini 改成定稿'];
+const CC_SYS='這次是「互相檢查」：你只要挑出問題、給修改建議，不要重寫整篇，也不要寫定稿。回答要短。';
+function ccShow(){
+  log.querySelectorAll('.ccstep').forEach(e=>e.remove());
+  if(!state.cc) return;
+  const s=state.cc.step, d=addMsg('sys','🔁 互相檢查 '+s+'/3：'+CC_STEP[s].replace('企劃員 Gemini',label('gemini')).replace('審稿主管 Claude',label('claude'))+'中…');
+  d.classList.add('ccstep');
+}
+function ccRefresh(){ if(state.open){ const v=$('draft').value; renderLog(); $('draft').value=v; } }
+async function crossCheck(){
+  if(state.busy) return;
+  const text=$('draft').value.trim();
+  const gk=store.get(PROVIDERS.gemini.KEY), ck=store.get(PROVIDERS.claude.KEY);
+  if(!text){ addMsg('sys','先在下面打好你的問題或要寫的東西，再按「🔁 互相檢查」。'); $('draft').focus(); return; }
+  if(!gk || !ck){
+    const miss=!gk?'gemini':'claude';
+    addMsg('err','互相檢查需要 Gemini 和 Claude 兩把金鑰，這台裝置還沒有 '+PROVIDERS[miss].name+' 的金鑰。');
+    openSettings(miss); return;
+  }
+  if(state.cur!=='gemini') openChat('gemini', true);
+  $('draft').value=''; state.draft='';
+  const G=()=>state.msgs.gemini, C=()=>state.msgs.claude;
+  let step=1;
+  state.cc={step:1}; setBusy('gemini');
+  G().push(stamp({role:'user',text})); ccRefresh(); save();
+  try{
+    const draft = await askAuto('gemini', gk, G());
+    G().push(stamp({role:'model',text:draft}));
+    step=2; state.cc.step=2; setBusy('claude');
+    const T=roleOf('claude').title;
+    const ctext='我原本的問題：'+cut(text,FWD_Q)+'\n\n'+label('gemini')+' 寫的初稿：\n'+cut(draft,CC_DRAFT)+'\n\n'
+      +'請你'+(T?'用'+T+'的身分':'')+'檢查這份初稿：列出最多 5 點哪裡有錯、不清楚或可以更好，每點用一兩句話說怎麼改。不要重寫全文，全部 250 字以內。如果初稿已經很好，就說「可以定稿」，再給一兩點小建議。';
+    const cm=stamp({role:'user',text:ctext,from:'gemini',q:text});
+    C().push(cm); ccRefresh(); save();
+    const review = await askAuto('claude', ck, [cm], {max:CC_MAX, extra:CC_SYS});   // only this one message, to keep Claude cheap
+    C().push(stamp({role:'model',text:review}));
+    step=3; state.cc.step=3; setBusy('gemini');
+    const gtext=label('claude')+' 對你的初稿提出的檢查意見：\n'+cut(review,CC_REVIEW)+'\n\n'
+      +'請照這些意見修改你的初稿，直接給出完整的定稿。不同意的意見可以不改；最後用一兩句話說明改了哪裡、哪裡沒改和原因。';
+    G().push(stamp({role:'user',text:gtext,from:'claude',q:text})); ccRefresh(); save();
+    const fin = (await askAuto('gemini', gk, G())).replace(/^✅?\s*互相檢查後的定稿\s*/,'');
+    G().push(stamp({role:'model',text:CC_FIN+fin}));
+    state.cc=null; setBusy(''); ccRefresh();
+    addMsg('sys', state.cur==='gemini' ? '互相檢查完成了。Claude 的檢查意見收在上面「📨 交來的內容」裡，點開就能看。' : '互相檢查完成了，定稿在 Gemini 那邊。');
+  }catch(err){
+    const list = step===2 ? C() : G(); list.pop();   // drop the message that got no answer
+    state.cc=null; setBusy(''); ccRefresh();
+    addMsg('err','互相檢查停在第 '+step+' 步（'+CC_STEP[step]+'）：'+err.message+(step>1?' 前面已經寫好的內容還在對話裡，可以用「轉給」按鈕接著做。':''));
+    if(step===1 && !$('draft').value){ $('draft').value=text; state.draft=text; }
+  }finally{ setBusy(''); save(); sync.push(); sync.later(); }
+}
+$('cross').addEventListener('click', crossCheck);
 function whoState(){ const t=roleOf(state.cur).title; $('whoState').textContent=(t?t+'・':'')+(state.busy && state.busy===state.cur ? '思考中…' : '上班中'); }
-function setBusy(pid){ state.busy=pid; $('send').disabled=!!pid; log.querySelectorAll('.fwd button').forEach(b=>b.disabled=!!pid); whoState(); }
+function setBusy(pid){ state.busy=pid; $('send').disabled=!!pid; $('cross').disabled=!!pid; log.querySelectorAll('.fwd button').forEach(b=>b.disabled=!!pid); whoState(); }
 
 /* ---------- settings ---------- */
 const dlg=$('settings');
