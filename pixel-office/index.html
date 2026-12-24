@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 像素小人辦公室</title>
-<meta name="claude:search" content="A cozy pixel-art office with four little original characters at their desks, one for each AI assistant. Each open desk has a job: Gemini is the planner who brainstorms and writes first drafts, Claude is the editor who checks and polishes them. Click a character to chat with that AI using your own API key, which stays in your browser. A button under each answer hands it to the other desk, so the editor can review the planner's draft. Job titles and job notes can be changed in settings. Chats stay on this device after a refresh, with a button to clear them. The other desks sleep under a coming-soon sign. Retro game style, like a tiny pixel office sim.">
+<meta name="claude:search" content="A cozy pixel-art office with four little original characters at their desks, one for each AI assistant. Each open desk has a job: Gemini is the planner who brainstorms and writes first drafts, Claude is the editor who checks and polishes them. Click a character to chat with that AI using your own API key, which stays in your browser. A button under each answer hands it to the other desk, so the editor can review the planner's draft. Job titles and job notes can be changed in settings. Chats stay on this device after a refresh, with a button to clear them, and a sync code lets a phone and a computer share the same chats and job settings (keys are never synced). The other desks sleep under a coming-soon sign. Retro game style, like a tiny pixel office sim.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -80,6 +80,8 @@ dialog::backdrop{background:#000a}
 .note{font-size:14px;color:var(--soft);background:#0f1724;border-left:4px solid var(--acc);padding:8px 10px}
 .note p{margin:0 0 6px}.note p:last-child{margin:0}
 .status{font-size:14px;color:var(--acc);min-height:1.4em}
+.hbtns{display:flex;flex-wrap:wrap;gap:8px}
+#syncNow{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
 footer{max-width:1240px;margin:0 auto;padding:0 16px 32px;color:var(--soft);font-size:14px}
 footer a{color:var(--gem)}
 </style>
@@ -88,9 +90,12 @@ footer a{color:var(--gem)}
 <header>
   <div>
     <h1>AI 像素小人辦公室</h1>
-    <p>每個小人都有自己的工作：Gemini 是企劃員，負責想點子、寫初稿；Claude 是審稿主管，負責檢查、修順、定稿。先問 Gemini，覺得可以了再按「轉給 Claude」請它把關。對話會留在這台裝置上，重新整理也不會不見。</p>
+    <p>每個小人都有自己的工作：Gemini 是企劃員，負責想點子、寫初稿；Claude 是審稿主管，負責檢查、修順、定稿。先問 Gemini，覺得可以了再按「轉給 Claude」請它把關。對話會留在這台裝置上；開啟「手機電腦同步」後，手機和電腦會看到同一份對話。</p>
   </div>
-  <button class="pix ghost" id="openSettings" type="button">⚙ 金鑰和角色設定</button>
+  <div class="hbtns">
+    <button class="pix ghost" id="openSync" type="button">🔄 手機電腦同步</button>
+    <button class="pix ghost" id="openSettings" type="button">⚙ 金鑰和角色設定</button>
+  </div>
 </header>
 
 <main id="main">
@@ -157,6 +162,31 @@ footer a{color:var(--gem)}
   </form>
 </dialog>
 
+<dialog id="syncDlg">
+  <div class="dlg">
+    <h2>手機電腦同步</h2>
+    <p class="note" style="margin:0">在手機和電腦輸入同一組「同步碼」，兩邊就會看到同一份對話和角色設定。金鑰不會同步，每台裝置要各自貼一次。</p>
+    <label>同步碼
+      <input id="syncNow" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例如 ABCD-EFGH-JKLM-NP23">
+    </label>
+    <div class="row">
+      <button class="pix" id="useSync" type="button">用這組碼同步</button>
+      <button class="pix ghost" id="newSync" type="button">產生新的同步碼</button>
+      <button class="pix ghost" id="copySync" type="button" hidden>複製</button>
+    </div>
+    <div class="status" id="syncStatus"></div>
+    <div class="status" id="syncMsg"></div>
+    <div class="note">
+      <p>第一次用：在一台按「產生新的同步碼」，再到另一台輸入同一組碼，按「用這組碼同步」。</p>
+      <p>同步碼像鑰匙，知道的人就能看到這些對話，請不要給別人。對話存在你自己的 Cloudflare 帳號裡。</p>
+    </div>
+    <div class="row">
+      <button class="pix ghost" id="closeSync" type="button">關閉</button>
+      <button class="pix danger" id="stopSync" type="button" hidden>這台停止同步</button>
+    </div>
+  </div>
+</dialog>
+
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -181,16 +211,18 @@ const ROLE_DEF = {
 const ROLES='pixoffice.roles', roleMem={};
 function loadRoles(){ try{ return JSON.parse(localStorage.getItem(ROLES)||'{}')||{}; }catch{ return roleMem; } }
 function roleOf(pid){
-  const d=ROLE_DEF[pid]||{title:'',prompt:''}, r=loadRoles()[pid]||{};
+  const d=ROLE_DEF[pid]||{title:'',prompt:''}, r0=loadRoles()[pid], r=(r0 && !r0.reset) ? r0 : {};
   const title = typeof r.title==='string' && r.title.trim() ? r.title.trim().slice(0,12) : d.title;
   const prompt = typeof r.prompt==='string' ? r.prompt.trim().slice(0,600) : d.prompt;
   return { title, prompt };
 }
 function saveRole(pid, role){
   const all=loadRoles();
-  if(role) all[pid]={ title:String(role.title||'').trim().slice(0,12), prompt:String(role.prompt||'').trim().slice(0,600) }; else delete all[pid];
-  try{ localStorage.setItem(ROLES, JSON.stringify(all)); }catch{ Object.assign(roleMem, all); if(!role) delete roleMem[pid]; }
+  const t=Date.now();
+  all[pid] = role ? { title:String(role.title||'').trim().slice(0,12), prompt:String(role.prompt||'').trim().slice(0,600), t } : { reset:true, t };
+  writeRoles(all);
 }
+function writeRoles(all){ try{ localStorage.setItem(ROLES, JSON.stringify(all)); }catch{ Object.keys(roleMem).forEach(k=>delete roleMem[k]); Object.assign(roleMem, all); } }
 const label = pid => { const t=roleOf(pid).title; return t ? t+' '+PROVIDERS[pid].name : PROVIDERS[pid].name; };
 const SYSTEM = pid => { const name=PROVIDERS[pid].name, r=roleOf(pid);
   return '你是「AI 像素小人辦公室」裡的 '+name+' 小人。請用繁體中文、親切清楚的方式回答，適合家人和小朋友閱讀。' + (r.prompt ? '\n'+r.prompt : '回答簡短，大約三五句話。'); };
@@ -487,7 +519,7 @@ function resetClear(){ clearTimeout(clearArm); clearArm=0; $('clearChat').textCo
 $('clearChat').addEventListener('click',()=>{
   if(state.busy===state.cur) return;
   if(!clearArm){ $('clearChat').textContent='確定清除？'; clearArm=setTimeout(resetClear,3000); return; }
-  resetClear(); state.msgs[state.cur]=[]; renderLog(); save();
+  resetClear(); state.msgs[state.cur]=[]; cleared[state.cur]=Date.now(); renderLog(); save(); sync.push();
   addMsg('sys','和 '+PROVIDERS[state.cur].name+' 的對話已經清除了。');
 });
 $('closeChat').addEventListener('click',()=>{ state.open=false; $('main').classList.remove('open'); save(); });
@@ -506,7 +538,7 @@ async function send(pid, text, extra){
   const key=store.get(P.KEY);
   if(!key){ addMsg('err','還沒有 '+P.name+' 的金鑰，請先到「金鑰設定」貼上。'); openSettings(pid); return; }
   const msgs=state.msgs[pid];
-  const um={role:'user',text,...(extra||{})};
+  const um=stamp({role:'user',text,...(extra||{})});
   msgs.push(um); addMe(um);
   if(!extra){ $('draft').value=''; state.draft=''; }
   setBusy(pid); save();
@@ -522,14 +554,14 @@ async function send(pid, text, extra){
       if(here()) addMsg('sys','原本的模型用不了，已自動改用 '+alt+'。');
       reply = await P.ask(key, alt, msgs);
     }
-    msgs.push({role:'model',text:reply}); if(here()) addAi(reply, msgs.length-1);
+    msgs.push(stamp({role:'model',text:reply})); if(here()) addAi(reply, msgs.length-1);
   }catch(err){
     msgs.pop();
     if(here()){
       if(extra){ renderLog(); addMsg('err', '轉過來沒成功：'+err.message+' 可以回到 '+PROVIDERS[extra.from].name+' 那邊再按一次「轉給」。'); }
       else { addMsg('err', err.message); if(!$('draft').value){ $('draft').value=text; state.draft=text; } }
     }
-  }finally{ setBusy(''); save(); }
+  }finally{ setBusy(''); save(); sync.push(); sync.later(); }
 }
 function whoState(){ const t=roleOf(state.cur).title; $('whoState').textContent=(t?t+'・':'')+(state.busy && state.busy===state.cur ? '思考中…' : '上班中'); }
 function setBusy(pid){ state.busy=pid; $('send').disabled=!!pid; log.querySelectorAll('.fwd button').forEach(b=>b.disabled=!!pid); whoState(); }
@@ -583,7 +615,8 @@ $('saveKey').addEventListener('click',()=>{
   const k=$('apiKey').value.trim(), persist=$('remember').checked;
   const cur=store.get(P.KEY);
   const before=roleOf(pid).title;
-  saveRole(pid, { title:$('roleTitle').value, prompt:$('rolePrompt').value }); roleChanged();
+  const R0=roleOf(pid), nt=$('roleTitle').value.trim().slice(0,12)||ROLE_DEF[pid].title, np=$('rolePrompt').value.trim().slice(0,600);
+  if(nt!==R0.title || np!==R0.prompt){ saveRole(pid, { title:$('roleTitle').value, prompt:$('rolePrompt').value }); roleChanged(); sync.push(); }
   if(!k && !cur){ $('setStatus').textContent='角色已存好。要聊天的話，還需要貼上金鑰。'; return; }
   store.set(P.KEY, k||cur, persist);
   store.set(P.MODEL, $('model').value, true);
@@ -593,30 +626,170 @@ $('saveKey').addEventListener('click',()=>{
 });
 function roleChanged(){ deskTags(); if(state.open) renderLog(); }
 $('resetRole').addEventListener('click',()=>{
-  saveRole(setPid, null); const R=roleOf(setPid);
+  saveRole(setPid, null); sync.push(); const R=roleOf(setPid);
   $('roleTitle').value=R.title; $('rolePrompt').value=R.prompt; roleChanged();
   $('roleStatus').textContent='已還原成預設角色：'+R.title+'。';
 });
 $('clearKey').addEventListener('click',()=>{ store.del(PROVIDERS[setPid].KEY); $('apiKey').value=''; $('setStatus').textContent='金鑰已從這台裝置刪除。'; });
 
-/* ---------- keep chat across page reloads in preview ---------- */
-/* chats are kept on this device only (no keys in here); last 40 messages per desk */
-const CHATS='pixoffice.chats', KEEP=40, KEEP_LEN=6000;
+/* ---------- chats are kept on this device (no keys in here); last 40 messages per desk ---------- */
+const CHATS='pixoffice.chats', CLEARED='pixoffice.cleared', KEEP=40, KEEP_LEN=6000;
+const DESKS=Object.keys(PROVIDERS);
+let cleared={};
+const rid=()=>{ const a=new Uint8Array(9); crypto.getRandomValues(a); return [...a].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,16); };
+let lastT=0;
+function stamp(m){ let t=Date.now(); if(t<=lastT) t=lastT+1; lastT=t; m.id=rid(); m.t=t; return m; }
+function slim(m){ const o={id:m.id,t:m.t,role:m.role,text:String(m.text).slice(0,KEEP_LEN)}; if(m.from) o.from=m.from; if(m.q) o.q=String(m.q).slice(0,500); return o; }
 function keepChats(){
   try{
     const out={};
-    Object.keys(PROVIDERS).forEach(id=>{ out[id]=(state.msgs[id]||[]).slice(-KEEP).map(m=>{ const o={role:m.role,text:String(m.text).slice(0,KEEP_LEN)}; if(m.from) o.from=m.from; if(m.q) o.q=String(m.q).slice(0,500); return o; }); });
+    DESKS.forEach(id=>{ out[id]=(state.msgs[id]||[]).slice(-KEEP).map(slim); });
     localStorage.setItem(CHATS, JSON.stringify(out));
+    localStorage.setItem(CLEARED, JSON.stringify(cleared));
   }catch{}
 }
 function loadChats(){
+  try{ cleared=JSON.parse(localStorage.getItem(CLEARED)||'{}')||{}; }catch{ cleared={}; }
   try{
     const d=JSON.parse(localStorage.getItem(CHATS)||'null'); if(!d) return null;
     const out={};
-    Object.keys(PROVIDERS).forEach(id=>{ out[id]=(Array.isArray(d[id])?d[id]:[]).filter(m=>m && (m.role==='user'||m.role==='model') && typeof m.text==='string').map(m=>({role:m.role,text:m.text,...(m.from in PROVIDERS?{from:m.from}:{}),...(typeof m.q==='string'?{q:m.q}:{})})); });
+    DESKS.forEach(id=>{
+      const list=(Array.isArray(d[id])?d[id]:[]).filter(m=>m && (m.role==='user'||m.role==='model') && typeof m.text==='string');
+      const base=Date.now()-list.length*1000;   // chats saved before sync existed get ids and times now
+      out[id]=list.map((m,i)=>({role:m.role,text:m.text,id:(typeof m.id==='string'&&m.id)?m.id:rid(),t:(m.t>0)?m.t:base+i*1000,...(m.from in PROVIDERS?{from:m.from}:{}),...(typeof m.q==='string'?{q:m.q}:{})}));
+      out[id].forEach(m=>{ if(m.t>lastT) lastT=m.t; });
+    });
     return out;
   }catch{ return null; }
 }
+
+/* ---------- sync between phone and computer (sync code; chats + roles only, never keys) ---------- */
+const SYNC_URL='https://pixel-office-sync.shuting0822.workers.dev/';   // pixel-office-sync worker in their Cloudflare account
+const SYNC_CODE='pixoffice.sync.code', SYNC_AT='pixoffice.sync.at';
+const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function genCode(){ const a=new Uint8Array(16); crypto.getRandomValues(a); const c=[...a].map(x=>ABC[x%32]).join(''); return c.match(/.{4}/g).join('-'); }
+function normCode(v){ const c=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,''); return c.length===16 && [...c].every(ch=>ABC.includes(ch)) ? c.match(/.{4}/g).join('-') : ''; }
+async function sha256hex(t){ const b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+function mergeData(a, b){
+  const out={v:1,chats:{},cleared:{},roles:{}};
+  DESKS.forEach(desk=>{
+    const c=Math.max(a.cleared?.[desk]||0, b.cleared?.[desk]||0); if(c) out.cleared[desk]=c;
+    const seen=new Map();
+    [...(a.chats?.[desk]||[]), ...(b.chats?.[desk]||[])].forEach(m=>{ if(m.t>c && !seen.has(m.id)) seen.set(m.id,m); });
+    out.chats[desk]=[...seen.values()].sort((x,y)=>x.t-y.t || (x.id<y.id?-1:x.id>y.id?1:0)).slice(-KEEP);
+    const ra=a.roles?.[desk], rb=b.roles?.[desk];
+    const r=!ra?rb:!rb?ra:(rb.t>ra.t?rb:ra); if(r) out.roles[desk]=r;
+  });
+  return out;
+}
+const sync = {
+  code:'', id:'', timer:0, poll:0, inflight:false, again:false, held:null, status:'',
+  init(){
+    try{ this.code=normCode(localStorage.getItem(SYNC_CODE)); }catch{}
+    document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') this.pull(); });
+    addEventListener('focus',()=>this.pull());
+    this.poll=setInterval(()=>{ if(document.visibilityState==='visible') this.pull(); }, 30000);
+    this.paint();
+    if(this.code) this.pull(true);
+  },
+  local(){
+    const roles={}, all=loadRoles();
+    DESKS.forEach(id=>{ const r=all[id]; if(r) roles[id]= r.reset ? {reset:true,t:r.t||1} : {title:r.title||'',prompt:r.prompt||'',t:r.t||1}; });
+    const chats={}; DESKS.forEach(id=>{ chats[id]=(state.msgs[id]||[]).slice(-KEEP).map(slim); });
+    return {v:1, chats, cleared:{...cleared}, roles};
+  },
+  apply(remote){
+    if(!remote) return;
+    if(state.busy){ this.held=remote; return; }   // wait until the answer arrives
+    const before=JSON.stringify(this.local());
+    const m=mergeData(this.local(), remote);
+    if(JSON.stringify(m)===before) return;
+    DESKS.forEach(id=>{ state.msgs[id]=m.chats[id]||[]; state.msgs[id].forEach(x=>{ if(x.t>lastT) lastT=x.t; }); });
+    cleared=m.cleared;
+    const all=loadRoles(); DESKS.forEach(id=>{ if(m.roles[id]) all[id]=m.roles[id]; }); writeRoles(all);
+    keepChats(); deskTags();
+    if(state.open){ const d=$('draft').value; renderLog(); $('draft').value=d; }
+  },
+  later(){ if(this.held && !state.busy){ const h=this.held; this.held=null; this.apply(h); } },
+  async call(op, data){
+    if(!SYNC_URL) throw Object.assign(new Error('同步站還沒設定好。'),{code:'setup'});
+    let res;
+    try{ res=await fetch(SYNC_URL, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({op, id:this.id, data})}); }
+    catch{ throw new Error('連不上同步站，等網路好了會再試。'); }
+    let d={}; try{ d=await res.json(); }catch{}
+    if(res.status===429) throw new Error('今天同步太多次了，明天會恢復。');
+    if(!res.ok) throw new Error('同步站回覆錯誤（'+(d.error||res.status)+'）。');
+    return d;
+  },
+  async pull(first){
+    if(!this.code || this.inflight) return;
+    this.inflight=true;
+    try{
+      if(!this.id) this.id=await sha256hex('pixoffice-sync|'+this.code);
+      const d=await this.call('get');
+      const remote=d.found ? d.data : {chats:{},cleared:{},roles:{}};
+      const mine=this.local();
+      this.apply(remote);
+      // anything this device has that the server doesn't? send it up
+      if(JSON.stringify(mergeData(remote, mine))!==JSON.stringify(mergeData(remote,{}))) this.push(true);
+      this.ok();
+    }catch(e){ this.fail(e); }
+    finally{ this.inflight=false; }
+  },
+  push(now){
+    if(!this.code) return;
+    clearTimeout(this.timer);
+    this.timer=setTimeout(()=>this.send(), now?0:1500);
+  },
+  async send(){
+    if(this.inflight){ this.again=true; return; }
+    if(state.busy){ this.push(); return; }
+    this.inflight=true;
+    try{
+      if(!this.id) this.id=await sha256hex('pixoffice-sync|'+this.code);
+      const d=await this.call('put', this.local());
+      this.apply(d.data); this.ok();
+    }catch(e){ this.fail(e); }
+    finally{ this.inflight=false; if(this.again){ this.again=false; this.push(true); } }
+  },
+  ok(){ const t=new Date(); try{ localStorage.setItem(SYNC_AT, t.toISOString()); }catch{} this.status=''; this.paint(); },
+  fail(e){ this.status=e.message; this.paint(); },
+  use(code){
+    this.code=code; this.id=''; this.held=null;
+    try{ code ? localStorage.setItem(SYNC_CODE, code) : localStorage.removeItem(SYNC_CODE); }catch{}
+    $('syncNow').value=code; this.paint(); if(code) this.pull(true);
+  },
+  paint(){
+    const b=$('openSync'); if(!b) return;
+    b.textContent = this.code ? (this.status ? '🔄 同步有問題' : '🔄 同步中') : '🔄 手機電腦同步';
+    let at=''; try{ at=localStorage.getItem(SYNC_AT)||''; }catch{}
+    const when = at ? new Date(at).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}) : '';
+    const st=$('syncStatus'); if(!st) return;
+    st.textContent = !this.code ? '這台裝置還沒開啟同步。'
+      : this.status ? this.status
+      : when ? '已開啟同步，上次同步 '+when+'。' : '已開啟同步。';
+    $('stopSync').hidden=!this.code; $('copySync').hidden=!this.code;
+  }
+};
+const sdlg=$('syncDlg');
+$('openSync').addEventListener('click',()=>{ $('syncMsg').textContent=''; $('syncNow').value=sync.code; sync.paint(); sdlg.showModal ? sdlg.showModal() : sdlg.setAttribute('open',''); });
+$('closeSync').addEventListener('click',()=>{ sdlg.close ? sdlg.close() : sdlg.removeAttribute('open'); });
+$('newSync').addEventListener('click',()=>{
+  const c=genCode(); sync.use(c);
+  $('syncMsg').textContent='新的同步碼做好了。在另一台裝置打開這個網頁，按「🔄 手機電腦同步」，輸入同一組碼。';
+});
+$('useSync').addEventListener('click',()=>{
+  const c=normCode($('syncNow').value);
+  if(!c){ $('syncMsg').textContent='同步碼是 16 個英文和數字（例如 ABCD-EFGH-JKLM-NP23），請再檢查一次。'; return; }
+  if(c===sync.code){ sync.pull(); $('syncMsg').textContent='已經在用這組同步碼，剛剛又同步了一次。'; return; }
+  sync.use(c); $('syncMsg').textContent='好了，這台裝置的對話會和同一組碼的其他裝置合在一起。';
+});
+$('copySync').addEventListener('click',async()=>{
+  try{ await navigator.clipboard.writeText(sync.code); $('syncMsg').textContent='已複製同步碼。'; }
+  catch{ $('syncNow').select(); $('syncMsg').textContent='請長按或按 Ctrl+C 複製上面的同步碼。'; }
+});
+$('stopSync').addEventListener('click',()=>{ sync.use(''); $('syncMsg').textContent='這台裝置停止同步了，對話還留在這台。其他裝置不受影響。'; });
+
 function save(){ keepChats(); window.claude?.hot?.snapshot?.(()=>({ open:state.open, cur:state.cur, msgs:state.msgs, draft:state.draft })); }
 function start(d){
   const kept=loadChats(); if(kept) state.msgs=kept;
@@ -625,7 +798,7 @@ function start(d){
   state.draft = d?.draft || '';
   $('draft').value = state.draft;
   if(d?.open){ state.open=true; $('main').classList.add('open'); renderLog(); }
-  requestAnimationFrame(frame); save();
+  requestAnimationFrame(frame); save(); sync.init();
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
