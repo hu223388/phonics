@@ -2861,7 +2861,7 @@ function sceneFaces(kind){
   const box=(x,y,z,w,h,d,col)=>G(boxFaces(x-w/2,y,z-d/2,x+w/2,y+h,z+d/2,col));
   const cone=(x,y,z,r,h,col,n)=>{const b=ngon(n||8,r);const A=[x,y+h,z];G(fixOut(b.map((p,i)=>{const q=b[(i+1)%b.length];return {pts:[[x+p[0],y,z+p[1]],[x+q[0],y,z+q[1]],A],fill:col,lw:1}}),[x,y+h/3,z]))};
   const cyl=(x,y,z,r,h,col,n)=>{const b=ngon(n||8,r);G(fixOut([{pts:b.map(p=>[x+p[0],y+h,z+p[1]]),fill:col,lw:1}].concat(b.map((p,i)=>{const q=b[(i+1)%b.length];return {pts:[[x+p[0],y,z+p[1]],[x+q[0],y,z+q[1]],[x+q[0],y+h,z+q[1]],[x+p[0],y+h,z+p[1]]],fill:col,lw:1}})),[x,y+h/2,z]))};
-  const ball=(x,y,z,r,col)=>{const N=8,M=5,T=[];for(let i=0;i<M;i++)for(let j=0;j<N;j++){const P=(a,b)=>[x+r*Math.cos(a)*Math.cos(b),y+r*Math.sin(a),z+r*Math.cos(a)*Math.sin(b)];const a0=-Math.PI/2+Math.PI*i/M,a1=a0+Math.PI/M,b0=2*Math.PI*j/N,b1=b0+2*Math.PI/N;
+  const ball=(x,y,z,r,col,sy,half)=>{sy=sy||1;const N=8,M=half?3:5,T=[];for(let i=0;i<M;i++)for(let j=0;j<N;j++){const P=(a,b)=>[x+r*Math.cos(a)*Math.cos(b),y+r*sy*Math.sin(a),z+r*Math.cos(a)*Math.sin(b)];const st=half?Math.PI/2/M:Math.PI/M,a0=(half?0:-Math.PI/2)+st*i,a1=a0+st,b0=2*Math.PI*j/N,b1=b0+2*Math.PI/N;
     const pts=[P(a0,b0),P(a0,b1),P(a1,b1),P(a1,b0)].filter((p,k,arr)=>k===0||Math.hypot(...v3.s(p,arr[k-1]))>1e-6);if(pts.length>=3)T.push({pts,fill:col,lw:.8})}G(fixOut(T,[x,y,z]))};
   const tree=(x,z,s)=>{s=s||1;cyl(x,0,z,.18*s,.9*s,'#a8784a',6);cone(x,.7*s,z,.8*s,1.6*s,'#6fbf73',8);cone(x,1.5*s,z,.6*s,1.2*s,'#8fd38a',8)};
   const leafy=(x,z,s)=>{s=s||1;cyl(x,0,z,.2*s,1.6*s,'#a8784a',6);ball(x,2*s,z,.9*s,'#5fb36a');ball(x+.5*s,1.7*s,z+.3*s,.6*s,'#7cc97a')};
@@ -2870,7 +2870,7 @@ function sceneFaces(kind){
   const scatter=(n,fn,rad)=>{for(let i=0;i<n;i++){const a=R()*Math.PI*2,d=(rad||3.2)*Math.sqrt(R());fn(Math.cos(a)*d,Math.sin(a)*d,i)}};
   const ground=(col,r)=>disc(r||4.2,0,col,32,-1000);
   if(kind==='forest'||kind==='night'||kind==='jungle'){ground(kind==='night'?'#4d6b55':'#a8d98f');
-    scatter(kind==='jungle'?6:7,(x,z,i)=>i%2&&kind!=='jungle'?tree(x,z,.8+R()*.5):leafy(x,z,.8+R()*.4));cyl(-.5,0,.4,.25,.25,'#c98f5a',8);box(.6,0,-.2,1.6,.3,.35,'#a8784a');
+    scatter(kind==='jungle'?6:5,(x,z,i)=>{const a=Math.atan2(z,x),d=2.2+R()*1.3;x=Math.cos(a)*d;z=Math.sin(a)*d;i%2&&kind!=='jungle'?tree(x,z,.6+R()*.3):leafy(x,z,.55+R()*.25)});cyl(-.5,0,.4,.25,.25,'#c98f5a',8);box(.6,0,-.2,1.6,.3,.35,'#a8784a');
     scatter(6,(x,z)=>flower(x,z,['#ff9fc4','#ffd45c','#c9a6f0'][Math.floor(R()*3)]),2.5);if(kind==='night')ball(2.6,3.6,-2.6,.4,'#fff6b0');if(kind==='jungle')scatter(4,(x,z)=>cone(x,0,z,.5,.6,'#3fa860',5),3)}
   else if(kind==='mountain'){ground('#b6dca0');cone(-1.2,0,-1,2,3.4,'#8fb6d8',7);cone(1.4,0,-1.4,1.6,2.6,'#a6c6e2',7);cone(-1.2,2.4,-1,.6,1,'#ffffff',7);cone(0,0,1.4,1.2,1.6,'#9fcf8a',7);tree(2,1.6,.7);tree(-2.4,1.2,.8);ball(1.6,3.4,.6,.5,'#ffffff');ball(2.1,3.5,.6,.4,'#ffffff')}
   else if(kind==='meadow'||kind==='home'){ground('#b8e39a');scatter(4,(x,z)=>leafy(x,z,.7+R()*.3),3.4);for(let i=-3;i<=3;i+=1.5)box(i,0,2.8,.12,.7,.12,'#c9a27a');box(0,.45,2.8,6,.1,.06,'#c9a27a');
@@ -2884,8 +2884,10 @@ function sceneFaces(kind){
   else if(kind==='sea'||kind==='reef'||kind==='deep'){ground(kind==='deep'?'#3a3f5a':'#f2dfb0');
     if(kind==='deep'){[[-1.4,-1],[1.2,.4],[0,-2]].forEach(([x,z])=>{cone(x,0,z,.6,1.6,'#5a5f78',7);ball(x,1.8,z,.35,'#9aa0b8')});scatter(6,(x,z)=>rock(x,z,.4,'#4a4f68'));scatter(4,(x,z)=>{cyl(x,0,z,.06,1,'#f2f2f2',4);ball(x,1.05,z,.12,'#ff5a5a')},2)}
     else{scatter(kind==='reef'?9:5,(x,z,i)=>{const c=['#ff8fa3','#ffb36b','#c9a6f0','#ff6b8a'][i%4];if(i%3===0)ball(x,.4,z,.45,c);else{cyl(x,0,z,.1,.8,c,5);ball(x,.9,z,.22,c);ball(x+.25,.6,z,.18,c)}},3.2);
-      scatter(6,(x,z)=>{for(let k=0;k<3;k++)cyl(x+k*.08,0,z,.05,.8+R(),'#5fb36a',4)},3.3);scatter(5,(x,z)=>rock(x,z,.35+R()*.2,'#c8b89a'),3.5)}}
-  else if(kind==='desert'){ground('#f2d49a');scatter(5,(x,z)=>ball(x,-.3,z,1+R()*.6,'#ecc47e'),3);scatter(4,(x,z)=>{cyl(x,0,z,.2,1.4,'#6fae5a',6);cyl(x+.35,.5,z,.12,.5,'#6fae5a',6);box(x+.2,.5,z,.3,.12,.12,'#6fae5a')},2.6);scatter(4,(x,z)=>rock(x,z,.3,'#c9a070'))}
+      scatter(6,(x,z)=>{for(let k=0;k<3;k++)cyl(x+k*.08,0,z,.05,.8+R(),'#5fb36a',4)},3.3);scatter(5,(x,z)=>rock(x,z,.35+R()*.2,'#c8b89a'),3.5)}
+    const fish=(x,y,z,col)=>{ball(x,y,z,.28,col,.7);G(fixOut([{pts:[[x-.25,y,z],[x-.6,y+.22,z],[x-.6,y-.22,z]],fill:col}],[x-.4,y,z+.01]))};
+    if(kind==='deep'){fish(1.6,1.8,.8,'#7fd3ff');fish(-1,2.4,1.4,'#b8f0ff')}else{fish(1.4,1.6,.6,'#ffb347');fish(-1.2,2.2,.4,'#ffd45c');fish(.2,2.8,-1,'#7fc4ff')}}
+  else if(kind==='desert'){ground('#f2d49a');scatter(4,(x,z)=>ball(x,0,z,1.1+R()*.5,'#ecc47e',.35,1),3.2);scatter(4,(x,z)=>{cyl(x,0,z,.2,1.4,'#6fae5a',6);cyl(x+.35,.5,z,.12,.5,'#6fae5a',6);box(x+.2,.5,z,.3,.12,.12,'#6fae5a')},2.6);scatter(4,(x,z)=>rock(x,z,.3,'#c9a070'))}
   else if(kind==='polar'){ground('#f4fbff');box(-1.2,0,-1,1.6,1.4,1.2,'#d6eefa');cone(1.4,0,-1.2,1.1,2.2,'#e2f4fc',5);box(.8,0,1.4,1.2,.4,.9,'#cbe8f7');disc(1.2,.02,'#9fd4f0',20,-999,-1.6,1.6);scatter(5,(x,z)=>ball(x,0,z,.35,'#ffffff'),3.2)}
   else if(kind==='volcano'){ground('#7fc4e8',4.4);disc(3,.02,'#3a3a40',20,-999);const fr=(r0,r1,h,col,n)=>{const a=ngon(n,r0),b=ngon(n,r1);G(fixOut(a.map((p,i)=>{const j=(i+1)%n;return {pts:[[p[0],0,p[1]],[a[j][0],0,a[j][1]],[b[j][0],h,b[j][1]],[b[i][0],h,b[i][1]]],fill:col,lw:1}}),[0,h/2,0]))};
     fr(2.4,.8,2.1,'#6a5a5a',10);disc(.8,2.1,'#ff6a3d',10,null,0,0);disc(.45,2.11,'#ffc23d',10,.1,0,0);
