@@ -491,6 +491,15 @@ a.dictlink{text-decoration:none;color:inherit;margin-top:10px}
 .lgday{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;margin:8px 0}
 .lgday h4{margin:0;font-size:20px}.lgday ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px;font-size:17px}
 .lgday .ws{font-family:var(--en);font-size:18px}.lgday .none{color:var(--soft)}
+.lgsubs{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.lgsub{border-top:2px dashed var(--line);padding-top:8px}
+.lgsub h5{margin:0 0 4px;font-size:18px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.lgsub h5 small{font-size:15px;color:var(--soft);font-weight:600}
+.lgsub ul{list-style:none;padding-left:0;gap:8px}
+.lgsub li{display:flex;flex-direction:column;gap:2px}.lgsub li b{font-size:17px}
+.lgsub .lgm{font-size:15px;color:var(--soft)}.lgsub .lgst{color:#e8a317;letter-spacing:1px}
+.lgsub .lgw{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:15px}
+.lgsub .lgw>span{background:light-dark(#fde8e4,#4a2a27);border-radius:10px;padding:1px 8px;overflow-wrap:anywhere}
+.lgsub .lgw>em{font-style:normal;color:var(--soft)}
 .mw .dts{color:var(--soft);font-size:15px}
 .flog{margin-top:10px}
 
@@ -1205,38 +1214,62 @@ const totalOf=p=>Object.values(p.stars||{}).reduce((a,b)=>a+(b|0),0)+(p.fam|0);
 const total=()=>totalOf(prog);
 function weekKey(){const d=new Date();const m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return `${m.getFullYear()}-${m.getMonth()+1}-${m.getDate()}`}
 function logWeek(p,n){if(n<=0)return;p.week=p.week||{};const k=weekKey();p.week[k]=(p.week[k]|0)+n;const ks=Object.keys(p.week);if(ks.length>8)ks.sort((a,b)=>new Date(a)-new Date(b)).slice(0,ks.length-8).forEach(x=>delete p.week[x])}
-const LOG_KEEP=400,LOG_GAMES=60;
+const LOG_KEEP=400,LOG_GAMES=60,LOG_UNITS=180,UW=8;let LOGV='';
 const ymdOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const logToday=()=>{let d;try{d=MOE_NOW()}catch(e){d=new Date()}return ymdOf(d)};
 function logDay(p){
   p=p||prog;const t=logToday();p.log=p.log||{};
   if(!p.log[t]){p.log[t]={};const ks=Object.keys(p.log).sort();
     const cut=d=>{const x=new Date(t+'T12:00:00');x.setDate(x.getDate()-d);return ymdOf(x)};
-    const old=cut(LOG_KEEP),og=cut(LOG_GAMES);ks.forEach(k=>{if(k<old)delete p.log[k];else if(k<og&&p.log[k].g)delete p.log[k].g})}
+    const old=cut(LOG_KEEP),og=cut(LOG_GAMES),ou=cut(LOG_UNITS);ks.forEach(k=>{if(k<old){delete p.log[k];return}const y=p.log[k];if(k<og){if(y.g)delete y.g;if(y.u)for(const j in y.u)if(Array.isArray(y.u[j])&&y.u[j][2])y.u[j][2]=[]}if(k<ou&&y.u)delete y.u})}
   return p.log[t];
 }
 function logAdd(k,n){const d=logDay();d[k]=(d[k]|0)+(n==null?1:n)}
-function logQ(){if(!G)return;const q=G.qs[G.i];if(!q||q.logged)return;q.logged=1;const d=logDay();d.q=(d.q|0)+1;if(G.miss===G.m0)d.ok=(d.ok|0)+1}
-function logGame(st,stars){try{let l=($('#gname')&&$('#gname').textContent)||st.name||'';l=l.replace(/・[^・]*$/,'')||l;const d=logDay();d.g=d.g||[];d.g.push([String(l).slice(0,40),G.qs.length,stars|0]);if(d.g.length>12)d.g.splice(0,d.g.length-12)}catch(e){}}
+function logQ(){if(!G)return;const q=G.qs[G.i];if(!q||q.logged)return;q.logged=1;const d=logDay();d.q=(d.q|0)+1;const ok=G.miss===G.m0;if(ok)d.ok=(d.ok|0)+1;logU('英',gLabel(),ok,ok?'':gItem(q))}
+/* 每一科每一個單元：u[科|單元]=[題數, 第一次就對, 答錯的題目, 最好幾顆星, 完成幾次] */
+function logEnt(s,label){const d=logDay();d.u=d.u||{};const k=s+'|'+String(label||'練習').slice(0,40);const ks=Object.keys(d.u);
+  if(!d.u[k]&&ks.length>=30)delete d.u[ks[0]];return d.u[k]=Array.isArray(d.u[k])?d.u[k]:[0,0,[],0,0]}
+function logU(s,label,ok,item){try{const e=logEnt(s,label);e[0]++;if(ok)e[1]++;else if(item){item=String(item).replace(/\s+/g,' ').trim().slice(0,64);if(item&&!e[2].includes(item)&&e[2].length<UW)e[2].push(item)}}catch(x){}}
+function logRunU(s,label,stars){try{const e=logEnt(s,label);e[4]=(e[4]|0)+1;if((stars|0)>(e[3]|0))e[3]=stars|0}catch(x){}}
+function logVisit(s,label){try{logEnt(s,label)}catch(x){}}
+const CN6='一二三四五六';
+function uLabel(u,id){if(!u)return '';if(u.tk)return `千字王主題 ${u.un}-${u.n}`;if(u.qz)return `千字王 L${u.lv}-${u.n}`;
+  if(String(id||u.id||'')[0]==='m')return '我的課文 '+(u.n||'');if(u.pub)return `${u.pub.name}${u.g?CN6[u.g-1]+(u.s||'上'):''} ${u.n||''}`.trim();return u.n||''}
+function gLabel(){try{if(!G)return '';if(G.boss)return '自然發音・'+BOSS.name;const ex=EXTRA[G.stage];
+  if(ex){if(G.book){const p=uLabel(unitOf(ex.unit),ex.unit);return (p?p+'・':'')+ex.name}return (SENT_IDS.includes(G.stage)?'句子樂園・':'自然發音・')+ex.name}
+  const st=STAGES[G.stage];return st?'自然發音・'+st.name:''}catch(e){return ''}}
+function gItem(q){const w=String(q.w||q.s||'');let z='';try{z=zhOf(w)||q.zh||''}catch(e){}return w+(z&&w.length<24?'（'+z+'）':'')}
+function logGame(st,stars){try{let l=($('#gname')&&$('#gname').textContent)||st.name||'';l=l.replace(/・[^・]*$/,'')||l;const d=logDay();d.g=d.g||[];d.g.push([String(l).slice(0,40),G.qs.length,stars|0]);if(d.g.length>12)d.g.splice(0,d.g.length-12);logRunU('英',gLabel(),stars)}catch(e){}}
 const logWrap=a=>{if(!a||typeof a.json!=='function')return a;const o=Object.create(a);o.json=function(){logAdd('ai');return a.json.apply(a,arguments)};return o};
 let logAct=0,logFlush=0;
 ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{logAct=Date.now()},{passive:true,capture:true}));
-setInterval(()=>{if(document.hidden||Date.now()-logAct>90000)return;logAdd('s',30);
+const LOGSUB={math:'數',zh:'國',game:'英',book:'英',short:'英',home:'英',letters:'英',mission:'英',tutor:'英'};
+setInterval(()=>{if(document.hidden)return;
+  if(document.documentElement.classList.contains('rlx-open')){const d=logDay();if((d.rx|0)<3600)d.rx=(d.rx|0)+30}
+  else{if(Date.now()-logAct>90000)return;logAdd('s',30);const sj=LOGSUB[LOGV];if(sj){const d=logDay();d.ss=d.ss||{};d.ss[sj]=(d.ss[sj]|0)+30}}
   if(Date.now()-logFlush>60000){logFlush=Date.now();try{ROOT.p[ROOT.cur]=prog;localStorage.setItem(KEY2,JSON.stringify(ROOT))}catch(e){}}},30000);
 function mergeLog(a,r){
   let more=false;a.log=a.log||{};const rl=r.log||{};
   for(const k in rl){const x=rl[k]||{},y=a.log[k]||(a.log[k]={});
-    for(const f of ['q','ok','ai','s','r','ms','zw'])if((x[f]|0)>(y[f]|0))y[f]=x[f]|0;
-    if(Array.isArray(x.g)&&x.g.length>(Array.isArray(y.g)?y.g.length:0))y.g=x.g.slice(-12)}
+    for(const f of ['q','ok','ai','s','r','ms','zw','rx'])if((x[f]|0)>(y[f]|0))y[f]=x[f]|0;
+    if(Array.isArray(x.g)&&x.g.length>(Array.isArray(y.g)?y.g.length:0))y.g=x.g.slice(-12);
+    if(x.ss&&typeof x.ss==='object'){y.ss=y.ss||{};for(const s in x.ss)if((x.ss[s]|0)>(y.ss[s]|0))y.ss[s]=x.ss[s]|0}
+    if(x.u&&typeof x.u==='object'){y.u=y.u||{};for(const j in x.u){const a=x.u[j];if(!Array.isArray(a))continue;const b=Array.isArray(y.u[j])?y.u[j]:(y.u[j]=[0,0,[],0,0]);
+      for(const i of [0,1,3,4])if((a[i]|0)>(b[i]|0))b[i]=a[i]|0;b[2]=Array.isArray(b[2])?b[2]:[];(Array.isArray(a[2])?a[2]:[]).forEach(t=>{t=String(t).slice(0,64);if(!b[2].includes(t)&&b[2].length<UW)b[2].push(t)})}}}
   for(const k in a.log){const x=rl[k],y=a.log[k];if(!x){more=true;continue}
-    for(const f of ['q','ok','ai','s','r','ms','zw'])if((y[f]|0)>(x[f]|0))more=true;
-    if(Array.isArray(y.g)&&y.g.length>(Array.isArray(x.g)?x.g.length:0))more=true}
+    for(const f of ['q','ok','ai','s','r','ms','zw','rx'])if((y[f]|0)>(x[f]|0))more=true;
+    if(Array.isArray(y.g)&&y.g.length>(Array.isArray(x.g)?x.g.length:0))more=true;
+    if(y.ss)for(const s in y.ss)if((y.ss[s]|0)>((x.ss||{})[s]|0))more=true;
+    if(y.u)for(const j in y.u){const b=y.u[j],a=(x.u||{})[j];if(!Array.isArray(a)){more=true;continue}
+      for(const i of [0,1,3,4])if((b[i]|0)>(a[i]|0))more=true;const aw=Array.isArray(a[2])?a[2]:[];if(aw.length<UW&&(b[2]||[]).some(t=>!aw.includes(t)))more=true}}
   return more;
 }
 function logFit(R){ // the site's store takes at most 150,000 characters per child: trim the oldest log first
   try{for(const id in (R.p||{})){const p=R.p[id];if(!p||!p.log)continue;let ks=Object.keys(p.log).sort();
-    if(JSON.stringify(p).length<=140000)continue;ks.forEach(k=>delete p.log[k].g);
-    while(ks.length&&JSON.stringify(p).length>140000)delete p.log[ks.shift()]}}catch(e){}
+    const big=()=>JSON.stringify(p).length>140000;if(!big())continue;ks.forEach(k=>delete p.log[k].g);
+    const keep=ks.slice(-14);if(big())ks.forEach(k=>{if(keep.includes(k))return;const u=p.log[k].u;if(u)for(const j in u)if(Array.isArray(u[j]))u[j][2]=[]});
+    if(big())ks.slice(0,-30).forEach(k=>delete p.log[k].u);
+    while(ks.length&&big())delete p.log[ks.shift()]}}catch(e){}
   return R;
 }
 function nameMerge(mine,k,rp,a){if(rp&&rp.nameAt&&(!a.nameAt||rp.nameAt>a.nameAt)){mine.name=String(k.name||mine.name).slice(0,12);a.nameAt=rp.nameAt;return false}return mine.name!==k.name}
@@ -2819,7 +2852,7 @@ function bkGoBtn(id){
   const head=$('#bkBody .bkhead');if(head)head.after(b);else $('#bkBody').prepend(b);
   const U=unitOf(id);
   if(U&&U.exam&&!$('#bkDict')){const a=document.createElement('a');a.className='stage dictlink';a.id='bkDict';a.href='dictation.html';a.dataset.say='期末聽寫';
-    a.innerHTML='<span class="n">✏️</span><span><h4>期末聽寫</h4><p>老師唸 10 個單字和 5 個句子，你寫在作答紙上</p></span>';b.after(a)}
+    a.innerHTML='<span class="n">✏️</span><span><h4>期末聽寫</h4><p>老師唸 10 個單字和 5 個句子，你寫在作答紙上</p></span>';a.addEventListener('click',()=>{logVisit('英',uLabel(U,id)+'・期末聽寫');save()});b.after(a)}
 }
 const unitLabel=U=>U?(U.tk?`千字王・主題版・${U.zt}`:U.qz?`學校千字王 Level ${U.lv}`:U.moe?'教育部 1,200 字':U.pub&&U.g?`${U.pub.name}・${'一二三四五六'[U.g-1]}年級${U.s||''}`:'我的課文'):'';
 function bkScope(){
@@ -3310,10 +3343,22 @@ const WKD='日一二三四五六';
 const dOf=k=>new Date(k+'T12:00:00');
 const mdOf=k=>{const d=dOf(k);return `${d.getMonth()+1}/${d.getDate()}`};
 const dayName=k=>{const d=dOf(k);return `${d.getMonth()+1} 月 ${d.getDate()} 日（${WKD[d.getDay()]}）`};
-const logBusy=x=>!!x&&((x.q|0)+(x.ai|0)+(x.r|0)+(x.ms|0)+(x.zw|0)>0||(x.s|0)>=60||(x.g&&x.g.length));
+const logBusy=x=>!!x&&((x.q|0)+(x.ai|0)+(x.r|0)+(x.ms|0)+(x.zw|0)>0||(x.s|0)>=60||(x.rx|0)>=60||!!(x.g&&x.g.length)||!!(x.u&&Object.keys(x.u).length));
 const logNew=(p,k)=>Object.keys(p.moe||{}).filter(w=>(p.moe[w]||{}).f===k);
 const logLevel=(p,k)=>{const x=(p.log||{})[k];if(!logBusy(x)&&!logNew(p,k).length)return 0;const m=(x&&x.s|0)/60,q=x?x.q|0:0;return m>=20||q>=40?3:m>=8||q>=15?2:1};
 function logStreak(p){let n=0;const d=dOf(logToday());if(!logLevel(p,ymdOf(d)))d.setDate(d.getDate()-1);while(logLevel(p,ymdOf(d))){n++;d.setDate(d.getDate()-1)}return n}
+const LOGSJ=[['英','英語'],['數','數學'],['國','國語']];
+function logSubHTML(x){
+  const u=x.u&&typeof x.u==='object'?x.u:{},ss=x.ss||{},by={};
+  for(const k in u){const i=k.indexOf('|');if(i<0||!Array.isArray(u[k]))continue;(by[k.slice(0,i)]=by[k.slice(0,i)]||[]).push([k.slice(i+1),u[k]])}
+  const out=[];
+  for(const [s,nm] of LOGSJ){const L=by[s],sec=ss[s]|0;if(!L&&sec<60)continue;
+    out.push(`<div class="lgsub"><h5>${nm}${sec>=60?`<small>大約 ${Math.round(sec/60)} 分鐘</small>`:''}</h5>${L?`<ul>${L.map(([n,e])=>{const q=e[0]|0,ok=e[1]|0,w=Array.isArray(e[2])?e[2]:[],st=e[3]|0,r=e[4]|0;
+      const meta=q?`做了 ${q} 題，第一次就對 ${ok} 題`+(r>1?`，完成 ${r} 次`:''):r?`完成 ${r} 次`:'打開看過';
+      return `<li><b>${esc(n)}${st?` <span class="lgst">${'★'.repeat(Math.min(3,st))}</span>`:''}</b><span class="lgm">${meta}</span>${w.length?`<span class="lgw"><em>錯的題目：</em>${w.map(t=>`<span>${esc(t)}</span>`).join('')}</span>`:''}</li>`}).join('')}</ul>`:''}</div>`)}
+  if((x.rx|0)>=30)out.push(`<div class="lgsub"><h5>😌 放鬆一下<small>大約 ${Math.max(1,Math.round(x.rx/60))} 分鐘</small></h5></div>`);
+  return out.length?`<div class="lgsubs">${out.join('')}</div>`:'';
+}
 function logDayHTML(p,k){
   const x=(p.log||{})[k]||{},nw=logNew(p,k),min=Math.round((x.s|0)/60);
   if(!logBusy(x)&&!nw.length)return `<div class="lgday"><h4>${dayName(k)}</h4><p class="none">這天沒有練習的紀錄。</p></div>`;
@@ -3325,8 +3370,9 @@ function logDayHTML(p,k){
   if(x.ai)li.push(`跟 AI 老師練了 <b>${x.ai}</b> 次`);
   if(x.ms)li.push('完成了今天的任務');
   if(x.zw)li.push(`國語寫作完成 <b>${x.zw}</b> 篇作品`);
-  if(x.g&&x.g.length)li.push('過關：'+x.g.map(g=>`${esc(g[0])}${g[2]?' '+'★'.repeat(Math.min(3,g[2])):''}`).join('、'));
-  return `<div class="lgday"><h4>${dayName(k)}</h4><ul>${li.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+  const sub=logSubHTML(x);
+  if(!sub&&x.g&&x.g.length)li.push('過關：'+x.g.map(g=>`${esc(g[0])}${g[2]?' '+'★'.repeat(Math.min(3,g[2])):''}`).join('、'));
+  return `<div class="lgday"><h4>${dayName(k)}</h4>${li.length?`<ul>${li.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}${sub}</div>`;
 }
 function logCalHTML(p,ym,sel){
   const [y,m]=ym.split('-').map(Number),first=new Date(y,m-1,1),n=new Date(y,m,0).getDate(),td=logToday();
@@ -3345,7 +3391,7 @@ function bindLog(el,p,state,redraw){
 const LOGST={};
 function renderLogInto(el,p,key,title){
   const st=LOGST[key]=LOGST[key]||{ym:logToday().slice(0,7),sel:logToday()};
-  const draw=()=>{el.innerHTML=(title||'')+logCalHTML(p,st.ym,st.sel)+logDayHTML(p,st.sel)+'<p class="tip">有顏色的日子是有練習的日子，顏色越深練得越多。點一天看那天學了什麼。</p>';bindLog(el,p,st,draw)};draw();
+  const draw=()=>{el.innerHTML=(title||'')+logCalHTML(p,st.ym,st.sel)+logDayHTML(p,st.sel)+'<p class="tip">有顏色的日子是有練習的日子，顏色越深練得越多。點一天看那天每一科練了哪些單元、錯了哪些題目（這次更新以前的日子，只記了時間和題數）。</p>';bindLog(el,p,st,draw)};draw();
 }
 function renderMeLog(){const el=$('#meLog');if(el)renderLogInto(el,prog,'me:'+ROOT.cur)}
 function renderMeMoe(){
@@ -6198,7 +6244,7 @@ function renderRun(el){
   </div>`;
   mount3d(el);
   $('#mQHear').onclick=()=>speak(q.q);
-  if(fin){$('#mSolHear').onclick=()=>speak(q.sol);$('#mNext').onclick=()=>{hush();if(M.qmiss){M.miss++;if(q._g!=null)M.missG.push(q._g)}else M.ok++;logQm(!M.qmiss);M.i++;M.si=0;M.tries=0;M.qmiss=false;if(M.i>=n)endRun(el);else{renderRun(el);if(M.i<n)speak(M.qs[M.i].q)}};return}
+  if(fin){$('#mSolHear').onclick=()=>speak(q.sol);$('#mNext').onclick=()=>{hush();if(M.qmiss){M.miss++;if(q._g!=null)M.missG.push(q._g)}else M.ok++;logQm(!M.qmiss,q);M.i++;M.si=0;M.tries=0;M.qmiss=false;if(M.i>=n)endRun(el);else{renderRun(el);if(M.i<n)speak(M.qs[M.i].q)}};return}
   const st=q.steps[M.si];
   if(st.k==='pick')el.querySelectorAll('.mopt').forEach(b=>b.onclick=()=>check(el,+b.dataset.j,b));
   else{const inp=$('#mIn');
@@ -6222,8 +6268,13 @@ function check(el,v,btn){
   fb.className='fb mfb bad';fb.innerHTML=mh(`卡在第 ${M.si+1} 步。${h}`);speak(`卡在第 ${M.si+1} 步。${h}`);
   if(st.k==='num'){const i=$('#mIn');if(i)i.select&&i.select()}
 }
-function logQm(ok){try{const d=logDay();d.q=(d.q|0)+1;if(ok)d.ok=(d.ok|0)+1}catch(e){}}
-function logRun(name,n,stars){try{const d=logDay();d.g=d.g||[];d.g.push([String(name).slice(0,40),n,stars|0]);if(d.g.length>12)d.g.splice(0,d.g.length-12)}catch(e){}}
+function logQm(ok,q){try{const d=logDay();d.q=(d.q|0)+1;if(ok)d.ok=(d.ok|0)+1;logU('數',mLabel(),ok,ok||!q?'':mItem(q))}catch(e){}}
+const MSEM={a:'上',b:'下'};
+function mUL(U){if(!U)return '';const m=/^(\d)([ab])/.exec(String(U.id||''));return (m?`${"一二三四五六"[m[1]-1]}${MSEM[m[2]]} `:'')+(U.n?`第 ${U.n} 單元 `:'')+(U.t||'')}
+const MLB={a:'剪拼教室'};
+function mLabel(){if(!M||!M.U)return '數學';const md=(MODES[M.mode]||{}).name||MLB[M.mode]||'';return mUL(M.U)+(md?'・'+md:'')}
+function mItem(q){try{if(q.terms)return dExpr(q)+' ＝ '+q.ans;if(q.q){let t=String(q.q).replace(/<[^>]+>/g,' ').replace(/\{([^{}]*)\}/g,'$1').replace(/\s+/g,' ').trim();if(t.length>40)t=t.slice(0,39)+'…';const st=q.steps&&q.steps[q.steps.length-1];const fa=x=>x==null?'':typeof x!=='object'?String(x):x.d!=null&&x.n!=null?(x.d==1?String(x.n):`${x.w?x.w+'又':''}${x.n}/${x.d}`):'';const cl=x=>String(x==null?'':x).replace(/<[^>]+>/g,' ').replace(/\{([^{}]*)\}/g,'$1').replace(/\s+/g,' ').trim();const a=!st?'':st.k==='pick'&&Array.isArray(st.opts)?cl(typeof st.opts[st.a]==='object'?fa(st.opts[st.a]):st.opts[st.a]):(fa(st.a)?fa(st.a)+(st.unit||''):'');return t+(a?' → '+a:'')}}catch(e){}return ''}
+function logRun(name,n,stars){try{const d=logDay();d.g=d.g||[];d.g.push([String(name).slice(0,40),n,stars|0]);if(d.g.length>12)d.g.splice(0,d.g.length-12);logRunU('數',mLabel(),stars)}catch(e){}}
 function endRun(el){
   const n=M.qs.length,st=M.miss<=1?3:M.miss<=3?2:1;
   setStars(M.U.id,M.mode,st);logRun(`數學・${M.U.t}・${MODES[M.mode].name}`,n,st);
@@ -6347,7 +6398,7 @@ function renderDraw(el){
    ${M.st==='end'?`<div class="msol"><h4>把想法說一遍</h4><p>${esc(dSol(P))}</p><div class="listen"><button class="ghost" id="mSolHear" type="button">${SPK}<span>聽一聽</span></button><button class="big" id="mNext" type="button">${M.i+1<n?'下一題 →':'看看結果'}</button></div></div>`:''}
   </div>`;
   $('#mQHear').onclick=()=>speak(dExpr(P));
-  if(M.st==='end'){$('#mSolHear').onclick=()=>speak(dSol(P));$('#mNext').onclick=()=>{hush();if(M.qmiss)M.miss++;else M.ok++;logQm(!M.qmiss);M.i++;Object.assign(M,{st:'cut',cuts:new Set(),circ:new Set(),bi:0,si:0,tries:0,qmiss:false});if(M.i>=n)endRun(el);else{renderDraw(el);speak('先畫線。在每個加號和減號上面點一下。')}};return}
+  if(M.st==='end'){$('#mSolHear').onclick=()=>speak(dSol(P));$('#mNext').onclick=()=>{hush();if(M.qmiss)M.miss++;else M.ok++;logQm(!M.qmiss,P);M.i++;Object.assign(M,{st:'cut',cuts:new Set(),circ:new Set(),bi:0,si:0,tries:0,qmiss:false});if(M.i>=n)endRun(el);else{renderDraw(el);speak('先畫線。在每個加號和減號上面點一下。')}};return}
   el.querySelectorAll('.dcut').forEach(b=>b.onclick=()=>dCut(el,+b.dataset.c));
   el.querySelectorAll('.dterm').forEach(b=>b.onclick=()=>dCirc(el,+b.dataset.t));
   if(M.st==='calc'||M.st==='sum'){const inp=$('#mIn');
@@ -6402,8 +6453,8 @@ function route(h){
   const m=p[2];
   if(m==='t'){if(!M||M.U!==U||M.mode!=='t')startTalk(U);renderTalk(el);speak(M.qs[M.i].q);return}
   if(m==='d'&&U.id==='5a8'){if(!M||M.U!==U||M.mode!=='d')startDraw(U);renderDraw(el);speak('先畫線。在每個加號和減號上面點一下。');return}
-  if(m==='v'&&(U.id==='5a10'||U.v3)){if(U.v3k&&!(M&&M.U===U&&M.key))M={U,key:U.v3k};renderViewer(el,U);return}
-  if(m==='a'&&(U.id==='5a9'||U.area)){if(U.akey&&!(M&&M.U===U&&M.akey))M={U,akey:U.akey};renderArea(el,U);return}
+  if(m==='v'&&(U.id==='5a10'||U.v3)){if(U.v3k&&!(M&&M.U===U&&M.key))M={U,key:U.v3k};logVisit('數',mUL(U)+'・3D 立體教室');renderViewer(el,U);return}
+  if(m==='a'&&(U.id==='5a9'||U.area)){if(U.akey&&!(M&&M.U===U&&M.akey))M={U,akey:U.akey};logVisit('數',mUL(U)+'・剪拼教室');renderArea(el,U);return}
   if(m==='s'||m==='c'||m==='p'||(m==='b'&&(U.id==='5a10'||U.blk))){if(!M||M.U!==U||M.mode!==m)startRun(U,m);renderRun(el);speak(M.qs[M.i].q);return}
   go('math/'+U.id);
 }
@@ -6874,7 +6925,7 @@ function zhFinishBox(host,o){ // o:{kind,task,get:()=>text,title,tag,lid,need,ne
     z.works.push(w);if(z.works.length>ZHMAX_WORKS)z.works.splice(0,z.works.length-ZHMAX_WORKS);
     if(!z.done[o.lid])z.done[o.lid]=now.slice(0,10);
     const st=fb?3:2;zhStar(o.lid,st);
-    const d=logDay();d.zw=(d.zw|0)+1;d.g=d.g||[];d.g.push(['國語・'+String(o.title).slice(0,24),1,st]);if(d.g.length>12)d.g.splice(0,d.g.length-12);
+    const d=logDay();d.zw=(d.zw|0)+1;d.g=d.g||[];d.g.push(['國語・'+String(o.title).slice(0,24),1,st]);if(d.g.length>12)d.g.splice(0,d.g.length-12);logRunU('國','寫作・'+o.title,st);
     if(o.onSave)o.onSave();
     save();refresh();confetti();ding(true);
     zhCoach(fb?'存好了！你拿到 3 顆星。寫作就是這樣一點一點進步的！':'存好了！你拿到 2 顆星。下次也可以請老師看看，再多拿 1 顆星喔。','happy');
@@ -7393,6 +7444,7 @@ function zhRhItems(r){const L=[];
   (r.make||[]).forEach(q=>{const full=q[0].replace('＿＿',q[1][q[2]]);L.push({html:`<p class="zhsmall">${esc(r.n)}：選一個放進空格</p><p class="zhex">${esc(q[0]).replace('＿＿','<i class="zhblank">？</i>')}</p>`,opts:q[1],ans:q[2],ex:`完整的句子：${full}`,say:full})});
   (r.sense||[]).forEach(q=>{const lab={看:'看（眼睛）',聽:'聽（耳朵）',聞:'聞（鼻子）',嚐:'嚐（嘴巴）',摸:'摸（皮膚）'};L.push({html:`<p class="zhsmall">這一句是用哪一種感覺寫的？</p><p class="zhex">${esc(q[0])}</p>`,opts:ZH_SENSE.map(x=>lab[x]),ans:ZH_SENSE.indexOf(q[1]),ex:`這句寫的是${lab[q[1]]}的感覺。`,say:q[0]})});
   return L}
+function zhItem(q,a){const t=String(q||'').replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();return (t.length>30?t.slice(0,29)+'…':t)+(a?' → '+a:'')}
 function zhQuiz(o){ // o:{title,items,lid,intro}
   const items=o.items.map(it=>{const ord=zhShuf(it.opts.map((x,i)=>i));return Object.assign({},it,{opts:ord.map(i=>it.opts[i]),ans:ord.indexOf(it.ans)})});
   let k=0,score=0;const wrong=[];
@@ -7403,14 +7455,14 @@ function zhQuiz(o){ // o:{title,items,lid,intro}
     if(!it.nosay)zhHear($('#zhQH'),()=>it.html.replace(/<[^>]+>/g,'').replace(/？/g,'空格'));
     $$('#zhBody .zhopt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('#zhBody .zhopt').forEach(x=>x.disabled=true);
       const ok=i===it.ans;if(ok){score++;ding(true);b.classList.add('good');zhCoach(zhPraise(),'happy')}else{ding(false);b.classList.add('bad');$$('#zhBody .zhopt')[it.ans].classList.add('good');wrong.push(it);zhCoach('沒關係，看看下面的說明，下次就會了。','sad')}
-      const d=logDay();d.q=(d.q|0)+1;if(ok)d.ok=(d.ok|0)+1;
+      const d=logDay();d.q=(d.q|0)+1;if(ok)d.ok=(d.ok|0)+1;logU('國',o.title,ok,ok?'':zhItem(it.html,it.opts[it.ans]));
       $('#zhQEx').innerHTML=`<p class="zhexp ${ok?'ok':'no'}"><b>${ok?'答對了':'正確答案：'+esc(it.opts[it.ans])}</b>${esc(it.ex||'')}</p>`;
       if(it.say&&!it.nosay)sayMixed((ok?'答對了。':'')+it.say);
       const nb=document.createElement('button');nb.className='big zhnext';nb.type='button';nb.textContent=k<items.length-1?'下一題':'看成績';nb.onclick=()=>{hush();k++;k<items.length?one():end()};zhBody().appendChild(nb);
       try{nb.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}})};
   const end=()=>{const n=items.length,st=score>=n*0.9?3:score>=n*0.7?2:1;
     zhStar(o.lid,st);const z=zhP();if(!z.done[o.lid])z.done[o.lid]=new Date().toISOString().slice(0,10);
-    const d=logDay();d.g=d.g||[];d.g.push(['國語・'+String(o.title).slice(0,24),n,st]);if(d.g.length>12)d.g.splice(0,d.g.length-12);
+    const d=logDay();d.g=d.g||[];d.g.push(['國語・'+String(o.title).slice(0,24),n,st]);if(d.g.length>12)d.g.splice(0,d.g.length-12);logRunU('國',o.title,st);
     save();refresh();if(st===3){confetti();ding(true)}
     zhCoach(st===3?`太厲害了！${n} 題答對 ${score} 題！`:st===2?`答對 ${score} 題，很不錯！看看錯的題目，再練一次會更好。`:`答對 ${score} 題。錯的題目都是學習的機會，我們再練一次吧！`,'happy');
     zhBody().innerHTML=`<div class="zhdone"><div class="petbox jump">${petSVG(myPet(),'happy')}</div><h3>${esc(o.title)}：答對 ${score} / ${n}</h3><p class="zhstars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</p>
@@ -7441,7 +7493,7 @@ function zhRd(id){
     h.innerHTML=`<details class="zhpeek"><summary>再看一次短文</summary>${passage()}</details><div class="zhcard zhquiz"><p class="zhex">${esc(it.q)}</p><div class="zhopts one">${it.opts.map((x,i)=>`<button type="button" class="zhopt" data-i="${i}">${esc(x)}</button>`).join('')}</div><div id="zhQEx"></div></div>`;
     const ph=$('#zhRdH');if(ph)zhHear(ph,A.t+'。'+A.p.join(''));
     h.querySelectorAll('.zhopt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;h.querySelectorAll('.zhopt').forEach(x=>x.disabled=true);const ok=i===it.ans;
-      const d=logDay();d.q=(d.q|0)+1;if(ok){d.ok=(d.ok|0)+1;score++;ding(true);b.classList.add('good');zhCoach(zhPraise(),'happy')}else{ding(false);b.classList.add('bad');h.querySelectorAll('.zhopt')[it.ans].classList.add('good');zhCoach('沒關係，看看說明。','sad')}
+      const d=logDay();d.q=(d.q|0)+1;logU('國','閱讀・'+A.t,ok,ok?'':zhItem(it.q,it.opts[it.ans]));if(ok){d.ok=(d.ok|0)+1;score++;ding(true);b.classList.add('good');zhCoach(zhPraise(),'happy')}else{ding(false);b.classList.add('bad');h.querySelectorAll('.zhopt')[it.ans].classList.add('good');zhCoach('沒關係，看看說明。','sad')}
       $('#zhQEx').innerHTML=`<p class="zhexp ${ok?'ok':'no'}"><b>${ok?'答對了':'正確答案：'+esc(it.opts[it.ans])}</b>${esc(it.ex)}</p>`;
       const nb=document.createElement('button');nb.className='big zhnext';nb.type='button';nb.textContent=k<QS.length-1?'下一題':'下一步：寫大意';nb.onclick=()=>{k++;k<QS.length?s1():s2()};zhBody().appendChild(nb)})};
   const s2=()=>{const h=shell(2);const dk='rd:'+A.id;
@@ -7491,6 +7543,7 @@ $('#tbZh').innerHTML='<svg viewBox="0 0 48 48"><path d="M10 40 L12 30 L32 10 L38
 /* ---------- views ---------- */
 const TABOF={zh:'zh',math:'math',today:'today',mission:'today',book:'book',tutor:'tutor',me:'me',kids:'me',badges:'me',family:'me',home:'me',letters:'me',short:'me'};
 function show(v){
+  LOGV=v;
   ['today','mission','me','home','letters','short','game','badges','tutor','kids','family','book','math','zh'].forEach(x=>$('#v-'+x).hidden=x!==v);
   const h=location.hash.slice(1);
   const root=v==='today'||v==='me'||(v==='book'&&!h.startsWith('book/'))||(v==='tutor'&&!BOOKCTX)||(v==='math'&&h==='math');
