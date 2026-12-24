@@ -2887,8 +2887,10 @@ function sceneFaces(kind){
       scatter(6,(x,z)=>{for(let k=0;k<3;k++)cyl(x+k*.08,0,z,.05,.8+R(),'#5fb36a',4)},3.3);scatter(5,(x,z)=>rock(x,z,.35+R()*.2,'#c8b89a'),3.5)}}
   else if(kind==='desert'){ground('#f2d49a');scatter(5,(x,z)=>ball(x,-.3,z,1+R()*.6,'#ecc47e'),3);scatter(4,(x,z)=>{cyl(x,0,z,.2,1.4,'#6fae5a',6);cyl(x+.35,.5,z,.12,.5,'#6fae5a',6);box(x+.2,.5,z,.3,.12,.12,'#6fae5a')},2.6);scatter(4,(x,z)=>rock(x,z,.3,'#c9a070'))}
   else if(kind==='polar'){ground('#f4fbff');box(-1.2,0,-1,1.6,1.4,1.2,'#d6eefa');cone(1.4,0,-1.2,1.1,2.2,'#e2f4fc',5);box(.8,0,1.4,1.2,.4,.9,'#cbe8f7');disc(1.2,.02,'#9fd4f0',20,-999,-1.6,1.6);scatter(5,(x,z)=>ball(x,0,z,.35,'#ffffff'),3.2)}
-  else if(kind==='volcano'){ground('#7fc4e8',4.4);disc(3,.02,'#3a3a40',20,-999);cone(0,0,0,2.4,3,'#6a5a5a',9);disc(.75,2.08,'#ff6a3d',9,null,0,0);cyl(0,2.05,0,.75,.08,'#ff9a3d',9);
-    ball(0,3.2,0,.35,'#d8d8d8');ball(.3,3.7,.2,.45,'#e8e8e8');G([{pts:[[.2,2.1,.6],[.5,1.2,1.5],[.2,.4,2.2],[-.2,.4,2.1],[-.2,1.2,1.4],[-.15,2.1,.6]],fill:'#ff7a3d',noEdge:1,bias:.5}]);scatter(5,(x,z)=>rock(x,z,.3,'#4a4448'),3);leafy(2.6,1.4,.5);leafy(-2.6,1,.5)}
+  else if(kind==='volcano'){ground('#7fc4e8',4.4);disc(3,.02,'#3a3a40',20,-999);const fr=(r0,r1,h,col,n)=>{const a=ngon(n,r0),b=ngon(n,r1);G(fixOut(a.map((p,i)=>{const j=(i+1)%n;return {pts:[[p[0],0,p[1]],[a[j][0],0,a[j][1]],[b[j][0],h,b[j][1]],[b[i][0],h,b[i][1]]],fill:col,lw:1}}),[0,h/2,0]))};
+    fr(2.4,.8,2.1,'#6a5a5a',10);disc(.8,2.1,'#ff6a3d',10,null,0,0);disc(.45,2.11,'#ffc23d',10,.1,0,0);
+    ball(.1,2.7,0,.35,'#e2e2e2');ball(.35,3.2,.15,.45,'#efefef');ball(.15,3.8,.1,.5,'#f7f7f7');
+    G([{pts:[[.22,2.1,.83],[.4,1.05,1.68],[.3,.06,2.5],[-.3,.06,2.5],[-.36,1.05,1.66],[-.22,2.1,.83]],fill:'#ff7a3d',noEdge:1,bias:.6}]);scatter(5,(x,z)=>rock(x,z,.3,'#4a4448'),3);leafy(2.6,1.4,.5);leafy(-2.6,1,.5)}
   return F;
 }
 let SC=null;
