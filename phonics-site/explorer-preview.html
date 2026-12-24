@@ -1998,7 +1998,7 @@ function loadV(){try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}}
 const VBAD=/Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Bad News|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Albert|Bahh|Junior|Kathy|Fred|Ralph/i;
 let VZC=null;
 const vZh=()=>{if(VZC&&voices.includes(VZC))return VZC;const ok=voices.filter(v=>/^zh/i.test(v.lang)&&!VBAD.test(v.name)),tw=ok.filter(v=>/^zh[-_](TW|Hant)/i.test(v.lang));
-  VZC=tw.find(v=>/Mei-?Jia|美佳/i.test(v.name)&&/Premium|Enhanced|高音質|增強/i.test(v.name))||tw.find(v=>/Mei-?Jia|美佳/i.test(v.name))||tw.find(v=>/HsiaoChen|HsiaoYu|Yating/i.test(v.name))||tw.find(v=>/Google/i.test(v.name))||tw.find(v=>/HanHan|Zhiwei/i.test(v.name))||tw[0]||ok.find(v=>/^zh[-_]HK/i.test(v.lang))||ok[0]||voices.find(v=>/^zh/i.test(v.lang))||null;return VZC};
+  VZC=tw.find(v=>/Mei-?Jia|美佳/i.test(v.name)&&/Premium|Enhanced|高音質|增強/i.test(v.name))||tw.find(v=>/Mei-?Jia|美佳/i.test(v.name))||tw.find(v=>/HsiaoChen|HsiaoYu|Yating/i.test(v.name))||tw.find(v=>/Google/i.test(v.name))||tw.find(v=>/HanHan|Zhiwei/i.test(v.name))||tw[0]||ok.find(v=>/^zh[-_]HK/i.test(v.lang))||ok[0]||null;return VZC};
 const vEn=()=>{const us=voices.filter(v=>/^en[-_]US/i.test(v.lang));return us.find(v=>/Samantha|Ava|Allison|Google US/i.test(v.name))||us[0]||voices.find(v=>/^en/i.test(v.lang))};
 const RATE={vs:{zh:.72,en:.6,n:'很慢',e:'🐢'},s:{zh:.84,en:.72,n:'慢',e:'🐌'},n:{zh:.96,en:.85,n:'正常',e:'🐇'}};
 let sayRun=0;
@@ -2010,8 +2010,10 @@ function spk(t,lang){
    .replace(/……|…/g,'，').replace(/[～~]/g,'，')
    .replace(/(\d+(?:\.\d+)?)\s*[%％]/g,'百分之$1')
    .replace(/\s*[×✕]\s*/g,'乘').replace(/(\d)\s*[xX]\s*(\d)/g,'$1乘$2').replace(/\s*÷\s*/g,'除以').replace(/\s*[＝=]\s*/g,'等於').replace(/\s*[＋+]\s*/g,'加').replace(/\s*[−－]\s*/g,'減').replace(/(\d)\s+-\s+(\d)/g,'$1減$2')
+   .replace(/(\d)\s*°\s*C/g,'$1度').replace(/(\d)\s*(km²|km2)\b/g,'$1平方公里').replace(/(\d)\s*(cm²|cm2)/g,'$1平方公分').replace(/(\d)\s*(m²|m2)\b/g,'$1平方公尺').replace(/(\d)\s*km\b/gi,'$1公里').replace(/(\d)\s*cm\b/gi,'$1公分').replace(/(\d)\s*mm\b/gi,'$1毫米').replace(/(\d)\s*kg\b/gi,'$1公斤').replace(/(\d)\s*ml\b/gi,'$1毫升').replace(/(\d)\s*m\b/g,'$1公尺').replace(/(\d)\s*g\b/g,'$1公克').replace(/(\d)\s*L\b/g,'$1公升')
+   .replace(/V\s*字/g,'勾勾形狀').replace(/S\s*形/g,'像蛇一樣彎彎的形狀')
    .replace(/(\d)\s*[：:]\s*(\d)/g,'$1比$2').replace(/[→←↑↓]/g,'，').replace(/\s*\/\s*/g,'，')
-   .replace(/，\s*，/g,'，').replace(/\s+/g,' ').trim();
+   .replace(/，\s*，/g,'，').replace(/([\u4e00-\u9fff，。！？])\s+(?=[\u4e00-\u9fff])/g,'$1').replace(/\s+/g,' ').trim();
   return t;
 }
 function say1(text,lang){
