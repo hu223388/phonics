@@ -303,7 +303,7 @@ img.cp.ph{object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 
 .scene3{text-align:center;margin:6px 0 12px}.scene3 canvas{border-radius:22px;border:3px solid var(--line);touch-action:none;max-width:100%}.scene3 small{display:block;color:var(--soft);font-size:16px}.zbg{display:block;width:100%;border-radius:22px;margin:6px 0}
 .mtools{display:flex;gap:10px;justify-content:center;margin:4px 0 10px;flex-wrap:wrap}.mt{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-size:18px;font-weight:700}
 .wmapwrap{overflow:auto;height:min(68vh,680px);border-radius:28px;border:3px solid var(--line);background:linear-gradient(180deg,#d7f1fb,#b9e3f6 60%,#a9d8f2);touch-action:pan-x pan-y;cursor:grab;-webkit-overflow-scrolling:touch}
-.wmap{position:relative}.wmin{position:absolute;left:0;top:0;width:1500px;height:1060px;transform-origin:0 0}
+.wmap{position:relative}.wmin{position:absolute;left:0;top:0;transform-origin:0 0}
 .msea{position:absolute;left:0;top:0}.mwave{fill:none;stroke:#fff;stroke-width:3;opacity:.55;stroke-linecap:round}
 .mroad{fill:none;stroke:#fff8e6;stroke-width:9;stroke-dasharray:2 16;stroke-linecap:round;opacity:.95}.mroad.on{stroke:#ffd45c}
 .isl{position:absolute;border:0;padding:0;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:#9fd38a center/cover;box-shadow:0 0 0 8px #f6e2b0,0 12px 0 8px rgba(70,120,150,.25);cursor:pointer;transition:transform .15s}
@@ -2923,11 +2923,11 @@ const ISL={forest:[200,190],bugs:[360,120],beetle:[520,170],arthro:[250,350],wor
  aquarium:[1030,690],reef:[1210,640],bigfish:[1360,520],nmmba:[1120,830],deep:[1350,820],
  polar:[1380,120],desert:[420,880],volcano:[780,850],time:[160,960]};
 const ROUTE=['forest','bugs','beetle','worldbug','sky','mtbird','endemic','polar','parrot','songbird','raptor','stream','arthro','worldarthro','night','land','zoo','homebird','pond','fresh','plants','river','winter','bigfish','reef','aquarium','nmmba','deep','volcano','turtles','twfish','desert','cats','dogs','time'];
-const MW=1500,MH=1060;
+const KX=1.32,KY=1.38;Object.keys(ISL).forEach(k=>{ISL[k]=[Math.round(ISL[k][0]*KX),Math.round(ISL[k][1]*KY)]});const MW=Math.round(1500*KX),MH=Math.round(1060*KY);
 let MZ=null;
 function mapPage(strong){
   const zs=Object.keys(Z).filter(k=>!(strong&&Z[k].hist)&&ISL[k]);
-  const sc=S.mapScale||((app.clientWidth||600)<700?.55:.75);
+  const sc=S.mapScale||((app.clientWidth||600)<700?.5:.65);
   const route=ROUTE.filter(k=>zs.includes(k));
   const seen=k=>zoneGot(k)>0||(S.visits&&S.visits[k]);
   let path='';for(let i=1;i<route.length;i++){const a=ISL[route[i-1]],b=ISL[route[i]];const mx=(a[0]+b[0])/2+(i%2?30:-30),my=(a[1]+b[1])/2+(i%2?-25:25);
@@ -2940,7 +2940,7 @@ function mapPage(strong){
       '<span class="il">'+Z[k].name+'<small>'+got+' / '+n+(adv?' · 進階':'')+'</small></span></button>'}).join('');
   render(top(strong?'⭐ 我最拿手':'🧭 今天的探險')+buddyHTML('今天要去哪一座島？用手指拖拖看地圖！')+
     '<div class="mtools"><button class="mt" data-act="mapzoom" data-d="1">＋ 放大</button><button class="mt" data-act="mapzoom" data-d="-1">－ 縮小</button><button class="mt" data-act="maplist">📋 清單</button></div>'+
-    '<div class="wmapwrap" id="wmw"><div class="wmap" id="wm" style="width:'+MW*sc+'px;height:'+MH*sc+'px"><div class="wmin" style="transform:scale('+sc+')">'+
+    '<div class="wmapwrap" id="wmw"><div class="wmap" id="wm" style="width:'+MW*sc+'px;height:'+MH*sc+'px"><div class="wmin" style="width:'+MW+'px;height:'+MH+'px;transform:scale('+sc+')">'+
     '<svg class="msea" viewBox="0 0 '+MW+' '+MH+'" width="'+MW+'" height="'+MH+'">'+waves+path+'</svg>'+isl+'</div></div></div>');
   MZ=strong;
   const w=$('wmw');if(w){const f=ISL[S.lastZone]||ISL.forest;w.scrollLeft=Math.max(0,f[0]*sc-w.clientWidth/2);w.scrollTop=Math.max(0,f[1]*sc-w.clientHeight/2);
@@ -2950,7 +2950,7 @@ function mapPage(strong){
     w.addEventListener('click',e=>{if(moved>8){e.stopPropagation();e.preventDefault();moved=0}},true)}
   say([['今天要去哪一座島？用手指拖拖看地圖！','zh']]);
 }
-PLUS.mapzoom=b=>{const c=S.mapScale||((app.clientWidth||600)<700?.55:.75);S.mapScale=Math.max(.4,Math.min(1.2,+(c+(+b.dataset.d)*.15).toFixed(2)));save();mapPage(MZ)};
+PLUS.mapzoom=b=>{const c=S.mapScale||((app.clientWidth||600)<700?.5:.65);S.mapScale=Math.max(.4,Math.min(1.2,+(c+(+b.dataset.d)*.15).toFixed(2)));save();mapPage(MZ)};
 PLUS.maplist=()=>{S.zlist=1;save();chooseZoneList(MZ)};
 PLUS.mapshow=b=>{S.zlist=0;save();mapPage(b.dataset.strong==='1')};
 
