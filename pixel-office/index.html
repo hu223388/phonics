@@ -143,7 +143,8 @@ footer a{color:var(--gem)}
     <label><span id="keyLabel">你的 API 金鑰</span>
       <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="貼上金鑰">
     </label>
-    <label class="check"><input type="checkbox" id="remember"> 記住在這台裝置（不勾的話，關掉分頁就清掉）</label>
+    <label class="check"><input type="checkbox" id="remember" checked> 記住在這台裝置（不勾的話，關掉網頁或滑掉主畫面的小人就清掉）</label>
+    <div class="status" id="keyWhere"></div>
     <label>模型
       <select id="model"></select>
     </label>
@@ -205,10 +206,16 @@ const $ = id => document.getElementById(id);
 const mem = {};
 const store = {
   get(k){ try{ return sessionStorage.getItem(k) ?? localStorage.getItem(k); }catch{ return mem[k] ?? null; } },
-  set(k,v,persist){ try{ sessionStorage.setItem(k,v); if(persist) localStorage.setItem(k,v); else localStorage.removeItem(k); }catch{ mem[k]=v; } },
+  set(k,v,persist){
+    try{ sessionStorage.setItem(k,v); }catch{ mem[k]=v; }
+    if(!persist){ try{ localStorage.removeItem(k); }catch{} return true; }
+    try{ localStorage.setItem(k,v); return localStorage.getItem(k)===v; }catch{ mem[k]=v; return false; }   // false = this browser won't keep it
+  },
   del(k){ try{ sessionStorage.removeItem(k); localStorage.removeItem(k); }catch{} delete mem[k]; },
   persisted(k){ try{ return localStorage.getItem(k) !== null; }catch{ return false; } }
 };
+/* ask the browser to keep this site's storage (Safari / iPhone Home Screen can clear it otherwise) */
+function askKeep(){ try{ navigator.storage?.persist?.().catch(()=>{}); }catch{} }
 
 /* ---------- AI providers ---------- */
 const GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta/';
@@ -660,7 +667,9 @@ function showTab(pid){
   $('keyLabel').textContent='你的 '+P.keyName;
   $('apiKey').value='';
   $('apiKey').placeholder = store.get(P.KEY) ? '已存好一把金鑰（要換就貼上新的）' : '貼上你的 '+P.keyName;
-  $('remember').checked = store.persisted(P.KEY);
+  $('remember').checked = true;   // remembered by default; untick only if you want it gone when you close the page
+  const saved=store.get(P.KEY);
+  $('keyWhere').textContent = !saved ? '' : store.persisted(P.KEY) ? '✅ 這台裝置已經記住這把金鑰。' : '⚠️ 這把金鑰現在只記到關掉網頁為止。按「儲存」（有勾記住）就會一直記住。';
   $('noteWhere').textContent='金鑰只存在你這台裝置的瀏覽器裡，聊天時直接從你的瀏覽器送到 '+P.where+'，不會經過其他地方。';
   $('noteRisk').textContent='要小心：用這台裝置的人、或這個網頁的修改者，都有機會看到金鑰。'+P.risk;
   $('setStatus').textContent=''; $('modelStatus').textContent=''; $('roleStatus').textContent='';
@@ -686,8 +695,10 @@ $('saveKey').addEventListener('click',()=>{
   const R0=roleOf(pid), nt=$('roleTitle').value.trim().slice(0,12)||ROLE_DEF[pid].title, np=$('rolePrompt').value.trim().slice(0,600);
   if(nt!==R0.title || np!==R0.prompt){ saveRole(pid, { title:$('roleTitle').value, prompt:$('rolePrompt').value }); roleChanged(); sync.push(); }
   if(!k && !cur){ $('setStatus').textContent='角色已存好。要聊天的話，還需要貼上金鑰。'; return; }
-  store.set(P.KEY, k||cur, persist);
+  const kept = store.set(P.KEY, k||cur, persist);
   store.set(P.MODEL, $('model').value, true);
+  if(persist) askKeep();
+  if(persist && !kept){ $('setStatus').textContent='這個瀏覽器不讓網頁記住金鑰（可能是無痕模式或設定擋住了），這次只能用到關掉網頁為止。'; return; }
   closeSettings();
   if(state.open && state.cur===pid) addMsg('sys', before!==roleOf(pid).title ? '設定已儲存，'+P.name+' 現在的職位是'+roleOf(pid).title+'。' : '設定已儲存，可以開始聊天了。');
   else openChat(pid);
@@ -698,7 +709,7 @@ $('resetRole').addEventListener('click',()=>{
   $('roleTitle').value=R.title; $('rolePrompt').value=R.prompt; roleChanged();
   $('roleStatus').textContent='已還原成預設角色：'+R.title+'。';
 });
-$('clearKey').addEventListener('click',()=>{ store.del(PROVIDERS[setPid].KEY); $('apiKey').value=''; $('setStatus').textContent='金鑰已從這台裝置刪除。'; });
+$('clearKey').addEventListener('click',()=>{ store.del(PROVIDERS[setPid].KEY); $('apiKey').value=''; $('setStatus').textContent='金鑰已從這台裝置刪除。'; $('keyWhere').textContent=''; });
 
 /* ---------- chats are kept on this device (no keys in here); last 40 messages per desk ---------- */
 const CHATS='pixoffice.chats', CLEARED='pixoffice.cleared', KEEP=40, KEEP_LEN=6000;
@@ -867,6 +878,7 @@ function start(d){
   $('draft').value = state.draft;
   if(d?.open){ state.open=true; $('main').classList.add('open'); renderLog(); }
   requestAnimationFrame(frame); save(); sync.init();
+  if(Object.values(PROVIDERS).some(P=>store.persisted(P.KEY))) askKeep();
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
