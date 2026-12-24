@@ -253,6 +253,7 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:7px;z-index:4;
 .qgwrap{display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,.12);border-radius:24px;padding:6px 10px;margin:6px auto}.qgtag{margin:0;opacity:.85;font-size:18px}.qgn{margin:4px 0 0;font-size:28px}.qgk{margin:2px 0 0;font-size:20px;color:#ffe08a}
 .qgstamp{width:120px;height:120px;border-radius:50%;border:6px solid #e0463c;color:#e0463c;background:#fff5ee;font-size:58px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto;transform:rotate(-12deg);animation:pop .5s ease}.qgrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}.qgs{width:34px;height:34px;border-radius:50%;border:3px solid #e0463c;color:#e0463c;background:#fff5ee;font-weight:900;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
 .vpick{display:flex;flex-wrap:wrap;gap:8px}.vbtn{min-height:48px;padding:6px 14px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-size:17px;font-weight:700}.vbtn.on{border-color:#4f9a6a;background:#e8f6ec}
+.calnav{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0}.cnb{min-height:44px;padding:4px 16px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-size:17px;font-weight:700}.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cw{text-align:center;font-size:14px;color:var(--muted,#888)}.cd{min-height:52px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;padding:2px}.cd.e{border:0;background:none}.cd small{font-size:11px;color:#3f7a52}.cd.on{background:#dff3e5;border-color:#8cc9a0}.cd.td{outline:2px solid #f3a1b8}.cd.sel{background:#ffe9a8;border-color:#e0b84c}.calday{margin-top:10px;text-align:left}.calday ul{padding-left:4px;list-style:none;margin:6px 0}.calday li{margin:6px 0;font-size:17px;line-height:1.5}
 .dots5{display:flex;gap:10px;justify-content:center;margin-top:10px}.dots5 i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.3)}.dots5 i.on{background:#ffd23f}
 .bubarea{height:260px;position:relative;width:100%}
 .bub{position:absolute;left:50%;bottom:10px;width:0;height:0;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(160,220,255,.35));border:2px solid rgba(255,255,255,.85)}
@@ -1872,7 +1873,7 @@ function mathPage(){
     '<p class="sub" style="margin-top:12px">照 3 到 6 年級的數學主題出題，題目都是自己寫的。</p>');
   say([['選一個你想玩的，先聽怎麼想，再答題。','zh']]);
 }
-function startMath(id){trip={zone:rnd(['forest','sky','land','pond','aquarium']),list:['math'],mi:0,collected:[],mathId:id};setZone('sky');startMission()}
+function startMath(id){logAdd('m',id);trip={zone:rnd(['forest','sky','land','pond','aquarium']),list:['math'],mi:0,collected:[],mathId:id};setZone('sky');startMission()}
 /* ---------- 寫寫看：照筆順描寫 ---------- */
 const WG=[
  {id:'w1',e:'🌳',c:'木林森',z:'forest'},{id:'w2',e:'🔥',c:'土田火',z:'forest'},{id:'w3',e:'☁️',c:'天雲鳥',z:'sky'},{id:'w4',e:'🪶',c:'飛羽毛',z:'sky'},
@@ -1907,7 +1908,7 @@ function hwStart(it,demo){
   hwW=HanziWriter.create(box,it.write,{width:sz,height:sz,padding:14,showCharacter:false,showOutline:true,strokeColor:'#4f6fa8',outlineColor:'#e3dbe6',drawingColor:'#4f6fa8',highlightColor:'#f39bbb',drawingWidth:22,strokeAnimationSpeed:.7,delayBetweenStrokes:450,charDataLoader:(c,done)=>done(window.HZD[c])});
   const quiz=()=>{if(!hwW)return;hwW.hideCharacter();hwW.quiz({showHintAfterMisses:2,highlightOnComplete:true,leniency:1.3,
     onMistake:()=>{trip.miss=(trip.miss||0)+1},
-    onComplete:()=>{if(!S.written)S.written={};S.written[it.write]=(S.written[it.write]||0)+1;save();setTimeout(()=>{if(trip&&trip.items[trip.qi]===it&&!trip.answered)correct(it,null)},500)}})};
+    onComplete:()=>{if(!S.written)S.written={};S.written[it.write]=(S.written[it.write]||0)+1;save();logAdd('w',it.write);setTimeout(()=>{if(trip&&trip.items[trip.qi]===it&&!trip.answered)correct(it,null)},500)}})};
   if(demo)hwW.animateCharacter({onComplete:()=>{say([['換你寫寫看，照著淡淡的字描。','zh']]);quiz()}});else quiz();
 }
 
@@ -2159,7 +2160,7 @@ function unitsPage(){
     '<h2>自然（四上）</h2>'+grp('自然','四上')+'<h2>自然（四下先玩）</h2>'+grp('自然','四下')+'<h2>社會（四上）</h2>'+grp('社會','四上'));
   say([['選一個課本的單元，聽一聽、答一答。','zh']]);
 }
-function startUnit(id){
+function startUnit(id){logAdd('u',id);
   const u=UNITS.find(x=>x.id===id);const z=u.zone||rnd(['forest','sky','land','pond','aquarium']);
   trip={zone:z,list:['unit'],mi:0,collected:[],unitId:id};setZone(z);startMission();
 }
@@ -2170,7 +2171,7 @@ function startTrip(zone,strong){
   else if(strong)list=['know'];
   else if(Z[zone].adv)list=STORY[zone]?['story','know','deep']:['know','deep'];
   else{const m1=zone==='forest'?['life','story','know','sci']:zone==='pond'?['story','life','know','sci']:['story','know','sci'];const m2=DUAN[zone]?['zh','write','word','duan']:['zh','write','word'];list=[m1[v%m1.length],m2[v%m2.length],'en']}
-  trip={zone,list,mi:0,collected:[],strong};
+  trip={zone,list,mi:0,collected:[],strong};logAdd('z',zone);
   setZone(zone);preview(true);
 }
 function preview(first){
@@ -2235,7 +2236,7 @@ function lifeRow(id,size){const L=LIFE[id];const st=L.s.map((x,i)=>[x[0],QART[qf
   return '<div class="evo">'+st.map((x,i)=>(i?'<span class="arrow">➜</span>':'')+'<div class="stage">'+x[1]+'<small>'+x[0]+'</small></div>').join('')+'</div>'}
 function readLife(id){const L=LIFE[id];say([[C[id].zh+'是怎麼長大的呢？'+L.s.map(x=>x[0].replace(/（|）/g,'，')).join('，然後變成')+'，最後變成'+(id==='frog'?'青蛙':C[id].zh)+'。'+(L.k==='兩棲類的成長'?'':'這叫做'+L.k+'。'),'zh']])}
 function correct(it,btn){
-  trip.answered=true;chime();
+  trip.answered=true;chime();logInc('a');
   if(btn){btn.classList.remove('glow');btn.classList.add('yay')}
   document.querySelectorAll('.opt').forEach(b=>{if(b!==btn&&!b.classList.contains('used'))b.classList.add('fade')});
   S.done[trip.type]=(S.done[trip.type]||0)+1;save();
@@ -2272,7 +2273,7 @@ function finishMission(){
   const id=trip.type==='hist'?trip.histId:nextCard(trip.zone);
   if(trip.type==='hist'){S.cards[id]=(S.cards[id]||0)+1;save()}
   trip.collected.push(id);
-  const lvl=S.cards[id];
+  const lvl=S.cards[id];if(lvl===1)logAdd('c',id);
   render(topBar()+
     '<div class="reveal"><div class="num">'+numTag(id)+(S.cards[id]===1?' 新發現！':'')+'</div>'+cardPic(id,170)+'<div class="w">'+cardName(id)+'</div>'+(C[id]?'<div class="en">'+C[id].en+'</div>':'')+'<div class="f">'+cardFact(id)+'</div>'+(lvl>1?'<div class="star">'+'⭐'.repeat(Math.min(lvl-1,5))+' 閃亮卡升級！</div>':'')+'</div>'+
     '<p style="text-align:center"><button class="listen" data-act="cardsay" data-id="'+id+'">🔊 聽介紹</button></p>'+
@@ -2380,7 +2381,7 @@ function parent(){
     (noZh?'<div class="warn">這台平板找不到中文語音，題目只會顯示文字。請到平板的「設定 → 輔助使用 → 語音內容」加入中文（台灣）語音。</div>':'')+
     (!synth?'<div class="warn">這個瀏覽器不能朗讀。請改用 iPad 的 Safari 或 Android 的 Chrome。</div>':'')+
     (synth&&zvList().length>1?'<div class="panel"><h3>中文聲音</h3><p class="sub">點一個試聽，會記住你選的聲音。</p><div class="vpick">'+zvList().map((v,i)=>'<button class="vbtn'+(vZh()===v?' on':'')+'" data-act="zhv" data-i="'+i+'">'+(vZh()===v?'✅ ':'')+esc(v.name.replace(/\s*\(.*\)\s*$/,'').replace(/ - Chinese.*$/,''))+'</button>').join('')+'</div></div>':'')+
-    '<div class="panel"><h3>他收集到的</h3><div class="stat">'+
+    calHTML()+'<div class="panel"><h3>他收集到的</h3><div class="stat">'+
     '<span>圖鑑</span><b>'+n+' / '+TOTAL+' 張</b><span>完成的探險</span><b>'+S.trips+' 次</b><span>有玩的天數</span><b>'+S.days.length+' 天</b><span>最近一次</span><b>'+(S.last||'還沒開始')+'</b>'+
     '<span>生物知識、聽故事、成長變身</span><b>'+((D.know||0)+(D.story||0)+(D.life||0))+' 題</b><span>自然小學堂</span><b>'+(D.sci||0)+' 題</b>'+
     '<span>認字、詞語造句、短文</span><b>'+((D.zh||0)+(D.word||0)+(D.duan||0))+' 題</b><span>英語</span><b>'+(D.en||0)+' 題</b><span>徽章</span><b>'+Object.keys(S.badges||{}).length+' 個</b><span>數學</span><b>'+(D.math||0)+' 題</b><span>寫過的字</span><b>'+Object.keys(S.written||{}).length+' 個</b><span>時光故事</span><b>'+(D.hist||0)+' 題</b>'+
@@ -2484,7 +2485,7 @@ function calmFeel(again){
   say([[again?'現在覺得怎麼樣？選一隻最像你的。':'休息一下。你現在的心情，像哪一隻？也可以直接選一個小活動。','zh']]);
 }
 function calmPick(k){
-  const f=FEEL.find(x=>x.k===k);calmRun++;
+  const f=FEEL.find(x=>x.k===k);if(f)logAdd('f',f.n);calmRun++;
   calmSet('<div class="calmf">'+art(f.id,110)+'<p class="ct">'+f.t+'</p></div><div class="calmacts big2">'+f.a.map(a=>'<button class="cact" data-c="act" data-k="'+a+'">'+ACT[a][0]+' '+ACT[a][1]+'</button>').join('')+'<button class="cact soft" data-c="menu">🔁 看其他活動</button></div>');
   say([[f.t+'想做哪一個？','zh']]);
 }
@@ -2605,7 +2606,7 @@ function puzzleGame(id,n){
 function pzSnap(d){
   const p=PZG.p;d.style.left=d.dataset.c*p+'px';d.style.top=d.dataset.r*p+'px';d.style.zIndex=1;d.classList.add('ok');d.classList.remove('hint');PZG.left--;
   if(PZG.left>0){if(PZG.left%5===0||PZG.n<=4)chime();return}
-  sfx('win');const P=pzInit(),id=PZG.id,n=PZG.n;P.cnt++;P.big=Math.max(P.big,n*n);P.done[id+'_'+n]=1;let unl='';
+  sfx('win');const P=pzInit(),id=PZG.id,n=PZG.n;logAdd('p',cardName(id)+' '+(n*n)+' 片');P.cnt++;P.big=Math.max(P.big,n*n);P.done[id+'_'+n]=1;let unl='';
   if(n===P.max&&P.max<10){P.max++;unl='新的一關打開了：'+P.max*P.max+' 片！'}
   save();const nb=checkBadges();
   const line='拼好了！這是'+cardName(id)+'。'+unl+(nb.length?' 你得到新徽章：'+nb.map(b=>b.n).join('、')+'！':'');
@@ -2727,7 +2728,7 @@ function solidTap(x,y){if(!SV||!SV.mode)return;const s=SOL[SV.k],m=SV.mode,tot={
   else{const L=m==='v'?SV.v.dots:SV.v.segs;let best=null,bd=1e9;L.forEach(t=>{if(t.hid||t.hl)return;const d=m==='v'?Math.hypot(SV.v.pr(t.p)[0]-x,SV.v.pr(t.p)[1]-y):segD(x,y,SV.v.pr(t.a),SV.v.pr(t.b));if(d<bd){bd=d;best=t}});
     if(best&&bd<26){SV.cnt.add(best);best.hl='#ff6b9a';best.label=String(SV.cnt.size);hit=1}}
   SV.v.draw();if(!hit)return;const n=SV.cnt.size;
-  if(n>=tot){chime();if(!S.solid)S.solid={};S.solid[SV.k]=1;save();checkBadges();$('n3').textContent='全部找到了！'+s.n+'有 '+tot+' 個'+name+'。';say([['全部找到了！'+s.n+'有'+tot+'個'+name+'。','zh']])}
+  if(n>=tot){chime();if(!S.solid)S.solid={};S.solid[SV.k]=1;save();logAdd('x','找立體的面邊頂點');checkBadges();$('n3').textContent='全部找到了！'+s.n+'有 '+tot+' 個'+name+'。';say([['全部找到了！'+s.n+'有'+tot+'個'+name+'。','zh']])}
   else{$('n3').textContent='找到 '+n+' 個'+name+'了。';say1(zhN(n),'zh')}}
 function solidUnfold(close){if(!SV||SOL[SV.k].round)return;const s=SOL[SV.k],F=SV.v.faces,base=SV.base,to=close?0:1,from=SV.unf;SV.unf=to;
   if(!close){SV.mode=null;SV.v.dots=[];SV.v.segs=[];F.forEach(f=>{f.hl=null;f.label=null})}
@@ -2818,7 +2819,7 @@ function buildGo(k){const m=MODELS.find(x=>x.k===k);BK=buildPage;stopSay();const
   render(top(m.e+' 拼'+m.n)+'<div class="bstep" id="bs"></div><div class="cvwrap"><canvas id="cv3" width="'+W+'" height="'+H+'"></canvas></div><div class="note3" id="n3"></div><div id="bdone"></div>');
   BD={m,i:0,card:S.bmode==='card',v:View3($('cv3'),{sc:W/(S.bmode==='card'?10.5:8),ax:.55,ay:.75,ctr:modelCtr(m)})};BD.v.onTap=buildTap;buildStep()}
 function buildStep(){const {m,i,v}=BD;v.faces=[];m.b.slice(0,i).forEach((b,j)=>v.faces.push(...brickFaces(b,'b'+j)));
-  if(i>=m.b.length){v.draw();v.spin();chime();if(!S.built)S.built={};S.built[m.k]=1;save();const nb=checkBadges();$('bs').innerHTML='';$('n3').textContent='';
+  if(i>=m.b.length){v.draw();v.spin();chime();if(!S.built)S.built={};S.built[m.k]=1;save();logAdd('x','照圖拼'+m.n);const nb=checkBadges();$('bs').innerHTML='';$('n3').textContent='';
     $('bdone').innerHTML=buddyHTML(m.n+'拼好了！你一步一步都做到了。'+(nb.length?' 新徽章：'+nb.map(b=>b.n).join('、'):''),true)+'<button class="big go" data-act="lego" data-k="'+m.k+'"><span class="e">🖨️</span>做成樂高任務卡</button><button class="big" data-act="build"><span class="e">🐞</span>再拼一隻</button>';
     return say([[m.n+'拼好了！你一步一步都做到了。','zh']])}
   const b=m.b[i];const pc=brickPic(b,90);
@@ -3181,12 +3182,43 @@ async function qgStart(set){
       const d=$('qgd');if(d&&d.children[r])d.children[r].className='on'}
     if(!await qgTo(QR,1600))return;if(!await cw(600))return;
   }
-  S.qg[set]=(i+2)%SET.m.length;S.qgst=(S.qgst||[]).concat([today()]).slice(-60);save();
+  S.qg[set]=(i+2)%SET.m.length;logAdd('q',SET.n+'：'+picks[0].n+'、'+picks[1].n);S.qgst=(S.qgst||[]).concat([today()]).slice(-60);save();
   const nst=S.qgst.length,msg='做得很好！你做完了'+picks[0].n+'和'+picks[1].n+'，蓋一個印章！';
   calmSet('<div class="calmf"><div class="qgstamp">棒</div><p class="ct">'+msg+'</p><div class="qgrow">'+S.qgst.slice(-10).map(()=>'<span class="qgs">棒</span>').join('')+'</div><p class="ct">全部 '+nst+' 個印章</p></div><div class="calmacts"><button class="cact" data-c="again">😊 好一點了</button><button class="cact" data-c="qg" data-k="'+set+'">'+SET.e+' 再做兩個</button><button class="cact soft" data-c="menu">🔁 回到小活動</button></div>');
   try{sfx('new')}catch(e){}
   say([[msg+'你覺得好一點了嗎？','zh']]);
 }
+
+/* ---------- 學習日曆：每天記下做了什麼（存在這台平板） ---------- */
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function logDay(){if(!S.log)S.log={};const k=dk(new Date());if(!S.log[k])S.log[k]={};const ks=Object.keys(S.log);if(ks.length>400){ks.sort();delete S.log[ks[0]]}return S.log[k]}
+function logAdd(f,v){try{const L=logDay();if(!L[f])L[f]=[];if(!L[f].includes(v))L[f].push(v);if(L[f].length>300)L[f].shift();save()}catch(e){}}
+function logInc(f,n){try{const L=logDay();L[f]=(L[f]||0)+(n||1);save()}catch(e){}}
+let ACTV=0;['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{ACTV=Date.now()},{capture:true,passive:true}));
+setInterval(()=>{if(!document.hidden&&Date.now()-ACTV<120000)logInc('t',1)},60000);
+{const _cb=checkBadges;checkBadges=function(){const r=_cb.apply(this,arguments);(r||[]).forEach(b=>logAdd('b',b.n));return r}}
+const LOGF=[['t','⏱️','大約玩了'],['z','🗺️','去探險'],['c','🃏','新收集的圖鑑'],['a','✅','答對'],['w','✍️','寫的字'],['m','🔢','數學'],['u','📚','課本小學堂'],['p','🧩','拼圖'],['x','🧱','立體積木'],['q','🥋','動一動'],['f','😌','休息時的心情'],['b','🏅','得到的徽章']];
+function logLines(L){const out=[];LOGF.forEach(([f,e,n])=>{const v=L[f];if(!v||(Array.isArray(v)&&!v.length))return;
+  let t;if(f==='t')t=v+' 分鐘';else if(f==='a')t=v+' 題';else if(f==='z')t=v.map(z=>Z[z]?Z[z].name:z).join('、');else if(f==='c')t=v.length+' 張：'+v.map(cardName).join('、');
+  else if(f==='m')t=v.map(id=>{const m=MATH.find(x=>x.id===id);return m?m.n:id}).join('、');else if(f==='u')t=v.map(id=>{const u=UNITS.find(x=>x.id===id);return u?u.sub+'・'+u.name:id}).join('、');
+  else if(f==='w')t=v.length+' 個：'+v.join(' ');else t=v.join('、');out.push([e,n,t])});return out}
+let CALM_M=null,CALM_D=null;
+function calHTML(){
+  const now=new Date();if(!CALM_M)CALM_M=new Date(now.getFullYear(),now.getMonth(),1);const y=CALM_M.getFullYear(),mo=CALM_M.getMonth();
+  const first=new Date(y,mo,1).getDay(),days=new Date(y,mo+1,0).getDate(),L=S.log||{};let cells='';
+  for(let i=0;i<first;i++)cells+='<span class="cd e"></span>';
+  for(let d=1;d<=days;d++){const k=dk(new Date(y,mo,d)),g=L[k],has=g&&Object.keys(g).length,mins=g&&g.t||0;
+    cells+='<button class="cd'+(has?' on':'')+(k===dk(now)?' td':'')+(k===CALM_D?' sel':'')+'" data-act="calday" data-k="'+k+'"><b>'+d+'</b>'+(has?'<small>'+(mins?mins+'分':'✓')+'</small>':'')+'</button>'}
+  const sel=CALM_D&&L[CALM_D]?logLines(L[CALM_D]):null;
+  return '<div class="panel" id="calp"><h3>📅 學習日曆</h3><div class="calnav"><button class="cnb" data-act="calmo" data-d="-1">◀</button><b>'+y+' 年 '+(mo+1)+' 月</b><button class="cnb" data-act="calmo" data-d="1">▶</button></div>'+
+    '<div class="calg">'+['日','一','二','三','四','五','六'].map(w=>'<span class="cw">'+w+'</span>').join('')+cells+'</div>'+
+    (CALM_D?'<div class="calday"><h4>'+CALM_D.replace(/^\d+-0?(\d+)-0?(\d+)$/,'$1 月 $2 日')+'</h4>'+(sel&&sel.length?'<ul>'+sel.map(l=>'<li>'+l[0]+' <b>'+l[1]+'</b>：'+esc(l[2])+'</li>').join('')+'</ul><button class="cnb" data-act="calshare">📤 傳給家人</button>':'<p class="sub">這天沒有紀錄。</p>')+'</div>':'<p class="sub">有顏色的日子有學習紀錄，點一下看那天做了什麼。紀錄存在這台平板上，從今天開始記。</p>')+'</div>';
+}
+function calRedraw(){const p=$('calp');if(p)p.outerHTML=calHTML()}
+PLUS.calday=b=>{CALM_D=b.dataset.k;calRedraw()};
+PLUS.calmo=b=>{CALM_M=new Date(CALM_M.getFullYear(),CALM_M.getMonth()+(+b.dataset.d),1);calRedraw()};
+PLUS.calshare=()=>{const L=(S.log||{})[CALM_D];if(!L)return;const txt='小小探險家 '+CALM_D+'\n'+logLines(L).map(l=>l[0]+' '+l[1]+'：'+l[2]).join('\n');
+  if(navigator.share){navigator.share({text:txt}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>{const p=$('calp');if(p){const n=document.createElement('p');n.className='sub';n.textContent='已經複製，可以貼到 LINE 給家人。';p.appendChild(n)}}).catch(()=>{})}};
 
 window.qSwap=qSwap;window.bpose=bpose;
 loadV();if(synth){try{synth.onvoiceschanged=loadV}catch(e){}setTimeout(loadV,800)}
