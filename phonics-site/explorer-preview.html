@@ -2896,7 +2896,7 @@ function sceneFaces(kind){
   return F;
 }
 let SC=null;
-function sceneHTML(zone){const kind=SKIND[zone];if(!kind)return '';const bg=QART['bg_'+zone+'.png']?'<img class="zbg" src="qart/bg_'+zone+'.png" alt="">':'';
+function sceneHTML(zone){const kind=SKIND[zone];if(!kind)return '';const bg=QART['bg_'+zone+'.jpg']?'<img class="zbg" src="qart/bg_'+zone+'.jpg" alt="">':'';
   return bg+'<div class="scene3"><canvas id="sc3" width="'+Math.min(520,(app.clientWidth||540)-8)+'" height="'+Math.round(Math.min(520,(app.clientWidth||540)-8)*.62)+'" style="background:'+(SKY[kind]||'#e8f6ff')+'"></canvas><small>用手指轉一轉，看看'+Z[zone].name+'長什麼樣子</small></div>'}
 function sceneInit(zone){const cv=$('sc3');if(!cv)return;const kind=SKIND[zone];const v=View3(cv,{sc:cv.width/10.5,ax:.5,ay:.6,ctr:[0,1,0]});v.faces=sceneFaces(kind);v.draw();v.spin();SC=v}
 
