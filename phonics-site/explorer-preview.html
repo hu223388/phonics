@@ -1896,8 +1896,8 @@ function showWrite(it){
     '<div class="hwbox" id="hw"><span class="hwload">準備中…</span></div>'+
     '<div class="hwbtns"><button class="listen" data-act="hwshow">👀 再看一次筆順</button><button class="listen alt" data-act="hwagain">🔄 重新寫</button></div></div>'+
     '<div class="praise" id="praise">'+buddyHTML('')+'<button class="big go" data-act="next">'+(trip.qi+1<trip.items.length?'下一個字 →':'收集卡片！')+'</button></div>');
-  say([['我們來寫「'+it.write+'」，'+wword(it.write)+'。先看筆順。','zh']]);
-  loadHW(trip.writeL?SEMC[trip.writeL[0]]:null).then(()=>hwStart(it,true)).catch(()=>{const b=$('hw');if(b)b.innerHTML='<span class="hwload">寫字的資料沒有載入，請檢查網路，再按「重新寫」。</span>'});
+  const sp=say([['我們來寫，'+(wword(it.write)||it.write)+'。先看筆順。','zh']]);
+  loadHW(trip.writeL?SEMC[trip.writeL[0]]:null).then(()=>sp).then(()=>hwStart(it,true)).catch(()=>{const b=$('hw');if(b)b.innerHTML='<span class="hwload">寫字的資料沒有載入，請檢查網路，再按「重新寫」。</span>'});
 }
 let hwW=null;
 function hwStart(it,demo){
@@ -1995,14 +1995,30 @@ const TOTAL=new Set([].concat(...Object.keys(Z).map(k=>Z[k].cards))).size;
 const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
 let voices=[];const HELD=new Set();
 function loadV(){try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}}
-const vZh=()=>voices.find(v=>/^zh[-_]TW/i.test(v.lang))||voices.find(v=>/^zh[-_]Hant/i.test(v.lang))||voices.find(v=>/^zh[-_]HK/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang));
+const VBAD=/Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Bad News|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Albert|Bahh|Junior|Kathy|Fred|Ralph/i;
+let VZC=null;
+const vZh=()=>{if(VZC&&voices.includes(VZC))return VZC;const ok=voices.filter(v=>/^zh/i.test(v.lang)&&!VBAD.test(v.name)),tw=ok.filter(v=>/^zh[-_](TW|Hant)/i.test(v.lang));
+  VZC=tw.find(v=>/Mei-?Jia|美佳/i.test(v.name)&&/Premium|Enhanced|高音質|增強/i.test(v.name))||tw.find(v=>/Mei-?Jia|美佳/i.test(v.name))||tw.find(v=>/Google/i.test(v.name))||tw.find(v=>/HsiaoChen|HsiaoYu|Yating|HanHan|Zhiwei/i.test(v.name))||tw[0]||ok.find(v=>/^zh[-_]HK/i.test(v.lang))||ok[0]||voices.find(v=>/^zh/i.test(v.lang))||null;return VZC};
 const vEn=()=>{const us=voices.filter(v=>/^en[-_]US/i.test(v.lang));return us.find(v=>/Samantha|Ava|Allison|Google US/i.test(v.name))||us[0]||voices.find(v=>/^en/i.test(v.lang))};
-const RATE={vs:{zh:.62,en:.55,n:'很慢',e:'🐢'},s:{zh:.76,en:.68,n:'慢',e:'🐌'},n:{zh:.9,en:.82,n:'正常',e:'🐇'}};
+const RATE={vs:{zh:.72,en:.6,n:'很慢',e:'🐢'},s:{zh:.84,en:.72,n:'慢',e:'🐌'},n:{zh:.96,en:.85,n:'正常',e:'🐇'}};
 let sayRun=0;
 function stopSay(){sayRun++;try{synth&&synth.cancel()}catch(e){}HELD.clear()}
+function spk(t,lang){
+  t=String(t).replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}]/gu,'');
+  if(lang==='en')return t.replace(/\s+/g,' ').trim();
+  t=t.replace(/[ㄅ-ㄩ]+[ˊˇˋ˙]?，/g,'').replace(/[ˊˇˋ˙]/g,'')
+   .replace(/……|…/g,'，').replace(/[～~]/g,'，')
+   .replace(/(\d+(?:\.\d+)?)\s*[%％]/g,'百分之$1')
+   .replace(/\s*[×✕]\s*/g,'乘').replace(/(\d)\s*[xX]\s*(\d)/g,'$1乘$2').replace(/\s*÷\s*/g,'除以').replace(/\s*[＝=]\s*/g,'等於').replace(/\s*[＋+]\s*/g,'加').replace(/\s*[−－]\s*/g,'減').replace(/(\d)\s+-\s+(\d)/g,'$1減$2')
+   .replace(/(\d)\s*[：:]\s*(\d)/g,'$1比$2').replace(/[→←↑↓]/g,'，').replace(/\s*\/\s*/g,'，')
+   .replace(/，\s*，/g,'，').replace(/\s+/g,' ').trim();
+  return t;
+}
 function say1(text,lang){
+  text=spk(text,lang);
   return new Promise(res=>{
     if(!synth)return setTimeout(res,200);
+    if(!text)return setTimeout(res,50);
     const v=lang==='en'?vEn():vZh();
     const u=new SpeechSynthesisUtterance(text);
     if(v){u.voice=v;u.lang=v.lang}else{u.lang=lang==='en'?'en-US':'zh-TW'}
@@ -3048,8 +3064,8 @@ function musStep(t){
 function musTick(){
   const c=MU.ctx;if(!c||c.state!=='running')return;musKind();
   let sp=false;try{sp=!!(synth&&synth.speaking)}catch(e){}
-  MU.duck.gain.setTargetAtTime(sp?.25:1,c.currentTime,sp?.08:.6);
-  if(!mvl())return;
+  MU.duck.gain.setTargetAtTime(sp?0:1,c.currentTime,sp?.06:.8);
+  if(!mvl()||sp)return;
   const st=MSTY[MU.kind],dt=60/st.bpm/2;if(MU.nt<c.currentTime)MU.nt=c.currentTime+.05;
   while(MU.nt<c.currentTime+.6){musStep(MU.nt);MU.nt+=dt}
 }
