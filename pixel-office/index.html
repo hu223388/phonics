@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 像素小人辦公室</title>
-<meta name="claude:search" content="A cozy pixel-art office with four little original characters at their desks, one for each AI assistant. The Gemini and Claude desks are open: click a character to chat with that AI using your own API key, which stays in your browser. The other desks sleep under a coming-soon sign. Retro game style, like a tiny pixel office sim.">
+<meta name="claude:search" content="A cozy pixel-art office with four little original characters at their desks, one for each AI assistant. The Gemini and Claude desks are open: click a character to chat with that AI using your own API key, which stays in your browser. A button under each answer passes it to the other desk so the next AI can add its view. Chats stay on this device after a refresh, with a button to clear them. The other desks sleep under a coming-soon sign. Retro game style, like a tiny pixel office sim.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -49,6 +49,14 @@ button.pix:focus-visible,input:focus-visible,textarea:focus-visible,select:focus
 .msg.me{align-self:flex-end;background:#f3efe4;color:#1b1b1b}
 .msg.ai{align-self:flex-start;background:#35508a}
 .msg.sys{align-self:center;background:none;border:2px dashed var(--line);color:var(--soft);font-size:14px;max-width:100%}
+.msg.ai+.fwd{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px}
+.fwd button{font:700 13px "Noto Sans TC",sans-serif;min-height:34px;padding:0 10px;background:#22314a;color:var(--acc);border:2px solid var(--line);cursor:pointer}
+.fwd button:hover{background:#2b4b8a}
+.fwd button:disabled{opacity:.5;cursor:default}
+.fwd button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg.me.fw{background:#e6dcc4;max-width:92%}
+.msg.me.fw summary{cursor:pointer;font-weight:700}
+.msg.me.fw div{margin-top:6px;font-size:14px}
 .msg.err{align-self:center;background:#4a2424;border-color:#a5534b;color:#ffd7d0;font-size:14px;max-width:100%}
 form.ask{display:flex;gap:8px;padding:10px;border-top:4px solid #0c121c;background:var(--panel2)}
 textarea,input,select{font:16px "Noto Sans TC",sans-serif;background:#0f1724;color:var(--ink);border:2px solid var(--line);padding:8px 10px;border-radius:0}
@@ -74,7 +82,7 @@ footer a{color:var(--gem)}
 <header>
   <div>
     <h1>AI 像素小人辦公室</h1>
-    <p>點一下正在上班的小人（Gemini 或 Claude），就可以跟它聊天。</p>
+    <p>點一下正在上班的小人（Gemini 或 Claude），就可以跟它聊天。回答下面的「轉給」按鈕，可以請另一個小人接著回。對話會留在這台裝置上，重新整理也不會不見。</p>
   </div>
   <button class="pix ghost" id="openSettings" type="button">⚙ 金鑰設定</button>
 </header>
@@ -88,6 +96,7 @@ footer a{color:var(--gem)}
     <div class="chat-head">
       <canvas id="face" width="20" height="24" aria-hidden="true"></canvas>
       <div class="who"><b id="whoName">Gemini</b><small id="whoState">上班中</small></div>
+      <button class="pix ghost" id="clearChat" type="button">清除對話</button>
       <button class="pix ghost" id="closeChat" type="button" aria-label="關閉對話">✕</button>
     </div>
     <div class="log" id="log" aria-live="polite"></div>
@@ -376,29 +385,82 @@ function renderLog(){
   $('whoName').textContent=P.name; $('chat').setAttribute('aria-label','和 '+P.name+' 聊天');
   $('whoState').textContent = state.busy===state.cur ? '思考中…' : '上班中';
   addMsg('sys','嗨！我是像素辦公室的 '+P.name+'。有什麼想問的都可以問我。');
-  state.msgs[state.cur].forEach(m=>addMsg(m.role==='user'?'me':'ai', m.text));
+  state.msgs[state.cur].forEach((m,i)=> m.role==='user' ? addMe(m) : addAi(m.text, i));
 }
-function openChat(pid){
-  state.cur=pid; state.open=true; $('main').classList.add('open'); renderLog(); save();
-  if(!store.get(PROVIDERS[pid].KEY)){ addMsg('sys','還沒有 '+PROVIDERS[pid].name+' 的金鑰喔。請先在「金鑰設定」貼上。'); openSettings(pid); }
+function addMe(m){
+  if(!m.from) return addMsg('me', m.text);
+  const d=document.createElement('details'); d.className='msg me fw';
+  const s=document.createElement('summary'); s.textContent='📨 從 '+PROVIDERS[m.from].name+' 轉來的回答（點開看內容）';
+  const b=document.createElement('div'); b.textContent=m.text;
+  d.append(s,b); log.appendChild(d); log.scrollTop=log.scrollHeight; return d;
+}
+/* ---------- forward an answer to another desk (one tap = one forward, never automatic) ---------- */
+const FWD_Q=400, FWD_A=1200;
+const cut=(t,n)=> t.length>n ? t.slice(0,n)+'…（後面省略）' : t;
+function addAi(text, idx){
+  addMsg('ai', text);
+  const others = Object.keys(PROVIDERS).filter(id=>id!==state.cur);
+  if(!others.length) return;
+  const row=document.createElement('div'); row.className='fwd';
+  others.forEach(to=>{
+    const b=document.createElement('button'); b.type='button';
+    b.textContent='轉給 '+PROVIDERS[to].name+' →';
+    b.setAttribute('aria-label','把這則回答轉給 '+PROVIDERS[to].name+'，請它接著回');
+    b.disabled=!!state.busy;
+    b.addEventListener('click',()=>forward(state.cur, idx, to));
+    row.appendChild(b);
+  });
+  log.appendChild(row); log.scrollTop=log.scrollHeight;
+}
+function forward(from, idx, to){
+  if(state.busy) return;
+  const msgs=state.msgs[from], ans=msgs[idx];
+  if(!ans || ans.role==='user') return;
+  let q=''; for(let i=idx-1;i>=0;i--){ if(msgs[i].role==='user'){ q=msgs[i].q || msgs[i].text; break; } }
+  const F=PROVIDERS[from].name;
+  const text = (q ? '我原本的問題：'+cut(q,FWD_Q)+'\n\n' : '') + F+' 的回答：'+cut(ans.text,FWD_A)+'\n\n請看看 '+F+' 的回答，接著回答或補充；如果你有不同的看法，也請說出來。';
+  openChat(to, true);
+  if(!store.get(PROVIDERS[to].KEY)){
+    $('draft').value=text; state.draft=text; save();
+    addMsg('sys','還沒有 '+PROVIDERS[to].name+' 的金鑰。設定好之後，按「送出」就會把 '+F+' 的回答轉過來。');
+    return;
+  }
+  send(to, text, {from, q});
+}
+function openChat(pid, quiet){
+  resetClear(); state.cur=pid; state.open=true; $('main').classList.add('open'); renderLog(); save();
+  if(!store.get(PROVIDERS[pid].KEY)){ if(!quiet) addMsg('sys','還沒有 '+PROVIDERS[pid].name+' 的金鑰喔。請先在「金鑰設定」貼上。'); openSettings(pid); }
   else $('draft').focus();
   if(innerWidth<980) $('chat').scrollIntoView({behavior: reduce?'auto':'smooth'});
 }
+let clearArm=0;
+function resetClear(){ clearTimeout(clearArm); clearArm=0; $('clearChat').textContent='清除對話'; }
+$('clearChat').addEventListener('click',()=>{
+  if(state.busy===state.cur) return;
+  if(!clearArm){ $('clearChat').textContent='確定清除？'; clearArm=setTimeout(resetClear,3000); return; }
+  resetClear(); state.msgs[state.cur]=[]; renderLog(); save();
+  addMsg('sys','和 '+PROVIDERS[state.cur].name+' 的對話已經清除了。');
+});
 $('closeChat').addEventListener('click',()=>{ state.open=false; $('main').classList.remove('open'); save(); });
 
 $('draft').addEventListener('keydown',e=>{ if(e.key==='Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); $('ask').requestSubmit(); } });
 $('draft').addEventListener('input',()=>{ state.draft=$('draft').value; save(); });
 
-$('ask').addEventListener('submit', async e=>{
+$('ask').addEventListener('submit', e=>{
   e.preventDefault();
-  const pid=state.cur, P=PROVIDERS[pid];
   const text=$('draft').value.trim();
   if(!text || state.busy) return;
+  send(state.cur, text);
+});
+async function send(pid, text, extra){
+  const P=PROVIDERS[pid];
   const key=store.get(P.KEY);
   if(!key){ addMsg('err','還沒有 '+P.name+' 的金鑰，請先到「金鑰設定」貼上。'); openSettings(pid); return; }
   const msgs=state.msgs[pid];
-  msgs.push({role:'user',text}); addMsg('me',text);
-  $('draft').value=''; state.draft=''; setBusy(pid); save();
+  const um={role:'user',text,...(extra||{})};
+  msgs.push(um); addMe(um);
+  if(!extra){ $('draft').value=''; state.draft=''; }
+  setBusy(pid); save();
   const here = () => state.cur===pid;
   try{
     let reply;
@@ -411,13 +473,16 @@ $('ask').addEventListener('submit', async e=>{
       if(here()) addMsg('sys','原本的模型用不了，已自動改用 '+alt+'。');
       reply = await P.ask(key, alt, msgs);
     }
-    msgs.push({role:'model',text:reply}); if(here()) addMsg('ai',reply);
+    msgs.push({role:'model',text:reply}); if(here()) addAi(reply, msgs.length-1);
   }catch(err){
     msgs.pop();
-    if(here()){ addMsg('err', err.message); if(!$('draft').value){ $('draft').value=text; state.draft=text; } }
+    if(here()){
+      if(extra){ renderLog(); addMsg('err', '轉過來沒成功：'+err.message+' 可以回到 '+PROVIDERS[extra.from].name+' 那邊再按一次「轉給」。'); }
+      else { addMsg('err', err.message); if(!$('draft').value){ $('draft').value=text; state.draft=text; } }
+    }
   }finally{ setBusy(''); save(); }
-});
-function setBusy(pid){ state.busy=pid; $('send').disabled=!!pid; $('whoState').textContent = pid && pid===state.cur ? '思考中…' : '上班中'; }
+}
+function setBusy(pid){ state.busy=pid; $('send').disabled=!!pid; log.querySelectorAll('.fwd button').forEach(b=>b.disabled=!!pid); $('whoState').textContent = pid && pid===state.cur ? '思考中…' : '上班中'; }
 
 /* ---------- settings ---------- */
 const dlg=$('settings');
@@ -475,8 +540,26 @@ $('saveKey').addEventListener('click',()=>{
 $('clearKey').addEventListener('click',()=>{ store.del(PROVIDERS[setPid].KEY); $('apiKey').value=''; $('setStatus').textContent='金鑰已從這台裝置刪除。'; });
 
 /* ---------- keep chat across page reloads in preview ---------- */
-function save(){ window.claude?.hot?.snapshot?.(()=>({ open:state.open, cur:state.cur, msgs:state.msgs, draft:state.draft })); }
+/* chats are kept on this device only (no keys in here); last 40 messages per desk */
+const CHATS='pixoffice.chats', KEEP=40, KEEP_LEN=6000;
+function keepChats(){
+  try{
+    const out={};
+    Object.keys(PROVIDERS).forEach(id=>{ out[id]=(state.msgs[id]||[]).slice(-KEEP).map(m=>{ const o={role:m.role,text:String(m.text).slice(0,KEEP_LEN)}; if(m.from) o.from=m.from; if(m.q) o.q=String(m.q).slice(0,500); return o; }); });
+    localStorage.setItem(CHATS, JSON.stringify(out));
+  }catch{}
+}
+function loadChats(){
+  try{
+    const d=JSON.parse(localStorage.getItem(CHATS)||'null'); if(!d) return null;
+    const out={};
+    Object.keys(PROVIDERS).forEach(id=>{ out[id]=(Array.isArray(d[id])?d[id]:[]).filter(m=>m && (m.role==='user'||m.role==='model') && typeof m.text==='string').map(m=>({role:m.role,text:m.text,...(m.from in PROVIDERS?{from:m.from}:{}),...(typeof m.q==='string'?{q:m.q}:{})})); });
+    return out;
+  }catch{ return null; }
+}
+function save(){ keepChats(); window.claude?.hot?.snapshot?.(()=>({ open:state.open, cur:state.cur, msgs:state.msgs, draft:state.draft })); }
 function start(d){
+  const kept=loadChats(); if(kept) state.msgs=kept;
   if(d?.msgs && !Array.isArray(d.msgs)) state.msgs = { gemini:d.msgs.gemini||[], claude:d.msgs.claude||[] };
   if(d?.cur in PROVIDERS) state.cur=d.cur;
   state.draft = d?.draft || '';
