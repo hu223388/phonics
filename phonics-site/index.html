@@ -611,6 +611,8 @@ a.dictlink{text-decoration:none;color:inherit;margin-top:10px}
 .m3dnet .mpic{max-width:360px}
 .m3dinfo h4{margin:0 0 4px}
 .m3dbtn .n{background:#0f7b8a;font-size:20px}.m3dbtn.blk .n{background:#e07a1f;font-size:26px}
+.a2dim{opacity:.45}.m3dinfo p{margin:2px 0}
+.a2btn .n{background:#b04fd6;font-size:24px}
 
 /* ===== 國語寫作小工坊 ===== */
 #v-zh{font-family:var(--zh)}
@@ -4447,11 +4449,12 @@ function finish(S,center){
     if(seen[key])seen[key].f.push(fi);else{seen[key]={a,b,f:[fi]};S.E.push(seen[key])}}));
   S.E.forEach(e=>{const [f1,f2]=e.f;e.seam=f2!=null&&S.F[f1].lf===S.F[f2].lf});
   S.center=center;let R=0;S.V.forEach(p=>R=Math.max(R,Math.hypot(...sub(p,center))));S.R=R;return S}
-function prism(n,r,h,smooth){
-  const V=[],F=[];for(let i=0;i<n;i++){const t=-Math.PI/2-Math.PI/n+2*Math.PI*i/n;V.push([r*Math.cos(t),r*Math.sin(t),0])}
+function prism(n,r,h,smooth){const B=[];for(let i=0;i<n;i++){const t=-Math.PI/2-Math.PI/n+2*Math.PI*i/n;B.push([r*Math.cos(t),r*Math.sin(t)])}return prismB(B,h,smooth)}
+function prismB(B,h,smooth){const n=B.length;
+  const V=B.map(p=>[p[0],p[1],0]),F=[];
   for(let i=0;i<n;i++)V.push([V[i][0],V[i][1],h]);
   F.push({ix:[...Array(n).keys()],lf:0,k:'bot'});F.push({ix:[...Array(n).keys()].map(i=>n+i),lf:1,k:'top'});
-  for(let i=0;i<n;i++){const j=(i+1)%n;F.push({ix:[i,j,n+j,n+i],lf:smooth?2:2+i,k:'side',i})}
+  for(let i=0;i<n;i++){const j=(i+1)%n;F.push({ix:[i,j,n+j,n+i],lf:smooth?2:2+i,k:'side',i,sm:smooth})}
   const S=finish({V,F,smooth,n,kind:'prism',h},[0,0,h/2]);
   S.unfold=t=>{const phi=t*Math.PI/2;return S.F.map(f=>{
     if(f.k==='bot')return f.ix.map(i=>V[i]);
@@ -4461,16 +4464,23 @@ function prism(n,r,h,smooth){
 function pyramid(n,r,h,smooth){
   const V=[],F=[];for(let i=0;i<n;i++){const t=-Math.PI/2-Math.PI/n+2*Math.PI*i/n;V.push([r*Math.cos(t),r*Math.sin(t),0])}
   V.push([0,0,h]);F.push({ix:[...Array(n).keys()],lf:0,k:'bot'});
-  for(let i=0;i<n;i++)F.push({ix:[i,(i+1)%n,n],lf:smooth?1:1+i,k:'side',i});
-  const S=finish({V,F,smooth,n,kind:'pyr',h},[0,0,h/3]);
+  for(let i=0;i<n;i++)F.push({ix:[i,(i+1)%n,n],lf:smooth?1:1+i,k:'side',i,sm:smooth});
+  const S=finish({V,F,smooth,n,kind:'pyr',h},[0,0,h/3]);if(smooth)S.vtx=[n];
   const a=r*Math.cos(Math.PI/n),fin=Math.PI-Math.atan2(h,a);
   S.unfold=t=>S.F.map(f=>{if(f.k==='bot')return f.ix.map(i=>V[i]);const i=f.i,j=(i+1)%n,u=nrm(sub(V[j],V[i]));return f.ix.map(x=>rot(V[x],V[i],u,t*fin))});
   return S}
 function ball(r){
   const V=[],F=[],LA=10,LO=20;
   for(let a=0;a<=LA;a++){const th=Math.PI*a/LA;for(let b=0;b<LO;b++){const ph=2*Math.PI*b/LO;V.push([r*Math.sin(th)*Math.cos(ph),r*Math.sin(th)*Math.sin(ph),r+r*Math.cos(th)])}}
-  for(let a=0;a<LA;a++)for(let b=0;b<LO;b++){const p=a*LO+b,q=a*LO+(b+1)%LO;const ix=a===0?[p,p+LO,q+LO]:a===LA-1?[p,p+LO,q]:[p,p+LO,q+LO,q];F.push({ix,lf:0,k:'s'})}
-  const S=finish({V,F,smooth:true,kind:'ball'},[0,0,r]);S.unfold=null;return S}
+  for(let a=0;a<LA;a++)for(let b=0;b<LO;b++){const p=a*LO+b,q=a*LO+(b+1)%LO;const ix=a===0?[p,p+LO,q+LO]:a===LA-1?[p,p+LO,q]:[p,p+LO,q+LO,q];F.push({ix,lf:0,k:'s',sm:true})}
+  const S=finish({V,F,smooth:true,kind:'ball'},[0,0,r]);S.unfold=null;S.vtx=[];return S}
+function halfCyl(r,len){
+  const V=[],F=[],N=18;for(let k=0;k<=N;k++){const a=Math.PI*k/N;V.push([r*Math.cos(a),-len/2,r*Math.sin(a)])}
+  for(let k=0;k<=N;k++)V.push([V[k][0],len/2,V[k][2]]);const M=N+1;
+  F.push({ix:[...Array(M).keys()],lf:0,k:'f'});F.push({ix:[...Array(M).keys()].map(i=>M+i),lf:1,k:'b'});
+  for(let k=0;k<N;k++)F.push({ix:[k,k+1,M+k+1,M+k],lf:2,k:'c',sm:true});
+  F.push({ix:[0,M,M+N,N],lf:3,k:'flat'});
+  const S=finish({V,F,smooth:true,kind:'half'},[0,0,r*0.42]);S.unfold=null;S.vtx=[0,N,M,M+N];return S}
 /* 每一種形體：名字、面邊頂點、說明 */
 const DEF={
   p3:{nm:'三角柱',mk:()=>prism(3,1.15,1.6),c:[5,9,6]},
@@ -4483,6 +4493,8 @@ const DEF={
   y5:{nm:'五角錐',mk:()=>pyramid(5,1.25,1.6),c:[6,10,6]},
   y6:{nm:'六角錐',mk:()=>pyramid(6,1.2,1.6),c:[7,12,7]},
   cyl:{nm:'圓柱',mk:()=>prism(36,1,1.7,true),c:[3,2,0],note:'2 個圓形的底面，加 1 個彎彎的側面。上下 2 條圓形的邊，沒有頂點。'},
+  tz:{nm:'梯形柱',mk:()=>prismB([[-1.4,-0.75],[1.4,-0.75],[0.65,0.75],[-0.65,0.75]],1.3),c:[6,12,8],note:'上下 2 個底面是梯形，所以叫梯形柱，它也是一種四角柱。'},
+  hc:{nm:'半圓柱',mk:()=>halfCyl(1.1,2),c:[4,6,4],note:'前後 2 個半圓形、底下 1 個長方形，加 1 個彎彎的面。6 條邊裡有 2 條是彎的，4 個頂點在長方形的四個角。'},
   cone:{nm:'圓錐',mk:()=>pyramid(36,1.05,1.8,true),c:[2,1,1],note:'1 個圓形的底面，加 1 個彎彎的側面。1 條圓形的邊，尖尖的地方是 1 個頂點。'},
   ball:{nm:'球',mk:()=>ball(1.1),c:[1,0,0],note:'只有 1 個彎彎的面，沒有邊，也沒有頂點。'}
 };
@@ -4509,7 +4521,7 @@ function render(st){
     const n=nrm(newell(P[o.i]));const lit=Math.abs(dot(n,nrm([0.4,-0.6,0.7])));
     const hue=mode==='f'?HUE[f.lf%HUE.length]:(st.hue==null?205:st.hue);
     const fill=f.col||shade(hue,mode==='f'?58:66,lit);
-    const smooth=S.smooth&&t===0;
+    const smooth=f.sm&&t===0;
     out+=`<polygon points="${v.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="${fill}" fill-opacity="${smooth?1:t>0?0.92:0.9}" stroke="${smooth?fill:'currentColor'}" stroke-width="${smooth?0.6:t>0?1.6:1.2}" stroke-linejoin="round"/>`});
   if(t===0&&S.E){
     S.E.forEach(e=>{const fr=e.f.map(fi=>info[fi].front);const vis=fr.some(Boolean);
@@ -4517,10 +4529,10 @@ function render(st){
       const a=view(st,S.V[e.a]),b=view(st,S.V[e.b]);
       const hl=mode==='e'&&!e.seam;
       out+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${hl?'#ff5a36':'currentColor'}" stroke-width="${hl?(vis?4.5:2.5):vis?2.2:1.4}" ${vis?'':'stroke-dasharray="5 5" opacity=".75"'} stroke-linecap="round"/>`});
-    if(mode==='v'&&!S.smooth)S.V.forEach((p,i)=>{const q=view(st,p);const vis=S.F.some((f,fi)=>info[fi].front&&f.ix.includes(i));
+    if(mode==='v')(S.vtx||(S.smooth?[]:S.V.map((p,i)=>i))).forEach(i=>{const q=view(st,S.V[i]);const vis=S.F.some((f,fi)=>info[fi].front&&f.ix.includes(i));
       out+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${vis?7:6}" fill="${vis?'#ff5a36':'none'}" stroke="#ff5a36" stroke-width="2.5"/>`});
-    if(mode==='v'&&S.kind==='pyr'&&S.smooth){const q=view(st,S.V[S.V.length-1]);out+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="7" fill="#ff5a36"/>`}
-    if(mode==='f'&&!S.smooth){const seen={};info.forEach(o=>{if(!o.front)return;const f=S.F[o.i];if(seen[f.lf])return;seen[f.lf]=1;const c=cen(VP[o.i]);
+    if(mode==='f'){const acc={};info.forEach(o=>{if(!o.front)return;const f=S.F[o.i];const c=cen(VP[o.i]);const a=acc[f.lf]||(acc[f.lf]=[0,0,0,f]);a[0]+=c[0];a[1]+=c[1];a[2]++});
+      Object.values(acc).forEach(a=>{const f=a[3],c=[a[0]/a[2],a[1]/a[2]];
       out+=`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="12" fill="#fff" stroke="#1d2a30" stroke-width="1.5"/><text x="${c[0].toFixed(1)}" y="${(c[1]+5).toFixed(1)}" font-size="14" font-weight="800" text-anchor="middle" fill="#1d2a30">${f.lf+1}</text>`})}
   }
   st.svg.innerHTML=out;
@@ -4574,11 +4586,12 @@ function mount3d(root){
 const S3=k=>`<div class="m3d" data-solid="${k}"></div>`;
 
 /* ---------- 3D 立體教室（第 10 單元） ---------- */
-const V3KEYS=['p3','p4','p5','p6','cube','y3','y4','y5','y6','cyl','cone','ball'];
+const V3KEYS=['p3','p4','p5','p6','cube','tz','y3','y4','y5','y6','cyl','hc','cone','ball'];
 const RULE={p:n=>`${CN[n]}角柱：面 ＝ ${n} ＋ 2 ＝ ${n+2}，邊 ＝ ${n} × 3 ＝ ${n*3}，頂點 ＝ ${n} × 2 ＝ ${n*2}`,y:n=>`${CN[n]}角錐：面 ＝ ${n} ＋ 1 ＝ ${n+1}，邊 ＝ ${n} × 2 ＝ ${n*2}，頂點 ＝ ${n} ＋ 1 ＝ ${n+1}`};
 const NETS={
   cyl:S(280,220,`<circle cx="140" cy="40" r="30" fill="var(--mfill)" stroke="currentColor" stroke-width="3"/><rect x="45" y="72" width="190" height="80" fill="var(--mfill)" stroke="currentColor" stroke-width="3"/><circle cx="140" cy="184" r="30" fill="var(--mfill)" stroke="currentColor" stroke-width="3"/>${T(140,118,'側面攤開是長方形')}`),
   cone:S(280,220,`<path d="M140 20 L48 150 A112 112 0 0 0 232 150Z" fill="var(--mfill)" stroke="currentColor" stroke-width="3"/><circle cx="140" cy="192" r="26" fill="var(--mfill)" stroke="currentColor" stroke-width="3"/>${T(140,120,'側面攤開是扇形')}`),
+  hc:S(300,220,`<path d="M30 70 A40 40 0 0 1 110 70Z" fill="var(--mfill)" stroke="currentColor" stroke-width="3"/><rect x="30" y="74" width="126" height="70" fill="var(--mfill)" stroke="currentColor" stroke-width="3"/><rect x="160" y="74" width="80" height="70" fill="var(--mfill)" stroke="currentColor" stroke-width="3"/><path d="M30 148 A40 40 0 0 0 110 148Z" fill="var(--mfill)" stroke="currentColor" stroke-width="3"/>${T(93,114,'彎的面攤開')}${T(200,114,'底面')}`),
   ball:S(280,120,`<circle cx="140" cy="60" r="48" fill="var(--mfill)" stroke="currentColor" stroke-width="3"/>${T(140,66,'攤不平')}`)
 };
 function renderViewer(el,U){
@@ -4602,8 +4615,8 @@ function renderViewer(el,U){
   const info=$('#m3dInfo'),fig=$('#m3dFig'),net=$('#m3dNet'),slider=$('#m3dT'),un=$('#m3dUn');
   const say=()=>{const d=D3.DEF[key],c=d.c,n=+key.slice(1);let h='',s='';
     const pat=/^[py]\d$/.test(key)?RULE[key[0]](n):key==='cube'?'正方體也是一種四角柱：面 6、邊 12、頂點 8。':'';
-    if(net.hidden===false){h=`<h4>${d.nm}的展開圖</h4><p>${key==='cyl'?'2 個圓形加 1 個長方形。長方形的長，就是圓的一圈。':key==='cone'?'1 個圓形加 1 個扇形。':'球的面是彎的，沒辦法攤平成一張紙。'}</p>`;s=h.replace(/<[^>]+>/g,'。')}
-    else if(+slider.value>0){h=`<h4>${d.nm}的展開圖</h4><p>把它剪開攤平，就是一張展開圖。${key==='cube'?'正方體的展開圖是 6 個一樣的正方形。':key[0]==='p'?`2 個${CN[n]}邊形的底面，加 ${n} 個長方形的側面。`:`1 個${CN[n]}邊形的底面，加 ${n} 個三角形的側面。`}拉回左邊，又會摺回去。</p>`;s=h.replace(/<[^>]+>/g,'。')}
+    if(net.hidden===false){h=`<h4>${d.nm}的展開圖</h4><p>${key==='cyl'?'2 個圓形加 1 個長方形。長方形的長，就是圓的一圈。':key==='cone'?'1 個圓形加 1 個扇形。':key==='hc'?'2 個半圓形，加 2 個長方形：一個是彎的面攤開，一個是底下平平的面。':'球的面是彎的，沒辦法攤平成一張紙。'}</p>`;s=h.replace(/<[^>]+>/g,'。')}
+    else if(+slider.value>0){h=`<h4>${d.nm}的展開圖</h4><p>把它剪開攤平，就是一張展開圖。${key==='cube'?'正方體的展開圖是 6 個一樣的正方形。':key==='tz'?'2 個梯形的底面，加 4 個長方形的側面。':key[0]==='p'?`2 個${CN[n]}邊形的底面，加 ${n} 個長方形的側面。`:`1 個${CN[n]}邊形的底面，加 ${n} 個三角形的側面。`}拉回左邊，又會摺回去。</p>`;s=h.replace(/<[^>]+>/g,'。')}
     else if(mode){const w={f:['面',c[0],'個'],e:['邊',c[1],'條'],v:['頂點',c[2],'個']}[mode];
       h=`<h4>${d.nm}有 ${w[1]} ${w[2]}${w[0]}</h4><p>${d.note||`${mode==='f'?'每個面都塗了不同顏色，還寫了號碼。':mode==='e'?'紅色的線就是邊，虛線是被擋住的邊。':'紅點是頂點，空心的點在後面，被擋住了。'}轉一轉，把看不到的也找出來，數數看是不是 ${w[1]} ${w[2]}。`}</p>${pat?`<p class="tip">${pat}</p>`:''}`;s=`${d.nm}有 ${w[1]} ${w[2]}${w[0]}。`}
     else{h=`<h4>${d.nm}</h4><p>面 ${c[0]} 個、邊 ${c[1]} 條、頂點 ${c[2]} 個。按「數面」「數邊」「數頂點」一起數一數。</p>${d.note?`<p>${d.note}</p>`:''}`;s=`${d.nm}。`}
@@ -4645,6 +4658,86 @@ const BLK=[
 /* 第 10 單元的練習題庫：三到六角柱、角錐和正方體的題目，附上可以轉的 3D 圖 */
 DRILL['5a10']=DRILL['5a10'].map(g=>()=>{const q=g();if(q.pic)return q;const m=q.q.match(/^(三|四|五|六)角(柱|錐)/);
   if(m)q.pic=S3((m[2]==='柱'?'p':'y')+CN.indexOf(m[1]));else if(/^正方體/.test(q.q))q.pic=S3('cube');return q});
+
+/* ---------- 剪拼教室（第 9 單元）：剪一剪、拼一拼，看懂面積公式 ---------- */
+const A2=(()=>{
+const W=340,H=250;
+const tr=(P,dx,dy)=>P.map(p=>[p[0]+dx,p[1]+dy]);
+const rotP=(P,c,a)=>P.map(p=>{const x=p[0]-c[0],y=p[1]-c[1];return [c[0]+x*Math.cos(a)-y*Math.sin(a),c[1]+x*Math.sin(a)+y*Math.cos(a)]});
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+/* 世界座標（y 往上）換成畫面座標，自動置中 */
+function fit(boxes){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;boxes.forEach(p=>{x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])});
+  const u=Math.min((W-60)/(x1-x0),(H-60)/(y1-y0));const ox=W/2-(x0+x1)/2*u,oy=H/2+(y0+y1)/2*u;return p=>[ox+p[0]*u,oy-p[1]*u]}
+const pts=(P,f)=>P.map(p=>{const q=f(p);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ');
+const PA='hsl(205 70% 62%)',PB='hsl(28 90% 62%)',PC='hsl(140 55% 55%)';
+const pg=(P,f,fill,o='')=>`<polygon points="${pts(P,f)}" fill="${fill}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" ${o}/>`;
+const ln=(a,b,f,o='')=>{const p=f(a),q=f(b);return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="currentColor" stroke-width="2" ${o}/>`};
+const tx=(p,f,s,o='')=>{const q=f(p);return `<text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" font-size="14" font-weight="800" text-anchor="middle" fill="currentColor" ${o}>${esc(s)}</text>`};
+const DASH='stroke-dasharray="6 5"';
+function grid(L,Wd,t){const f=fit([[0,0],[L,Wd+0.6]]);const n=Math.round(ease(t)*L*Wd);let o='';
+  for(let k=0;k<L*Wd;k++){const x=k%L,y=Math.floor(k/L);o+=pg([[x,y],[x+1,y],[x+1,y+1],[x,y+1]],f,k<n?(y%2?PB:PA):'none',k<n?'':'stroke-opacity=".35"')}
+  o+=pg([[0,0],[L,0],[L,Wd],[0,Wd]],f,'none','stroke-width="3"');o+=tx([L/2,-0.45],f,`長 ${L}`)+tx([-0.45,Wd/2],f,`寬 ${Wd}`,'text-anchor="end"');
+  if(n>0)o+=tx([L/2,Wd+0.35],f,`已經鋪了 ${n} 格`);return o}
+function sectorPoly(P,phi,r,d){const out=[P];for(let j=0;j<=6;j++){const a=phi-d/2+d*j/6;out.push([P[0]+r*Math.cos(a),P[1]+r*Math.sin(a)])}return out}
+function circ(t,half){const r=2,n=16,d=2*Math.PI/n,s=r*d,m=half?n/2:n;const e=ease(t);
+  const len=(m/2)*s;const X0=-len/2-(half?0:0);
+  const f=fit([[-r-0.2,-r-0.2],[r+0.2,r+0.2],[X0-2.3,-r/2-0.6],[X0+len+s/2+0.3,r/2+0.3]]);let o='';
+  const C0=half?[0,-r*0.35]:[0,0];
+  for(let k=0;k<m;k++){const th=(k+0.5)*d;const up=k%2===0;const fx=X0+(up?(k/2)*s+s/2:((k+1)/2)*s);const fy=up?r/2:-r/2;let fa=up?-Math.PI/2:Math.PI/2;
+    while(fa-th>Math.PI)fa-=2*Math.PI;while(th-fa>Math.PI)fa+=2*Math.PI;
+    const P=[C0[0]+(fx-C0[0])*e,C0[1]+(fy-C0[1])*e],phi=th+(fa-th)*e;
+    o+=pg(sectorPoly(P,phi,r,d),f,k%2?PB:PA,'stroke-width="1.2"')}
+  if(e>0.98){o+=tx([0,-r/2-0.45],f,half?'長：半圓的弧長':'長：圓周的一半')+tx([X0-0.5,0],f,'寬：半徑','text-anchor="end"')}
+  else if(t<0.02)o+=ln(C0,[C0[0]+r,C0[1]],f,DASH)+tx([C0[0]+r/2,C0[1]+0.25],f,'半徑');
+  return o}
+const SH={
+ rect:{nm:'長方形',draw:t=>grid(6,4,t),say:['長方形的面積，就是裡面可以鋪幾個 1 平方公分的小方格。','一排有 6 格，有 4 排，6 × 4 ＝ 24 格。','長方形面積 ＝ 長 × 寬'],cut:'鋪方格'},
+ sq:{nm:'正方形',draw:t=>grid(5,5,t),say:['正方形的四個邊一樣長。','一排 5 格，有 5 排，5 × 5 ＝ 25 格。','正方形面積 ＝ 邊長 × 邊長'],cut:'鋪方格'},
+ para:{nm:'平行四邊形',draw:t=>{const b=5,h=3,s=1.6,e=ease(t);const f=fit([[0,0],[b+s,h],[0,-0.7]]);
+   const T=[[0,0],[s,0],[s,h]],R=[[s,0],[b,0],[b+s,h],[s,h]];let o=pg(R,f,PA)+pg(tr(T,b*e,0),f,PB)+ln([s,0],[s,h],f,DASH);
+   o+=tx([b/2,-0.5],f,'底 5');o+=tx([s+0.2,h/2],f,'高 3','text-anchor="start"');if(e>0.98)o+=tx([s+b/2,h+0.35],f,'變成長方形了！');return o},
+   say:['沿著高剪下左邊的三角形。','把三角形移到右邊，剛好拼成長方形。','長方形的長就是平行四邊形的底，寬就是高。','平行四邊形面積 ＝ 底 × 高'],cut:'剪下三角形移過去'},
+ tri:{nm:'三角形',draw:t=>{const T=[[0,0],[6,0],[2,4]],M=[4,2],e=ease(t);const f=fit([[0,0],[8,4],[0,-0.7],[M[0]-4.5,M[1]-4.5],[M[0]+4.5,M[1]+4.5]]);
+   let o=pg(T,f,PA)+(t>0?pg(rotP(T,M,Math.PI*e),f,PB,`fill-opacity="${Math.min(1,t*4)}" stroke-opacity="${Math.min(1,t*4)}"`):'');o+=tx([3,-0.5],f,'底 6')+ln([2,0],[2,4],f,DASH)+tx([1.85,2],f,'高 4','text-anchor="end"');
+   if(e>0.98)o+=tx([4,4.4],f,'2 個三角形 ＝ 1 個平行四邊形');return o},
+   say:['拿 2 個一模一樣的三角形。','把其中一個轉半圈，靠在旁邊，拼成平行四邊形。','平行四邊形是 底 × 高，三角形只有它的一半。','三角形面積 ＝ 底 × 高 ÷ 2'],cut:'轉半圈拼起來'},
+ trap:{nm:'梯形',draw:t=>{const T=[[0,0],[6,0],[4,3],[1,3]],M=[5,1.5],e=ease(t);const f=fit([[0,0],[10,3.6],[0,-1.3],[M[0]-5.3,M[1]-5.3],[M[0]+5.3,M[1]+5.3]]);
+   let o=pg(T,f,PA)+(t>0?pg(rotP(T,M,Math.PI*e),f,PB,`fill-opacity="${Math.min(1,t*4)}" stroke-opacity="${Math.min(1,t*4)}"`):'');o+=tx([3,-0.5],f,'下底 6')+tx([2.5,3.35],f,'上底 3');
+   if(e>0.98)o+=tx([5,-1.15],f,'拼成的底 ＝ 上底 ＋ 下底 ＝ 9');return o},
+   say:['拿 2 個一模一樣的梯形。','把其中一個轉半圈接在旁邊，拼成平行四邊形。','新的底是 上底 ＋ 下底，高不變，梯形只有它的一半。','梯形面積 ＝ (上底 ＋ 下底) × 高 ÷ 2'],cut:'轉半圈拼起來'},
+ rho:{nm:'菱形',draw:t=>{const p=6,q=4,e=ease(t);const f=fit([[-p/2,-q/2],[p/2,q/2],[-p/2,-q/2-0.5]]);
+   const top=[[-p/2,0],[p/2,0],[0,q/2]],bl=[[-p/2,0],[0,0],[0,-q/2]],br=[[0,0],[p/2,0],[0,-q/2]];
+   let o=pg([[-p/2,0],[p/2,0],[p/2,q/2],[-p/2,q/2]],f,'none',DASH+' stroke-opacity=".6"')+pg(top,f,PA)+pg(tr(br,-p/2*e,q/2*e),f,PB)+pg(tr(bl,p/2*e,q/2*e),f,PC);
+   if(t<0.02)o+=ln([-p/2,0],[p/2,0],f,DASH)+ln([0,q/2],[0,-q/2],f,DASH)+tx([1.5,0.3],f,'對角線 6')+tx([0.15,-1.2],f,'對角線 4','text-anchor="start"');
+   if(e>0.98)o+=tx([0,-0.6],f,'變成長 6、寬 2 的長方形');return o},
+   say:['沿著對角線把下面剪成 2 個小三角形。','把它們搬到上面兩個角，拼成長方形。','長方形的長是一條對角線，寬是另一條對角線的一半。','菱形面積 ＝ 對角線 × 對角線 ÷ 2'],cut:'剪開搬上去'},
+ circ:{nm:'圓',draw:t=>circ(t,false),say:['把圓切成 16 片一樣的扇形。','一片朝上、一片朝下排好，很像一個長方形。','長是圓周的一半，寬是半徑。','圓面積 ＝ 半徑 × 半徑 × 3.14（六年級會再學）'],cut:'切開排一排'},
+ semi:{nm:'半圓',draw:t=>circ(t,true),say:['半圓就是圓的一半，切成 8 片扇形。','一片朝上、一片朝下排好，長度只有圓的一半。','所以半圓的面積是同樣大的圓的一半。','半圓面積 ＝ 半徑 × 半徑 × 3.14 ÷ 2'],cut:'切開排一排'}
+};
+return {SH,W,H};
+})();
+function renderArea(el,U){
+  let key=M&&M.akey||'para';M={U,mode:'a',akey:key};let t=0,raf=0;
+  el.innerHTML=`<div class="mrun m3dv">
+   <div class="gtop mgtop"><b>剪拼教室・${U.t}</b></div>
+   <div class="seg m3dpick" id="a2Pick">${Object.keys(A2.SH).map(k=>`<button type="button" data-k="${k}">${A2.SH[k].nm}</button>`).join('')}</div>
+   <div class="m3dfig m3dlg"><svg class="m3dsvg a2svg" id="a2Svg" viewBox="0 0 ${A2.W} ${A2.H}" role="img" aria-label="面積剪拼圖"></svg></div>
+   <div class="m3dbar"><button type="button" class="ghost" id="a2Play">▶ 動起來</button><button type="button" class="ghost" id="a2Back">放回去</button></div>
+   <label class="m3dun"><span>剪開</span><input type="range" min="0" max="100" value="0" id="a2T" aria-label="剪拼的進度"><span>拼好</span></label>
+   <div class="msol m3dinfo" id="a2Info" aria-live="polite"></div>
+   <div class="listen"><button class="big" id="mBack" type="button">回到這一課</button></div></div>`;
+  const svg=$('#a2Svg'),sl=$('#a2T'),info=$('#a2Info');
+  const draw=()=>{const S=A2.SH[key];svg.innerHTML=S.draw(t);const k=Math.min(S.say.length-1,Math.floor(t*(S.say.length-1)+0.001));
+    info.innerHTML=`<h4>${S.nm}</h4>${S.say.map((x,i)=>`<p class="${i<=k?'':'a2dim'}">${i===S.say.length-1?`<b>${esc(x)}</b>`:esc(x)}</p>`).join('')}`};
+  const set=v=>{t=v;sl.value=Math.round(v*100);draw()};
+  const pick=k=>{cancelAnimationFrame(raf);key=k;M.akey=k;$$('#a2Pick button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));$('#a2Play').textContent='▶ '+A2.SH[k].cut;set(0);speak(A2.SH[k].nm+'。'+A2.SH[k].say[0])};
+  $$('#a2Pick button').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+  sl.oninput=()=>{cancelAnimationFrame(raf);set(+sl.value/100)};
+  $('#a2Play').onclick=()=>{cancelAnimationFrame(raf);const t0=performance.now(),from=t>=1?0:t;const step=ts=>{if(!svg.isConnected)return;const v=Math.min(1,from+(ts-t0)/2600);set(v);if(v<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);speak(A2.SH[key].say.join('。'))};
+  $('#a2Back').onclick=()=>{cancelAnimationFrame(raf);set(0)};
+  $('#mBack').onclick=()=>{hush();cancelAnimationFrame(raf);goBack('math/'+U.id)};
+  pick(key);
+}
 
 const U5B=['體積','分數的計算','容積','小數的乘法','大數與折線圖','整數、小數除以整數','表面積','比率與百分率','時間的乘除','生活中的大單位'];
 const UNIT=id=>U5A.find(u=>u.id===id);
@@ -4700,6 +4793,7 @@ function renderUnit(el,U){
      <button class="ghost mhear" data-i="${i}" type="button">${SPK}<span>聽</span></button></div>`).join('')}</div>
    <h3 class="sub">開始練習</h3>
    <div class="mmodes">${U.id==='5a8'?`<button class="stage mdraw" data-mm="d" data-say="畫圈畫線"><span class="n">${DICON}</span><span><h4>畫圈畫線</h4><p>${MODES.d.n} 題，＋ − 畫線切開，× ÷ 和括號圈起來先算</p></span>${stars3(starsOf(U.id,'d'))}</button>`:''}
+    ${U.id==='5a9'?`<button class="stage m3dbtn a2btn" data-mm="a" data-say="剪拼教室"><span class="n">✂</span><span><h4>剪拼教室</h4><p>長方形、三角形、梯形、圓、半圓……剪一剪、拼一拼，看懂面積公式從哪裡來</p></span></button>`:''}
     ${U.id==='5a10'?`<button class="stage m3dbtn" data-mm="v" data-say="3D 立體教室"><span class="n">3D</span><span><h4>3D 立體教室</h4><p>用手指轉一轉，數面、邊、頂點，還可以把它攤開成展開圖</p></span></button>
     <button class="stage m3dbtn blk" data-mm="b" data-say="積木數數"><span class="n">▦</span><span><h4>積木數數</h4><p>${MODES.b.n} 題，轉到不同方向數積木，練空間感</p></span>${stars3(starsOf(U.id,'b'))}</button>`:''}
     <button class="stage mdrill" data-mm="p" data-say="練習題庫"><span class="n">${DRICON}</span><span><h4>練習題庫</h4><p>${MODES.p.n} 題一回，${DRILL[U.id].length} 種題型，數字每次都換，可以一直練</p></span>${stars3(starsOf(U.id,'p'))}</button>
@@ -4941,10 +5035,11 @@ function route(h){
   if(m==='t'){if(!M||M.U!==U||M.mode!=='t')startTalk(U);renderTalk(el);speak(M.qs[M.i].q);return}
   if(m==='d'&&U.id==='5a8'){if(!M||M.U!==U||M.mode!=='d')startDraw(U);renderDraw(el);speak('先畫線。在每個加號和減號上面點一下。');return}
   if(m==='v'&&U.id==='5a10'){renderViewer(el,U);return}
+  if(m==='a'&&U.id==='5a9'){renderArea(el,U);return}
   if(m==='s'||m==='c'||m==='p'||(m==='b'&&U.id==='5a10')){if(!M||M.U!==U||M.mode!==m)startRun(U,m);renderRun(el);speak(M.qs[M.i].q);return}
   go('math/'+U.id);
 }
-const title=h=>{const p=h.split('/');return ({s:'解題中',t:'說說看',c:'動腦挑戰',d:'畫圈畫線',p:'練習題庫',v:'3D 立體教室',b:'積木數數'})[p[2]]||'數學小偵探'};
+const title=h=>{const p=h.split('/');return ({s:'解題中',t:'說說看',c:'動腦挑戰',d:'畫圈畫線',p:'練習題庫',v:'3D 立體教室',b:'積木數數',a:'剪拼教室'})[p[2]]||'數學小偵探'};
 return {route,title,U5A,_t:{parse,same,ftxt,mh,ms,makeSet,gcd,DRILL,D3,BLK},_m:()=>M};
 })();
 
