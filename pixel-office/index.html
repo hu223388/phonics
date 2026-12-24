@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 像素小人辦公室</title>
-<meta name="claude:search" content="A cozy pixel-art office with four little original characters at their desks, one for each AI assistant. Each open desk has a job: Gemini is the planner who brainstorms and writes first drafts, Claude is the editor who checks and polishes them. Click a character to chat with that AI using your own API key, which stays in your browser. A button under each answer hands it to the other desk, so the editor can review the planner's draft, and a one-press cross-check button runs the whole loop: the planner drafts, the editor lists what to fix, and the planner returns a final version. Job titles and job notes can be changed in settings. Chats stay on this device after a refresh, with a button to clear them, and a sync code lets a phone and a computer share the same chats and job settings (keys are never synced). The other desks sleep under a coming-soon sign. Retro game style, like a tiny pixel office sim.">
+<meta name="claude:search" content="A cozy pixel-art office with four little original characters at their desks, one for each AI assistant. Each open desk has a job: Gemini is the planner who brainstorms and writes first drafts, Claude is the editor who checks and polishes them. Click a character to chat with that AI using your own API key, which stays in your browser. A button under each answer hands it to the other desk, so the editor can review the planner's draft, and a one-press cross-check button runs the whole loop: the planner drafts, the editor lists what to fix, and the planner returns a final version. The planner has a web-search switch that looks things up on Google first and lists its sources. Job titles and job notes can be changed in settings. Chats stay on this device after a refresh, with a button to clear them, and a sync code lets a phone and a computer share the same chats and job settings (keys are never synced). The other desks sleep under a coming-soon sign. Retro game style, like a tiny pixel office sim.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -68,6 +68,19 @@ form.ask .btns button{min-height:45px}
 button.pix.cc{background:#7fd6a8;box-shadow:inset -4px -4px 0 #3f9e6e;white-space:nowrap}
 .cchint{margin:0;padding:6px 12px 10px;background:var(--panel2);color:var(--soft);font-size:13px}
 .msg.ai.fin{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px 0;background:var(--panel2)}
+.tools[hidden]{display:none}
+.sw{font:700 14px "Noto Sans TC",sans-serif;min-height:36px;padding:0 12px;background:#22314a;color:var(--soft);border:2px solid var(--line);cursor:pointer}
+.sw[aria-pressed="true"]{background:#2f6b4f;color:#e8fff2;border-color:#7fd6a8}
+.sw:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tools small{color:var(--soft);font-size:13px;flex:1 1 220px}
+.msg .src{margin-top:10px;padding-top:8px;border-top:2px dashed rgba(255,255,255,.35);font-size:14px;white-space:normal}
+.msg .src b{display:block;margin-bottom:4px}
+.msg .src ol{margin:0;padding-left:22px}
+.msg .src li{margin:2px 0}
+.msg .src a{color:#ffe9a8;text-decoration:underline;overflow-wrap:anywhere}
+.msg .src p{margin:6px 0 0}
+.msg .src iframe{display:block;width:100%;height:64px;margin-top:6px;border:0;background:#fff}
 .msg.sys.ccstep{border-style:solid;border-color:#7fd6a8;color:#bff0d4}
 dialog{background:var(--panel);color:var(--ink);border:4px solid #0c121c;box-shadow:0 0 0 4px var(--line);padding:0;max-width:min(560px,94vw);width:100%}
 dialog::backdrop{background:#000a}
@@ -96,7 +109,7 @@ footer a{color:var(--gem)}
 <header>
   <div>
     <h1>AI 像素小人辦公室</h1>
-    <p>每個小人都有自己的工作：Gemini 是企劃員，負責想點子、寫初稿；Claude 是審稿主管，負責檢查、修順、定稿。先問 Gemini，覺得可以了再按「轉給 Claude」請它把關；或打好問題後按「🔁 互相檢查」，讓兩個小人一次幫你寫好、檢查好、改好。對話會留在這台裝置上；開啟「手機電腦同步」後，手機和電腦會看到同一份對話。</p>
+    <p>每個小人都有自己的工作：Gemini 是企劃員，負責想點子、寫初稿；Claude 是審稿主管，負責檢查、修順、定稿。先問 Gemini，覺得可以了再按「轉給 Claude」請它把關；或打好問題後按「🔁 互相檢查」，讓兩個小人一次幫你寫好、檢查好、改好。在 Gemini 那邊打開「🔎 上網查」，它會先用 Google 搜尋再回答，並附上來源。對話會留在這台裝置上；開啟「手機電腦同步」後，手機和電腦會看到同一份對話。</p>
   </div>
   <div class="hbtns">
     <button class="pix ghost" id="openSync" type="button">🔄 手機電腦同步</button>
@@ -117,6 +130,10 @@ footer a{color:var(--gem)}
       <button class="pix ghost" id="closeChat" type="button" aria-label="關閉對話">✕</button>
     </div>
     <div class="log" id="log" aria-live="polite"></div>
+    <div class="tools" id="tools" hidden>
+      <button class="sw" id="search" type="button" aria-pressed="false">🔎 上網查：關</button>
+      <small id="srchHint">打開後，Gemini 會先用 Google 搜尋再回答，並附上來源連結。</small>
+    </div>
     <form class="ask" id="ask">
       <textarea id="draft" placeholder="想問什麼？（Enter 送出，Shift+Enter 換行）" aria-label="輸入訊息"></textarea>
       <div class="btns">
@@ -124,7 +141,7 @@ footer a{color:var(--gem)}
         <button class="pix cc" id="cross" type="button" title="Gemini 寫初稿 → Claude 挑錯 → Gemini 改好定稿">🔁 互相檢查</button>
       </div>
     </form>
-    <p class="cchint">🔁 互相檢查：按一次就自動跑完「Gemini 寫初稿 → Claude 挑錯 → Gemini 改好」，定稿會出現在 Gemini 這邊。每按一次會用到一小段 Claude 的額度（和拼音網站共用每月 5 美金）。</p>
+    <p class="cchint">🔁 互相檢查：按一次就自動跑完「Gemini 寫初稿 → Claude 挑錯 → Gemini 改好」，定稿會出現在 Gemini 這邊。每按一次會用到一小段 Claude 的額度（和拼音網站共用每月 5 美金）。Gemini 的「🔎 上網查」開著時，初稿會先上網查。</p>
   </section>
 </main>
 
@@ -256,8 +273,9 @@ const PROVIDERS = {
     async ask(key, model, msgs, o={}){
       const body = {
         systemInstruction:{ parts:[{ text:SYSTEM('gemini')+(o.extra?'\n'+o.extra:'') }] },
-        contents: msgs.slice(-20).map(m=>({ role:m.role==='user'?'user':'model', parts:[{text:m.text}] }))
+        contents: msgs.slice(-20).map(m=>({ role:m.role==='user'?'user':'model', parts:[{text:plain(m.text)}] }))
       };
+      if(o.search) body.tools=[{ google_search:{} }];
       const res = await net(GEMINI_API+'models/'+encodeURIComponent(model)+':generateContent', {
         method:'POST', headers:{ 'content-type':'application/json', 'x-goog-api-key':key }, body:JSON.stringify(body)
       }, 'Gemini');
@@ -265,6 +283,10 @@ const PROVIDERS = {
       if(!res.ok){
         const m = data?.error?.message || ('HTTP '+res.status);
         if(res.status===400 && /API key/i.test(m)) throw new Error('Gemini 金鑰好像不對，請到「金鑰設定」重新貼上。');
+        if(o.search && res.status!==404){   // search not allowed for this key/model: answer without it
+          const r = await this.ask(key, model, msgs, {...o, search:false});
+          o.meta={ noSearch:true, why:searchWhy(m) }; return r;
+        }
         if(res.status===403) throw new Error('這把金鑰沒有權限使用 Gemini，請到 Google AI Studio 確認金鑰。');
         if(res.status===429) throw new Error('Gemini 今天的免費額度用完或問太快了，等一下再試，或到「金鑰設定」換別的模型。');
         if(res.status===404) throw notFound();
@@ -273,7 +295,10 @@ const PROVIDERS = {
       const c = data?.candidates?.[0];
       const text = (c?.content?.parts||[]).map(p=>p.text||'').join('').trim();
       if(!text) throw new Error(c?.finishReason==='SAFETY' ? 'Gemini 覺得這個問題不方便回答，換個問法試試。' : 'Gemini 沒有回覆內容，再試一次看看。');
-      return text;
+      if(!o.search) return text;
+      const g=c?.groundingMetadata, blk=srcBlock(g);
+      o.meta={ searched:!!blk, sugg:String(g?.searchEntryPoint?.renderedContent||'') };
+      return text + blk;
     },
     async list(key){
       let out=[], token='';
@@ -303,7 +328,7 @@ const PROVIDERS = {
       const body = {
         model, max_tokens:o.max||2048, system:SYSTEM('claude')+(o.extra?'\n'+o.extra:''),
         output_config:{ effort:'low' },
-        messages: msgs.slice(-20).map(m=>({ role:m.role==='user'?'user':'assistant', content:m.text }))
+        messages: msgs.slice(-20).map(m=>({ role:m.role==='user'?'user':'assistant', content:plain(m.text) }))
       };
       const headers = { 'content-type':'application/json', 'x-api-key':key, 'anthropic-version':'2026-10-21', 'anthropic-dangerous-direct-browser-access':'true' };
       if(fallback){ body.fallbacks='default'; headers['anthropic-beta']='server-side-fallback-2026-07-01'; }
@@ -333,6 +358,39 @@ const PROVIDERS = {
     }
   }
 };
+/* ---------- 上網查 (Google Search grounding, Gemini only; Claude never searches, to save the shared US$5) ---------- */
+const SEARCH='pixoffice.gemini.search', SRC_MARK='\n\n🔎 參考來源：\n', SRC_MAX=8;
+const searchOn=()=>{ try{ return localStorage.getItem(SEARCH)==='1'; }catch{ return false; } };
+function splitSrc(text){
+  const i=String(text).indexOf(SRC_MARK);
+  if(i<0) return { body:String(text), src:[], qs:[] };
+  const src=[], qs=[];
+  String(text).slice(i+SRC_MARK.length).split('\n').forEach(line=>{
+    const q=line.match(/^搜尋：(.+)$/); if(q){ q[1].split(' ｜ ').forEach(x=>{ x=x.trim(); if(x) qs.push(x); }); return; }
+    const m=line.match(/^\d+\.\s*(.*?)\s*(https:\/\/\S+)\s*$/); if(m) src.push({ title:m[1]||m[2], url:m[2] });
+  });
+  return { body:String(text).slice(0,i), src, qs };
+}
+/* text sent back to an AI: sources dropped (they are long links); titles kept only when handing work on */
+function plain(text, titles){
+  const s=splitSrc(text);
+  return s.body + (titles && s.src.length ? '\n（參考來源：'+s.src.map(x=>x.title).join('、')+'）' : '');
+}
+function srcBlock(meta){
+  const g=meta||{}, seen=new Set(), list=[];
+  (g.groundingChunks||[]).forEach(c=>{
+    const u=String(c?.web?.uri||''), t=String(c?.web?.title||'').replace(/\s+/g,' ').trim().slice(0,80);
+    if(/^https:\/\/[^\s]+$/.test(u) && !seen.has(u) && list.length<SRC_MAX){ seen.add(u); list.push((list.length+1)+'. '+(t||'來源')+' '+u); }
+  });
+  const qs=(g.webSearchQueries||[]).map(q=>String(q).replace(/\s+/g,' ').replace(/｜/g,'|').trim().slice(0,60)).filter(Boolean).slice(0,4);
+  if(!list.length && !qs.length) return '';
+  return SRC_MARK + list.join('\n') + (qs.length ? (list.length?'\n':'')+'搜尋：'+qs.join(' ｜ ') : '');
+}
+function searchWhy(m){
+  return /free|billing|paid|tier|quota|exhaust|not (supported|available|enabled)|grounding|search/i.test(m)
+    ? '這把金鑰目前不能上網查（Google 的免費方案不包含上網查），這次先用一般方式回答。'
+    : '這次上網查沒成功，先用一般方式回答。';
+}
 function notFound(){ const e=new Error('找不到這個模型，請到「金鑰設定」換一個模型。'); e.code=404; return e; }
 async function net(url, opt, who){
   try{ return await fetch(url, opt); }
@@ -493,7 +551,7 @@ function renderLog(){
   whoState();
   addMsg('sys','嗨！我是像素辦公室的 '+P.name+(R.title?'，職位是'+R.title:'')+'。有什麼想問的都可以問我。');
   state.msgs[state.cur].forEach((m,i)=> m.role==='user' ? addMe(m) : addAi(m.text, i));
-  ccShow();
+  ccShow(); paintSearch();
 }
 function addMe(m){
   if(!m.from) return addMsg('me', m.text);
@@ -505,8 +563,9 @@ function addMe(m){
 /* ---------- forward an answer to another desk (one tap = one forward, never automatic) ---------- */
 const FWD_Q=400, FWD_A=1200;
 const cut=(t,n)=> t.length>n ? t.slice(0,n)+'…（後面省略）' : t;
-function addAi(text, idx){
-  const d=addMsg('ai', text); if(text.startsWith(CC_FIN)) d.classList.add('fin');
+function addAi(text, idx, sugg){
+  const S=splitSrc(text), d=addMsg('ai', S.body); if(text.startsWith(CC_FIN)) d.classList.add('fin');
+  if(S.src.length || S.qs.length) d.appendChild(srcView(S, sugg));
   const others = Object.keys(PROVIDERS).filter(id=>id!==state.cur);
   if(!others.length) return;
   const row=document.createElement('div'); row.className='fwd';
@@ -521,6 +580,44 @@ function addAi(text, idx){
   });
   log.appendChild(row); log.scrollTop=log.scrollHeight;
 }
+function srcView(S, sugg){
+  const w=document.createElement('div'); w.className='src';
+  const h=document.createElement('b'); h.textContent='🔎 這次上網查的來源'; w.appendChild(h);
+  if(S.src.length){
+    const ol=document.createElement('ol');
+    S.src.forEach(x=>{
+      if(!/^https:\/\//.test(x.url)) return;
+      const li=document.createElement('li'), a=document.createElement('a');
+      a.href=x.url; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=x.title;
+      li.appendChild(a); ol.appendChild(li);
+    });
+    w.appendChild(ol);
+  } else { const p=document.createElement('p'); p.textContent='Gemini 有搜尋，但這次沒有列出網頁來源。'; w.appendChild(p); }
+  if(sugg){   // Google's own search suggestions, shown as Google provides them; no scripts can run in this box
+    const f=document.createElement('iframe');
+    f.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox');
+    f.setAttribute('referrerpolicy','no-referrer'); f.title='Google 搜尋建議';
+    f.srcdoc='<!DOCTYPE html><meta charset="utf-8"><base target="_blank"><body style="margin:0">'+sugg;
+    w.appendChild(f);
+  } else if(S.qs.length){
+    const p=document.createElement('p'); p.append('在 Google 搜尋：');
+    S.qs.forEach((q,i)=>{ const a=document.createElement('a'); a.href='https://www.google.com/search?q='+encodeURIComponent(q); a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=q; if(i) p.append('、'); p.appendChild(a); });
+    w.appendChild(p);
+  }
+  return w;
+}
+function paintSearch(){
+  const on=searchOn(), b=$('search');
+  b.setAttribute('aria-pressed', String(on)); b.textContent='🔎 上網查：'+(on?'開':'關');
+  $('srchHint').textContent = on
+    ? '開著：Gemini 會先用 Google 搜尋再回答，並附上來源。Google 的免費方案不包含上網查，查不到時會自動改用一般方式回答。'
+    : '打開後，Gemini 會先用 Google 搜尋再回答，並附上來源連結。';
+  $('tools').hidden = state.cur!=='gemini';
+}
+$('search').addEventListener('click',()=>{
+  const on=!searchOn(); try{ on ? localStorage.setItem(SEARCH,'1') : localStorage.removeItem(SEARCH); }catch{}
+  paintSearch();
+});
 function forward(from, idx, to){
   if(state.busy) return;
   const msgs=state.msgs[from], ans=msgs[idx];
@@ -529,7 +626,7 @@ function forward(from, idx, to){
   const F=PROVIDERS[from].name, FL=label(from), TT=roleOf(to).title;
   const ask = TT ? '這是'+FL+' 交給你的內容。請你用'+TT+'的身分接手，照你的工作說明處理它；如果有不同的看法，也請說出來。'
                  : '請看看 '+F+' 的回答，接著回答或補充；如果你有不同的看法，也請說出來。';
-  const text = (q ? '我原本的問題：'+cut(q,FWD_Q)+'\n\n' : '') + FL+' 交來的內容：\n'+cut(ans.text,FWD_A)+'\n\n'+ask;
+  const text = (q ? '我原本的問題：'+cut(q,FWD_Q)+'\n\n' : '') + FL+' 交來的內容：\n'+cut(plain(ans.text,true),FWD_A)+'\n\n'+ask;
   openChat(to, true);
   if(!store.get(PROVIDERS[to].KEY)){
     $('draft').value=text; state.draft=text; save();
@@ -574,8 +671,10 @@ async function send(pid, text, extra){
   setBusy(pid); save();
   const here = () => state.cur===pid;
   try{
-    const reply = await askAuto(pid, key, msgs);
-    msgs.push(stamp({role:'model',text:reply})); if(here()) addAi(reply, msgs.length-1);
+    const o = pid==='gemini' && searchOn() ? {search:true} : {};
+    const reply = await askAuto(pid, key, msgs, o);
+    msgs.push(stamp({role:'model',text:reply}));
+    if(here()){ addAi(reply, msgs.length-1, o.meta?.sugg); searchNote(o); }
   }catch(err){
     msgs.pop();
     if(here()){
@@ -583,6 +682,11 @@ async function send(pid, text, extra){
       else { addMsg('err', err.message); if(!$('draft').value){ $('draft').value=text; state.draft=text; } }
     }
   }finally{ setBusy(''); save(); sync.push(); sync.later(); }
+}
+function searchNote(o){
+  if(!o.search || !o.meta) return;
+  if(o.meta.noSearch) addMsg('sys', '🔎 '+o.meta.why);
+  else if(!o.meta.searched) addMsg('sys','🔎 這題 Gemini 覺得不用上網查，直接回答了。');
 }
 /* ---------- 互相檢查: Gemini drafts -> Claude lists fixes -> Gemini revises (one press, three calls) ---------- */
 const CC_FIN='✅ 互相檢查後的定稿\n\n', CC_DRAFT=1500, CC_REVIEW=1500, CC_MAX=700;
@@ -612,11 +716,13 @@ async function crossCheck(){
   state.cc={step:1}; setBusy('gemini');
   G().push(stamp({role:'user',text})); ccRefresh(); save();
   try{
-    const draft = await askAuto('gemini', gk, G());
+    const so = searchOn() ? {search:true} : {};
+    const draft = await askAuto('gemini', gk, G(), so);
     G().push(stamp({role:'model',text:draft}));
+    if(so.meta) state.cc.note=so;
     step=2; state.cc.step=2; setBusy('claude');
     const T=roleOf('claude').title;
-    const ctext='我原本的問題：'+cut(text,FWD_Q)+'\n\n'+label('gemini')+' 寫的初稿：\n'+cut(draft,CC_DRAFT)+'\n\n'
+    const ctext='我原本的問題：'+cut(text,FWD_Q)+'\n\n'+label('gemini')+' 寫的初稿：\n'+cut(plain(draft,true),CC_DRAFT)+'\n\n'
       +'請你'+(T?'用'+T+'的身分':'')+'檢查這份初稿：列出最多 5 點哪裡有錯、不清楚或可以更好，每點用一兩句話說怎麼改。不要重寫全文，全部 250 字以內。如果初稿已經很好，就說「可以定稿」，再給一兩點小建議。';
     const cm=stamp({role:'user',text:ctext,from:'gemini',q:text});
     C().push(cm); ccRefresh(); save();
@@ -627,8 +733,10 @@ async function crossCheck(){
       +'請照這些意見修改你的初稿，直接給出完整的定稿。不同意的意見可以不改；最後用一兩句話說明改了哪裡、哪裡沒改和原因。';
     G().push(stamp({role:'user',text:gtext,from:'claude',q:text})); ccRefresh(); save();
     const fin = (await askAuto('gemini', gk, G())).replace(/^✅?\s*互相檢查後的定稿\s*/,'');
-    G().push(stamp({role:'model',text:CC_FIN+fin}));
-    state.cc=null; setBusy(''); ccRefresh();
+    const di=draft.indexOf(SRC_MARK);   // keep the draft's web sources with the final version
+    G().push(stamp({role:'model',text:CC_FIN+fin+(di>=0 && fin.indexOf(SRC_MARK)<0 ? draft.slice(di) : '')}));
+    const note=state.cc.note; state.cc=null; setBusy(''); ccRefresh();
+    if(note && state.cur==='gemini') searchNote(note);
     addMsg('sys', state.cur==='gemini' ? '互相檢查完成了。Claude 的檢查意見收在上面「📨 交來的內容」裡，點開就能看。' : '互相檢查完成了，定稿在 Gemini 那邊。');
   }catch(err){
     const list = step===2 ? C() : G(); list.pop();   // drop the message that got no answer
