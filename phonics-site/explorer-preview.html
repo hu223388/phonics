@@ -2510,7 +2510,7 @@ function buildPage(){trip=null;BK=spacePage;setZone('forest');stopSay();
 PLUS.bmode=b=>{S.bmode=b.dataset.m;save();buildPage()};
 function buildGo(k){const m=MODELS.find(x=>x.k===k);BK=buildPage;stopSay();const W=Math.min(520,(app.clientWidth||540)-8),H=Math.round(W*.8);
   render(top(m.e+' 拼'+m.n)+'<div class="bstep" id="bs"></div><div class="cvwrap"><canvas id="cv3" width="'+W+'" height="'+H+'"></canvas></div><div class="note3" id="n3"></div><div id="bdone"></div>');
-  BD={m,i:0,card:S.bmode==='card',v:View3($('cv3'),{sc:W/8,ax:.55,ay:.75,ctr:modelCtr(m)})};BD.v.onTap=buildTap;buildStep()}
+  BD={m,i:0,card:S.bmode==='card',v:View3($('cv3'),{sc:W/(S.bmode==='card'?10.5:8),ax:.55,ay:.75,ctr:modelCtr(m)})};BD.v.onTap=buildTap;buildStep()}
 function buildStep(){const {m,i,v}=BD;v.faces=[];m.b.slice(0,i).forEach((b,j)=>v.faces.push(...brickFaces(b,'b'+j)));
   if(i>=m.b.length){v.draw();v.spin();chime();if(!S.built)S.built={};S.built[m.k]=1;save();const nb=checkBadges();$('bs').innerHTML='';$('n3').textContent='';
     $('bdone').innerHTML=buddyHTML(m.n+'拼好了！你一步一步都做到了。'+(nb.length?' 新徽章：'+nb.map(b=>b.n).join('、'):''),true)+'<button class="big go" data-act="lego" data-k="'+m.k+'"><span class="e">🖨️</span>做成樂高任務卡</button><button class="big" data-act="build"><span class="e">🐞</span>再拼一隻</button>';
@@ -2519,7 +2519,7 @@ function buildStep(){const {m,i,v}=BD;v.faces=[];m.b.slice(0,i).forEach((b,j)=>v
   $('bs').innerHTML='<div class="bsl"><b>第 '+(i+1)+' / '+m.b.length+' 步</b><span>'+b[6]+'</span></div>';$('bs').insertBefore(pc,$('bs').firstChild);
   const cands=[[b[0],b[1],b[2]]];
   if(BD.card){const occ=(x,y,z,w,d)=>m.b.slice(0,i).some(o=>o[1]===y&&x<o[0]+o[3]&&o[0]<x+w&&z<o[2]+o[4]&&o[2]<z+d);
-    for(const dd of shuf([[2,0,0],[-2,0,0],[0,0,2],[0,0,-2],[1,0,0],[-1,0,0],[0,1,0]])){if(cands.length>=3)break;const c=[b[0]+dd[0],b[1]+dd[1],b[2]+dd[2]];if(!occ(c[0],c[1],c[2],b[3],b[4]))cands.push(c)}
+    const clash=c=>cands.some(o=>o[1]===c[1]&&c[0]<o[0]+b[3]&&o[0]<c[0]+b[3]&&c[2]<o[2]+b[4]&&o[2]<c[2]+b[4]);if(i>0)for(const dd of shuf([[b[3],0,0],[-b[3],0,0],[0,0,b[4]],[0,0,-b[4]],[0,1,0]])){if(cands.length>=3)break;const c=[b[0]+dd[0],b[1]+dd[1],b[2]+dd[2]];if(!occ(c[0],c[1],c[2],b[3],b[4])&&!clash(c))cands.push(c)}
     const ic=renderModel(m,i+1,true,170);ic.className='bcard';$('bs').appendChild(ic)}
   BD.cands=shuf(cands).map((c,j)=>({c,ok:c[0]===b[0]&&c[1]===b[1]&&c[2]===b[2],id:'g'+j}));
   BD.cands.forEach(o=>{const f=boxFaces(o.c[0],o.c[1]*BH,o.c[2],o.c[0]+b[3],o.c[1]*BH+BH,o.c[2]+b[4],BD.card?'#cfd8dc':BRC[b[5]],o.id);f.forEach(x=>{x.ghost=1;x.strokeC=BD.card?'#607d8b':'#ff3b6b';x.lw=3});v.faces.push(...f)});
