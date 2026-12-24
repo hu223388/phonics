@@ -2297,7 +2297,7 @@ function badges(){
   const nb=Object.keys(S.badges||{}).length;
   const zcard=z=>{const t=zoneTier(z),got=zoneGot(z),n=Z[z].cards.length;let next='';
     if(!t||t[0]!=='g'){const nt=TIERS[t?TIERS.indexOf(t)+1:0];next='再收集 '+Math.max(1,Math.ceil(nt[3]*n-1e-9)-got)+' 張，得到'+nt[2]}else next='全部收集完成！';
-    return '<div class="bd'+(t?'':' no')+'"><span class="m">'+(t?t[1]:'🏅')+'</span>'+Z[z].icon+' '+Z[z].name+'<small>'+got+' / '+n+' 張<br>'+next+'</small></div>'};
+    return '<div class="bd'+(t?'':' no')+'"><span class="m"'+(t?' data-tier="'+t[0]+'"':'')+'>'+(t?(QART['tier_'+t[0]+'.png']?qimg('tier_'+t[0]+'.png',44):t[1]):'🏅')+'</span>'+Z[z].icon+' '+Z[z].name+'<small>'+got+' / '+n+' 張<br>'+next+'</small></div>'};
   const grp=(title,keys)=>'<h2 class="zgroup">'+title+'</h2><div class="bdg">'+keys.map(zcard).join('')+'</div>';
   render(top('🏅 我的徽章')+buddyHTML(nb?'你已經得到 '+nb+' 個徽章了！':'去探險，收集圖鑑，就能得到徽章！')+
     '<p class="sub">每個區域收集一半得到銅牌，八成得到銀牌，全部收集得到金牌。</p>'+
@@ -2962,6 +2962,7 @@ const PZN={};PZS.forEach(x=>PZN[x[0]]=x[1]);
 function bpose(pose,size){const f='buddy_'+buddy().id+'_'+pose+'.png';return QART[f]?qimg(f,size):art(buddy().id,size)}
 function qSwap(){document.querySelectorAll('svg.cp[data-q]').forEach(s=>{const f=s.getAttribute('data-q');if(QART[f]){const z=+s.getAttribute('width')||96;s.outerHTML=qimg(f,z)}});
   document.querySelectorAll('[data-bpose]').forEach(e=>{const f='buddy_'+buddy().id+'_'+e.dataset.bpose+'.png';if(QART[f]&&!e.querySelector('img[src$="'+f+'"]')){const z=+e.dataset.bsize||84;e.innerHTML=qimg(f,z)}});
+  document.querySelectorAll('[data-tier]').forEach(e=>{const f='tier_'+e.dataset.tier+'.png';if(QART[f]&&!e.querySelector('img'))e.innerHTML=qimg(f,44)});
   document.querySelectorAll('[data-badge]').forEach(e=>{const f='badge_'+e.dataset.badge+'.png';if(QART[f])e.innerHTML=qimg(f,64)})}
 
 window.qSwap=qSwap;window.bpose=bpose;
