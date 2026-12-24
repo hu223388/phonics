@@ -619,6 +619,13 @@ a.dictlink{text-decoration:none;color:inherit;margin-top:10px}
 .zhcoach{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:0 0 14px}
 .zhcoach .bubble{background:var(--card);border:2px solid var(--line);min-width:0;overflow-wrap:anywhere;font-size:18px;line-height:1.5}
 .zhcoach .hearb{padding:0 10px}
+.zhbkbar{margin-top:-4px}
+.zhbkseg{margin-bottom:6px}
+.zhitem .zhbkst{display:block;font-size:13px;letter-spacing:0;line-height:1.5;color:#e6ae1c;text-align:right;white-space:nowrap}
+.zhbk h3{font-size:26px;margin:2px 0 6px}.zhbk h4{margin:14px 0 4px;font-size:18px;color:var(--coral)}
+.zhbksk{font-weight:800;font-size:18px;margin:2px 0 6px}
+.zheg{white-space:pre-line;background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:18px;line-height:1.8}
+.zhbkgo{margin-top:12px}
 .zhtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:14px}
 .zhtile{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px 10px;min-height:170px;box-shadow:0 6px 0 var(--line);text-align:center;color:var(--ink)}
 .zhtile .tic,.zhmy .tic,.zhentry .tic{width:64px;height:64px;display:inline-flex}.zhtile svg,.zhmy svg,.zhentry svg{width:100%;height:100%}
@@ -2324,6 +2331,29 @@ const BOOK_H=[
  r:"My dad goes to work by car.=我爸爸開車去上班。|My mom goes by MRT.=我媽媽搭捷運去。|I go to school on foot.=我走路去上學。|It is good for me.=這對我很好。",
  x:"I go to school by bus.=我搭公車去上學。|Can we go by train?=我們可以搭火車去嗎？|We can get there on foot.=我們可以走路到那裡。|He goes home by bike.=他騎腳踏車回家。"},
 // ===== 六年級 上 Super Fun 7 =====
+// ===== 五下 預習補充：文法、長母音聽力、Review 寫寫看、學期總複習（全部自己寫的） =====
+{id:'h5bg',g:5,s:'下',n:'文法',t:'be + V-ing（正在做）',zt:'文法整理：現在進行式',ph:'',
+ w:"am cooking=（我）正在煮飯|is reading=（他、她）正在讀書|are playing=（我們、他們）正在玩|making=make 去 e 加 ing|writing=write 去 e 加 ing|swimming=swim 重複 m 加 ing|running=run 重複 n 加 ing|sitting=sit 重複 t 加 ing|now=現在|look=你看",
+ p:"What are you doing?=你正在做什麼？|I'm reading a book.=我正在看書。|What is he doing?=他正在做什麼？|He's playing basketball.=他正在打籃球。|Are they swimming?=他們正在游泳嗎？|Yes, they are.=是的，他們正在游泳。",
+ d:"Ben:Hi, Mia! What are you doing?=嗨，Mia！你正在做什麼？|Mia:I'm making a card for my mom.=我正在做卡片給我媽媽。|Ben:Cool! Is your brother helping you?=好酷！你弟弟有在幫你嗎？|Mia:No. He's sleeping on the sofa!=沒有。他正在沙發上睡覺！",
+ r:"Look! It's Sunday morning.=你看！現在是星期天早上。|Dad is cooking in the kitchen.=爸爸正在廚房煮飯。|Mom is reading the newspaper.=媽媽正在看報紙。|My sister and I are playing a game.=我和妹妹正在玩遊戲。|Our cat is sleeping in the sun.=我們的貓正在曬太陽睡覺。",
+ x:"I'm writing a letter.=我正在寫信。|She's running in the park.=她正在公園跑步。|We're eating lunch now.=我們現在正在吃午餐。|Is he sitting on the chair?=他正坐在椅子上嗎？|They aren't swimming.=他們沒有在游泳。",
+ gram:"be 動詞 + 動詞 ing|#主詞或規則,怎麼寫,例子|I,am + V-ing,I'm cooking.|he / she / it,is + V-ing,She's reading.|you / we / they,are + V-ing,They're playing.|一般動詞,直接加 ing,read → reading|字尾是 e,去 e 加 ing,make → making|短母音＋子音,重複字尾再加 ing,swim → swimming"},
+{id:'h5bp',g:5,s:'下',n:'Phonics',t:'長母音和短母音',zt:'聽聽看：只差一個母音',ph:'a_e ai ay / e_e ee ea / i_e ie igh / o_e oa ow / u_e ue ui',
+ w:"cap=鴨舌帽|cape=披風|mad=生氣的|made=做（過去式）|pan=平底鍋|pain=疼痛|bed=床|bead=珠子|bit=一點點|bite=咬|kit=工具組|kite=風箏|hop=跳|hope=希望|cot=小床|coat=外套|cub=幼獸|cube=立方體|cut=剪|cute=可愛的",
+ pairs:"cap:鴨舌帽/cape:披風=a 短音像「ㄝ」；a_e 唸字母 A 的名字|mad:生氣的/made:做過=a 短音；a_e 唸長音 A|pan:平底鍋/pain:疼痛=ai 也唸長音 A|bed:床/bead:珠子=e 短音；ea 唸長音 E|bit:一點點/bite:咬=i 短音；i_e 唸字母 I 的名字|kit:工具組/kite:風箏=i 短音；i_e 唸長音 I|hop:跳/hope:希望=o 短音；o_e 唸長音 O|cot:小床/coat:外套=o 短音；oa 唸長音 O|cub:幼獸/cube:立方體=u 短音；u_e 唸長音 U|cut:剪/cute:可愛的=u 短音；u_e 唸長音 U",
+ p:"Magic e: cap → cape.=字尾的 e 不發音，但會讓前面的母音唸自己的名字。|ai, ay: rain, play.=ai 和 ay 都唸長音 A。|ee, ea: see, eat.=ee 和 ea 都唸長音 E。|igh: night, light.=igh 唸長音 I，gh 不發音。|oa, ow: boat, snow.=oa 和 ow 常唸長音 O。",
+ d:"Leo:Look at my kite!=你看我的風箏！|Amy:It's cute! Can I fly it?=好可愛！我可以放放看嗎？|Leo:Sure. Hold the string. Don't let it go!=好啊。抓好線，不要放手！|Amy:Wow, it's so high!=哇，飛得好高！",
+ r:"I have a red cape and a blue cap.=我有一件紅色披風和一頂藍色帽子。|I ride my bike to the lake.=我騎腳踏車到湖邊。|I see a cute cub by the tree.=我在樹旁看到一隻可愛的小熊。|At night, I hope it will snow.=晚上，我希望會下雪。",
+ x:"The cube is on the bed.=立方體在床上。|Don't bite the bead!=不要咬珠子！|Put on your coat.=穿上你的外套。|I hope it's sunny today.=我希望今天是晴天。|My kite is in the tree.=我的風箏在樹上。"},
+{id:'h5br',g:5,s:'下',n:'Review',t:'Review：我的社區',zt:'複習和寫作練習',ph:'',
+ w:"live=住|near=在附近|town=城鎮|street=街道|corner=轉角|across from=在對面|between=在中間|walk=走路|ride=騎；搭|usually=通常",
+ p:"Where do you live?=你住在哪裡？|I live near the park.=我住在公園附近。|How do you go to school?=你怎麼去上學？|I go to school on foot.=我走路去上學。|The bank is next to the bookstore.=銀行在書店旁邊。",
+ d:"Amy:Is there a library near your home?=你家附近有圖書館嗎？|Sam:Yes. It's across from the park.=有。它在公園對面。|Amy:How do you get there?=你怎麼去那裡？|Sam:I usually ride my bike.=我通常騎腳踏車去。",
+ r:"I live on Rose Street.=我住在玫瑰街。|There is a supermarket near my home.=我家附近有一間超市。|The post office is next to the bank.=郵局在銀行旁邊。|I go to school by bus.=我搭公車去上學。|My town is small, but I love it.=我住的地方很小，但我很喜歡。",
+ x:"The park is between the bank and the library.=公園在銀行和圖書館中間。|Is the hospital near here?=醫院在這附近嗎？|We walk to the bookstore.=我們走路去書店。|He goes to work by MRT.=他搭捷運去上班。",
+ wr:"town"},
+{id:'h5bx',g:5,s:'下',n:'總複習',t:'五下學期總複習',zt:'L1–L4、文法、長母音一起練',ph:'長母音',mix:'h5b1,h5b2,h5b3,h5b4,h5bg,h5bp',w:'',p:'',d:'',r:'',x:''},
 {id:'h6a1',g:6,s:'上',n:'L1',t:'Where Are You From?',zt:'國家',ph:'ar / or、ir / ur',
  w:"Taiwan=台灣|Japan=日本|Korea=韓國|the USA=美國|the UK=英國|Canada=加拿大|France=法國|Australia=澳洲|from=來自",
  p:"Where are you from?=你來自哪裡？|I'm from Taiwan.=我來自台灣。|Is she from Japan?=她來自日本嗎？|Yes, she is.=是的，她是。|No, she isn't. She's from Korea.=不，她不是。她來自韓國。",
@@ -2349,6 +2379,36 @@ const BOOK_H=[
  r:"It is lunch time.=午餐時間到了。|I would like some bread.=我想要一些麵包。|My brother would like some milk.=我弟弟想要一些牛奶。|Mom would like some hot tea.=媽媽想要一些熱茶。",
  x:"Would you like some milk?=你想要一些牛奶嗎？|I'd like some water, please.=請給我一些水。|She would like some juice.=她想要一些果汁。|No, thank you. I'm full.=不用了，謝謝，我吃飽了。"},
 // ===== 六年級 下 Super Fun 8 =====
+// ===== 六上 預習補充 =====
+{id:'h6ag1',g:6,s:'上',n:'文法',t:'like to / want to + 動詞',zt:'文法整理：動詞前面加 to',ph:'',
+ w:"like to=喜歡做（某事）|want to=想要做（某事）|need to=需要做（某事）|play=玩；打（球）|go=去|eat=吃|read=讀|ride=騎|draw=畫畫|sing=唱歌",
+ p:"What do you like to do?=你喜歡做什麼？|I like to read books.=我喜歡看書。|What does she like to do?=她喜歡做什麼？|She likes to play the piano.=她喜歡彈鋼琴。|I want to go hiking.=我想去爬山。|Do you like to sing?=你喜歡唱歌嗎？",
+ d:"Mia:What do you like to do after school?=你放學後喜歡做什麼？|Leo:I like to play basketball. And you?=我喜歡打籃球。你呢？|Mia:I like to draw. I want to be an artist.=我喜歡畫畫。我想當藝術家。|Leo:Cool! Can you draw me?=好酷！你可以畫我嗎？",
+ r:"My brother likes to ride a bike.=我哥哥喜歡騎腳踏車。|My dad likes to listen to music.=我爸爸喜歡聽音樂。|I like to read comic books.=我喜歡看漫畫。|This Sunday, we want to go hiking together.=這個星期天，我們想一起去爬山。",
+ x:"He likes to watch TV.=他喜歡看電視。|We don't like to get up early.=我們不喜歡早起。|Do they like to swim?=他們喜歡游泳嗎？|I need to do my homework.=我需要寫功課。|She wants to eat ice cream.=她想吃冰淇淋。",
+ gram:"like / want / need + to + 動詞原形|#情況,寫法,例子|I / you / we / they,like to + 原形,I like to sing.|he / she / it,likes to + 原形,She likes to sing.|問句,Do you like to ...?,Does he like to ...?|否定,don't like to,doesn't like to|注意,to 後面一定是原形,likes to swim（不是 swims）"},
+{id:'h6ag2',g:6,s:'上',n:'文法',t:'可數和不可數',zt:'文法整理：How many 和 How much',ph:'',
+ w:"apple=蘋果（可數）|egg=蛋（可數）|tomato=番茄（可數）|water=水（不可數）|milk=牛奶（不可數）|rice=飯（不可數）|bread=麵包（不可數）|a glass of=一杯|a bowl of=一碗|a piece of=一片；一塊",
+ p:"How many apples do you need?=你需要幾顆蘋果？|I need three apples.=我需要三顆蘋果。|How much milk do you want?=你要多少牛奶？|I want a glass of milk.=我要一杯牛奶。|How much is it?=它多少錢？|It's fifty dollars.=五十元。",
+ d:"Clerk:Can I help you?=需要幫忙嗎？|Sam:I'd like some eggs, please.=我想要一些蛋。|Clerk:How many eggs do you need?=你需要幾顆蛋？|Sam:Six, please. How much are they?=六顆。多少錢？|Clerk:They're thirty dollars.=三十元。",
+ r:"We are making breakfast.=我們正在做早餐。|We need two eggs and some bread.=我們需要兩顆蛋和一些麵包。|I want a glass of juice.=我想要一杯果汁。|My sister wants a bowl of rice.=我妹妹想要一碗飯。|Breakfast is ready!=早餐好了！",
+ x:"How many tomatoes are there?=有幾顆番茄？|There is some water in the bottle.=瓶子裡有一些水。|I'd like a piece of cake.=我想要一塊蛋糕。|How much is the sandwich?=三明治多少錢？",
+ gram:"可數和不可數|#種類,規則,例子|可數名詞,可以加 s,an apple → two apples|不可數名詞,不加 s,water、milk、rice、bread|問數量（可數）,How many + 複數 ...?,How many eggs?|問多少（不可數）,How much + 名詞 ...?,How much milk?|問價錢,How much is / are ...?,How much is it?|數不可數的東西,a glass of / a bowl of,a glass of milk"},
+{id:'h6ap',g:6,s:'上',n:'Phonics',t:'ar, or, ur 和 oi, ou',zt:'聽聽看：只差一個音',ph:'ar / or / ir / ur / oi / oy / ou / ow',
+ w:"car=汽車|core=果核|far=遠的|for=為了|farm=農場|form=表格|star=星星|store=商店|fur=毛皮|hurt=受傷|heart=心臟|burn=燒|barn=穀倉|oil=油|owl=貓頭鷹",
+ pairs:"car:汽車/core:果核=ar 像「ㄚ兒」；or 像「ㄛ兒」|far:遠的/for:為了=ar 嘴巴張大；or 嘴巴圓圓的|farm:農場/form:表格=ar 張大嘴；or 圓嘴|star:星星/store:商店=ar 張大嘴；ore 和 or 一樣圓嘴|fur:毛皮/far:遠的=ur 像「ㄜ兒」；ar 像「ㄚ兒」|hurt:受傷/heart:心臟=ur 是「ㄜ兒」；ear 在這裡唸「ㄚ兒」|burn:燒/barn:穀倉=ur 嘴巴小小的；ar 嘴巴張大|oil:油/owl:貓頭鷹=oi 像「ㄛ一」；ow 在這裡像「ㄠ」",
+ p:"ar: car, park, star.=ar 像「ㄚ兒」。|or: for, horse, store.=or 像「ㄛ兒」。|ir, ur, er: bird, nurse, her.=ir、ur、er 都像「ㄜ兒」。|oi, oy: coin, boy.=oi 和 oy 都像「ㄛ一」。|ou, ow: house, cow.=ou 和 ow 常像「ㄠ」。",
+ d:"Emma:Look at that star!=你看那顆星星！|Ben:Wow! And there's an owl on the barn!=哇！穀倉上還有一隻貓頭鷹！|Emma:Shh! Don't hurt it.=噓！不要傷害牠。|Ben:I won't. I just want to look.=我不會。我只是想看看。",
+ r:"My uncle has a big farm.=我叔叔有一座大農場。|There is a horse in the barn.=穀倉裡有一匹馬。|At night, we see many stars.=晚上，我們看到好多星星。|An owl sits on the fence.=一隻貓頭鷹坐在柵欄上。|I love the farm with all my heart.=我打從心底喜歡這座農場。",
+ x:"The store is far from my house.=那家店離我家很遠。|Fill in this form, please.=請填這張表格。|The cat has soft fur.=這隻貓的毛很軟。|Don't burn your hand.=不要燙到手。|I need some oil to cook.=我需要一些油來煮飯。"},
+{id:'h6ar',g:6,s:'上',n:'Review',t:'Review：介紹我自己',zt:'複習和寫作練習',ph:'',
+ w:"come from=來自|hobby=嗜好|favorite=最喜歡的|after school=放學後|weekend=週末|often=常常|sometimes=有時候|never=從不|together=一起|delicious=好吃的",
+ p:"Where are you from?=你來自哪裡？|I'm from Taiwan.=我來自台灣。|What's your hobby?=你的嗜好是什麼？|My hobby is reading.=我的嗜好是看書。|What's your favorite food?=你最喜歡的食物是什麼？",
+ d:"Leo:Hi! I'm Leo. I'm from Canada.=嗨！我是 Leo，我來自加拿大。|Mia:Nice to meet you. I'm Mia from Taiwan.=很高興認識你。我是來自台灣的 Mia。|Leo:What do you like to do on weekends?=你週末喜歡做什麼？|Mia:I often go to the night market with my family.=我常常和家人去夜市。",
+ r:"Hello! My name is Mia.=哈囉！我的名字是 Mia。|I'm from Taiwan.=我來自台灣。|I like to play the piano after school.=我放學後喜歡彈鋼琴。|My favorite food is beef noodles.=我最喜歡的食物是牛肉麵。|It's delicious!=它很好吃！",
+ x:"He sometimes plays video games.=他有時候玩電玩。|We often go hiking together.=我們常常一起去爬山。|I never eat breakfast late.=我從不晚吃早餐。|Her hobby is drawing.=她的嗜好是畫畫。",
+ wr:"me6"},
+{id:'h6ax',g:6,s:'上',n:'總複習',t:'六上學期總複習',zt:'L1–L4、文法、Phonics 一起練',ph:'ar / or / ur / oi / ou',mix:'h6a1,h6a2,h6a3,h6a4,h6ag1,h6ag2,h6ap',w:'',p:'',d:'',r:'',x:''},
 {id:'h6b1',g:6,s:'下',n:'L1',t:'Where Were You?',zt:'過去的時間和地點',ph:'bl, pl, cl, gl / fr, gr, dr, tr',
  w:"yesterday=昨天|last night=昨晚|last Sunday=上星期天|two days ago=兩天前|an hour ago=一小時前|was=是（過去式）|were=是（過去式）|home=家",
  p:"Where were you yesterday?=你昨天在哪裡？|I was at home.=我在家。|Were you at school?=你在學校嗎？|Yes, I was.=是的，我在。|No, I wasn't.=不，我不在。",
@@ -2372,7 +2432,37 @@ const BOOK_H=[
  p:"Whose cap is this?=這是誰的帽子？|It's mine.=它是我的。|Is it yours?=它是你的嗎？|No, it's hers.=不，它是她的。",
  d:"Amy:Whose umbrella is this?=這是誰的雨傘？|Ben:It's not mine. Is it yours?=不是我的。是你的嗎？|Amy:No. Maybe it's Leo's.=不是。也許是 Leo 的。|Leo:Yes, it's mine. Thank you!=對，是我的。謝謝！",
  r:"We find a box at school.=我們在學校找到一個箱子。|The blue cap is his.=藍色的帽子是他的。|The pink watch is hers.=粉紅色的手錶是她的。|The green umbrella is mine.=綠色的雨傘是我的。",
- x:"Whose watch is this?=這是誰的手錶？|It's his cap.=這是他的帽子。|The book is yours.=這本書是你的。|Is this umbrella hers?=這把雨傘是她的嗎？"}
+ x:"Whose watch is this?=這是誰的手錶？|It's his cap.=這是他的帽子。|The book is yours.=這本書是你的。|Is this umbrella hers?=這把雨傘是她的嗎？"},
+// ===== 六下 預習補充 =====
+{id:'h6bg1',g:6,s:'下',n:'文法',t:'was / were（過去）',zt:'文法整理：過去式的 be 動詞',ph:'',
+ w:"was=是；在（I、he、she、it 的過去式）|were=是；在（you、we、they 的過去式）|wasn't=was not 的縮寫|weren't=were not 的縮寫|yesterday=昨天|last week=上星期|ago=以前|then=那時候|tired=累的|busy=忙的",
+ p:"Where were you yesterday?=你昨天在哪裡？|I was at home.=我在家。|Where was he last Sunday?=他上星期天在哪裡？|He was at the zoo.=他在動物園。|Were they at school?=他們那時在學校嗎？|No, they weren't.=不，他們不在。",
+ d:"Amy:Where were you last night? I called you.=你昨晚在哪裡？我打電話給你。|Sam:I was at the night market with my dad.=我和我爸爸在夜市。|Amy:Was it crowded?=人很多嗎？|Sam:Yes, it was. But the food was great!=是啊，人很多。但是食物很棒！",
+ r:"Yesterday was Saturday.=昨天是星期六。|I was at the beach with my family.=我和家人在海邊。|The weather was hot and sunny.=天氣又熱又晴朗。|My brothers were in the water all day.=我的哥哥們整天都在水裡。|We were tired but happy.=我們很累但是很開心。",
+ x:"I wasn't at school last Monday.=我上星期一不在學校。|Were you busy yesterday?=你昨天忙嗎？|She was ten two years ago.=她兩年前十歲。|The movie was fun.=那部電影很好看。",
+ gram:"was / were（過去）|#情況,寫法,例子|I / he / she / it,was,I was at home.|you / we / they,were,They were at the zoo.|否定,wasn't / weren't,He wasn't busy.|問句,Was he ...? / Were you ...?,Were you at school?|現在 → 過去,am / is → was；are → were,I am → I was"},
+{id:'h6bg2',g:6,s:'下',n:'文法',t:"Whose / 所有格",zt:'文法整理：my 和 mine',ph:'',
+ w:"my=我的（後面接東西）|mine=我的（自己就是東西）|your=你的|yours=你的（東西）|his=他的|her=她的|hers=她的（東西）|our=我們的|ours=我們的（東西）|their=他們的|theirs=他們的（東西）|whose=誰的",
+ p:"Whose cap is this?=這是誰的帽子？|It's my cap.=它是我的帽子。|It's mine.=它是我的。|Whose shoes are these?=這些是誰的鞋子？|They're hers.=它們是她的。|Is this yours?=這是你的嗎？",
+ d:"Teacher:Whose umbrella is this?=這是誰的雨傘？|Leo:It's not mine. Mine is blue.=不是我的。我的是藍色的。|Mia:Oh, it's hers! It's Emma's umbrella.=喔，是她的！是 Emma 的雨傘。|Emma:Yes, it's mine. Thank you!=對，是我的。謝謝！",
+ r:"After the party, there are many things on the table.=派對結束後，桌上有很多東西。|The red cap is mine.=紅色帽子是我的。|The watch is my dad's.=手錶是我爸爸的。|The pink bag is hers.=粉紅色包包是她的。|The cups are ours.=杯子是我們的。",
+ x:"This book is yours.=這本書是你的。|That bike is his.=那台腳踏車是他的。|Whose pencil is this?=這是誰的鉛筆？|These toys are theirs.=這些玩具是他們的。",
+ gram:"所有格和所有格代名詞|#主詞,後面接東西,自己就是東西|I,my + 東西,mine|you,your + 東西,yours|he,his + 東西,his|she,her + 東西,hers|we,our + 東西,ours|they,their + 東西,theirs|人名,Amy's + 東西,Amy's"},
+{id:'h6bp',g:6,s:'下',n:'Phonics',t:'l 和 r、ng 和 nk',zt:'聽聽看：只差一個音',ph:'bl pl cl gl fl / br pr cr gr fr / ng / nk',
+ w:"play=玩|pray=祈禱|glass=玻璃杯|grass=草|fly=飛|fry=炸|clown=小丑|crown=王冠|cloud=雲|crowd=人群|sing=唱歌|sink=水槽；下沉|thing=東西|think=想|wing=翅膀|wink=眨眼",
+ pairs:"play:玩/pray:祈禱=pl 舌尖頂上牙齦；pr 舌頭捲起來不碰|glass:玻璃杯/grass:草=gl 舌尖頂住；gr 舌頭往後捲|fly:飛/fry:炸=fl 舌尖往上頂；fr 舌頭捲起來|clown:小丑/crown:王冠=cl 舌尖頂住；cr 舌頭捲|cloud:雲/crowd:人群=cl 舌尖頂住；cr 舌頭捲|sing:唱歌/sink:水槽=ng 鼻子出聲；nk 後面多一個 k 的音|thing:東西/think:想=ng 結尾鼻音；nk 最後有 k|wing:翅膀/wink:眨眼=ng 鼻音；nk 多一個 k",
+ p:"bl, cl, fl, gl, pl.=l 的組合：舌尖頂住上牙齦。|br, cr, fr, gr, pr.=r 的組合：舌頭往後捲，不碰到上面。|kn: knee, know.=kn 開頭的 k 不發音。|wr: write, wrong.=wr 開頭的 w 不發音。|ng, nk: king, pink.=ng 是鼻音，nk 是鼻音再加 k。",
+ d:"Sam:Look at the clown! He's wearing a crown!=你看那個小丑！他戴著王冠！|Emma:Ha ha! And there's a big crowd.=哈哈！還有好多人。|Sam:I think he can sing, too.=我想他也會唱歌。|Emma:Look, he's winking at us!=你看，他在對我們眨眼！",
+ r:"On a sunny day, we play on the grass.=晴天時，我們在草地上玩。|A bird flies over the clouds.=一隻鳥飛過雲端。|I bring a glass of pink drink.=我帶了一杯粉紅色的飲料。|My friend can sing and dance.=我的朋友會唱歌也會跳舞。|I think it's the best day.=我想這是最棒的一天。",
+ x:"Don't drink from the sink.=不要喝水槽的水。|The bird has big wings.=那隻鳥有大大的翅膀。|I know the right answer.=我知道正確答案。|Please write your name.=請寫下你的名字。|Mom fries eggs in the kitchen.=媽媽在廚房煎蛋。"},
+{id:'h6br',g:6,s:'下',n:'Review',t:'Review：上週末和我的夢想',zt:'複習和寫作練習',ph:'',
+ w:"last weekend=上週末|fun=好玩的|great=很棒的|future=未來|dream=夢想|because=因為|help=幫助|people=人們|animals=動物|graduate=畢業",
+ p:"Where were you last weekend?=你上週末在哪裡？|I was at the museum.=我在博物館。|It was fun.=很好玩。|What do you want to be?=你想當什麼？|I want to be a doctor.=我想當醫生。|Because I want to help people.=因為我想幫助別人。",
+ d:"Mia:We're going to graduate soon!=我們快要畢業了！|Leo:Yes. What do you want to be in the future?=對啊。你以後想當什麼？|Mia:I want to be a vet. I love animals.=我想當獸醫。我很愛動物。|Leo:That's a great dream!=那是很棒的夢想！",
+ r:"Last weekend, I was at the zoo.=上週末，我在動物園。|It was sunny and hot.=天氣晴朗又熱。|The pandas were so cute.=熊貓好可愛。|I want to be a zookeeper in the future.=我以後想當動物園管理員。|Because I want to help animals.=因為我想幫助動物。",
+ x:"Where were they last Friday?=他們上星期五在哪裡？|He wants to be a pilot.=他想當飛行員。|My dream is to be a singer.=我的夢想是當歌手。|We were at the beach last summer.=我們去年夏天在海邊。",
+ wr:"dream"},
+{id:'h6bx',g:6,s:'下',n:'總複習',t:'六下學期總複習',zt:'L1–L4、文法、Phonics 一起練',ph:'l / r、ng / nk',mix:'h6b1,h6b2,h6b3,h6b4,h6bg1,h6bg2,h6bp',w:'',p:'',d:'',r:'',x:''},
 ];
 
 /* 康軒 Wonder World（115 學年度）。單元主題、單字和句型依各校公開的課程計畫整理。
@@ -2771,12 +2861,20 @@ function bkPairsHTML(U){
 }
 function bkGramHTML(U){
   if(!U.gram)return '';
-  const rows=U.gram.split('|'),title=rows.shift();
+  const rows=U.gram.split('|'),title=rows.shift();const hd=rows[0]&&rows[0][0]==='#'?rows.shift().slice(1).split(','):['肯定','否定','疑問'];
   return `<h3 class="sub">文法表：<span class="en">${title}</span></h3>
-   <div class="gram"><table><thead><tr><th>肯定</th><th>否定</th><th>疑問</th></tr></thead><tbody>${rows.map(r=>{const c=r.split(',');
-     return c[1]===''&&c[2]===''?`<tr><td colspan="3" class="en gnote">${c[0]}</td></tr>`:`<tr>${c.map(x=>`<td class="en"><button class="gw" data-pw="${x.replace(/\.\.\.|…/g,'').replace(/=.*/,'').trim()}">${x}</button></td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;
+   <div class="gram"><table><thead><tr>${hd.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>{const c=r.split(',');
+     return c[1]===''&&c[2]===''?`<tr><td colspan="3" class="en gnote">${c[0]}</td></tr>`:`<tr>${c.map(x=>/^[^A-Za-z]*$/.test(x)||/[\u4e00-\u9fff]{2}/.test(x)&&!/[A-Za-z]{2}/.test(x)?`<td>${x}</td>`:`<td class="en"><button class="gw" data-pw="${x.replace(/\.\.\.|…/g,'').replace(/=.*/,'').trim()}">${x}</button></td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;
 }
 const WR_OPT={
+  place:['park','bank','bookstore','library','post office','supermarket','hospital','school','convenience store'],
+  trans:['by bus','on foot','by car','by bike','by MRT','by train','by taxi','by scooter'],
+  country:['Taiwan','Japan','Korea','the USA','the UK','Canada','France','Australia'],
+  hobby:['play basketball','play the piano','read books','watch TV','ride a bike','go hiking','listen to music','draw','sing','swim','play video games','cook'],
+  food:['rice','noodles','beef noodles','dumplings','pizza','hamburgers','fried chicken','ice cream','bread','sandwiches','fried rice'],
+  place2:['museum','zoo','library','beach','night market','park','movie theater','sports center','department store'],
+  adj:['fun','great','interesting','hot','cold','crowded','exciting'],
+  job:['teacher','doctor','singer','pilot','police officer','vet','zookeeper','nurse','cook','baseball player','writer','scientist'],
   day:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
   subj:['art','Chinese','English','math','music','PE','science','social studies'],
   weather:['sunny','rainy','cloudy','windy','hot','cold','warm','cool'],
@@ -2784,6 +2882,9 @@ const WR_OPT={
   time:['6:00','6:30','6:50','7:00','7:30','8:00','8:30','9:00','9:30','10:00'],
   hrs:['seven','eight','nine','ten','eleven']};
 const WRF={
+  town:{t:'介紹我住的地方',lines:[['My name is ',['name','你的英文名字'],'.'],['I live near a ',['place','地方'],'.'],['It is next to a ',['place','地方'],'.'],['I go to school ',['trans','怎麼去'],'.'],['On weekends, I like to go to the ',['place','地方'],'.']]},
+  me6:{t:'介紹我自己',lines:[['Hello! My name is ',['name','你的英文名字'],'.'],["I'm from ",['country','國家'],'.'],['I like to ',['hobby','喜歡做的事'],' after school.'],['My favorite food is ',['food','食物'],'.']]},
+  dream:{t:'上週末和我的夢想',lines:[['Last weekend, I was at the ',['place2','地方'],'.'],['It was ',['adj','覺得怎樣'],'.'],['I want to be a ',['job','職業'],' in the future.'],['Because I like to ',['hobby','喜歡做的事'],'.']]},
   school:{t:'介紹我喜歡的一天',lines:[['My name is ',['name','你的英文名字'],'.'],['I am in Class ',['cls','班級，例如 502'],'.'],['My favorite day is ',['day','星期幾'],'.'],['I have ',['subj','科目'],' class on that day.'],['On a ',['weather','天氣'],' day, I like to ',['act','活動'],'.'],['I also have ',['subj','科目'],' class that day.']]},
   routine:{t:'介紹我的一天作息',lines:[['My name is ',['name','你的英文名字'],'.'],['I usually get up at ',['time','幾點'],'.'],['I go to school at ',['time','幾點'],'.'],['I go to bed at ',['time','幾點'],'.'],['I sleep ',['hrs','幾個小時'],' hours every night.']]}};
 const WRKEY='phonics-writing-v1';
@@ -4739,8 +4840,1205 @@ function renderArea(el,U){
   pick(key);
 }
 
-const U5B=['體積','分數的計算','容積','小數的乘法','大數與折線圖','整數、小數除以整數','表面積','比率與百分率','時間的乘除','生活中的大單位'];
-const UNIT=id=>U5A.find(u=>u.id===id);
+/* ---------- 五下、六上、六下：提早預習（照康軒公開的單元順序，講解和題目都是自己寫的） ---------- */
+const rd=x=>Math.round(x*1e6)/1e6;
+const yn=(ask,yes,ok,hint)=>pick(ask,['會','不會'],yes?0:1,ok,hint);
+const n4=(ask,right,wrongs,ok,hint)=>{const o=opts4(right,wrongs);return pick(ask,o.o,o.a,ok,hint)};
+const picBox=(l,w,h,u='')=>{const W=150,H=70,D=45;return S(260,180,`<path d="M30 160 L${30+W} 160 L${30+W} ${160-H} L30 ${160-H}Z" ${FILL}/><path d="M30 ${160-H} L${30+D} ${160-H-D*0.6} L${30+W+D} ${160-H-D*0.6} L${30+W} ${160-H}Z M${30+W} 160 L${30+W+D} ${160-D*0.6} L${30+W+D} ${160-H-D*0.6} L${30+W} ${160-H}Z" ${FILL}/>${T(30+W/2,178,l+u)}${T(30+W+D/2+22,160-D*0.3+6,w+u,'text-anchor="start"')}${T(22,160-H/2+5,h+u,'text-anchor="end"')}`)};
+const picCube=a=>picBox(a,a,a,'');
+const picCirc=(lab,kind)=>S(200,180,`<circle cx="100" cy="90" r="70" ${FILL}/><circle cx="100" cy="90" r="3" fill="currentColor"/>${kind==='d'?'<path d="M30 90 L170 90" stroke="currentColor" stroke-width="2.5"/>':'<path d="M100 90 L170 90" stroke="currentColor" stroke-width="2.5"/>'}${T(kind==='d'?100:135,82,lab)}`);
+const picSector=(r,deg)=>{const a=deg*Math.PI/180,R0=78,cx=100,cy=92,x=cx+R0*Math.cos(-a),y=cy+R0*Math.sin(-a),bx=cx+40*Math.cos(-a/2),by=cy+40*Math.sin(-a/2);return S(210,190,`<path d="M${cx} ${cy} L${cx+R0} ${cy} A${R0} ${R0} 0 ${deg>180?1:0} 0 ${x.toFixed(1)} ${y.toFixed(1)}Z" ${FILL}/>${T(cx+R0/2,cy+20,'半徑 '+r)}${T(bx.toFixed(1),(by+5).toFixed(1),deg+'°')}`)};
+const picSemi=d=>S(220,130,`<path d="M30 110 A80 80 0 0 1 190 110Z" ${FILL}/>${T(110,126,'直徑 '+d)}`);
+function picLine(labs,vals,unit){const W=300,H=170,x0=44,y0=140,mx=Math.max(...vals),mn=Math.min(...vals);const bot=Math.max(0,Math.floor(mn/10)*10-10);const stp=Math.max(5,Math.ceil((mx-bot+5)/4/5)*5);const top=bot+4*stp;
+  const X=i=>x0+i*(W-x0-20)/(labs.length-1),Y=v=>y0-(v-bot)/(top-bot)*110;
+  let g='';for(let v=bot;v<=top;v+=stp)g+=`<path d="M${x0} ${Y(v).toFixed(1)} H${W-14}" stroke="currentColor" stroke-opacity=".18"/><text x="${x0-6}" y="${(Y(v)+5).toFixed(1)}" font-size="12" text-anchor="end" fill="currentColor">${Math.round(v)}</text>`;
+  const pts=vals.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  return S(W,H+10,`${g}<polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="3"/>${vals.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="4.5" fill="currentColor"/><text x="${X(i).toFixed(1)}" y="${(Y(v)-9).toFixed(1)}" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">${v}</text><text x="${X(i).toFixed(1)}" y="${H}" font-size="12" text-anchor="middle" fill="currentColor">${esc(labs[i])}</text>`).join('')}<text x="6" y="12" font-size="12" fill="currentColor">${esc(unit)}</text>`)}
+function picPie(names,pcts){let a0=-Math.PI/2,out='';const cx=95,cy=95,r=80;pcts.forEach((p,i)=>{const a1=a0+p/100*2*Math.PI;const x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
+  out+=`<path d="M${cx} ${cy} L${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${p>50?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="currentColor" fill-opacity="${(0.12+i*0.17).toFixed(2)}" stroke="currentColor" stroke-width="2"/>`;
+  const am=(a0+a1)/2;out+=`<text x="${(cx+r*.62*Math.cos(am)).toFixed(1)}" y="${(cy+r*.62*Math.sin(am)+5).toFixed(1)}" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">${p}%</text>`;a0=a1});
+  return S(300,195,out+names.map((n,i)=>`<rect x="200" y="${30+i*28}" width="16" height="16" fill="currentColor" fill-opacity="${(0.12+i*0.17).toFixed(2)}" stroke="currentColor"/><text x="222" y="${43+i*28}" font-size="14" fill="currentColor">${esc(n)}</text>`).join(''))}
+const pi=x=>rd(x*3.14);
+
+const U5B=[
+{id:'5b1',n:1,t:'體積',d:'一層有幾個，有幾層，就知道有多大',blk:1,v3:1,v3k:'cube',
+ ideas:[
+  {h:'1 立方公分有多大',p:'邊長 1 公分的小正方體，它的大小叫做 1 立方公分。一個東西裡面可以排幾個這樣的小方塊，體積就是幾立方公分。',q:'一顆方糖大約是幾立方公分？',a:'方糖的邊長差不多 1 公分，所以大約是 1 立方公分。'},
+  {h:'長 × 寬 × 高，從哪裡來',p:'長 5、寬 3 的底面可以排 5 × 3 ＝ 15 個小方塊，這是一層。高 4 就是有 4 層，所以一共 15 × 4 ＝ 60 個。',q:'為什麼要先算長 × 寬？',a:'長 × 寬是一層有幾個方塊，再乘高就是有幾層。'},
+  {h:'1 立方公尺好大',p:'邊長 1 公尺的正方體是 1 立方公尺。1 公尺 ＝ 100 公分，所以它是 100 × 100 × 100 ＝ 1000000 立方公分。',q:'1 立方公尺是 100 立方公分嗎？',a:'不是。長、寬、高都要乘 100，所以是一百萬立方公分。'}],
+ parent:['問他：長 × 寬算出來的是什麼？','請他用積木或方糖排一個長方體，數一數再用算的對對看。','問他：1 立方公尺為什麼是 1000000 立方公分？'],
+ gens:[
+  ()=>{const l=R(3,12),w=R(2,9),h=R(2,9);return {q:`一個長方體長 ${l} 公分、寬 ${w} 公分、高 ${h} 公分，體積是多少立方公分？`,pic:picBox(l,w,h),steps:[
+    num('底面一層可以排幾個 1 立方公分的小方塊？',l*w,`對！${l} × ${w} ＝ ${l*w} 個。`,'長邊排幾個、寬邊排幾個，相乘。',{unit:'個'}),
+    num(`高 ${h} 公分，就是有幾層？`,h,`對！有 ${h} 層。`,'一層高 1 公分。',{unit:'層'}),
+    num('體積是多少？',l*w*h,`對！${l*w} × ${h} ＝ ${l*w*h} 立方公分。`,'一層的個數乘層數。',{unit:'立方公分'})],
+   sol:`一層有 ${l} × ${w} ＝ ${l*w} 個，有 ${h} 層，體積是 ${l*w} × ${h} ＝ ${l*w*h} 立方公分。`}},
+  ()=>{const a=R(2,12);return {q:`一個正方體的邊長是 ${a} 公分，體積是多少立方公分？`,pic:picCube(a),steps:[
+    pick('正方體的體積怎麼算？',['邊長 × 邊長 × 邊長','邊長 × 4','邊長 × 邊長'],0,'對！正方體的長、寬、高都一樣。','它也是長方體，長、寬、高都是邊長。'),
+    num('體積是多少？',a*a*a,`對！${a} × ${a} × ${a} ＝ ${a*a*a}。`,`先算 ${a} × ${a} ＝ ${a*a}，再乘 ${a}。`,{unit:'立方公分'})],
+   sol:`正方體的長、寬、高都是 ${a}，體積是 ${a} × ${a} × ${a} ＝ ${a*a*a} 立方公分。`}},
+  ()=>{const l=R(3,10),w=R(2,8),h=R(2,9),V=l*w*h;return {q:`一個長方體的體積是 ${V} 立方公分，長 ${l} 公分、寬 ${w} 公分，高是幾公分？`,steps:[
+    num('底面一層有幾個小方塊？',l*w,`對！${l} × ${w} ＝ ${l*w}。`,'長 × 寬。',{unit:'個'}),
+    pick('接下來要怎麼算高？',[`${V} ÷ ${l*w}，看有幾層`,`${V} − ${l*w}`,`${V} × ${l*w}`],0,'對！總共的個數除以一層的個數，就是層數。','體積 ＝ 一層 × 層數，反過來想。'),
+    num('高是幾公分？',h,`對！${V} ÷ ${l*w} ＝ ${h}。`,`${l*w} 乘多少會等於 ${V}？`,{unit:'公分'})],
+   sol:`一層有 ${l*w} 個，${V} ÷ ${l*w} ＝ ${h}，所以有 ${h} 層，高是 ${h} 公分。`}},
+  ()=>{const L=R(8,14),W=R(3,7),H=R(6,10),a=R(2,L-4),c=R(2,H-3);const big=L*W*H,cut=a*W*c;return {q:`一塊長方體木頭長 ${L}、寬 ${W}、高 ${H} 公分，從右上角切掉一塊長 ${a}、寬 ${W}、高 ${c} 公分的長方體。剩下的體積是多少？`,steps:[
+    pick('哪一種想法比較好算？',['先算整塊，再減掉切掉的','把每個邊長都加起來','切掉的不用管'],0,'對！整塊減掉切掉的，就是剩下的。','想像它原本是完整的長方體。'),
+    num('整塊木頭的體積是多少？',big,`對！${L} × ${W} × ${H} ＝ ${big}。`,'長 × 寬 × 高。',{unit:'立方公分'}),
+    num('切掉的那一塊是多少？',cut,`對！${a} × ${W} × ${c} ＝ ${cut}。`,'切掉的也是長方體。',{unit:'立方公分'}),
+    num('剩下多少立方公分？',big-cut,`對！${big} − ${cut} ＝ ${big-cut}。`,'整塊減切掉的。',{unit:'立方公分'})],
+   sol:`整塊 ${big} 立方公分，切掉 ${cut} 立方公分，剩下 ${big} − ${cut} ＝ ${big-cut} 立方公分。`}},
+  ()=>{const x=R(2,9);return {q:`${x} 立方公尺是多少立方公分？`,steps:[
+    pick('1 立方公尺是多少立方公分？',['1000000','1000','100'],0,'對！100 × 100 × 100 ＝ 1000000。','長、寬、高都是 100 公分。'),
+    num(`${x} 立方公尺是多少立方公分？`,x*1000000,`對！${x} × 1000000 ＝ ${x*1000000}。`,'有幾個 1 立方公尺，就乘幾。',{unit:'立方公分'})],
+   sol:`1 立方公尺 ＝ 100 × 100 × 100 ＝ 1000000 立方公分，所以 ${x} 立方公尺 ＝ ${x*1000000} 立方公分。`}}],
+ hard:[
+  ()=>{const a=R(3,6),b=R(3,6),c=R(3,6);const inn=(a-2)*(b-2)*(c-2);return {q:`用 1 立方公分的小方塊排成長 ${a}、寬 ${b}、高 ${c} 公分的長方體，把外面全部塗上顏色。有幾個小方塊一面都沒有塗到？`,steps:[
+    pick('一面都沒塗到的方塊在哪裡？',['藏在裡面，碰不到外面的','在角落','在每一面的中間'],0,'對！在最裡面的那一塊長方體。','外面一圈都會被塗到。'),
+    num('裡面那塊的長是多少？（長邊去掉兩頭）',a-2,`對！${a} − 2 ＝ ${a-2}。`,'兩頭各少一個。',{unit:'個'}),
+    num('一面都沒塗到的有幾個？',inn,`對！${a-2} × ${b-2} × ${c-2} ＝ ${inn}。`,'長、寬、高都要去掉兩頭。',{unit:'個'})],
+   sol:`長、寬、高都去掉兩頭，裡面是 ${a-2} × ${b-2} × ${c-2} ＝ ${inn} 個。`}},
+  ()=>{const l=R(10,30),w=R(10,20),r=R(2,6);return {q:`一個長方體水箱底面長 ${l} 公分、寬 ${w} 公分，放進一顆石頭沉到底，水面上升了 ${r} 公分（水沒有滿出來）。石頭的體積是多少？`,steps:[
+    pick('石頭的體積和什麼一樣大？',['水面上升的那一塊水的體積','水箱的體積','原來的水'],0,'對！石頭占了位置，水就被推高。','想一想：水為什麼會上升？'),
+    num('石頭的體積是多少？',l*w*r,`對！${l} × ${w} × ${r} ＝ ${l*w*r}。`,'上升的那一層是長 × 寬 × 上升的高。',{unit:'立方公分'})],
+   sol:`上升的水就是石頭占的位置：${l} × ${w} × ${r} ＝ ${l*w*r} 立方公分。`}}],
+ dr:[
+  ()=>{const l=R(2,15),w=R(2,10),h=R(2,10);return Q(`長 ${l}、寬 ${w}、高 ${h} 公分的長方體，體積是多少？`,num('體積是多少？',l*w*h,'對！','長 × 寬 × 高。',{unit:'立方公分'}),`${l} × ${w} × ${h} ＝ ${l*w*h} 立方公分。`)},
+  ()=>{const a=P([2,3,4,5,6,7,8,9,10]);return Q(`一個正方體的體積是 ${a*a*a} 立方公分，邊長是幾公分？`,num('邊長是幾公分？',a,'對！','哪個數連乘三次會得到它？',{unit:'公分'}),`${a} × ${a} × ${a} ＝ ${a*a*a}，所以邊長 ${a} 公分。`)},
+  ()=>{const x=R(2,9);return Q(`${x*1000000} 立方公分是幾立方公尺？`,num('是幾立方公尺？',x,'對！','1 立方公尺是 1000000 立方公分。',{unit:'立方公尺'}),`${x*1000000} ÷ 1000000 ＝ ${x}。`)},
+  ()=>{const l=R(2,6),w=R(2,6),h=R(2,6),k=P([2,3]);return Q(`一個長方體的長、寬、高都變成原來的 ${k} 倍，體積變成原來的幾倍？`,num('變成幾倍？',k*k*k,'對！','長、寬、高各乘一次。',{unit:'倍'}),`${k} × ${k} × ${k} ＝ ${k*k*k} 倍。`)},
+  ()=>{const a=R(2,6),n=R(3,8);return Q(`${n} 個邊長 ${a} 公分的正方體疊在一起，總體積是多少？`,num('總體積是多少？',a*a*a*n,'對！','先算一個，再乘個數。',{unit:'立方公分'}),`一個 ${a*a*a}，${n} 個是 ${a*a*a*n} 立方公分。`)}]},
+
+{id:'5b2',n:2,t:'分數的計算',d:'幾個幾分之幾、幾分之幾的幾分之幾',
+ ideas:[
+  {h:'整數乘分數就是好幾個',p:'3 × {2/5} 就是 3 個 {2/5}，{2/5} + {2/5} + {2/5} ＝ {6/5}。分母不變，分子乘 3。',q:'為什麼分母不用乘 3？',a:'每一塊的大小還是五分之一，只是塊數變成 3 倍。'},
+  {h:'分數乘分數：取一部分的一部分',p:'{2/3} × {3/4} 是先取 {3/4}，再取它的 {2/3}。畫一個長方形切一切會發現：分子乘分子、分母乘分母。',q:'{1/2} × {1/2} 會比 {1/2} 大還是小？',a:'比較小。取一半的一半，只剩 {1/4}。'},
+  {h:'分數除以整數：每一份再平分',p:'{4/5} ÷ 2，就是把 {4/5} 平分成 2 份，每份是 {2/5}。也可以想成乘 {1/2}。',q:'{3/5} ÷ 2 分子不能平分怎麼辦？',a:'把它變成 {6/10} 再平分，得到 {3/10}，也就是分母乘 2。'}],
+ parent:['問他：3 × {2/5} 可以怎麼用加法說明？','請他畫一個長方形，說明 {1/2} × {1/3} 為什麼是 {1/6}。','問他：乘一個比 1 小的分數，答案會變大還是變小？為什麼？'],
+ gens:[
+  ()=>{let n,a,b;do{n=R(2,9);b=R(3,9);a=R(1,b-1)}while(gcd(a,b)>1);return {q:`${n} × {${a}/${b}} ＝ ？`,steps:[
+    pick(`${n} × {${a}/${b}} 是什麼意思？`,[`${n} 個 {${a}/${b}} 加起來`,`把 ${n} 切成 ${b} 份`,`${n} 和 {${a}/${b}} 比大小`],0,'對！整數乘分數就是好幾個一樣的分數合起來。',''),
+    num('分子會變成多少？（分母不變）',n*a,`對！${n} × ${a} ＝ ${n*a}，是 {${n*a}/${b}}。`,'有幾個，分子就乘幾。'),
+    num('答案寫成最簡分數或帶分數。',{n:n*a,d:b},`對！答案是 ${ftxt(n*a,b)}。`,`{${n*a}/${b}} 能約分嗎？比 1 大可以寫成帶分數。`,{simp:1})],
+   sol:`${n} 個 {${a}/${b}} 是 {${n*a}/${b}}，整理後是 ${ftxt(n*a,b)}。`}},
+  ()=>{let a,b,c,d;do{b=R(2,9);d=R(2,9);a=R(1,b-1);c=R(1,d-1)}while(gcd(a,b)>1||gcd(c,d)>1);return {q:`{${a}/${b}} × {${c}/${d}} ＝ ？`,steps:[
+    pick('分數乘分數怎麼算？',['分子乘分子，分母乘分母','先通分再乘','分子相加，分母相乘'],0,'對！','畫圖切一切，就會發現這個規律。'),
+    num('分母相乘是多少？',b*d,`對！${b} × ${d} ＝ ${b*d}。`,''),
+    num('答案寫成最簡分數。',{n:a*c,d:b*d},`對！答案是 ${ftxt(a*c,b*d)}。`,`{${a*c}/${b*d}} 能不能約分？也可以先交叉約分再乘。`,{simp:1})],
+   sol:`分子 ${a} × ${c} ＝ ${a*c}，分母 ${b} × ${d} ＝ ${b*d}，{${a*c}/${b*d}} 整理後是 ${ftxt(a*c,b*d)}。`}},
+  ()=>{let a,b,n;do{b=R(2,9);a=R(1,b*2);n=R(2,6)}while(gcd(a,b)>1||a%b===0);return {q:`{${a}/${b}} ÷ ${n} ＝ ？`,steps:[
+    pick(`除以 ${n} 和乘什麼一樣？`,[`乘 {1/${n}}`,`乘 ${n}`,`減 ${n}`],0,`對！平分成 ${n} 份，每份就是它的 ${n} 分之一。`,''),
+    num('答案寫成最簡分數。',{n:a,d:b*n},`對！答案是 ${ftxt(a,b*n)}。`,`{${a}/${b}} × {1/${n}}，分母變成 ${b} × ${n}。`,{simp:1})],
+   sol:`{${a}/${b}} ÷ ${n} ＝ {${a}/${b}} × {1/${n}} ＝ ${ftxt(a,b*n)}。`}},
+  ()=>{let a,b,L;do{b=P([2,3,4,5,6,8]);a=R(1,b-1);L=b*R(2,9)}while(gcd(a,b)>1);return {q:`一條繩子長 ${L} 公尺，用掉了全部的 {${a}/${b}}，用掉幾公尺？`,steps:[
+    pick('要用什麼算？',[`${L} × {${a}/${b}}`,`${L} ÷ {${a}/${b}}`,`${L} − {${a}/${b}}`],0,`對！「${L} 的 {${a}/${b}}」就是 ${L} × {${a}/${b}}。`,'「的幾分之幾」就是乘。'),
+    num(`先算 ${L} 的 {1/${b}} 是多少？`,L/b,`對！${L} ÷ ${b} ＝ ${L/b}。`,`平分成 ${b} 份。`,{unit:'公尺'}),
+    num('用掉幾公尺？',L*a/b,`對！${L/b} × ${a} ＝ ${L*a/b}。`,`${a} 份就乘 ${a}。`,{unit:'公尺'})],
+   sol:`${L} 的 {${a}/${b}}：先平分成 ${b} 份，每份 ${L/b}，取 ${a} 份是 ${L*a/b} 公尺。`}},
+  ()=>{let n,a,b;do{n=R(4,20);b=R(2,9);a=R(1,b+3)}while(gcd(a,b)>1||a===b);const big=a>b;return {q:`${n} × {${a}/${b}} 的答案會比 ${n} 大還是小？`,steps:[
+    pick(`{${a}/${b}} 比 1 大還是小？`,['比 1 大','比 1 小'],big?0:1,big?'對！分子比分母大。':'對！分子比分母小。','比一比分子和分母。'),
+    pick(`那 ${n} × {${a}/${b}} 會比 ${n} 怎樣？`,[`比 ${n} 大`,`比 ${n} 小`],big?0:1,big?'對！乘一個比 1 大的數，會變大。':'對！乘一個比 1 小的數，只取了一部分，會變小。','乘 1 不變，乘比 1 小的數呢？')],
+   sol:`{${a}/${b}} ${big?'比 1 大':'比 1 小'}，所以 ${n} × {${a}/${b}} 會比 ${n} ${big?'大':'小'}。`}}],
+ hard:[
+  ()=>{const a=P([3,4,5]),b=P([2,3,4]),k=R(2,6);const N=a*b*k;const d1=N/a,rest=N-d1,d2=rest/b;return {q:`一本書有 ${N} 頁，小明第一天看了全部的 {1/${a}}，第二天看了剩下的 {1/${b}}。第二天看了幾頁？`,steps:[
+    num('第一天看了幾頁？',d1,`對！${N} × {1/${a}} ＝ ${d1}。`,`${N} 平分成 ${a} 份。`,{unit:'頁'}),
+    num('還剩下幾頁？',rest,`對！${N} − ${d1} ＝ ${rest}。`,'',{unit:'頁'}),
+    pick('第二天的 {1/'+b+'} 是誰的 {1/'+b+'}？',['剩下的頁數','全部的頁數'],0,'對！題目說的是剩下的。','注意「剩下的」這三個字。'),
+    num('第二天看了幾頁？',d2,`對！${rest} × {1/${b}} ＝ ${d2}。`,'',{unit:'頁'})],
+   sol:`第一天 ${d1} 頁，剩 ${rest} 頁，第二天看剩下的 {1/${b}}，是 ${d2} 頁。`}},
+  ()=>{let a,b,c,d;do{b=R(2,6);d=R(2,6);a=R(1,b-1);c=R(1,d-1)}while(gcd(a,b)>1||gcd(c,d)>1);return {q:`一塊長方形花圃長 {${a}/${b}} 公尺、寬 {${c}/${d}} 公尺，面積是多少平方公尺？`,steps:[
+    pick('面積怎麼算？',['長 × 寬','長 + 寬','（長 + 寬）× 2'],0,'對！分數的長和寬也一樣相乘。',''),
+    num('面積是多少？',{n:a*c,d:b*d},`對！是 ${ftxt(a*c,b*d)} 平方公尺。`,'分子乘分子，分母乘分母，再約分。',{simp:1,unit:'平方公尺'})],
+   sol:`{${a}/${b}} × {${c}/${d}} ＝ ${ftxt(a*c,b*d)} 平方公尺。`}}],
+ dr:[
+  ()=>{let n,a,b;do{n=R(2,12);b=R(2,12);a=R(1,b-1)}while(gcd(a,b)>1);return Q(`${n} × {${a}/${b}} ＝ ？`,num('寫成最簡分數或帶分數',{n:n*a,d:b},'對！','分母不變，分子乘整數，再整理。',{simp:1}),`${ftxt(n*a,b)}`)},
+  ()=>{let a,b,c,d;do{b=R(2,10);d=R(2,10);a=R(1,b-1);c=R(1,d-1)}while(gcd(a,b)>1||gcd(c,d)>1);return Q(`{${a}/${b}} × {${c}/${d}} ＝ ？`,num('寫成最簡分數',{n:a*c,d:b*d},'對！','分子乘分子，分母乘分母。',{simp:1}),`{${a*c}/${b*d}} ＝ ${ftxt(a*c,b*d)}`)},
+  ()=>{let a,b,n;do{b=R(2,9);a=R(1,b-1);n=R(2,5)}while(gcd(a,b)>1);return Q(`{${a}/${b}} ÷ ${n} ＝ ？`,num('寫成最簡分數',{n:a,d:b*n},'對！','除以整數就是乘它的幾分之一。',{simp:1}),`${ftxt(a,b*n)}`)},
+  ()=>{const b=P([2,3,4,5,6,10]),a=R(1,b-1),k=R(2,9),T=b*k*10;return Q(`${T} 元的 {${a}/${b}} 是多少元？`,num('是多少元？',T*a/b,'對！','先除以分母，再乘分子。',{unit:'元'}),`${T} ÷ ${b} × ${a} ＝ ${T*a/b} 元。`)},
+  ()=>{let w,a,b;do{w=R(1,4);b=R(2,6);a=R(1,b-1)}while(gcd(a,b)>1);const n=R(2,4);return Q(`${n} × ${w}又{${a}/${b}} ＝ ？`,num('寫成帶分數',{n:n*(w*b+a),d:b},'對！','帶分數先化成假分數再乘。',{simp:1}),`${w}又{${a}/${b}} ＝ {${w*b+a}/${b}}，乘 ${n} 是 ${ftxt(n*(w*b+a),b)}。`)}]},
+
+{id:'5b3',n:3,t:'容積',d:'容器裡面能裝多少？用裡面的長寬高算',
+ ideas:[
+  {h:'容積看裡面',p:'容器的牆壁有厚度，能裝東西的是裡面的空間。所以容積要用「內部」的長、寬、高來算。',q:'外面量 20 公分、壁厚 1 公分，裡面長幾公分？',a:'兩邊都有壁，20 − 1 − 1 ＝ 18 公分。'},
+  {h:'1 公升 ＝ 1000 立方公分',p:'邊長 10 公分的正方體容器，剛好裝 1 公升的水。10 × 10 × 10 ＝ 1000，所以 1 公升 ＝ 1000 立方公分，1 毫升 ＝ 1 立方公分。',q:'一瓶 600 毫升的飲料是幾立方公分？',a:'1 毫升是 1 立方公分，所以是 600 立方公分。'},
+  {h:'容積和容量不一樣',p:'容積是最多能裝多少，容量是現在實際裝了多少。半滿的水桶，容積沒變，容量只有一半。',q:'把水倒掉一半，容積會變嗎？',a:'不會。容器沒變，能裝的最多量也沒變。'}],
+ parent:['拿一個盒子，問他：要量裡面還是外面？為什麼？','問他：1 公升為什麼是 1000 立方公分？','請他說說看容積和容量哪裡不一樣。'],
+ gens:[
+  ()=>{const l=R(2,6)*10,w=R(1,4)*10,h=R(1,5)*10;const V=l*w*h;return {q:`一個水箱內部長 ${l} 公分、寬 ${w} 公分、高 ${h} 公分，容積是多少立方公分？是幾公升？`,steps:[
+    num('容積是多少立方公分？',V,`對！${l} × ${w} × ${h} ＝ ${V}。`,'內部的長 × 寬 × 高。',{unit:'立方公分'}),
+    pick('1 公升是多少立方公分？',['1000','100','10'],0,'對！','邊長 10 公分的正方體。'),
+    num('是幾公升？',V/1000,`對！${V} ÷ 1000 ＝ ${fd(V/1000)}。`,'除以 1000。',{unit:'公升'})],
+   sol:`容積 ${l} × ${w} × ${h} ＝ ${V} 立方公分，${V} ÷ 1000 ＝ ${fd(V/1000)} 公升。`}},
+  ()=>{const t=P([1,2]),l=R(12,30),w=R(10,20),h=R(10,20);const il=l-2*t,iw=w-2*t,ih=h-t;return {q:`一個沒有蓋子的木盒，外面量長 ${l}、寬 ${w}、高 ${h} 公分，木板厚 ${t} 公分。盒子的容積是多少？`,steps:[
+    num('裡面的長是幾公分？',il,`對！左右兩邊都有木板，${l} − ${t} − ${t} ＝ ${il}。`,'兩邊都要扣。',{unit:'公分'}),
+    num('裡面的寬是幾公分？',iw,`對！${w} − ${t*2} ＝ ${iw}。`,'',{unit:'公分'}),
+    pick('裡面的高要扣幾次木板厚？',['1 次，只有底部有木板','2 次','不用扣'],0,'對！沒有蓋子，只扣底部。','上面沒有蓋子喔。'),
+    num('容積是多少？',il*iw*ih,`對！${il} × ${iw} × ${ih} ＝ ${il*iw*ih}。`,'',{unit:'立方公分'})],
+   sol:`內部長 ${il}、寬 ${iw}、高 ${ih}，容積是 ${il*iw*ih} 立方公分。`}},
+  ()=>{const x=R(2,9),m=R(1,9)*100;return {q:`${x} 公升 ${m} 毫升是多少立方公分？`,steps:[
+    num(`${x} 公升是多少立方公分？`,x*1000,'對！','1 公升 ＝ 1000 立方公分。',{unit:'立方公分'}),
+    num(`${m} 毫升是多少立方公分？`,m,'對！1 毫升 ＝ 1 立方公分。','',{unit:'立方公分'}),
+    num('合起來是多少立方公分？',x*1000+m,`對！${x*1000} ＋ ${m} ＝ ${x*1000+m}。`,'',{unit:'立方公分'})],
+   sol:`${x} 公升是 ${x*1000} 立方公分，加 ${m} 立方公分，共 ${x*1000+m} 立方公分。`}},
+  ()=>{const l=R(2,5)*10,w=R(2,4)*10,d=R(1,9)*2;const V=l*w*d;return {q:`一個魚缸底面長 ${l} 公分、寬 ${w} 公分，水深 ${d} 公分。魚缸裡有多少毫升的水？`,steps:[
+    pick('水的體積要用哪一個高？',['水深','魚缸的高'],0,'對！只算有水的部分。',''),
+    num('水有多少毫升？',V,`對！${l} × ${w} × ${d} ＝ ${V} 立方公分，就是 ${V} 毫升。`,'1 立方公分 ＝ 1 毫升。',{unit:'毫升'})],
+   sol:`${l} × ${w} × ${d} ＝ ${V} 立方公分 ＝ ${V} 毫升。`}},
+  ()=>{const l=P([20,25,40,50]),w=P([10,20,25]),d=R(2,9);const V=l*w*d;if(V%1000)return U5B[2].gens[4]();return {q:`把 ${V/1000} 公升的水倒進底面長 ${l} 公分、寬 ${w} 公分的水箱，水深幾公分？`,steps:[
+    num(`${V/1000} 公升是多少立方公分？`,V,'對！','乘 1000。',{unit:'立方公分'}),
+    num('底面積是多少平方公分？',l*w,`對！${l} × ${w} ＝ ${l*w}。`,'',{unit:'平方公分'}),
+    num('水深幾公分？',d,`對！${V} ÷ ${l*w} ＝ ${d}。`,'體積 ÷ 底面積 ＝ 高。',{unit:'公分'})],
+   sol:`${V} 立方公分 ÷ 底面積 ${l*w} ＝ 水深 ${d} 公分。`}}],
+ hard:[
+  ()=>{const A=R(2,5)*100,B=R(2,4)*100,h=R(2,6)*B/100*3;const V=A*h;if(V%B)return U5B[2].hard[0]();return {q:`甲水箱底面積 ${A} 平方公分，水深 ${h} 公分。把水全部倒進底面積 ${B} 平方公分的乙水箱（不會滿出來），乙的水深是幾公分？`,steps:[
+    num('甲裡面的水有多少立方公分？',V,`對！${A} × ${h} ＝ ${V}。`,'底面積 × 水深。',{unit:'立方公分'}),
+    pick('倒過去以後，水的體積會變嗎？',['不會，只是換了形狀','會變多','會變少'],0,'對！',''),
+    num('乙的水深是幾公分？',V/B,`對！${V} ÷ ${B} ＝ ${fd(V/B)}。`,'體積 ÷ 底面積。',{unit:'公分'})],
+   sol:`水的體積 ${V} 立方公分不變，倒進乙：${V} ÷ ${B} ＝ ${fd(V/B)} 公分。`}},
+  ()=>{const l=R(2,4)*10,w=R(2,3)*10,a=R(10,20),b=a+R(2,6);return {q:`長方體水箱內部長 ${l}、寬 ${w} 公分。放進一個玩具，水深從 ${a} 公分變成 ${b} 公分。玩具的體積是多少？`,steps:[
+    num('水面上升了幾公分？',b-a,'對！','新的水深減原來的。',{unit:'公分'}),
+    num('玩具的體積是多少立方公分？',l*w*(b-a),`對！${l} × ${w} × ${b-a} ＝ ${l*w*(b-a)}。`,'上升那一層水的體積。',{unit:'立方公分'})],
+   sol:`上升 ${b-a} 公分，玩具體積 ＝ ${l} × ${w} × ${b-a} ＝ ${l*w*(b-a)} 立方公分。`}}],
+ dr:[
+  ()=>{const x=R(2,20);return Q(`${x} 公升 ＝ ？ 立方公分`,num('是多少立方公分？',x*1000,'對！','1 公升 ＝ 1000 立方公分。',{unit:'立方公分'}),`${x} × 1000 ＝ ${x*1000}。`)},
+  ()=>{const x=R(3,95)*100;return Q(`${x} 立方公分 ＝ ？ 公升`,num('是幾公升？',x/1000,'對！','除以 1000。',{unit:'公升'}),`${x} ÷ 1000 ＝ ${fd(x/1000)}。`)},
+  ()=>{const m=R(50,950);return Q(`${m} 毫升 ＝ ？ 立方公分`,num('是多少立方公分？',m,'對！','1 毫升 ＝ 1 立方公分。',{unit:'立方公分'}),`一樣是 ${m}。`)},
+  ()=>{const a=R(1,3)*10;return Q(`內部邊長 ${a} 公分的正方體容器，可以裝幾公升的水？`,num('幾公升？',a*a*a/1000,'對！','先算立方公分，再除以 1000。',{unit:'公升'}),`${a*a*a} 立方公分 ＝ ${fd(a*a*a/1000)} 公升。`)},
+  ()=>{const l=R(2,6)*10,w=R(2,5)*10,h=R(2,5)*10,d=R(1,h/10-1)*10;return Q(`水箱內部長 ${l}、寬 ${w}、高 ${h} 公分，現在水深 ${d} 公分。還可以再裝多少立方公分的水？`,num('還可以裝多少？',l*w*(h-d),'對！','空的那一段高是多少？',{unit:'立方公分'}),`空的部分高 ${h-d}，${l} × ${w} × ${h-d} ＝ ${l*w*(h-d)}。`)}]},
+
+{id:'5b4',n:4,t:'小數的乘法',d:'先當整數乘，再數小數點後面有幾位',
+ ideas:[
+  {h:'小數乘整數：好幾個 0.1',p:'0.3 × 4 是 3 個 0.1 乘 4，等於 12 個 0.1，也就是 1.2。',q:'0.25 × 4 是多少？',a:'25 個 0.01 乘 4 是 100 個 0.01，就是 1。'},
+  {h:'小數乘小數：位數加起來',p:'1.2 × 0.3：先算 12 × 3 ＝ 36。1.2 有一位小數，0.3 有一位，答案要有兩位，所以是 0.36。',q:'為什麼位數要加起來？',a:'1.2 是 12 個 0.1，0.3 是 3 個 0.1，0.1 × 0.1 ＝ 0.01，所以是 36 個 0.01。'},
+  {h:'乘比 1 小的數會變小',p:'8 × 0.5 ＝ 4，比 8 小。乘的數比 1 小，就只取了一部分，積會比原來小。',q:'5 × 1.2 會比 5 大還是小？',a:'1.2 比 1 大，所以積會比 5 大，是 6。'}],
+ parent:['問他：0.4 × 3 可以怎麼用 0.1 來說？','算完一題，請他說出答案為什麼有幾位小數。','出一題讓他先猜答案比被乘數大還是小。'],
+ gens:[
+  ()=>{let a;do{a=R(11,99)}while(a%10===0);const n=R(3,9);const A=a/10;return {q:`一瓶醬油 ${fd(A)} 公升，${n} 瓶共有幾公升？`,steps:[
+    pick('要用什麼方法算？',[`${fd(A)} × ${n}`,`${fd(A)} ÷ ${n}`,`${fd(A)} ＋ ${n}`],0,'對！一樣多的好幾份，用乘法。',''),
+    num(`先把 ${fd(A)} 當成 ${a}，${a} × ${n} 是多少？`,a*n,'對！','',{}),
+    num('共有幾公升？',rd(A*n),`對！${a*n} 個 0.1 是 ${fd(rd(A*n))}。`,'答案有一位小數。',{unit:'公升'})],
+   sol:`${fd(A)} × ${n}：先算 ${a} × ${n} ＝ ${a*n}，再點上一位小數，是 ${fd(rd(A*n))} 公升。`}},
+  ()=>{let a;do{a=R(11,99)}while(a%10===0);const b=R(2,9),da=P([1,2]),db=1;const A=a/Math.pow(10,da),B=b/10;const pr=a*b;return {q:`${fd(A)} × ${fd(B)} ＝ ？`,steps:[
+    num(`先當整數算：${a} × ${b} ＝ ？`,pr,'對！',''),
+    num('答案要有幾位小數？',da+db,`對！${fd(A)} 有 ${da} 位，${fd(B)} 有 1 位，合起來 ${da+1} 位。`,'把兩個數的小數位數加起來。',{unit:'位'}),
+    num('答案是多少？',rd(A*B),`對！${fd(A)} × ${fd(B)} ＝ ${fd(rd(A*B))}。`,`從 ${pr} 的右邊往左數 ${da+1} 位，點上小數點。`)],
+   sol:`${a} × ${b} ＝ ${pr}，小數位數 ${da} ＋ 1 ＝ ${da+1} 位，所以是 ${fd(rd(A*B))}。`}},
+  ()=>{const n=R(10,90),b=P([0.2,0.5,0.8,1.5,2.5,0.4,1.2]);const big=b>1;return {q:`${n} × ${b} 的積，會比 ${n} 大還是小？`,steps:[
+    pick(`${b} 比 1 大還是小？`,['比 1 大','比 1 小'],big?0:1,'對！',''),
+    pick('積會怎樣？',[`比 ${n} 大`,`比 ${n} 小`],big?0:1,big?'對！乘比 1 大的數會變大。':'對！乘比 1 小的數，只取一部分。',''),
+    num('算算看，積是多少？',rd(n*b),'對！','',{})],
+   sol:`${b} ${big?'比 1 大':'比 1 小'}，所以積比 ${n} ${big?'大':'小'}：${n} × ${b} ＝ ${fd(rd(n*b))}。`}},
+  ()=>{const p=R(4,30)*5,k=P([0.5,1.5,2.5,0.8,1.2,2.4]);return {q:`香蕉一公斤 ${p} 元，買 ${k} 公斤要多少元？`,steps:[
+    pick('要怎麼列式？',[`${p} × ${k}`,`${p} ÷ ${k}`,`${p} − ${k}`],0,'對！一公斤的價錢乘公斤數。',''),
+    num('要多少元？',rd(p*k),`對！${p} × ${k} ＝ ${fd(rd(p*k))}。`,'先當整數乘，再點小數點。',{unit:'元'})],
+   sol:`${p} × ${k} ＝ ${fd(rd(p*k))} 元。`}},
+  ()=>{let a,b;do{a=R(12,49)/10;b=R(12,39)/10}while(Number.isInteger(a)||Number.isInteger(b));return {q:`長方形的長是 ${fd(a)} 公尺，寬是 ${fd(b)} 公尺，面積是多少平方公尺？`,steps:[
+    num(`先當整數算 ${Math.round(a*10)} × ${Math.round(b*10)} ＝ ？`,Math.round(a*10)*Math.round(b*10),'對！',''),
+    num('面積是多少平方公尺？',rd(a*b),`對！兩位小數，是 ${fd(rd(a*b))}。`,'一位加一位，答案兩位小數。',{unit:'平方公尺'})],
+   sol:`${fd(a)} × ${fd(b)} ＝ ${fd(rd(a*b))} 平方公尺。`}}],
+ hard:[
+  ()=>{const a=R(2,9)/10;const ans=rd(a*a*100);return {q:`一個正方形邊長 ${fd(a)} 公尺，面積是多少平方公分？`,steps:[
+    pick('先把單位換成公分比較好算嗎？',['好，'+fd(a)+' 公尺是 '+fd(rd(a*100))+' 公分','不用換'],0,'對！答案要平方公分，先換單位。',''),
+    num('面積是多少平方公分？',ans,`對！${fd(rd(a*100))} × ${fd(rd(a*100))} ＝ ${fd(ans)}。`,'',{unit:'平方公分'})],
+   sol:`${fd(a)} 公尺 ＝ ${fd(rd(a*100))} 公分，面積 ${fd(ans)} 平方公分。`}},
+  ()=>{const a=R(11,49)/10,k=R(2,4);const b=rd(a*k*0.5);return {q:`□ × 0.5 ＝ ${fd(b)}，□ 是多少？`,steps:[
+    pick('乘 0.5 是什麼意思？',['取一半','變兩倍','加 0.5'],0,'對！乘 0.5 就是一半。',''),
+    num('□ 是多少？',rd(b*2),`對！一半是 ${fd(b)}，原來就是 ${fd(rd(b*2))}。`,'一半是它，整個是多少？')],
+   sol:`乘 0.5 是取一半，${fd(b)} 是 □ 的一半，□ ＝ ${fd(rd(b*2))}。`}}],
+ dr:[
+  ()=>{const a=R(2,99)/10,n=R(2,9);return Q(`${fd(a)} × ${n} ＝ ？`,num('算出答案',rd(a*n),'對！','先當整數乘，再點小數點。'),`${fd(rd(a*n))}`)},
+  ()=>{const a=R(2,99)/100,n=R(2,9);return Q(`${fd(a)} × ${n} ＝ ？`,num('算出答案',rd(a*n),'對！','答案有兩位小數，最後的 0 可以去掉。'),`${fd(rd(a*n))}`)},
+  ()=>{const a=R(11,99)/10,b=R(2,9)/10;return Q(`${fd(a)} × ${fd(b)} ＝ ？`,num('算出答案',rd(a*b),'對！','一位小數乘一位小數，答案兩位。'),`${fd(rd(a*b))}`)},
+  ()=>{const a=R(101,999)/100,b=R(2,9)/10;return Q(`${fd(a)} × ${fd(b)} ＝ ？`,num('算出答案',rd(a*b),'對！','位數加起來是三位。'),`${fd(rd(a*b))}`)},
+  ()=>{const a=R(1,99)/10,k=P([10,100,1000]);return Q(`${fd(a)} × ${k} ＝ ？`,num('算出答案',rd(a*k),'對！',`乘 ${k}，小數點往右移 ${String(k).length-1} 位。`),`${fd(rd(a*k))}`)}]},
+
+{id:'5b5',n:5,t:'大數與折線圖',d:'億、兆怎麼讀，折線圖看變化',
+ ideas:[
+  {h:'四位一節',p:'從個位往左，每四位是一節：個、萬、億、兆。10000 個一萬是一億，10000 個一億是一兆。',q:'一億有幾個零？',a:'一億是 100000000，有 8 個零。'},
+  {h:'讀大數要先分節',p:'350000000 從右邊每四位畫一條線：3,5000,0000，讀作三億五千萬。',q:'2000300 怎麼讀？',a:'分成 200,0300，讀作兩百萬三百。'},
+  {h:'折線圖看上上下下',p:'折線圖用線把點連起來，線往上代表變多，往下代表變少，越斜變化越大。',q:'溫度一天的變化，適合用折線圖嗎？',a:'適合，因為想看的是隨時間怎麼變。'}],
+ parent:['拿新聞上的大數字請他分節讀出來。','問他：一億是幾個一千萬？','看一張折線圖，請他說哪一段變化最大、怎麼看出來的。'],
+ gens:[
+  ()=>{const y=R(1,9),w=R(1,9)*1000,v=y*100000000+w*10000;return {q:`「${y}億${w}萬」寫成數字是多少？`,steps:[
+    pick('萬和億中間要放幾位數字？',['4 位（萬那一節）','2 位','不用放'],0,'對！每一節都有 4 位。',''),
+    num('寫成數字是多少？',v,`對！是 ${v}。`,`${y}，接著萬那一節 ${w}，最後個那一節 0000。`)],
+   sol:`分節來寫：${y} 億｜${w} 萬｜0000，就是 ${v}。`}},
+  ()=>{const digs=[R(1,9),R(0,9),R(0,9),R(0,9),R(0,9),R(0,9),R(0,9),R(0,9),R(0,9)];const nm=['億位','千萬位','百萬位','十萬位','萬位'];const k=R(0,4);const oth=digs.filter((x,i)=>i!==k);const v=P([1,2,3,4,5,6,7,8,9].filter(x=>!oth.includes(x)));digs[k]=v;
+   const s=digs.join('');return {q:`在 ${s} 裡，數字 ${v} 在哪一位？`,steps:[
+    pick('這個數有幾位？最左邊是哪一位？',['9 位，最左邊是億位','8 位，最左邊是千萬位'],0,'對！','從右邊數，第 9 位是億位。'),
+    pick(`${v} 在哪一位？`,nm,k,`對！是${nm[k]}。`,'從最左邊的億位往右：億、千萬、百萬、十萬、萬。')],
+   sol:`${s} 有 9 位，從左邊是億位、千萬位、百萬位、十萬位、萬位……，${v} 在${nm[k]}。`}},
+  ()=>{const k=R(2,90);return {q:`${k} 個一千萬是多少？`,steps:[
+    pick('10 個一千萬是多少？',['一億','一兆','一百萬'],0,'對！',''),
+    num('寫成數字是多少？',k*10000000,`對！是 ${k*10000000}。`,`${k} 後面加 7 個 0。`)],
+   sol:`一千萬是 10000000，${k} 個是 ${k*10000000}。`}},
+  ()=>{const labs=['1月','2月','3月','4月','5月'];let vs;do{vs=labs.map(()=>R(2,9)*10)}while(new Set(vs.slice(1).map((v,i)=>v-vs[i])).size<4);const df=vs.slice(1).map((v,i)=>v-vs[i]);const mi=df.indexOf(Math.max(...df));const ops=labs.slice(1).map((l,i)=>`${labs[i]}到${l}`);
+   return {q:'這是一家書店每個月賣出的書（本）。哪兩個月之間增加最多？',pic:picLine(labs,vs,'本'),steps:[
+    pick('折線圖上，增加最多的地方長什麼樣子？',['往上最斜的那一段','最高的那個點','最低的那個點'],0,'對！線越往上斜，增加越多。',''),
+    pick('哪兩個月之間增加最多？',ops,mi,`對！${ops[mi]}增加了 ${df[mi]} 本。`,'一段一段算後面減前面，看哪段最大。')],
+   sol:`每一段相減：${df.map((d,i)=>ops[i]+' '+(d>=0?'＋':'')+d).join('、')}，最大的是${ops[mi]}。`}},
+  ()=>{const labs=['一','二','三','四','五'].map(x=>'星期'+x);const vs=labs.map(()=>R(18,32));const i=R(0,3);return {q:`這是一週每天中午的氣溫（度）。星期${'一二三四五'[i]}到星期${'一二三四五'[i+1]}，氣溫相差幾度？`,pic:picLine(labs,vs,'度'),steps:[
+    num(`星期${'一二三四五'[i]}是幾度？`,vs[i],'對！','看那個點上面的數字。',{unit:'度'}),
+    num('相差幾度？',Math.abs(vs[i+1]-vs[i]),'對！','大的減小的。',{unit:'度'})],
+   sol:`${vs[i]} 度和 ${vs[i+1]} 度，相差 ${Math.abs(vs[i+1]-vs[i])} 度。`}}],
+ hard:[
+  ()=>{const a=R(1000,9999),b=R(1000,9999);const v=a*10000+b;const r=Math.round(v/10000)*10000;return {q:`${v} 用四捨五入法取到萬位，是多少？`,steps:[
+    pick('要看哪一位？',['千位','萬位','十萬位'],0,'對！取到萬位，看它右邊的千位。',''),
+    num('取到萬位是多少？',r,`對！是 ${r}。`,`千位是 ${String(b).padStart(4,'0')[0]}，0 到 4 捨，5 到 9 進。`)],
+   sol:`千位是 ${String(b).padStart(4,'0')[0]}，${+String(b).padStart(4,'0')[0]>=5?'進一':'捨去'}，得到 ${r}。`}},
+  ()=>{const n=R(2,9);return {q:`一兆是幾個一億？`,steps:[
+    pick('一億再往上四位是哪一節？',['兆','萬','千億'],0,'對！',''),
+    num('一兆是幾個一億？',10000,'對！一萬個一億是一兆。','和一億是一萬個一萬的道理一樣。',{unit:'個'})],
+   sol:`每一節差 10000 倍，所以一兆 ＝ 10000 個一億。`}}],
+ dr:[
+  ()=>{const y=R(1,99),w=R(1,9999);const v=y*100000000+w*10000;return Q(`「${y}億${w}萬」寫成數字`,num('寫成數字',v,'對！','萬那一節要補滿 4 位。'),`${v}`)},
+  ()=>{const k=R(11,99);return Q(`${k} 個一億是多少？`,num('寫成數字',k*100000000,'對！','後面加 8 個 0。'),`${k*100000000}`)},
+  ()=>{const v=R(10,99)*1000000;return Q(`${v} 是幾個一百萬？`,num('是幾個？',v/1000000,'對！','去掉 6 個 0。',{unit:'個'}),`${v/1000000} 個`)},
+  ()=>{const a=R(1,9)*100000000+R(1,9)*10000000,b=R(1,9)*10000000;return Q(`${a} ＋ ${b} ＝ ？`,num('算出答案',a+b,'對！','對齊同一位再加。'),`${a+b}`)},
+  ()=>{const labs=['甲','乙','丙','丁'];const vs=shuffle([20,40,60,80].map(x=>x+R(0,9)));const mi=vs.indexOf(Math.max(...vs));return Q('哪一個最高？',pick('哪一個最高？',labs,mi,'對！','看最高的點。'),`${labs[mi]}是 ${vs[mi]}。`,picLine(labs,vs,'人'))}]},
+
+{id:'5b6',n:6,t:'整數、小數除以整數',d:'除不完的時候，補 0 繼續除',
+ ideas:[
+  {h:'除不完可以補 0',p:'7 ÷ 4 ＝ 1 餘 3。把 3 看成 3.0，就是 30 個 0.1，再除以 4 ……最後得到 1.75。',q:'為什麼可以補 0？',a:'3 和 3.0 一樣大，補 0 只是換成用 0.1 來算。'},
+  {h:'商的小數點對齊被除數',p:'直式算 8.4 ÷ 3，商的小數點要和被除數的小數點對齊，答案是 2.8。',q:'如果忘了對齊會怎樣？',a:'可能寫成 28，大了十倍。'},
+  {h:'分數就是除法',p:'{3/4} 就是 3 ÷ 4 ＝ 0.75。反過來，0.75 是 75 個 0.01，就是 {75/100} ＝ {3/4}。',q:'{1/2} 寫成小數是多少？',a:'1 ÷ 2 ＝ 0.5。'}],
+ parent:['問他：除不完的時候為什麼可以在後面補 0？','請他把 {1/4}、{1/5}、{1/8} 換成小數，說說怎麼算的。','看他寫直式時，問商的小數點要放哪裡。'],
+ gens:[
+  ()=>{const b=P([4,5,8,2]);let a;do{a=R(b+1,b*12)}while(a%b===0);return {q:`${a} ÷ ${b} ＝ ？（除到沒有餘數）`,steps:[
+    num(`${a} ÷ ${b} 先算整數的商是多少？`,Math.floor(a/b),`對！餘 ${a%b}。`,''),
+    pick(`餘下 ${a%b} 怎麼辦？`,[`補 0 變成 ${a%b}.0，繼續除`,'直接丟掉','寫成餘數就好'],0,'對！題目要除到沒有餘數。',''),
+    num('答案是多少？',rd(a/b),`對！${a} ÷ ${b} ＝ ${fd(rd(a/b))}。`,'一直補 0 除到沒有餘數。')],
+   sol:`${a} ÷ ${b} ＝ ${Math.floor(a/b)} 餘 ${a%b}，補 0 繼續除，得到 ${fd(rd(a/b))}。`}},
+  ()=>{const n=P([2,3,4,5,6]),q=R(11,99)/10;const t=rd(q*n);return {q:`一條 ${fd(t)} 公尺的緞帶平分成 ${n} 段，每段幾公尺？`,steps:[
+    pick('要用什麼算？',[`${fd(t)} ÷ ${n}`,`${fd(t)} × ${n}`],0,'對！平分用除法。',''),
+    pick('商的小數點要放在哪裡？',['和被除數的小數點對齊','放在最後面'],0,'對！',''),
+    num('每段幾公尺？',q,`對！${fd(t)} ÷ ${n} ＝ ${fd(q)}。`,'',{unit:'公尺'})],
+   sol:`${fd(t)} ÷ ${n} ＝ ${fd(q)} 公尺。`}},
+  ()=>{const [n,d]=P([[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,8],[3,8],[5,8],[7,8],[1,2],[7,20],[9,25],[3,20]]);return {q:`{${n}/${d}} 寫成小數是多少？`,steps:[
+    pick(`{${n}/${d}} 和哪個除法一樣？`,[`${n} ÷ ${d}`,`${d} ÷ ${n}`],0,'對！分子除以分母。',''),
+    num('寫成小數是多少？',rd(n/d),`對！${n} ÷ ${d} ＝ ${fd(rd(n/d))}。`,'補 0 繼續除。')],
+   sol:`{${n}/${d}} ＝ ${n} ÷ ${d} ＝ ${fd(rd(n/d))}。`}},
+  ()=>{const k=P([2,4,5,6,8,12,15,25,35,45,75]);const f=fr(k,100);return {q:`0.${String(k).padStart(2,'0')} 寫成最簡分數是多少？`,steps:[
+    num(`0.${String(k).padStart(2,'0')} 是幾個 0.01？`,k,'對！',''),
+    num('寫成最簡分數。',{n:k,d:100},`對！{${k}/100} ＝ ${ftxt(k,100)}。`,`先寫成 {${k}/100}，再約分。`,{simp:1})],
+   sol:`0.${String(k).padStart(2,'0')} ＝ {${k}/100} ＝ ${ftxt(k,100)}。`}},
+  ()=>{const xs=[R(20,60),R(20,60),R(20,60)];const s=xs[0]+xs[1]+xs[2];const q=P([4,5,8]);const tot=s;return {q:`三包米重 ${xs.join('、')} 公斤，全部平分成 ${q} 袋，每袋幾公斤？`,steps:[
+    num('一共幾公斤？',tot,'對！','',{unit:'公斤'}),
+    num('每袋幾公斤？',rd(tot/q),`對！${tot} ÷ ${q} ＝ ${fd(rd(tot/q))}。`,'除不完就補 0 繼續除。',{unit:'公斤'})],
+   sol:`共 ${tot} 公斤，${tot} ÷ ${q} ＝ ${fd(rd(tot/q))} 公斤。`}}],
+ hard:[
+  ()=>{const b=P([3,6,7,9]);let a;do{a=R(10,80)}while(a%b===0);const v=Math.round(a/b*10)/10;return {q:`${a} ÷ ${b} 的商，用四捨五入法取到小數第一位。`,steps:[
+    pick('要除到第幾位才知道要不要進位？',['小數第二位','小數第一位','個位'],0,'對！要看下一位。',''),
+    num('取到小數第一位是多少？',v,`對！是 ${v.toFixed(1)}。`,`${a} ÷ ${b} ≈ ${(a/b).toFixed(2)}…`)],
+   sol:`${a} ÷ ${b} ＝ ${(a/b).toFixed(3)}…，看小數第二位決定進位，取到小數第一位是 ${v.toFixed(1)}。`}},
+  ()=>{const [n,d]=P([[3,4],[2,5],[5,8],[7,20],[3,5]]);const x=rd(n/d+P([-0.05,0.05,-0.1,0.1]));const big=n/d>x;return {q:`{${n}/${d}} 和 ${fd(x)}，哪一個比較大？`,steps:[
+    num(`{${n}/${d}} 寫成小數是多少？`,rd(n/d),'對！','分子除以分母。'),
+    pick('哪一個比較大？',[`{${n}/${d}}`,fd(x)],big?0:1,'對！','都變成小數再比。')],
+   sol:`{${n}/${d}} ＝ ${fd(rd(n/d))}，和 ${fd(x)} 比，${big?`{${n}/${d}}`:fd(x)} 比較大。`}}],
+ dr:[
+  ()=>{const b=P([2,4,5,8]);let a;do{a=R(1,60)}while(a%b===0);return Q(`${a} ÷ ${b} ＝ ？`,num('除到沒有餘數',rd(a/b),'對！','補 0 繼續除。'),`${fd(rd(a/b))}`)},
+  ()=>{const n=R(2,9),q=R(11,999)/100;return Q(`${fd(rd(q*n))} ÷ ${n} ＝ ？`,num('算出答案',q,'對！','商的小數點對齊。'),`${fd(q)}`)},
+  ()=>{const [n,d]=P([[1,4],[3,4],[1,5],[4,5],[1,8],[3,8],[1,20],[9,20],[3,25],[1,2]]);return Q(`{${n}/${d}} ＝ ？（寫成小數）`,num('寫成小數',rd(n/d),'對！','分子 ÷ 分母。'),`${fd(rd(n/d))}`)},
+  ()=>{const k=P([5,15,25,35,45,55,65,75,85,95,2,4,6,8]);return Q(`0.${String(k).padStart(2,'0')} ＝ ？（寫成最簡分數）`,num('寫成最簡分數',{n:k,d:100},'對！','先寫成分母 100，再約分。',{simp:1}),`${ftxt(k,100)}`)},
+  ()=>{const a=R(1,99)/10,k=P([10,100]);return Q(`${fd(a)} ÷ ${k} ＝ ？`,num('算出答案',rd(a/k),'對！',`除以 ${k}，小數點往左移 ${String(k).length-1} 位。`),`${fd(rd(a/k))}`)}]},
+
+{id:'5b7',n:7,t:'表面積',d:'把每一面都攤開來算一算',v3:1,v3k:'cube',
+ ideas:[
+  {h:'表面積是所有面的面積加起來',p:'把盒子剪開攤平，看到的展開圖面積，就是它的表面積。',q:'表面積的單位是立方公分嗎？',a:'不是。它是面的大小，用平方公分。'},
+  {h:'長方體有三對一樣的面',p:'長方體有 6 個面：上下一樣、前後一樣、左右一樣。算三種，再乘 2。',q:'正方體呢？',a:'6 個面都一樣大，算一面再乘 6。'},
+  {h:'疊起來會藏住面',p:'兩個正方體黏在一起，黏住的兩面看不到了，所以表面積是 12 面減掉 2 面，剩 10 面。',q:'三個排成一排呢？',a:'黏住 2 處，每處藏 2 面，12 + 6 − 4 = 14 面。'}],
+ parent:['拿一個面紙盒，請他指出哪兩面一樣大。','問他：表面積和體積哪裡不一樣？單位為什麼不同？','用 3D 立體教室的展開圖，請他說每一塊是哪一面。'],
+ gens:[
+  ()=>{const a=R(2,12);return {q:`邊長 ${a} 公分的正方體，表面積是多少？`,pic:picCube(a),steps:[
+    num('一個面的面積是多少？',a*a,`對！${a} × ${a} ＝ ${a*a}。`,'',{unit:'平方公分'}),
+    num('正方體有幾個面？',6,'對！',''),
+    num('表面積是多少？',6*a*a,`對！${a*a} × 6 ＝ ${6*a*a}。`,'',{unit:'平方公分'})],
+   sol:`一面 ${a*a}，六面是 ${6*a*a} 平方公分。`}},
+  ()=>{const l=R(4,12),w=R(2,8),h=R(2,9);const s1=l*w,s2=l*h,s3=w*h;return {q:`長 ${l}、寬 ${w}、高 ${h} 公分的長方體，表面積是多少？`,pic:picBox(l,w,h),steps:[
+    num('上面（長 × 寬）的面積是多少？',s1,'對！','',{unit:'平方公分'}),
+    num('前面（長 × 高）的面積是多少？',s2,'對！','',{unit:'平方公分'}),
+    num('側面（寬 × 高）的面積是多少？',s3,'對！','',{unit:'平方公分'}),
+    num('表面積是多少？',2*(s1+s2+s3),`對！（${s1} ＋ ${s2} ＋ ${s3}）× 2 ＝ ${2*(s1+s2+s3)}。`,'每一種都有兩面。',{unit:'平方公分'})],
+   sol:`三種面 ${s1}、${s2}、${s3}，加起來乘 2，表面積是 ${2*(s1+s2+s3)} 平方公分。`}},
+  ()=>{const l=R(10,30),w=R(8,20),h=R(5,15);const S0=l*w+2*l*h+2*w*h;return {q:`做一個長 ${l}、寬 ${w}、高 ${h} 公分、沒有蓋子的紙盒，至少要多少平方公分的紙？`,steps:[
+    num('沒有蓋子，有幾個面？',5,'對！','少了上面。'),
+    num('需要多少平方公分？',S0,`對！底 ${l*w}，前後 ${2*l*h}，左右 ${2*w*h}，共 ${S0}。`,'底一面、前後兩面、左右兩面。',{unit:'平方公分'})],
+   sol:`底 ${l*w} ＋ 前後 ${2*l*h} ＋ 左右 ${2*w*h} ＝ ${S0} 平方公分。`}},
+  ()=>{const a=R(2,10);return {q:`一個正方體的表面積是 ${6*a*a} 平方公分，它的邊長是幾公分？`,steps:[
+    num('一個面是多少平方公分？',a*a,`對！${6*a*a} ÷ 6 ＝ ${a*a}。`,'6 個面一樣大。',{unit:'平方公分'}),
+    num('邊長是幾公分？',a,`對！${a} × ${a} ＝ ${a*a}。`,'哪個數自己乘自己等於它？',{unit:'公分'})],
+   sol:`一面 ${6*a*a} ÷ 6 ＝ ${a*a}，${a} × ${a} ＝ ${a*a}，邊長 ${a} 公分。`}},
+  ()=>{const a=R(2,8);return {q:`兩個邊長 ${a} 公分的正方體黏成一個長方體，表面積是多少？`,steps:[
+    num('黏住以後，看得到的正方形面有幾個？',10,'對！12 面藏住 2 面。','每個 6 面，黏住的地方兩邊各藏 1 面。',{unit:'個'}),
+    num('表面積是多少？',10*a*a,`對！${a*a} × 10 ＝ ${10*a*a}。`,'',{unit:'平方公分'})],
+   sol:`12 面少了黏住的 2 面，剩 10 面，${10*a*a} 平方公分。`}}],
+ hard:[
+  ()=>{const n=R(3,8),a=R(1,4);const faces=4*n+2;return {q:`${n} 個邊長 ${a} 公分的正方體排成一排，表面積是多少？`,steps:[
+    num(`黏住的地方有幾處？`,n-1,'對！','排成一排，相鄰的兩個黏一處。',{unit:'處'}),
+    num('看得到的面有幾個？',faces,`對！${6*n} − ${2*(n-1)} ＝ ${faces}。`,'每處藏 2 面。',{unit:'個'}),
+    num('表面積是多少？',faces*a*a,'對！','',{unit:'平方公分'})],
+   sol:`共 ${6*n} 面，${n-1} 處各藏 2 面，剩 ${faces} 面，表面積 ${faces*a*a} 平方公分。`}},
+  ()=>{const l=R(6,14),w=R(3,8),h=R(3,8);return {q:`長 ${l}、寬 ${w}、高 ${h} 公分的長方體，從中間平行左右兩面切成兩塊。兩塊的表面積加起來比原來多多少？`,steps:[
+    pick('切開後多出了什麼？',['兩個新的切面','一個新的切面','什麼都沒多'],0,'對！切一刀多出兩面。',''),
+    num('一個切面的面積是多少？',w*h,`對！和左右面一樣，${w} × ${h}。`,'',{unit:'平方公分'}),
+    num('多了多少？',2*w*h,'對！','',{unit:'平方公分'})],
+   sol:`切一刀多兩個 ${w} × ${h} 的面，多了 ${2*w*h} 平方公分。`}}],
+ dr:[
+  ()=>{const a=R(2,15);return Q(`邊長 ${a} 公分的正方體表面積是多少？`,num('表面積',6*a*a,'對！','一面乘 6。',{unit:'平方公分'}),`${a*a} × 6 ＝ ${6*a*a}`)},
+  ()=>{const l=R(3,15),w=R(2,10),h=R(2,10);return Q(`長 ${l}、寬 ${w}、高 ${h} 公分的長方體表面積是多少？`,num('表面積',2*(l*w+l*h+w*h),'對！','三種面加起來乘 2。',{unit:'平方公分'}),`（${l*w} ＋ ${l*h} ＋ ${w*h}）× 2 ＝ ${2*(l*w+l*h+w*h)}`)},
+  ()=>{const a=R(2,12);return Q(`正方體表面積 ${6*a*a} 平方公分，一個面是多少？`,num('一個面',a*a,'對！','除以 6。',{unit:'平方公分'}),`${6*a*a} ÷ 6 ＝ ${a*a}`)},
+  ()=>{const l=R(3,12),w=R(2,8),h=R(2,8);return Q(`沒有蓋子的長方體盒子，長 ${l}、寬 ${w}、高 ${h} 公分，要用多少紙？`,num('要用多少平方公分？',l*w+2*l*h+2*w*h,'對！','少了上面。',{unit:'平方公分'}),`${l*w+2*l*h+2*w*h} 平方公分`)},
+  ()=>{const k=P([2,3]);return Q(`正方體的邊長變成 ${k} 倍，表面積變成幾倍？`,num('幾倍？',k*k,'對！','一個面的長和寬都變了。',{unit:'倍'}),`${k} × ${k} ＝ ${k*k} 倍`)}]},
+
+{id:'5b8',n:8,t:'比率與百分率',d:'部分占全部的多少？把全部看成 100',
+ ideas:[
+  {h:'比率 ＝ 部分 ÷ 全部',p:'全班 25 人，10 人戴眼鏡，戴眼鏡的比率是 10 ÷ 25 ＝ {2/5}，也可以寫成 0.4。',q:'比率會比 1 大嗎？',a:'部分不會比全部多，所以這種比率最多是 1。'},
+  {h:'百分率：全部當成 100',p:'0.4 ＝ {40/100}，寫成 40%，讀作百分之四十。',q:'100% 代表什麼？',a:'代表全部。'},
+  {h:'打折就是百分率',p:'打八折是原價的 80%，打七五折是 75%。1000 元打八折要付 800 元。',q:'打九折比打八折便宜嗎？',a:'不是。九折付 90%，八折只付 80%，八折比較便宜。'}],
+ parent:['逛賣場時問他：打七折要付原價的多少？','請他把 {1/4}、0.25、25% 說成同一件事。','問他：全班一半的人是百分之多少？'],
+ gens:[
+  ()=>{const N=P([20,25,50]),k=R(1,N-1);const f=fr(k,N);return {q:`全班 ${N} 人，有 ${k} 人戴眼鏡。戴眼鏡的人占全班的比率是多少？是百分之幾？`,steps:[
+    pick('比率怎麼算？',[`${k} ÷ ${N}`,`${N} ÷ ${k}`,`${N} − ${k}`],0,'對！部分 ÷ 全部。',''),
+    num('比率寫成最簡分數。',{n:k,d:N},`對！是 ${ftxt(k,N)}。`,'',{simp:1}),
+    num('是百分之幾？',rd(k/N*100),`對！是 ${fd(rd(k/N*100))}%。`,'換成分母是 100 的分數。',{unit:'%'})],
+   sol:`${k} ÷ ${N} ＝ ${ftxt(k,N)} ＝ ${fd(rd(k/N*100))}%。`}},
+  ()=>{const p=R(4,30)*100,[nm,r]=P([['八折',80],['七五折',75],['九折',90],['六折',60],['七折',70],['八五折',85]]);return {q:`一件外套原價 ${p} 元，打${nm}，要付多少元？`,steps:[
+    pick(`打${nm}要付原價的多少？`,[`${r}%`,`${100-r}%`],0,'對！',`${nm}是原價的百分之${r}。`),
+    num('要付多少元？',p*r/100,`對！${p} × ${r/100} ＝ ${p*r/100}。`,'原價乘百分率。',{unit:'元'})],
+   sol:`打${nm}是 ${r}%，${p} × ${r}% ＝ ${p*r/100} 元。`}},
+  ()=>{const k=R(1,99);return {q:`0.${String(k).padStart(2,'0')} 寫成百分率是多少？`,steps:[
+    num(`0.${String(k).padStart(2,'0')} 是百分之幾？`,k,`對！${k}%。`,'0.01 就是 1%。',{unit:'%'})],
+   sol:`0.${String(k).padStart(2,'0')} ＝ {${k}/100} ＝ ${k}%。`}},
+  ()=>{const k=P([5,10,12,15,20,25,30,35,40,45,50,60,75,80]);return {q:`${k}% 寫成最簡分數是多少？`,steps:[
+    num(`${k}% 先寫成分母 100 的分數，分子是多少？`,k,'對！','',{}),
+    num('寫成最簡分數。',{n:k,d:100},`對！${ftxt(k,100)}。`,'約分。',{simp:1})],
+   sol:`${k}% ＝ {${k}/100} ＝ ${ftxt(k,100)}。`}},
+  ()=>{const s=P([10,20,25,40,50]),m=R(1,s-1);return {q:`小華投籃 ${s} 次，進了 ${m} 次。命中率是百分之幾？`,steps:[
+    pick('命中率是誰除以誰？',[`進的次數 ÷ 投的次數`,`投的次數 ÷ 進的次數`],0,'對！',''),
+    num('命中率是百分之幾？',rd(m/s*100),`對！${m} ÷ ${s} ＝ ${fd(rd(m/s))}，是 ${fd(rd(m/s*100))}%。`,'',{unit:'%'})],
+   sol:`${m} ÷ ${s} ＝ ${fd(rd(m/s))} ＝ ${fd(rd(m/s*100))}%。`}}],
+ hard:[
+  ()=>{const p=R(5,20)*100;const a=p*0.8,b=a*0.9;return {q:`一台電扇原價 ${p} 元，先打八折，結帳時再打九折。最後付多少元？`,steps:[
+    num('打八折後是多少元？',a,'對！',`${p} × 0.8。`,{unit:'元'}),
+    pick('再打九折，是誰的 90%？',['打完八折的價錢','原價'],0,'對！',''),
+    num('最後付多少元？',rd(b),`對！${a} × 0.9 ＝ ${fd(rd(b))}。`,'',{unit:'元'})],
+   sol:`${p} × 0.8 ＝ ${a}，${a} × 0.9 ＝ ${fd(rd(b))} 元。八折再九折是七二折，不是七折。`}},
+  ()=>{const t=P([100,200,250,400,500]),s=t*P([0.1,0.2,0.15,0.25,0.05,0.12]);return {q:`把 ${s} 克糖溶在水裡，糖水一共 ${t} 克。糖占糖水的百分之幾？`,steps:[
+    pick('全部是什麼？',['糖水','水','糖'],0,'對！題目問占糖水的多少。',''),
+    num('糖占百分之幾？',rd(s/t*100),'對！',`${s} ÷ ${t}，再換成百分率。`,{unit:'%'})],
+   sol:`${s} ÷ ${t} ＝ ${fd(rd(s/t))} ＝ ${fd(rd(s/t*100))}%。`}}],
+ dr:[
+  ()=>{const k=R(1,99);return Q(`0.${String(k).padStart(2,'0')} ＝ ？%`,num('百分之幾',k,'對！','乘 100。',{unit:'%'}),`${k}%`)},
+  ()=>{const k=R(1,150);return Q(`${k}% ＝ ？（寫成小數）`,num('寫成小數',rd(k/100),'對！','除以 100。'),`${fd(rd(k/100))}`)},
+  ()=>{const [n,d]=P([[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10],[1,20],[3,20],[1,25]]);return Q(`{${n}/${d}} ＝ ？%`,num('百分之幾',rd(n/d*100),'對！','換成分母 100。',{unit:'%'}),`${fd(rd(n/d*100))}%`)},
+  ()=>{const p=R(2,40)*50,[nm,r]=P([['八折',80],['七折',70],['九折',90],['五折',50],['八五折',85]]);return Q(`原價 ${p} 元打${nm}，是多少元？`,num('多少元',p*r/100,'對！',`乘 ${r}%。`,{unit:'元'}),`${p} × ${r}% ＝ ${p*r/100}`)},
+  ()=>{const N=P([20,25,40,50]),k=R(1,N-1);return Q(`${N} 人裡有 ${k} 人，占百分之幾？`,num('百分之幾',rd(k/N*100),'對！','部分 ÷ 全部 × 100。',{unit:'%'}),`${fd(rd(k/N*100))}%`)}]},
+
+{id:'5b9',n:9,t:'時間的乘除',d:'60 進一，先換成分或秒再算',
+ ideas:[
+  {h:'時間不是十進位',p:'1 日 ＝ 24 時，1 時 ＝ 60 分，1 分 ＝ 60 秒。分滿 60 要進 1 時，不是滿 100。',q:'1 時 70 分可以怎麼寫？',a:'70 分是 1 時 10 分，所以是 2 時 10 分。'},
+  {h:'時間乘法：分和時分開乘',p:'每天運動 1 時 20 分，3 天是 3 時 60 分，60 分進位成 1 時，所以是 4 時。',q:'為什麼最後要檢查分有沒有超過 60？',a:'因為 60 分就是 1 時，要進位。'},
+  {h:'時間除法：換成小單位再分',p:'2 時 30 分平分成 3 段，先換成 150 分，150 ÷ 3 ＝ 50 分。',q:'1.5 時是 1 時 50 分嗎？',a:'不是。0.5 時是半小時，30 分，所以 1.5 時 ＝ 1 時 30 分。'}],
+ parent:['問他：1.5 時是幾分鐘？為什麼不是 150 分？','一起算算看，一週總共看了多少時間的電視。','問他：時間除法為什麼先換成分比較好算？'],
+ gens:[
+  ()=>{const h=R(0,1),m=R(25,50),n=R(3,7);const tot=(h*60+m)*n;return {q:`小芳每天練琴 ${h?h+' 時 ':''}${m} 分，${n} 天一共練了幾時幾分？`,steps:[
+    num('每天是幾分鐘？',h*60+m,'對！','1 時是 60 分。',{unit:'分'}),
+    num(`${n} 天一共幾分鐘？`,tot,`對！${h*60+m} × ${n} ＝ ${tot}。`,'',{unit:'分'}),
+    num('是幾時？（先寫時）',Math.floor(tot/60),`對！${tot} 分 ＝ ${Math.floor(tot/60)} 時 ${tot%60} 分。`,'除以 60。',{unit:'時'}),
+    num('還有幾分？',tot%60,'對！','餘數就是分。',{unit:'分'})],
+   sol:`每天 ${h*60+m} 分，${n} 天共 ${tot} 分 ＝ ${Math.floor(tot/60)} 時 ${tot%60} 分。`}},
+  ()=>{const n=P([3,4,5,6]),per=R(25,50);const tot=per*n;return {q:`${Math.floor(tot/60)} 時 ${tot%60} 分平分成 ${n} 段，每段幾分？`,steps:[
+    num('先換成幾分鐘？',tot,'對！','時乘 60 再加分。',{unit:'分'}),
+    num('每段幾分？',per,`對！${tot} ÷ ${n} ＝ ${per}。`,'',{unit:'分'})],
+   sol:`${tot} 分 ÷ ${n} ＝ ${per} 分。`}},
+  ()=>{const x=P([1.5,2.5,0.5,1.2,0.25,0.75,2.4,3.5,0.1]);return {q:`${x} 時是幾分鐘？`,steps:[
+    pick('要乘多少？',['60','100','24'],0,'對！1 時 ＝ 60 分。',''),
+    num('是幾分鐘？',rd(x*60),`對！${x} × 60 ＝ ${fd(rd(x*60))}。`,'',{unit:'分'})],
+   sol:`${x} × 60 ＝ ${fd(rd(x*60))} 分。`}},
+  ()=>{const [n,d]=P([[1,4],[3,4],[1,3],[2,3],[1,6],[5,6],[1,5],[2,5],[1,12],[7,12]]);return {q:`{${n}/${d}} 時是幾分鐘？`,steps:[
+    num(`{1/${d}} 時是幾分？`,60/d,`對！60 ÷ ${d} ＝ ${60/d}。`,'',{unit:'分'}),
+    num(`{${n}/${d}} 時是幾分？`,60*n/d,'對！','',{unit:'分'})],
+   sol:`60 ÷ ${d} × ${n} ＝ ${60*n/d} 分。`}},
+  ()=>{const m=R(2,4),s=R(10,50),n=R(3,6);const tot=(m*60+s)*n;return {q:`一首歌長 ${m} 分 ${s} 秒，連續播 ${n} 次，一共幾秒？是幾分幾秒？`,steps:[
+    num('一首歌是幾秒？',m*60+s,'對！','',{unit:'秒'}),
+    num(`${n} 次共幾秒？`,tot,'對！','',{unit:'秒'}),
+    num('是幾分？',Math.floor(tot/60),'對！','除以 60。',{unit:'分'}),
+    num('還有幾秒？',tot%60,'對！','',{unit:'秒'})],
+   sol:`${m*60+s} × ${n} ＝ ${tot} 秒 ＝ ${Math.floor(tot/60)} 分 ${tot%60} 秒。`}}],
+ hard:[
+  ()=>{const h=R(20,23),m=R(10,50),dh=R(24-h,8),dm=R(10,50);const t=h*60+m+dh*60+dm,t2=t-24*60;return {q:`一班夜車晚上 ${h}:${String(m).padStart(2,'0')} 出發，開了 ${dh} 時 ${dm} 分到站。到站是隔天的幾點幾分？`,steps:[
+    num('出發加上時間，一共是幾時幾分？先算是幾點（可以超過 24）',Math.floor(t/60),`對！${h} 時 ${m} 分 ＋ ${dh} 時 ${dm} 分 ＝ ${Math.floor(t/60)} 時 ${t%60} 分。`,'分滿 60 要進位。',{unit:'時'}),
+    pick('超過 24 時要怎麼辦？',['減 24，變成隔天的時刻','不用管'],0,'對！',''),
+    num('隔天的幾點？',Math.floor(t2/60),`對！${Math.floor(t2/60)} 點 ${t2%60} 分。`,'',{unit:'點'}),
+    num('幾分？',t2%60,'對！','',{unit:'分'})],
+   sol:`${h}:${String(m).padStart(2,'0')} 加 ${dh} 時 ${dm} 分是 ${Math.floor(t/60)} 時 ${t%60} 分，減 24 時，是隔天 ${Math.floor(t2/60)} 點 ${t2%60} 分。`}},
+  ()=>{const s=R(5,20),d=R(5,12);return {q:`一個時鐘每天慢 ${s} 秒，${d} 天後一共慢了幾秒？是幾分幾秒？`,steps:[
+    num('一共慢幾秒？',s*d,'對！','',{unit:'秒'}),
+    num('是幾分？',Math.floor(s*d/60),'對！','',{unit:'分'}),
+    num('還有幾秒？',s*d%60,'對！','',{unit:'秒'})],
+   sol:`${s} × ${d} ＝ ${s*d} 秒 ＝ ${Math.floor(s*d/60)} 分 ${s*d%60} 秒。`}}],
+ dr:[
+  ()=>{const h=R(1,5),m=R(1,59);return Q(`${h} 時 ${m} 分 ＝ ？ 分`,num('幾分',h*60+m,'對！','時乘 60 再加分。',{unit:'分'}),`${h*60+m} 分`)},
+  ()=>{const t=R(61,400);return Q(`${t} 分是幾時？（只寫時，分先不管）`,num('幾時',Math.floor(t/60),'對！','除以 60 的商。',{unit:'時'}),`${Math.floor(t/60)} 時 ${t%60} 分`)},
+  ()=>{const x=P([1.5,2.5,0.5,0.2,1.25,0.75,3.5]);return Q(`${x} 時 ＝ ？ 分`,num('幾分',rd(x*60),'對！','乘 60。',{unit:'分'}),`${fd(rd(x*60))} 分`)},
+  ()=>{const d=R(2,7);return Q(`${d} 日是幾時？`,num('幾時',d*24,'對！','1 日 ＝ 24 時。',{unit:'時'}),`${d*24} 時`)},
+  ()=>{const m=R(10,40),n=R(2,6);return Q(`每次 ${m} 分，${n} 次共幾分？`,num('幾分',m*n,'對！','',{unit:'分'}),`${m*n} 分`)}]},
+
+{id:'5b10',n:10,t:'生活中的大單位',d:'公里、公噸、公畝、公頃、平方公里',
+ ideas:[
+  {h:'大東西用大單位',p:'學校到車站的距離用公里，一台卡車的重量用公噸，一片稻田用公頃，一個城市用平方公里。',q:'1 公里是幾公尺？',a:'1000 公尺。'},
+  {h:'公畝和公頃是怎麼來的',p:'邊長 10 公尺的正方形是 1 公畝（100 平方公尺）；邊長 100 公尺的正方形是 1 公頃（10000 平方公尺）。',q:'1 公頃是幾公畝？',a:'100 公畝。'},
+  {h:'1 平方公里 ＝ 100 公頃',p:'邊長 1 公里（1000 公尺）的正方形是 1 平方公里，1000 × 1000 ＝ 1000000 平方公尺 ＝ 100 公頃。',q:'1 公噸是幾公斤？',a:'1000 公斤。'}],
+ parent:['開車時看路牌，問他：還有幾公里？是幾公尺？','問他：1 公頃為什麼是 10000 平方公尺？','請他舉例說說看，生活中什麼東西會用公噸。'],
+ gens:[
+  ()=>{const k=R(1,9),m=R(1,9)*100;return {q:`${k} 公里 ${m} 公尺是多少公尺？`,steps:[
+    num(`${k} 公里是幾公尺？`,k*1000,'對！','1 公里 ＝ 1000 公尺。',{unit:'公尺'}),
+    num('一共是幾公尺？',k*1000+m,'對！','',{unit:'公尺'})],
+   sol:`${k} 公里 ＝ ${k*1000} 公尺，加 ${m} 是 ${k*1000+m} 公尺。`}},
+  ()=>{const t=R(2,9),kg=R(1,9)*100;return {q:`一台卡車載了 ${t} 公噸 ${kg} 公斤的沙，是多少公斤？`,steps:[
+    num(`${t} 公噸是幾公斤？`,t*1000,'對！','1 公噸 ＝ 1000 公斤。',{unit:'公斤'}),
+    num('一共多少公斤？',t*1000+kg,'對！','',{unit:'公斤'})],
+   sol:`${t*1000} ＋ ${kg} ＝ ${t*1000+kg} 公斤。`}},
+  ()=>{const l=R(2,9)*10,w=R(1,5)*10;return {q:`一塊長方形菜園長 ${l} 公尺、寬 ${w} 公尺，面積是幾公畝？`,steps:[
+    num('面積是幾平方公尺？',l*w,'對！','',{unit:'平方公尺'}),
+    pick('1 公畝是幾平方公尺？',['100','1000','10000'],0,'對！邊長 10 公尺的正方形。',''),
+    num('是幾公畝？',l*w/100,'對！','除以 100。',{unit:'公畝'})],
+   sol:`${l} × ${w} ＝ ${l*w} 平方公尺 ＝ ${fd(l*w/100)} 公畝。`}},
+  ()=>{const l=R(2,9)*100,w=R(1,5)*100;return {q:`一片長方形稻田長 ${l} 公尺、寬 ${w} 公尺，是幾公頃？`,steps:[
+    num('面積是幾平方公尺？',l*w,'對！','',{unit:'平方公尺'}),
+    num('是幾公頃？',l*w/10000,'對！1 公頃 ＝ 10000 平方公尺。','除以 10000。',{unit:'公頃'})],
+   sol:`${l*w} 平方公尺 ÷ 10000 ＝ ${fd(l*w/10000)} 公頃。`}},
+  ()=>{const k=R(2,9);return {q:`${k} 平方公里是幾公頃？`,steps:[
+    pick('1 平方公里是幾公頃？',['100','10','1000'],0,'對！',''),
+    num('是幾公頃？',k*100,'對！','',{unit:'公頃'})],
+   sol:`1 平方公里 ＝ 100 公頃，${k} 平方公里 ＝ ${k*100} 公頃。`}}],
+ hard:[
+  ()=>{const k=R(2,6),w=R(2,9)*100;return {q:`一塊長方形土地長 ${k} 公里、寬 ${w} 公尺，面積是幾公頃？`,steps:[
+    pick('長和寬的單位不一樣，先怎麼做？',[`把 ${k} 公里換成 ${k*1000} 公尺`,'直接相乘'],0,'對！單位要一樣才能乘。',''),
+    num('面積是幾平方公尺？',k*1000*w,'對！','',{unit:'平方公尺'}),
+    num('是幾公頃？',k*1000*w/10000,'對！','',{unit:'公頃'})],
+   sol:`${k*1000} × ${w} ＝ ${k*1000*w} 平方公尺 ＝ ${fd(k*1000*w/10000)} 公頃。`}},
+  ()=>{const k=R(3,8);return {q:`操場一圈 400 公尺，要跑 ${k} 公里，需要跑幾圈？`,steps:[
+    num(`${k} 公里是幾公尺？`,k*1000,'對！','',{unit:'公尺'}),
+    num('要跑幾圈？',k*1000/400,`對！${k*1000} ÷ 400 ＝ ${fd(k*1000/400)}。`,'',{unit:'圈'})],
+   sol:`${k*1000} ÷ 400 ＝ ${fd(k*1000/400)} 圈。`}}],
+ dr:[
+  ()=>{const m=R(1100,9900);return Q(`${m} 公尺是幾公里？（寫成小數）`,num('幾公里',m/1000,'對！','除以 1000。',{unit:'公里'}),`${fd(m/1000)} 公里`)},
+  ()=>{const t=R(2,30);return Q(`${t} 公噸 ＝ ？ 公斤`,num('幾公斤',t*1000,'對！','',{unit:'公斤'}),`${t*1000} 公斤`)},
+  ()=>{const h=R(2,20);return Q(`${h} 公頃 ＝ ？ 平方公尺`,num('幾平方公尺',h*10000,'對！','',{unit:'平方公尺'}),`${h*10000}`)},
+  ()=>{const h=R(2,20);return Q(`${h} 公頃 ＝ ？ 公畝`,num('幾公畝',h*100,'對！','',{unit:'公畝'}),`${h*100} 公畝`)},
+  ()=>{const a=R(2,90)*100;return Q(`${a} 平方公尺 ＝ ？ 公畝`,num('幾公畝',a/100,'對！','',{unit:'公畝'}),`${a/100} 公畝`)}]}
+];
+
+const isPr=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+const pfac=n=>{const o=[];let x=n;for(let p=2;x>1;p++)while(x%p===0){o.push(p);x/=p}return o};
+const U6A=[
+{id:'6a1',n:1,t:'最大公因數與最小公倍數',d:'質數、質因數分解，用短除法一次找出來',
+ ideas:[
+  {h:'質數只有兩個因數',p:'2、3、5、7、11 這些數，因數只有 1 和自己，叫做質數。像 6 還有 2 和 3 當因數，叫合數。1 不是質數也不是合數。',q:'2 是質數嗎？',a:'是。2 的因數只有 1 和 2，而且它是唯一的偶數質數。'},
+  {h:'質因數分解：拆到不能再拆',p:'把 60 拆成質數相乘：60 ＝ 2 × 30 ＝ 2 × 2 × 15 ＝ 2 × 2 × 3 × 5。每一個都是質數，就拆完了。',q:'60 ＝ 4 × 15 算拆完了嗎？',a:'沒有。4 和 15 都不是質數，還可以再拆。'},
+  {h:'短除法：一起拆',p:'把兩個數並排，用它們共同的質因數一直往下除。左邊除過的數相乘是最大公因數，再乘上最下面剩下的數，就是最小公倍數。',q:'為什麼最下面剩下的兩個數要互質才停？',a:'它們還有公因數的話，就表示還能一起除，左邊的數還不夠大。'}],
+ parent:['問他：1 為什麼不是質數？','請他用短除法算 24 和 36，邊算邊說每一步在做什麼。','問他：生活中什麼時候會用到最小公倍數？'],
+ gens:[
+  ()=>{const n=R(2,60);const p=isPr(n);return {q:`${n} 是質數還是合數？`,steps:[
+    pick('質數的因數有幾個？',['只有 1 和自己，兩個','三個以上','只有一個'],0,'對！',''),
+    pick(`${n} 是什麼？`,['質數','合數'],p?0:1,p?`對！${n} 只能被 1 和 ${n} 整除。`:`對！${n} 還能被 ${pfac(n)[0]} 整除。`,'從 2、3、5、7 試試看能不能整除。')],
+   sol:p?`${n} 只有 1 和 ${n} 兩個因數，是質數。`:`${n} 可以被 ${pfac(n)[0]} 整除，因數超過兩個，是合數。`}},
+  ()=>{let n;do{n=P([2,2,2,3,3,5,7]);for(let i=0;i<R(2,3);i++)n*=P([2,2,3,3,5,7])}while(n>300||pfac(n).length<3);const f=pfac(n);const right=f.join(' × ');
+    const w1=[f[0]*f[1],...f.slice(2)].join(' × '),w2=`${f[0]} × ${n/f[0]}`,w3=[...f.slice(0,-1),f[f.length-1]+2].join(' × ');
+    return {q:`把 ${n} 做質因數分解。`,steps:[
+    num(`${n} 最小的質因數是多少？`,f[0],'對！','從 2 開始試。'),
+    pick('哪一個是正確的質因數分解？',shuffle([right,w1,w2,w3].filter((x,i,a)=>a.indexOf(x)===i)),-1,`對！${n} ＝ ${right}，每一個都是質數。`,'每一個數都要是質數，而且乘起來要等於 '+n+'。')].map(st=>{if(st.k==='pick')st.a=st.opts.indexOf(right);return st}),
+    sol:`一直用質數去除：${n} ＝ ${right}。`}},
+  ()=>{let g,x,y;do{g=R(2,12);x=R(2,9);y=R(2,9)}while(x===y||gcd(x,y)!==1||g*x>99||g*y>99);const a=g*x,b=g*y;return {q:`用短除法找 ${a} 和 ${b} 的最大公因數。`,steps:[
+    pick('短除法左邊寫的數，要是什麼？',['兩個數的公因數（最好是質數）','隨便一個數','兩個數的和'],0,'對！要能同時整除兩個數。',''),
+    pick(`除到最下面剩下 ${x} 和 ${y}，為什麼可以停？`,[`${x} 和 ${y} 除了 1 沒有公因數了`,'因為數字變小了'],0,'對！互質就停。',''),
+    num('最大公因數是多少？',g,`對！左邊的數乘起來是 ${g}。`,'把左邊除過的數乘起來。')],
+   sol:`${a} 和 ${b} 用短除法一直除到剩 ${x} 和 ${y}，左邊相乘是 ${g}，就是最大公因數。`}},
+  ()=>{let g,x,y;do{g=R(2,9);x=R(2,7);y=R(2,7)}while(x===y||gcd(x,y)!==1);const a=g*x,b=g*y;return {q:`${a} 和 ${b} 的最小公倍數是多少？`,steps:[
+    num('先找最大公因數是多少？',g,'對！','用短除法。'),
+    num('最下面剩下的兩個數相乘是多少？',x*y,`對！${x} × ${y} ＝ ${x*y}。`,`${a} ÷ ${g} 和 ${b} ÷ ${g}。`),
+    num('最小公倍數是多少？',g*x*y,`對！${g} × ${x*y} ＝ ${g*x*y}。`,'左邊乘下面。')],
+   sol:`短除法：左邊 ${g}，下面 ${x} 和 ${y}，最小公倍數 ＝ ${g} × ${x} × ${y} ＝ ${g*x*y}。`}},
+  ()=>{let a,b;do{a=P([6,8,10,12,15,20]);b=P([8,9,10,12,15,18,20])}while(a===b||lcm(a,b)>60||lcm(a,b)===Math.max(a,b));const L=lcm(a,b);return {q:`甲公車每 ${a} 分鐘一班，乙公車每 ${b} 分鐘一班。早上 7:00 兩班車一起出發，下一次一起出發是幾點幾分？`,steps:[
+    pick('要找什麼？',[`${a} 和 ${b} 的最小公倍數`,`${a} 和 ${b} 的最大公因數`,`${a} ＋ ${b}`],0,'對！一起出發的時間，兩個都要是倍數，而且要最早。',''),
+    num('過了幾分鐘？',L,`對！最小公倍數是 ${L}。`,'',{unit:'分'}),
+    num('是 7 點幾分？',L%60,`對！7:${String(L%60).padStart(2,'0')}。`,'',{unit:'分'})],
+   sol:`${a} 和 ${b} 的最小公倍數是 ${L}，過 ${L} 分鐘，${L===60?'8:00':'7:'+String(L).padStart(2,'0')} 再一起出發。`}}],
+ hard:[
+  ()=>{let g,x,y;do{g=R(2,9);x=R(2,8);y=R(2,8)}while(x===y||gcd(x,y)!==1);const a=g*x,b=g*y,L=g*x*y;return {q:`兩個數的最大公因數是 ${g}，最小公倍數是 ${L}。其中一個數是 ${a}，另一個數是多少？`,steps:[
+    pick('有什麼關係可以用？',['兩數相乘 ＝ 最大公因數 × 最小公倍數','兩數相加 ＝ 最小公倍數','沒有關係'],0,'對！',''),
+    num('最大公因數 × 最小公倍數是多少？',g*L,'對！',''),
+    num('另一個數是多少？',b,`對！${g*L} ÷ ${a} ＝ ${b}。`,'')],
+   sol:`兩數相乘 ＝ ${g} × ${L} ＝ ${g*L}，另一個數 ＝ ${g*L} ÷ ${a} ＝ ${b}。`}},
+  ()=>{let a,b;do{a=P([3,4,5,6]);b=P([4,5,6,8,9])}while(a===b);const r=1;const L=lcm(a,b);return {q:`一盒糖果，${a} 顆 ${a} 顆數會剩 1 顆，${b} 顆 ${b} 顆數也剩 1 顆。這盒糖果最少有幾顆？（比 1 多）`,steps:[
+    pick('拿走 1 顆以後，剩下的數會怎樣？',[`是 ${a} 和 ${b} 的公倍數`,`是 ${a} 和 ${b} 的公因數`],0,'對！拿掉多的 1 顆就剛好數完。',''),
+    num(`${a} 和 ${b} 的最小公倍數是多少？`,L,'對！',''),
+    num('最少有幾顆？',L+1,`對！${L} ＋ 1 ＝ ${L+1}。`,'',{unit:'顆'})],
+   sol:`拿走 1 顆是 ${a} 和 ${b} 的公倍數，最小是 ${L}，所以最少 ${L+1} 顆。`}}],
+ dr:[
+  ()=>{const ps=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47];const p=P(ps);const c=P([9,15,21,25,27,33,35,39,49,51]);const o=shuffle([p,c,c+2===p?c+4:c+2].map(String));return Q('哪一個是質數？',pick('哪一個是質數？',[...new Set(o)],[...new Set(o)].indexOf(String(p)),'對！','只能被 1 和自己整除。'),`${p} 是質數。`)},
+  ()=>{let g,x,y;do{g=R(2,15);x=R(2,9);y=R(2,9)}while(x===y||gcd(x,y)!==1);return Q(`${g*x} 和 ${g*y} 的最大公因數是多少？`,num('最大公因數',g,'對！','用短除法。'),`${g}`)},
+  ()=>{let g,x,y;do{g=R(2,8);x=R(2,7);y=R(2,7)}while(x===y||gcd(x,y)!==1);return Q(`${g*x} 和 ${g*y} 的最小公倍數是多少？`,num('最小公倍數',g*x*y,'對！','最大公因數乘下面剩下的兩個數。'),`${g*x*y}`)},
+  ()=>{let n;do{n=P([2,3,5])*P([2,3,5,7])*P([2,3,5,7])}while(n<20);const f=pfac(n);return Q(`${n} 的質因數裡，最大的是多少？`,num('最大的質因數',f[f.length-1],'對！','先做質因數分解。'),`${n} ＝ ${f.join(' × ')}`)},
+  ()=>{let n;do{n=P([2,3,5])*P([2,3,5,7])*P([2,3,5,7])}while(n<20);const f=pfac(n);return Q(`${n} 做質因數分解，一共有幾個質數相乘？`,num('幾個',f.length,'對！','相同的質數也要算。',{unit:'個'}),`${n} ＝ ${f.join(' × ')}`)}]},
+
+{id:'6a2',n:2,t:'分數除法',d:'除以一個分數，就是乘它的倒數',
+ ideas:[
+  {h:'同分母的除法：數有幾個',p:'{6/7} ÷ {2/7}，就是 6 個七分之一裡有幾個 2 個七分之一，6 ÷ 2 ＝ 3。',q:'{5/7} ÷ {2/7} 是多少？',a:'5 ÷ 2 ＝ {5/2}，也就是 2又{1/2}。'},
+  {h:'除以分數 ＝ 乘倒數',p:'{3/4} ÷ {2/5}：通分成 {15/20} ÷ {8/20} ＝ 15 ÷ 8 ＝ {15/8}。再看 {3/4} × {5/2} 也是 {15/8}，所以除以 {2/5} 和乘 {5/2} 一樣。',q:'{2/5} 的倒數是什麼？',a:'{5/2}，分子分母上下對調。'},
+  {h:'除以真分數，商會變大',p:'6 ÷ {1/2} 是問 6 裡面有幾個半個，答案是 12，比 6 大。',q:'6 ÷ {3/2} 會比 6 大還是小？',a:'{3/2} 比 1 大，商會比 6 小，是 4。'}],
+ parent:['問他：6 ÷ {1/2} 為什麼會等於 12？用切蛋糕說說看。','請他說出 {3/7}、5、{1/4} 的倒數。','問他：除以分數為什麼可以變成乘倒數？'],
+ gens:[
+  ()=>{let d,a,b;do{d=R(5,12);a=R(2,d-1);b=R(1,a-1)}while(gcd(a,d)>1||gcd(b,d)>1);return {q:`{${a}/${d}} ÷ {${b}/${d}} ＝ ？`,steps:[
+    pick('分母一樣，可以想成什麼？',[`${a} 個 {1/${d}} 裡面有幾個 ${b} 個 {1/${d}}`,`把 ${d} 平分`],0,'對！只要看分子。',''),
+    num('答案寫成最簡分數或帶分數（整數也可以）。',{n:a,d:b},`對！${a} ÷ ${b} ＝ ${ftxt(a,b)}。`,`就是 ${a} ÷ ${b}。`,{simp:1})],
+   sol:`分母一樣，就是 ${a} ÷ ${b} ＝ ${ftxt(a,b)}。`}},
+  ()=>{let n,a,b;do{n=R(2,9);b=R(2,9);a=R(1,b-1)}while(gcd(a,b)>1);return {q:`${n} ÷ {${a}/${b}} ＝ ？`,steps:[
+    num(`{${a}/${b}} 的倒數，分子是多少？`,b,`對！倒數是 {${b}/${a}}。`,'上下對調。'),
+    pick('接下來怎麼算？',[`${n} × {${b}/${a}}`,`${n} × {${a}/${b}}`,`${n} ÷ {${b}/${a}}`],0,'對！除以分數 ＝ 乘倒數。',''),
+    num('答案寫成最簡分數或帶分數（整數也可以）。',{n:n*b,d:a},`對！${ftxt(n*b,a)}。`,'',{simp:1})],
+   sol:`${n} ÷ {${a}/${b}} ＝ ${n} × {${b}/${a}} ＝ ${ftxt(n*b,a)}。`}},
+  ()=>{let a,b,c,d;do{b=R(2,9);d=R(2,9);a=R(1,b-1);c=R(1,d-1)}while(gcd(a,b)>1||gcd(c,d)>1||a*d===b*c);return {q:`{${a}/${b}} ÷ {${c}/${d}} ＝ ？`,steps:[
+    pick('變成哪一個乘法？',[`{${a}/${b}} × {${d}/${c}}`,`{${b}/${a}} × {${c}/${d}}`,`{${a}/${b}} × {${c}/${d}}`],0,'對！除數變倒數。','被除數不動，除數上下對調。'),
+    num('答案寫成最簡分數或帶分數。',{n:a*d,d:b*c},`對！${ftxt(a*d,b*c)}。`,'分子乘分子，分母乘分母，再約分。',{simp:1})],
+   sol:`{${a}/${b}} ÷ {${c}/${d}} ＝ {${a}/${b}} × {${d}/${c}} ＝ ${ftxt(a*d,b*c)}。`}},
+  ()=>{let a,b,k;do{b=R(2,6);a=R(1,b-1);k=R(2,6)}while(gcd(a,b)>1);const L=a*k;return {q:`一條 ${L} 公尺長的繩子，每 {${a}/${b}} 公尺剪成一段，可以剪成幾段？`,steps:[
+    pick('要用什麼算？',[`${L} ÷ {${a}/${b}}`,`${L} × {${a}/${b}}`],0,'對！看 '+L+' 裡有幾個 {'+a+'/'+b+'}。',''),
+    num('可以剪成幾段？',k*b,`對！${L} × {${b}/${a}} ＝ ${k*b}。`,'乘倒數。',{unit:'段'})],
+   sol:`${L} ÷ {${a}/${b}} ＝ ${L} × {${b}/${a}} ＝ ${k*b} 段。`}},
+  ()=>{let n,a,b;do{n=R(4,20);b=R(2,9);a=R(1,b+3)}while(gcd(a,b)>1||a===b);const big=a<b;return {q:`${n} ÷ {${a}/${b}} 的商，會比 ${n} 大還是小？`,steps:[
+    pick(`{${a}/${b}} 比 1 大還是小？`,['比 1 小','比 1 大'],big?0:1,'對！',''),
+    pick('商會怎樣？',[`比 ${n} 大`,`比 ${n} 小`],big?0:1,big?'對！除以比 1 小的數，商變大。':'對！除以比 1 大的數，商變小。','想想 6 ÷ {1/2} ＝ 12。')],
+   sol:`{${a}/${b}} ${big?'比 1 小，商比 '+n+' 大':'比 1 大，商比 '+n+' 小'}。`}}],
+ hard:[
+  ()=>{let a,b,k;do{b=R(2,9);a=R(1,b-1);k=R(2,12)}while(gcd(a,b)>1);const X=a*k;return {q:`某數的 {${a}/${b}} 是 ${X}，某數是多少？`,steps:[
+    pick('怎麼列式？',[`${X} ÷ {${a}/${b}}`,`${X} × {${a}/${b}}`],0,'對！某數 × {'+a+'/'+b+'} ＝ '+X+'，反過來用除法。',''),
+    num('某數是多少？',b*k,`對！${X} × {${b}/${a}} ＝ ${b*k}。`,'')],
+   sol:`某數 × {${a}/${b}} ＝ ${X}，某數 ＝ ${X} ÷ {${a}/${b}} ＝ ${b*k}。`}},
+  ()=>{let a,b,k;do{b=R(3,9);a=R(1,b-2);k=R(2,9)}while(gcd(a,b)>1);const left=(b-a)*k;return {q:`一桶油用掉 {${a}/${b}} 以後，還剩 ${left} 公升。原來有幾公升？`,steps:[
+    num('剩下的是全部的幾分之幾？分子是多少？（分母 '+b+'）',b-a,`對！剩 {${b-a}/${b}}。`,`1 − {${a}/${b}}。`),
+    num('原來有幾公升？',b*k,`對！${left} ÷ {${b-a}/${b}} ＝ ${b*k}。`,'',{unit:'公升'})],
+   sol:`剩下全部的 {${b-a}/${b}}，原來 ＝ ${left} ÷ {${b-a}/${b}} ＝ ${b*k} 公升。`}}],
+ dr:[
+  ()=>{let a,b;do{b=R(2,12);a=R(1,b-1)}while(gcd(a,b)>1);return Q(`{${a}/${b}} 的倒數是多少？`,num('倒數',{n:b,d:a},'對！','上下對調。',{simp:1}),`{${b}/${a}}`)},
+  ()=>{const n=R(2,12);return Q(`${n} 的倒數是多少？`,num('倒數',{n:1,d:n},'對！','整數可以看成 {'+n+'/1}。',{simp:1}),`{1/${n}}`)},
+  ()=>{let n,a,b;do{n=R(2,12);b=R(2,9);a=R(1,b-1)}while(gcd(a,b)>1);return Q(`${n} ÷ {${a}/${b}} ＝ ？`,num('答案',{n:n*b,d:a},'對！','乘倒數。',{simp:1}),`${ftxt(n*b,a)}`)},
+  ()=>{let a,b,c,d;do{b=R(2,9);d=R(2,9);a=R(1,b-1);c=R(1,d-1)}while(gcd(a,b)>1||gcd(c,d)>1);return Q(`{${a}/${b}} ÷ {${c}/${d}} ＝ ？`,num('答案',{n:a*d,d:b*c},'對！','乘倒數。',{simp:1}),`${ftxt(a*d,b*c)}`)},
+  ()=>{let a,b,n;do{b=R(2,9);a=R(1,b-1);n=R(2,6)}while(gcd(a,b)>1);return Q(`{${a}/${b}} ÷ ${n} ＝ ？`,num('答案',{n:a,d:b*n},'對！','乘 {1/'+n+'}。',{simp:1}),`${ftxt(a,b*n)}`)}]},
+
+{id:'6a3',n:3,t:'數量關係',d:'找出規律，寫成算式',
+ ideas:[
+  {h:'規律：每次多幾個',p:'用火柴排正方形，1 個要 4 根，之後每多 1 個正方形只要多 3 根。所以 n 個要 4 ＋ 3 ×（n − 1）根，也就是 3 × n ＋ 1。',q:'10 個正方形要幾根？',a:'3 × 10 ＋ 1 ＝ 31 根。'},
+  {h:'種樹：間隔和棵數',p:'一條路兩端都種，棵數 ＝ 間隔數 ＋ 1；兩端都不種，棵數 ＝ 間隔數 − 1；圍成一圈，棵數 ＝ 間隔數。',q:'5 根手指之間有幾個空隙？',a:'4 個。5 根手指就像兩端都種的 5 棵樹。'},
+  {h:'和不變、差不變',p:'兩個數的和不變：一個加多少，另一個就要減多少。兩個人的年齡差永遠不變，因為每年都一起多 1 歲。',q:'哥哥比我大 3 歲，10 年後呢？',a:'還是大 3 歲。'}],
+ parent:['用牙籤排圖形，請他說每多一個圖形要多幾根，為什麼。','問他：走廊兩端都放盆栽，棵數和間隔數差多少？','請他舉一個「差不變」的例子。'],
+ gens:[
+  ()=>{const n=R(8,30);return {q:`用火柴棒排成一排正方形（像 □□□ 連在一起），排 ${n} 個正方形要幾根？`,steps:[
+    num('1 個正方形要幾根？',4,'對！',''),
+    pick('之後每多 1 個正方形，要多幾根？',['3 根，因為和前一個共用一邊','4 根','2 根'],0,'對！',''),
+    num(`排 ${n} 個要幾根？`,3*n+1,`對！4 ＋ 3 × ${n-1} ＝ ${3*n+1}。`,'4 加上後面多的。',{unit:'根'})],
+   sol:`第一個 4 根，後面 ${n-1} 個每個多 3 根：4 ＋ 3 × ${n-1} ＝ ${3*n+1} 根。`}},
+  ()=>{const d=P([2,3,4,5,6,8,10]),k=R(6,30);const L=d*k;return {q:`一條 ${L} 公尺長的步道，從頭到尾每隔 ${d} 公尺種一棵樹，兩端都要種，一共種幾棵？`,steps:[
+    num('有幾個間隔？',k,`對！${L} ÷ ${d} ＝ ${k}。`,'',{unit:'個'}),
+    pick('兩端都種，棵數和間隔數有什麼關係？',['棵數 ＝ 間隔數 ＋ 1','棵數 ＝ 間隔數','棵數 ＝ 間隔數 − 1'],0,'對！想想 5 根手指有 4 個空隙。',''),
+    num('一共種幾棵？',k+1,'對！','',{unit:'棵'})],
+   sol:`${L} ÷ ${d} ＝ ${k} 個間隔，兩端都種，${k} ＋ 1 ＝ ${k+1} 棵。`}},
+  ()=>{const d=P([2,3,4,5,6]),k=R(8,40);const L=d*k;return {q:`一個圓形水池周長 ${L} 公尺，沿著池邊每隔 ${d} 公尺放一盆花，一共放幾盆？`,steps:[
+    pick('圍成一圈，盆數和間隔數有什麼關係？',['一樣多','多 1','少 1'],0,'對！頭尾接在一起了。',''),
+    num('一共放幾盆？',k,`對！${L} ÷ ${d} ＝ ${k}。`,'',{unit:'盆'})],
+   sol:`圍成一圈，盆數 ＝ 間隔數 ＝ ${L} ÷ ${d} ＝ ${k} 盆。`}},
+  ()=>{const a=R(20,60),b=R(20,60),k=R(3,15);return {q:`甲有 ${a} 張卡片，乙有 ${b} 張。甲送給乙 ${k} 張以後，兩人一共有幾張？甲乙相差幾張？`,steps:[
+    pick('送來送去，兩人的總數會變嗎？',['不會，和不變','會變多','會變少'],0,'對！只是換了人拿。',''),
+    num('一共有幾張？',a+b,'對！','',{unit:'張'}),
+    num('送完以後，甲乙相差幾張？',Math.abs((a-k)-(b+k)),`對！甲 ${a-k}、乙 ${b+k}。`,'先算各有幾張。',{unit:'張'})],
+   sol:`總數不變 ${a+b} 張；甲 ${a-k} 張、乙 ${b+k} 張，相差 ${Math.abs(a-b-2*k)} 張。`}},
+  ()=>{const m=R(2,6),c=R(1,9),x=R(10,25);const ys=[1,2,3].map(i=>m*i+c);return {q:`□ 和 △ 的關係是：□ 是 1、2、3 的時候，△ 是 ${ys.join('、')}。□ 是 ${x} 的時候，△ 是多少？`,steps:[
+    num('□ 每多 1，△ 多多少？',m,'對！','',{}),
+    pick('△ 可以怎麼用 □ 表示？',[`△ ＝ □ × ${m} ＋ ${c}`,`△ ＝ □ ＋ ${m}`,`△ ＝ □ × ${m}`],0,`對！1 × ${m} ＋ ${c} ＝ ${ys[0]}。`,'用 □ ＝ 1 代進去檢查。'),
+    num(`□ 是 ${x} 時，△ 是多少？`,m*x+c,`對！${x} × ${m} ＋ ${c} ＝ ${m*x+c}。`,'')],
+   sol:`△ ＝ □ × ${m} ＋ ${c}，□ ＝ ${x} 時，△ ＝ ${m*x+c}。`}}],
+ hard:[
+  ()=>{const n=R(4,12),m=R(3,9);return {q:`把一根木頭鋸成 ${n} 段，每鋸一次要 ${m} 分鐘。一共要幾分鐘？`,steps:[
+    pick(`鋸成 ${n} 段要鋸幾次？`,[`${n-1} 次`,`${n} 次`,`${n+1} 次`],0,'對！鋸 1 次變 2 段。','畫畫看：鋸一刀變幾段？'),
+    num('一共要幾分鐘？',(n-1)*m,'對！','',{unit:'分'})],
+   sol:`${n} 段要鋸 ${n-1} 次，${n-1} × ${m} ＝ ${(n-1)*m} 分鐘。`}},
+  ()=>{const k=R(3,5),t=R(10,30),m=R(7,12);const per=t;const tk=(k-1)*per;return {q:`從 1 樓走到 ${k} 樓要 ${tk} 秒。用一樣的速度，從 1 樓走到 ${m} 樓要幾秒？`,steps:[
+    num(`從 1 樓到 ${k} 樓，走了幾層樓梯？`,k-1,'對！','1 樓到 2 樓是 1 層。',{unit:'層'}),
+    num('每層要幾秒？',per,'對！','',{unit:'秒'}),
+    num(`到 ${m} 樓要幾秒？`,(m-1)*per,`對！${m-1} 層 × ${per} 秒。`,'',{unit:'秒'})],
+   sol:`每層 ${tk} ÷ ${k-1} ＝ ${per} 秒，到 ${m} 樓要走 ${m-1} 層，共 ${(m-1)*per} 秒。`}}],
+ dr:[
+  ()=>{const n=R(5,40);return Q(`排成一排的三角形（共用邊），1 個要 3 根火柴，每多 1 個多 2 根。${n} 個要幾根？`,num('幾根',2*n+1,'對！','3 ＋ 2 ×（n − 1）。',{unit:'根'}),`3 ＋ 2 × ${n-1} ＝ ${2*n+1}`)},
+  ()=>{const d=P([2,4,5,10]),k=R(5,30);return Q(`${d*k} 公尺的路，每隔 ${d} 公尺種一棵，兩端都不種，種幾棵？`,num('幾棵',k-1,'對！','間隔數減 1。',{unit:'棵'}),`${k} 個間隔，${k-1} 棵`)},
+  ()=>{const d=P([2,3,5]),k=R(8,30);return Q(`周長 ${d*k} 公尺的圓形花圃，每隔 ${d} 公尺插一面旗子，共幾面？`,num('幾面',k,'對！','圍成一圈，和間隔數一樣。',{unit:'面'}),`${k} 面`)},
+  ()=>{const a=R(25,45),b=R(5,12),y=R(5,20);return Q(`媽媽 ${a} 歲時我 ${b} 歲，${y} 年後我們差幾歲？`,num('差幾歲',a-b,'對！','年齡差不會變。',{unit:'歲'}),`一直差 ${a-b} 歲`)},
+  ()=>{const n=R(5,15),m=R(2,6);return Q(`一條繩子剪 ${n} 刀（不重疊、拉直剪），會變成幾段？`,num('幾段',n+1,'對！','剪 1 刀變 2 段。',{unit:'段'}),`${n+1} 段`)}]},
+
+{id:'6a4',n:4,t:'小數除法',d:'除數變成整數再除，商不會變',
+ ideas:[
+  {h:'同時乘 10，商不變',p:'6 ÷ 0.4，被除數和除數同時乘 10，變成 60 ÷ 4 ＝ 15。就像 6 元分成 0.4 元一份，和 60 角分成 4 角一份一樣。',q:'為什麼要兩個都乘？',a:'只乘一個，兩邊的比例就變了，答案會不一樣。'},
+  {h:'除以比 1 小的數，商會變大',p:'2 ÷ 0.5 ＝ 4，比 2 大。因為是在問 2 裡面有幾個 0.5。',q:'5 ÷ 1.25 的商會比 5 大嗎？',a:'不會，1.25 比 1 大，商是 4。'},
+  {h:'有餘數時，餘數的小數點對齊被除數',p:'6.5 公升油每 0.8 公升裝一瓶，可以裝 8 瓶，剩 0.1 公升。餘數的單位和被除數一樣，小數點要對原來的被除數。',q:'餘數可以寫成 1 嗎？',a:'不行，剩下的是 0.1 公升，寫成 1 就多了十倍。'}],
+ parent:['問他：6 ÷ 0.4 為什麼可以變成 60 ÷ 4？','請他先猜商比被除數大或小，再算算看。','有餘數的題目，問他餘數的小數點要放在哪裡。'],
+ gens:[
+  ()=>{const d=P([2,4,5,6,8]),q=R(3,40);const A=rd(d*q/10);return {q:`${fd(A)} ÷ 0.${d} ＝ ？`,steps:[
+    pick('第一步要怎麼做？',['被除數和除數同時乘 10','只把除數乘 10','直接除'],0,'對！讓除數變成整數。',''),
+    num(`變成 ${fd(rd(A*10))} ÷ ${d}，商是多少？`,q,'對！','')],
+   sol:`同時乘 10：${fd(rd(A*10))} ÷ ${d} ＝ ${q}。`}},
+  ()=>{const d=P([0.2,0.3,0.4,0.5,0.6,0.8,1.2,1.5]),k=R(3,15);const L=rd(d*k);return {q:`一條 ${fd(L)} 公尺長的緞帶，每 ${d} 公尺剪一段，可以剪幾段？`,steps:[
+    pick('要用什麼算？',[`${fd(L)} ÷ ${d}`,`${fd(L)} × ${d}`],0,'對！',''),
+    num('可以剪幾段？',k,`對！${fd(rd(L*10))} ÷ ${fd(rd(d*10))} ＝ ${k}。`,'同時乘 10 再除。',{unit:'段'})],
+   sol:`${fd(L)} ÷ ${d}，同時乘 10 得 ${fd(rd(L*10))} ÷ ${fd(rd(d*10))} ＝ ${k} 段。`}},
+  ()=>{const n=R(5,30),d=P([0.5,0.25,0.8,1.5,2.5,0.4,1.25]);const big=d<1;return {q:`${n} ÷ ${d} 的商，會比 ${n} 大還是小？`,steps:[
+    pick(`除數 ${d} 比 1 大還是小？`,['比 1 小','比 1 大'],big?0:1,'對！',''),
+    pick('商會怎樣？',[`比 ${n} 大`,`比 ${n} 小`],big?0:1,'對！',''),
+    num('算算看，商是多少？',rd(n/d),'對！','同時乘 10 或 100，讓除數變成整數。')],
+   sol:`${d} ${big?'比 1 小，商比 '+n+' 大':'比 1 大，商比 '+n+' 小'}，${n} ÷ ${d} ＝ ${fd(rd(n/d))}。`}},
+  ()=>{const d=P([3,4,6,7,8,9]),q=R(4,12),r=R(1,d-1);const A=(d*q+r)/10;return {q:`${fd(A)} 公升的果汁，每 0.${d} 公升裝一杯，可以裝滿幾杯？還剩多少公升？`,steps:[
+    num('可以裝滿幾杯？',q,`對！${d*q+r} ÷ ${d} ＝ ${q} 餘 ${r}。`,'同時乘 10 再除。',{unit:'杯'}),
+    pick(`剩下的是 ${r} 還是 0.${r} 公升？`,[`0.${r} 公升`,`${r} 公升`],0,'對！乘 10 只是為了算，餘數要換回原來的單位。','餘數的小數點要對齊原來的被除數。'),
+    num('還剩多少公升？',r/10,'對！','',{unit:'公升'})],
+   sol:`${fd(A)} ÷ 0.${d} ＝ ${q} 杯，剩 0.${r} 公升。`}},
+  ()=>{const w=P([1.5,2.5,0.5,1.2,0.8,2.4]),p=R(2,20)*5;const T=rd(w*p);return {q:`${w} 公斤的葡萄賣 ${fd(T)} 元，一公斤多少元？`,steps:[
+    pick('要用什麼算？',[`${fd(T)} ÷ ${w}`,`${w} ÷ ${fd(T)}`,`${fd(T)} × ${w}`],0,'對！總價 ÷ 公斤數。',''),
+    num('一公斤多少元？',p,'對！','',{unit:'元'})],
+   sol:`${fd(T)} ÷ ${w} ＝ ${p} 元。`}}],
+ hard:[
+  ()=>{let a,d;do{a=R(2,9);d=P([0.3,0.7,0.9,0.6])}while((a*10)%Math.round(d*10)===0);const v=Math.round(a/d*10)/10;return {q:`${a} ÷ ${d} 的商，用四捨五入法取到小數第一位。`,steps:[
+    pick('先變成什麼？',[`${a*10} ÷ ${d*10}`,`${a} ÷ ${d*10}`],0,'對！',''),
+    num('取到小數第一位是多少？',v,`對！${(a/d).toFixed(3)}…，取到 ${v.toFixed(1)}。`,'除到小數第二位，再看要不要進位。')],
+   sol:`${a*10} ÷ ${d*10} ＝ ${(a/d).toFixed(3)}…，取到小數第一位是 ${v.toFixed(1)}。`}},
+  ()=>{const n=R(3,30);return {q:`一個數除以 0.25，和這個數乘多少一樣？`,steps:[
+    pick('0.25 是幾分之幾？',['{1/4}','{1/25}','{25/10}'],0,'對！',''),
+    num('除以 {1/4} 就是乘多少？',4,'對！乘倒數。',''),
+    num(`那 ${n} ÷ 0.25 是多少？`,n*4,'對！','')],
+   sol:`0.25 ＝ {1/4}，除以 {1/4} ＝ 乘 4，所以 ${n} ÷ 0.25 ＝ ${n*4}。`}}],
+ dr:[
+  ()=>{const d=R(2,9)/10,q=R(2,30);return Q(`${fd(rd(d*q))} ÷ ${fd(d)} ＝ ？`,num('答案',q,'對！','同時乘 10。'),`${q}`)},
+  ()=>{const d=R(11,99)/100,q=R(2,20);return Q(`${fd(rd(d*q))} ÷ ${fd(d)} ＝ ？`,num('答案',q,'對！','同時乘 100。'),`${q}`)},
+  ()=>{const n=R(1,20),d=P([0.5,0.25,0.2,0.125,0.4]);return Q(`${n} ÷ ${d} ＝ ？`,num('答案',rd(n/d),'對！','除數變成整數再除。'),`${fd(rd(n/d))}`)},
+  ()=>{const d=R(2,9)/10,q=R(11,99)/10;return Q(`${fd(rd(d*q))} ÷ ${fd(d)} ＝ ？`,num('答案',q,'對！','同時乘 10，再用小數除以整數。'),`${fd(q)}`)},
+  ()=>{const d=P([0.3,0.4,0.6,0.7,0.8]),q=R(3,9),r=R(1,Math.round(d*10)-1)/10;const A=rd(d*q+r);return Q(`${fd(A)} ÷ ${d} ＝ ？ 餘 ？（先寫商，取整數）`,num('商是多少（整數）',q,'對！','',{}),`${fd(A)} ÷ ${d} ＝ ${q} 餘 ${fd(r)}`)}]},
+
+{id:'6a5',n:5,t:'比與比值',d:'兩個量的關係，用比來說',
+ ideas:[
+  {h:'比是什麼',p:'一杯果汁用 2 杯水配 3 杯糖漿，水和糖漿的比是 2 : 3。前面的叫前項，後面的叫後項。',q:'2 : 3 和 3 : 2 一樣嗎？',a:'不一樣，順序代表誰是誰。'},
+  {h:'比值 ＝ 前項 ÷ 後項',p:'2 : 3 的比值是 2 ÷ 3 ＝ {2/3}。比值一樣的比叫相等的比，像 2 : 3 ＝ 4 : 6。',q:'4 : 6 的比值是多少？',a:'4 ÷ 6 ＝ {2/3}，和 2 : 3 一樣。'},
+  {h:'最簡整數比',p:'12 : 18 前後同除以最大公因數 6，變成 2 : 3，叫最簡整數比。小數或分數的比，先同乘一個數變整數再化簡。',q:'0.4 : 1.2 的最簡整數比？',a:'同乘 10 變 4 : 12，再同除 4 得 1 : 3。'}],
+ parent:['煮飯時問他：米和水的比是多少？','請他說出 3 : 4 的兩個相等的比。','問他：比值和比哪裡不一樣？'],
+ gens:[
+  ()=>{let a,b;do{a=R(1,20);b=R(2,20)}while(a===b);return {q:`${a} : ${b} 的比值是多少？`,steps:[
+    pick('比值怎麼算？',[`${a} ÷ ${b}`,`${b} ÷ ${a}`,`${a} − ${b}`],0,'對！前項 ÷ 後項。',''),
+    num('比值寫成最簡分數（或整數）。',{n:a,d:b},`對！${ftxt(a,b)}。`,'',{simp:1})],
+   sol:`${a} : ${b} 的比值 ＝ ${a} ÷ ${b} ＝ ${ftxt(a,b)}。`}},
+  ()=>{let g,x,y;do{g=R(2,9);x=R(1,9);y=R(1,9)}while(x===y||gcd(x,y)!==1);return {q:`把 ${g*x} : ${g*y} 化成最簡整數比。`,steps:[
+    num(`${g*x} 和 ${g*y} 的最大公因數是多少？`,g,'對！',''),
+    num('前項變成多少？',x,`對！${g*x} ÷ ${g} ＝ ${x}。`,''),
+    num('後項變成多少？',y,`對！最簡整數比是 ${x} : ${y}。`,'')],
+   sol:`前後同除以 ${g}：${g*x} : ${g*y} ＝ ${x} : ${y}。`}},
+  ()=>{let a,b,k;do{a=R(1,9);b=R(1,9);k=R(2,9)}while(a===b||gcd(a,b)!==1);return {q:`${a} : ${b} ＝ ${a*k} : □，□ 是多少？`,steps:[
+    num(`前項從 ${a} 變 ${a*k}，乘了幾倍？`,k,'對！','',{unit:'倍'}),
+    num('□ 是多少？',b*k,`對！${b} × ${k} ＝ ${b*k}。`,'後項也要乘一樣的倍數。')],
+   sol:`前項乘 ${k}，後項也乘 ${k}，□ ＝ ${b*k}。`}},
+  ()=>{let x,y,k;do{x=R(1,7);y=R(1,7);k=R(2,12)}while(x===y||gcd(x,y)!==1);const T=(x+y)*k*10;return {q:`哥哥和弟弟的零用錢比是 ${x} : ${y}，兩人一共有 ${T} 元。哥哥有多少元？`,steps:[
+    num('全部分成幾份？',x+y,`對！${x} ＋ ${y} ＝ ${x+y}。`,'',{unit:'份'}),
+    num('一份是多少元？',T/(x+y),'對！','',{unit:'元'}),
+    num('哥哥有多少元？',T*x/(x+y),`對！${T/(x+y)} × ${x}。`,'',{unit:'元'})],
+   sol:`共 ${x+y} 份，一份 ${T/(x+y)} 元，哥哥 ${x} 份 ＝ ${T*x/(x+y)} 元。`}},
+  ()=>{let g,x,y;do{g=P([2,3,4,5]);x=R(1,9);y=R(1,9)}while(x===y||gcd(x,y)!==1);const A=g*x/10,B=g*y/10;return {q:`把 ${fd(A)} : ${fd(B)} 化成最簡整數比。`,steps:[
+    pick('先怎麼做？',['前後同乘 10，變成整數','前後同加 10'],0,'對！',''),
+    num('前項是多少？',x,'對！',`${g*x} : ${g*y} 再同除以 ${g}。`),
+    num('後項是多少？',y,'對！','')],
+   sol:`同乘 10 得 ${g*x} : ${g*y}，再同除以 ${g}，是 ${x} : ${y}。`}}],
+ hard:[
+  ()=>{let a,b,k;do{a=R(3,9);b=R(1,a-1);k=R(2,9)}while(gcd(a,b)!==1);const D=(a-b)*k;return {q:`甲和乙的彈珠數比是 ${a} : ${b}，甲比乙多 ${D} 顆。乙有幾顆？`,steps:[
+    num('甲比乙多幾份？',a-b,'對！','',{unit:'份'}),
+    num('一份是幾顆？',k,`對！${D} ÷ ${a-b} ＝ ${k}。`,'',{unit:'顆'}),
+    num('乙有幾顆？',b*k,'對！','',{unit:'顆'})],
+   sol:`多 ${a-b} 份是 ${D} 顆，一份 ${k} 顆，乙 ${b} 份 ＝ ${b*k} 顆。`}},
+  ()=>{let b,d;do{b=R(2,6);d=R(2,6)}while(b===d);const L=lcm(b,d);return {q:`把 {1/${b}} : {1/${d}} 化成最簡整數比。`,steps:[
+    num('前後同乘多少，可以都變整數？（用最小的）',L,`對！${b} 和 ${d} 的最小公倍數。`,''),
+    num('前項是多少？',L/b/gcd(L/b,L/d),'對！',''),
+    num('後項是多少？',L/d/gcd(L/b,L/d),'對！','')],
+   sol:`同乘 ${L}：{1/${b}} : {1/${d}} ＝ ${L/b} : ${L/d}${gcd(L/b,L/d)>1?`，再化簡`:''}，是 ${L/b/gcd(L/b,L/d)} : ${L/d/gcd(L/b,L/d)}。`}}],
+ dr:[
+  ()=>{let a,b;do{a=R(1,30);b=R(1,30)}while(a===b);return Q(`${a} : ${b} 的比值是多少？`,num('比值',{n:a,d:b},'對！','前項 ÷ 後項。',{simp:1}),`${ftxt(a,b)}`)},
+  ()=>{let g,x,y;do{g=R(2,12);x=R(1,9);y=R(1,9)}while(x===y||gcd(x,y)!==1);return Q(`${g*x} : ${g*y} 的最簡整數比，前項是多少？`,num('前項',x,'對！','同除以最大公因數。'),`${x} : ${y}`)},
+  ()=>{let a,b,k;do{a=R(1,9);b=R(1,9);k=R(2,12)}while(a===b);return Q(`${a} : ${b} ＝ □ : ${b*k}，□ ＝ ？`,num('□',a*k,'對！','後項乘幾倍，前項也乘幾倍。'),`${a*k}`)},
+  ()=>{let x,y,k;do{x=R(1,6);y=R(1,6);k=R(2,20)}while(x===y);return Q(`${(x+y)*k} 顆糖按 ${x} : ${y} 分給甲乙，乙分到幾顆？`,num('乙',y*k,'對！','先算一份。',{unit:'顆'}),`一份 ${k}，乙 ${y*k}`)},
+  ()=>{let x,y;do{x=R(1,9);y=R(1,9)}while(x===y||gcd(x,y)!==1);const k=R(2,5);return Q(`${x*k} : ${y*k} 和 ${x} : ${y} 是相等的比嗎？`,pick('是不是？',['是','不是'],0,'對！','比值一樣就是相等的比。'),`比值都是 ${ftxt(x,y)}`)}]},
+
+{id:'6a6',n:6,t:'圓周長與扇形周長',d:'圓周率 3.14，圓周長 ＝ 直徑 × 3.14',
+ ideas:[
+  {h:'圓周率從哪裡來',p:'拿不同大小的圓量一量，圓周長除以直徑都差不多是 3.14，這個數叫圓周率。',q:'直徑變 2 倍，圓周長會怎樣？',a:'也變 2 倍，因為圓周長 ＝ 直徑 × 3.14。'},
+  {h:'用半徑也可以',p:'直徑是半徑的 2 倍，所以圓周長 ＝ 半徑 × 2 × 3.14。',q:'半徑 5 公分的圓，周長多少？',a:'5 × 2 × 3.14 ＝ 31.4 公分。'},
+  {h:'扇形周長別忘了兩條半徑',p:'扇形的周長 ＝ 弧長 ＋ 半徑 ＋ 半徑。四分之一圓的弧長是整個圓周長的 {1/4}。',q:'半圓的周長只算弧嗎？',a:'不是，還要加上直徑那一條。'}],
+ parent:['拿一個圓盤和繩子，和他一起量量看圓周長大約是直徑的幾倍。','問他：扇形的周長為什麼要加兩條半徑？','請他說說看半圓周長怎麼算。'],
+ gens:[
+  ()=>{const d=R(2,30);return {q:`直徑 ${d} 公分的圓，圓周長是多少公分？`,pic:picCirc('直徑 '+d,'d'),steps:[
+    pick('圓周長怎麼算？',['直徑 × 3.14','直徑 × 2','半徑 × 3.14'],0,'對！',''),
+    num('圓周長是多少？',pi(d),`對！${d} × 3.14 ＝ ${fd(pi(d))}。`,'',{unit:'公分'})],
+   sol:`${d} × 3.14 ＝ ${fd(pi(d))} 公分。`}},
+  ()=>{const r=R(2,20);return {q:`半徑 ${r} 公分的圓，圓周長是多少公分？`,pic:picCirc('半徑 '+r,'r'),steps:[
+    num('直徑是多少？',2*r,'對！','半徑 × 2。',{unit:'公分'}),
+    num('圓周長是多少？',pi(2*r),`對！${2*r} × 3.14 ＝ ${fd(pi(2*r))}。`,'',{unit:'公分'})],
+   sol:`直徑 ${2*r}，圓周長 ${2*r} × 3.14 ＝ ${fd(pi(2*r))} 公分。`}},
+  ()=>{const d=R(2,30);const C=pi(d);return {q:`一個圓的周長是 ${fd(C)} 公分，直徑是幾公分？`,steps:[
+    pick('要怎麼算？',[`${fd(C)} ÷ 3.14`,`${fd(C)} × 3.14`,`${fd(C)} ÷ 2`],0,'對！周長 ÷ 圓周率 ＝ 直徑。',''),
+    num('直徑是幾公分？',d,'對！','',{unit:'公分'})],
+   sol:`${fd(C)} ÷ 3.14 ＝ ${d} 公分。`}},
+  ()=>{const d=R(2,20)*2;const arc=pi(d)/2;return {q:`直徑 ${d} 公分的半圓，周長是多少公分？`,pic:picSemi(d),steps:[
+    num('彎彎的弧長是多少？',rd(arc),`對！${d} × 3.14 ÷ 2 ＝ ${fd(rd(arc))}。`,'整個圓周長的一半。',{unit:'公分'}),
+    pick('還要加什麼？',['直徑','半徑','什麼都不用加'],0,'對！下面那條直線也是周長的一部分。',''),
+    num('半圓周長是多少？',rd(arc+d),'對！','',{unit:'公分'})],
+   sol:`弧長 ${fd(rd(arc))} ＋ 直徑 ${d} ＝ ${fd(rd(arc+d))} 公分。`}},
+  ()=>{const [deg,f]=P([[90,4],[60,6],[120,3],[45,8],[270,4/3]]);const r=(f===6||f===3)?R(1,6)*3:R(2,16);const arc=rd(2*r*3.14*deg/360);return {q:`半徑 ${r} 公分、圓心角 ${deg}° 的扇形，周長是多少公分？`,pic:picSector(r,deg),steps:[
+    pick(`${deg}° 是一整圈的幾分之幾？`,[`{${deg/gcd(deg,360)}/${360/gcd(deg,360)}}`,`{1/${deg===90?3:4}}`,`{${deg}/100}`],0,'對！一圈是 360°。',''),
+    num('弧長是多少？',arc,`對！${2*r} × 3.14 × {${deg/gcd(deg,360)}/${360/gcd(deg,360)}} ＝ ${fd(arc)}。`,'整個圓周長乘這個分數。',{unit:'公分'}),
+    num('扇形周長是多少？（記得加兩條半徑）',rd(arc+2*r),'對！','',{unit:'公分'})],
+   sol:`弧長 ${fd(arc)} ＋ 兩條半徑 ${2*r} ＝ ${fd(rd(arc+2*r))} 公分。`}}],
+ hard:[
+  ()=>{const d=P([50,60,70,80,40]),n=R(10,50);return {q:`腳踏車輪子直徑 ${d} 公分，輪子轉了 ${n} 圈，車子前進了幾公尺？`,steps:[
+    num('輪子轉 1 圈前進幾公分？',pi(d),'對！一圈就是一個圓周長。','',{unit:'公分'}),
+    num('一共前進幾公尺？',rd(pi(d)*n/100),`對！${fd(pi(d))} × ${n} ÷ 100。`,'公分換公尺要除以 100。',{unit:'公尺'})],
+   sol:`一圈 ${fd(pi(d))} 公分，${n} 圈 ${fd(rd(pi(d)*n))} 公分 ＝ ${fd(rd(pi(d)*n/100))} 公尺。`}},
+  ()=>{const D=R(3,8)*10,L=R(5,12)*10;return {q:`操場跑道由兩個半圓和兩條直線組成，半圓的直徑是 ${D} 公尺，每條直線長 ${L} 公尺。跑一圈是幾公尺？`,steps:[
+    pick('兩個半圓合起來是什麼？',['一個完整的圓','一個半圓'],0,'對！',''),
+    num('兩個半圓的弧長加起來是多少？',pi(D),`對！${D} × 3.14 ＝ ${fd(pi(D))}。`,'',{unit:'公尺'}),
+    num('跑一圈是幾公尺？',rd(pi(D)+2*L),'對！再加兩條直線。','',{unit:'公尺'})],
+   sol:`${fd(pi(D))} ＋ ${L} × 2 ＝ ${fd(rd(pi(D)+2*L))} 公尺。`}}],
+ dr:[
+  ()=>{const d=R(1,50);return Q(`直徑 ${d} 公分的圓周長？`,num('圓周長',pi(d),'對！','直徑 × 3.14。',{unit:'公分'}),`${fd(pi(d))}`)},
+  ()=>{const r=R(1,25);return Q(`半徑 ${r} 公分的圓周長？`,num('圓周長',pi(2*r),'對！','半徑 × 2 × 3.14。',{unit:'公分'}),`${fd(pi(2*r))}`)},
+  ()=>{const d=R(1,40);return Q(`圓周長 ${fd(pi(d))} 公分，直徑是多少？`,num('直徑',d,'對！','÷ 3.14。',{unit:'公分'}),`${d}`)},
+  ()=>{const r=R(2,20);return Q(`半徑 ${r} 公分的四分之一圓，弧長是多少？`,num('弧長',rd(pi(2*r)/4),'對！','圓周長的 {1/4}。',{unit:'公分'}),`${fd(rd(pi(2*r)/4))}`)},
+  ()=>{const r=R(2,20);return Q(`半徑 ${r} 公分的半圓，周長是多少？`,num('周長',rd(pi(2*r)/2+2*r),'對！','弧長加直徑。',{unit:'公分'}),`${fd(rd(pi(2*r)/2+2*r))}`)}]},
+
+{id:'6a7',n:7,t:'圓面積與扇形面積',d:'把圓切成很多片，拼成長方形',area:1,akey:'circ',
+ ideas:[
+  {h:'圓面積 ＝ 半徑 × 半徑 × 3.14',p:'把圓切成很多很多片，交錯排好，會變得像長方形：長是圓周長的一半（半徑 × 3.14），寬是半徑。所以面積 ＝ 半徑 × 半徑 × 3.14。',q:'剪拼教室裡切越多片，會怎樣？',a:'排出來越來越像長方形。'},
+  {h:'扇形是圓的一部分',p:'圓心角 90° 是整圈的 {1/4}，面積就是整個圓的 {1/4}。',q:'圓心角 120° 是整個圓的幾分之幾？',a:'120 ÷ 360 ＝ {1/3}。'},
+  {h:'複合圖形：補起來或扣掉',p:'正方形裡面挖掉一個圓，剩下的面積 ＝ 正方形 − 圓。看不出來的形狀，想想它是哪些圖形拼起來或扣掉的。',q:'直徑 10 公分的圓，算面積要用 10 × 10 × 3.14 嗎？',a:'不是，要用半徑 5：5 × 5 × 3.14。'}],
+ parent:['打開剪拼教室的「圓」，請他說長方形的長和寬是怎麼來的。','問他：算圓面積時，看到直徑要先做什麼？','請他畫一個扇形，說它是整個圓的幾分之幾。'],
+ gens:[
+  ()=>{const r=R(1,20);return {q:`半徑 ${r} 公分的圓，面積是多少平方公分？`,pic:picCirc('半徑 '+r,'r'),steps:[
+    pick('圓面積怎麼算？',['半徑 × 半徑 × 3.14','直徑 × 3.14','半徑 × 2 × 3.14'],0,'對！',''),
+    num('面積是多少？',pi(r*r),`對！${r} × ${r} × 3.14 ＝ ${fd(pi(r*r))}。`,'',{unit:'平方公分'})],
+   sol:`${r} × ${r} × 3.14 ＝ ${fd(pi(r*r))} 平方公分。`}},
+  ()=>{const r=R(1,15);const d=2*r;return {q:`直徑 ${d} 公分的圓，面積是多少平方公分？`,pic:picCirc('直徑 '+d,'d'),steps:[
+    num('半徑是多少？',r,'對！','直徑 ÷ 2。',{unit:'公分'}),
+    num('面積是多少？',pi(r*r),'對！','',{unit:'平方公分'})],
+   sol:`半徑 ${r}，面積 ${r} × ${r} × 3.14 ＝ ${fd(pi(r*r))} 平方公分。`}},
+  ()=>{const r=R(2,20);return {q:`半徑 ${r} 公分的半圓，面積是多少？`,steps:[
+    num('整個圓的面積是多少？',pi(r*r),'對！','',{unit:'平方公分'}),
+    num('半圓面積是多少？',rd(pi(r*r)/2),'對！','除以 2。',{unit:'平方公分'})],
+   sol:`${fd(pi(r*r))} ÷ 2 ＝ ${fd(rd(pi(r*r)/2))} 平方公分。`}},
+  ()=>{const [deg,f]=P([[90,4],[45,8],[180,2],[270,4/3],[60,6],[120,3]]);const r=(f===6||f===3)?R(1,5)*3:R(2,16);const A=rd(r*r*3.14*deg/360);const fs=`{${deg/gcd(deg,360)}/${360/gcd(deg,360)}}`;return {q:`半徑 ${r} 公分、圓心角 ${deg}° 的扇形，面積是多少？`,pic:picSector(r,deg),steps:[
+    pick(`它是整個圓的幾分之幾？`,[fs,`{${deg}/100}`],0,'對！圓心角 ÷ 360°。',''),
+    num('扇形面積是多少？',A,`對！${r} × ${r} × 3.14 × ${fs} ＝ ${fd(A)}。`,'整個圓的面積乘這個分數。',{unit:'平方公分'})],
+   sol:`${fd(pi(r*r))} × ${fs} ＝ ${fd(A)} 平方公分。`}},
+  ()=>{const a=R(2,15)*2;const c=pi((a/2)*(a/2));return {q:`邊長 ${a} 公分的正方形裡，畫一個最大的圓。正方形扣掉圓，剩下的面積是多少？`,steps:[
+    num('圓的直徑是多少？',a,'對！最大的圓剛好碰到四邊。','',{unit:'公分'}),
+    num('圓的面積是多少？',c,`對！${a/2} × ${a/2} × 3.14 ＝ ${fd(c)}。`,'用半徑。',{unit:'平方公分'}),
+    num('剩下的面積是多少？',rd(a*a-c),`對！${a*a} − ${fd(c)} ＝ ${fd(rd(a*a-c))}。`,'',{unit:'平方公分'})],
+   sol:`正方形 ${a*a} − 圓 ${fd(c)} ＝ ${fd(rd(a*a-c))} 平方公分。`}}],
+ hard:[
+  ()=>{const r=R(2,8),R2=r+R(1,6);return {q:`一個環形（大圓中間挖掉小圓），大圓半徑 ${R2} 公分，小圓半徑 ${r} 公分。環形面積是多少？`,steps:[
+    num('大圓面積是多少？',pi(R2*R2),'對！','',{unit:'平方公分'}),
+    num('小圓面積是多少？',pi(r*r),'對！','',{unit:'平方公分'}),
+    num('環形面積是多少？',pi(R2*R2-r*r),'對！','大減小。',{unit:'平方公分'})],
+   sol:`${fd(pi(R2*R2))} − ${fd(pi(r*r))} ＝ ${fd(pi(R2*R2-r*r))} 平方公分。`}},
+  ()=>{const a=R(2,10)*2;const q=rd(a*a*3.14/4);return {q:`邊長 ${a} 公分的正方形裡，以兩個對角為圓心各畫一個四分之一圓，中間重疊成像葉子的形狀。葉子的面積是多少？`,steps:[
+    num('一個四分之一圓的面積是多少？',q,`對！${a} × ${a} × 3.14 ÷ 4 ＝ ${fd(q)}。`,'半徑就是正方形的邊長。',{unit:'平方公分'}),
+    pick('兩個四分之一圓加起來，和正方形比？',['多出來的部分就是葉子','剛好等於正方形'],0,'對！葉子被算了兩次。',''),
+    num('葉子面積是多少？',rd(2*q-a*a),`對！${fd(q)} × 2 − ${a*a} ＝ ${fd(rd(2*q-a*a))}。`,'',{unit:'平方公分'})],
+   sol:`兩個四分之一圓 ${fd(rd(2*q))} 減正方形 ${a*a}，葉子 ＝ ${fd(rd(2*q-a*a))} 平方公分。`}}],
+ dr:[
+  ()=>{const r=R(1,25);return Q(`半徑 ${r} 公分的圓面積？`,num('面積',pi(r*r),'對！','半徑 × 半徑 × 3.14。',{unit:'平方公分'}),`${fd(pi(r*r))}`)},
+  ()=>{const r=R(1,15);return Q(`直徑 ${2*r} 公分的圓面積？`,num('面積',pi(r*r),'對！','先算半徑。',{unit:'平方公分'}),`${fd(pi(r*r))}`)},
+  ()=>{const r=R(2,20);return Q(`半徑 ${r} 公分的四分之一圓面積？`,num('面積',rd(pi(r*r)/4),'對！','整圓 ÷ 4。',{unit:'平方公分'}),`${fd(rd(pi(r*r)/4))}`)},
+  ()=>{const r=R(1,12);return Q(`圓面積 ${fd(pi(r*r))} 平方公分，半徑是多少？`,num('半徑',r,'對！','÷ 3.14，再找哪個數自己乘自己。',{unit:'公分'}),`${r}`)},
+  ()=>{const k=P([2,3]);return Q(`圓的半徑變成 ${k} 倍，面積變成幾倍？`,num('幾倍',k*k,'對！','半徑乘了兩次。',{unit:'倍'}),`${k*k} 倍`)}]},
+
+{id:'6a8',n:8,t:'認識速率',d:'快慢怎麼比？看每單位時間走多遠',
+ ideas:[
+  {h:'速率 ＝ 距離 ÷ 時間',p:'2 小時開 120 公里，每小時開 60 公里，速率寫成 60 公里/時（時速 60 公里）。',q:'時間不一樣，怎麼比誰比較快？',a:'都換成每 1 小時（或每 1 分）走多遠再比。'},
+  {h:'三個量知道兩個',p:'距離 ＝ 速率 × 時間，時間 ＝ 距離 ÷ 速率。先想清楚已經知道哪兩個。',q:'速率 5 公尺/秒，跑 100 公尺要幾秒？',a:'100 ÷ 5 ＝ 20 秒。'},
+  {h:'單位換算',p:'60 公里/時，1 小時 60000 公尺，1 分鐘就是 60000 ÷ 60 ＝ 1000 公尺，也就是 1000 公尺/分。',q:'1 公尺/秒是幾公尺/分？',a:'1 分鐘有 60 秒，所以是 60 公尺/分。'}],
+ parent:['坐車時看儀表板，問他：時速 60 公里，半小時會走多遠？','問他：速率的單位為什麼有斜線？','請他說說看兩個人跑步要怎麼比快慢。'],
+ gens:[
+  ()=>{const v=R(4,12)*10,t=R(2,5);return {q:`一輛車 ${t} 小時開了 ${v*t} 公里，速率是多少？`,steps:[
+    pick('速率怎麼算？',['距離 ÷ 時間','時間 ÷ 距離','距離 × 時間'],0,'對！',''),
+    num('每小時開幾公里？',v,'對！','',{unit:'公里/時'})],
+   sol:`${v*t} ÷ ${t} ＝ ${v} 公里/時。`}},
+  ()=>{const v=R(40,90),t=P([2,3,4,1.5,2.5,0.5]);return {q:`汽車以 ${v} 公里/時的速率開了 ${t} 小時，開了幾公里？`,steps:[
+    pick('距離怎麼算？',['速率 × 時間','速率 ÷ 時間'],0,'對！',''),
+    num('開了幾公里？',rd(v*t),'對！','',{unit:'公里'})],
+   sol:`${v} × ${t} ＝ ${fd(rd(v*t))} 公里。`}},
+  ()=>{const v=R(50,90),t=R(2,6);return {q:`兩地相距 ${v*t} 公里，以 ${v} 公里/時的速率開車，要幾小時？`,steps:[
+    pick('時間怎麼算？',['距離 ÷ 速率','距離 × 速率','速率 ÷ 距離'],0,'對！',''),
+    num('要幾小時？',t,'對！','',{unit:'小時'})],
+   sol:`${v*t} ÷ ${v} ＝ ${t} 小時。`}},
+  ()=>{const v=P([6,12,18,24,30,36,42,48,54,60,66,72]);return {q:`${v} 公里/時是多少公尺/分？`,steps:[
+    num('1 小時走幾公尺？',v*1000,'對！','',{unit:'公尺'}),
+    num('1 分鐘走幾公尺？',v*1000/60,`對！${v*1000} ÷ 60 ＝ ${v*1000/60}。`,'1 小時 ＝ 60 分。',{unit:'公尺/分'})],
+   sol:`${v} 公里/時 ＝ ${v*1000} 公尺/時 ＝ ${v*1000/60} 公尺/分。`}},
+  ()=>{const a=R(60,110),t=R(3,8);const b=(a+P([-10,10,-5,5]))*60/1000;return {q:`小安每分鐘走 ${a} 公尺。小明 ${t} 小時走了 ${fd(rd(b*t))} 公里。誰走得比較快？`,steps:[
+    num('小明每分鐘走幾公尺？',rd(b*1000/60),'對！','先算每小時幾公里，再換成公尺/分。',{unit:'公尺/分'}),
+    pick('誰比較快？',['小安','小明'],a>b*1000/60?0:1,'對！','單位一樣才能比。')],
+   sol:`小明 ${fd(rd(b*1000/60))} 公尺/分，小安 ${a} 公尺/分，${a>b*1000/60?'小安':'小明'}比較快。`}}],
+ hard:[
+  ()=>{const v=P([18,36,54,72,90,108]);return {q:`${v} 公里/時是多少公尺/秒？`,steps:[
+    num('1 小時有幾秒？',3600,'對！','60 × 60。',{unit:'秒'}),
+    num('是幾公尺/秒？',v*1000/3600,`對！${v*1000} ÷ 3600 ＝ ${v*1000/3600}。`,'',{unit:'公尺/秒'})],
+   sol:`${v*1000} 公尺 ÷ 3600 秒 ＝ ${v*1000/3600} 公尺/秒。`}},
+  ()=>{const s=P([4,5,6,8]),D=s*P([200,250,300,375,400]);return {q:`小傑跑 ${s*20} 公尺用了 20 秒。用一樣的速率，跑 ${D} 公尺要幾分幾秒？`,steps:[
+    num('他的速率是幾公尺/秒？',s,'對！','',{unit:'公尺/秒'}),
+    num(`跑 ${D} 公尺要幾秒？`,D/s,'對！','',{unit:'秒'}),
+    num('是幾分？',Math.floor(D/s/60),'對！','',{unit:'分'}),
+    num('還有幾秒？',rd(D/s%60),'對！','',{unit:'秒'})],
+   sol:`${s} 公尺/秒，${D} ÷ ${s} ＝ ${D/s} 秒 ＝ ${Math.floor(D/s/60)} 分 ${fd(rd(D/s%60))} 秒。`}}],
+ dr:[
+  ()=>{const v=R(3,9)*10,t=R(2,6);return Q(`${t} 小時走 ${v*t} 公里，速率是多少？`,num('速率',v,'對！','距離 ÷ 時間。',{unit:'公里/時'}),`${v}`)},
+  ()=>{const v=R(50,80),t=R(2,8);return Q(`每分鐘走 ${v} 公尺，${t} 分鐘走幾公尺？`,num('距離',v*t,'對！','速率 × 時間。',{unit:'公尺'}),`${v*t}`)},
+  ()=>{const v=R(2,9),t=R(10,40);return Q(`${v*t} 公尺，每秒 ${v} 公尺，要幾秒？`,num('時間',t,'對！','距離 ÷ 速率。',{unit:'秒'}),`${t}`)},
+  ()=>{const v=R(1,9)*60;return Q(`${v} 公尺/分 ＝ ？ 公里/時`,num('公里/時',v*60/1000,'對！','乘 60 再換公里。',{unit:'公里/時'}),`${fd(v*60/1000)}`)},
+  ()=>{const v=R(2,10);return Q(`${v} 公尺/秒 ＝ ？ 公尺/分`,num('公尺/分',v*60,'對！','1 分 ＝ 60 秒。',{unit:'公尺/分'}),`${v*60}`)}]},
+
+{id:'6a9',n:9,t:'放大圖、縮圖與比例尺',d:'形狀一樣，大小不一樣；地圖上的 1 公分代表多遠',
+ ideas:[
+  {h:'放大縮小，形狀不變',p:'把圖形放大 2 倍，每一條邊都變成 2 倍長，但每一個角的度數都不變，所以看起來形狀一樣。',q:'放大 2 倍，面積也變 2 倍嗎？',a:'不是。長和寬都變 2 倍，面積變 2 × 2 ＝ 4 倍。'},
+  {h:'比例尺是縮圖的倍數',p:'比例尺 1 : 1000 的意思是：圖上 1 公分，實際是 1000 公分，也就是 10 公尺。',q:'1 : 100000 的地圖上 1 公分是多遠？',a:'100000 公分 ＝ 1000 公尺 ＝ 1 公里。'},
+  {h:'實際距離 ＝ 圖上距離 × 倍數',p:'圖上量 3 公分，比例尺 1 : 50000，實際是 3 × 50000 ＝ 150000 公分 ＝ 1.5 公里。最後記得換單位。',q:'為什麼要換單位？',a:'150000 公分太難懂，換成公里比較容易想像。'}],
+ parent:['打開地圖 App，看看比例尺，問他：這一段大約是多遠？','問他：照片放大 3 倍，面積變幾倍？','請他說說看，放大圖的角度會不會變。'],
+ gens:[
+  ()=>{const a=R(2,9),b=R(2,9),k=P([2,3,4]);return {q:`長 ${a} 公分、寬 ${b} 公分的長方形，畫成 ${k} 倍的放大圖，長和寬各是多少？`,steps:[
+    num('放大圖的長是多少？',a*k,'對！','每一條邊都乘倍數。',{unit:'公分'}),
+    num('放大圖的寬是多少？',b*k,'對！','',{unit:'公分'})],
+   sol:`長 ${a} × ${k} ＝ ${a*k}，寬 ${b} × ${k} ＝ ${b*k} 公分。`}},
+  ()=>{const a=R(2,9),b=R(2,9),k=P([2,3,4]);return {q:`長 ${a}、寬 ${b} 公分的長方形放大 ${k} 倍，面積變成原來的幾倍？`,steps:[
+    num('放大後的面積是多少？',a*b*k*k,`對！${a*k} × ${b*k} ＝ ${a*b*k*k}。`,'',{unit:'平方公分'}),
+    num('是原來面積的幾倍？',k*k,`對！${k} × ${k} ＝ ${k*k} 倍。`,'',{unit:'倍'})],
+   sol:`長和寬各變 ${k} 倍，面積變 ${k} × ${k} ＝ ${k*k} 倍。`}},
+  ()=>{const [N,u]=P([[1000,'公尺'],[10000,'公尺'],[50000,'公里'],[100000,'公里'],[200000,'公里']]);const x=R(2,9);const cm=x*N;const v=u==='公尺'?cm/100:cm/100000;return {q:`比例尺 1 : ${N} 的地圖上，量到兩地相距 ${x} 公分，實際相距幾${u}？`,steps:[
+    num('實際是幾公分？',cm,`對！${x} × ${N} ＝ ${cm}。`,'圖上距離 × 倍數。',{unit:'公分'}),
+    num(`換成${u}是多少？`,v,'對！',u==='公尺'?'公分 ÷ 100。':'公分 ÷ 100000。',{unit:u})],
+   sol:`${x} × ${N} ＝ ${cm} 公分 ＝ ${fd(v)} ${u}。`}},
+  ()=>{const N=P([1000,2000,5000,10000]),x=R(2,12);const m=x*N/100;return {q:`比例尺 1 : ${N}，實際長 ${m} 公尺的操場，在圖上要畫幾公分？`,steps:[
+    num(`${m} 公尺是幾公分？`,m*100,'對！','',{unit:'公分'}),
+    num('圖上要畫幾公分？',x,`對！${m*100} ÷ ${N} ＝ ${x}。`,'實際 ÷ 倍數。',{unit:'公分'})],
+   sol:`${m*100} ÷ ${N} ＝ ${x} 公分。`}},
+  ()=>{const k=P([2,3,4,5]),a=R(1,6)*k;return {q:`一張照片長 ${a*k} 公分，做成 {1/${k}} 的縮圖。縮圖的長是幾公分？角的度數會變嗎？`,steps:[
+    num('縮圖的長是多少？',a,`對！${a*k} × {1/${k}} ＝ ${a}。`,'',{unit:'公分'}),
+    pick('角的度數會變嗎？',['不會','會變小'],0,'對！放大縮小，角度都不變，形狀才會一樣。','')],
+   sol:`長 ${a*k} ÷ ${k} ＝ ${a} 公分；角度不變。`}}],
+ hard:[
+  ()=>{const x=R(2,12);return {q:`比例尺 1 : 50000 的地圖上，學校到車站是 ${x} 公分。實際是幾公里？`,steps:[
+    num('實際是幾公分？',x*50000,'對！','',{unit:'公分'}),
+    pick('1 公里是幾公分？',['100000','1000','10000'],0,'對！1000 公尺 × 100。',''),
+    num('是幾公里？',x/2,'對！','',{unit:'公里'})],
+   sol:`${x} × 50000 ＝ ${x*50000} 公分 ＝ ${fd(x/2)} 公里。`}},
+  ()=>{const k=P([2,4,5,10]),a=R(2,6)*k,b=R(2,6)*k;return {q:`長 ${a}、寬 ${b} 公分的長方形，縮成 {1/${k}} 的縮圖，縮圖的面積是多少？`,steps:[
+    num('縮圖的長是多少？',a/k,'對！','',{unit:'公分'}),
+    num('縮圖的寬是多少？',b/k,'對！','',{unit:'公分'}),
+    num('縮圖面積是多少？',a*b/k/k,'對！','',{unit:'平方公分'})],
+   sol:`縮圖 ${a/k} × ${b/k} ＝ ${a*b/k/k} 平方公分，是原來的 {1/${k*k}}。`}}],
+ dr:[
+  ()=>{const a=R(1,9),k=R(2,5);return Q(`邊長 ${a} 公分的正方形放大 ${k} 倍，邊長是多少？`,num('邊長',a*k,'對！','乘倍數。',{unit:'公分'}),`${a*k}`)},
+  ()=>{const k=R(2,6);return Q(`放大 ${k} 倍，面積變幾倍？`,num('幾倍',k*k,'對！','長和寬都放大。',{unit:'倍'}),`${k*k}`)},
+  ()=>{const x=R(2,9);return Q(`比例尺 1 : 100000，圖上 ${x} 公分是實際幾公里？`,num('幾公里',x,'對！','1 公分代表 1 公里。',{unit:'公里'}),`${x}`)},
+  ()=>{const x=R(2,9);return Q(`比例尺 1 : 1000，圖上 ${x} 公分是實際幾公尺？`,num('幾公尺',x*10,'對！','1 公分代表 1000 公分 ＝ 10 公尺。',{unit:'公尺'}),`${x*10}`)},
+  ()=>{const d=R(30,120);return Q(`三角形有一個角是 ${d}°，放大 3 倍後這個角是幾度？`,num('幾度',d,'對！','角度不變。',{unit:'度'}),`${d}`)}]}
+];
+
+const DECF=[[1,2,'0.5'],[1,4,'0.25'],[3,4,'0.75'],[1,5,'0.2'],[2,5,'0.4'],[3,5,'0.6'],[4,5,'0.8'],[1,10,'0.1'],[3,10,'0.3'],[7,10,'0.7'],[1,8,'0.125']];
+const U6B=[
+{id:'6b1',n:1,t:'小數與分數的計算',d:'小數、分數混在一起，先統一再算，還可以用規律算得更快',
+ ideas:[
+  {h:'先統一成同一種',p:'{1/4} ＋ 0.5：可以把 0.5 換成 {1/2}，也可以把 {1/4} 換成 0.25。哪一種比較好算，就用哪一種。',q:'{1/3} ＋ 0.5 用小數好算嗎？',a:'不好，{1/3} 是 0.333… 除不完，換成分數 {1/3} ＋ {1/2} ＝ {5/6} 比較好。'},
+  {h:'分配律：一樣的拿出來',p:'2.5 × 37 ＋ 2.5 × 63，兩邊都有 2.5，可以寫成 2.5 ×（37 ＋ 63）＝ 2.5 × 100 ＝ 250。',q:'為什麼可以這樣做？',a:'37 個 2.5 加 63 個 2.5，就是 100 個 2.5。'},
+  {h:'湊整，算得更快',p:'0.25 × 4 ＝ 1、0.125 × 8 ＝ 1、{1/3} × 3 ＝ 1。先找出可以湊成整數的配對，再算其他的。',q:'0.25 × 7 × 4 怎麼算最快？',a:'先算 0.25 × 4 ＝ 1，再乘 7，答案是 7。'}],
+ parent:['問他：分數和小數一起算，你會換成哪一種？為什麼？','請他說說看 2.5 × 37 ＋ 2.5 × 63 怎麼算比較快。','問他：哪些小數和整數相乘剛好等於 1？'],
+ gens:[
+  ()=>{const [n,d,s]=P(DECF.filter(x=>x[1]<=5));let a,b;do{b=P([2,3,4,5,6]);a=R(1,b-1)}while(gcd(a,b)>1);const N=a*d+n*b,D=b*d;return {q:`{${a}/${b}} ＋ ${s} ＝ ？`,steps:[
+    pick(`${s} 換成分數是多少？`,[`{${n}/${d}}`,`{${s.replace('0.','')}/10}`.replace('{5/10}','{5/100}'),`{1/${s.replace('0.','')}}`].filter((x,i,a)=>a.indexOf(x)===i),0,'對！',''),
+    num('答案寫成最簡分數或帶分數。',{n:N,d:D},`對！${ftxt(N,D)}。`,'通分再加。',{simp:1})],
+   sol:`${s} ＝ {${n}/${d}}，{${a}/${b}} ＋ {${n}/${d}} ＝ ${ftxt(N,D)}。`}},
+  ()=>{const [n,d,s]=P(DECF);let a,b;do{b=R(2,9);a=R(1,b-1)}while(gcd(a,b)>1);return {q:`${s} × {${a}/${b}} ＝ ？`,steps:[
+    num(`${s} 換成最簡分數，分母是多少？`,d,`對！${s} ＝ {${n}/${d}}。`,''),
+    num('答案寫成最簡分數。',{n:n*a,d:d*b},`對！${ftxt(n*a,d*b)}。`,'分子乘分子，分母乘分母，再約分。',{simp:1})],
+   sol:`${s} ＝ {${n}/${d}}，{${n}/${d}} × {${a}/${b}} ＝ ${ftxt(n*a,d*b)}。`}},
+  ()=>{const c=P([2.5,1.5,0.4,0.8,1.2,3.5,0.25]);let x;do{x=R(11,89)}while(x===50);const y=100-x;return {q:`${c} × ${x} ＋ ${c} × ${y} ＝ ？（用簡單的方法算）`,steps:[
+    pick('兩邊都有什麼？',[`${c}`,`${x}`,`${y}`],0,'對！',''),
+    pick('可以寫成什麼？',[`${c} ×（${x} ＋ ${y}）`,`${c} × ${x} × ${y}`,`（${c} ＋ ${c}）× ${x}`],0,'對！這就是分配律。',''),
+    num('答案是多少？',rd(c*100),`對！${c} × 100 ＝ ${fd(rd(c*100))}。`,`${x} ＋ ${y} ＝ 100。`)],
+   sol:`${c} ×（${x} ＋ ${y}）＝ ${c} × 100 ＝ ${fd(rd(c*100))}。`}},
+  ()=>{let a,b,m,n;do{b=R(3,9);a=R(1,b-1);m=R(2,b*3);n=b*R(1,4)-m}while(gcd(a,b)>1||n<=0);const s=m+n;return {q:`{${a}/${b}} × ${m} ＋ {${a}/${b}} × ${n} ＝ ？`,steps:[
+    num(`用分配律，${m} ＋ ${n} ＝ ？`,s,'對！',''),
+    num('答案是多少？',{n:a*s,d:b},`對！{${a}/${b}} × ${s} ＝ ${ftxt(a*s,b)}。`,'',{simp:1})],
+   sol:`{${a}/${b}} ×（${m} ＋ ${n}）＝ {${a}/${b}} × ${s} ＝ ${ftxt(a*s,b)}。`}},
+  ()=>{const [p,q]=P([[[1,2],0.25],[[1,4],0.5],[[3,4],0.25],[[1,5],0.3],[[2,5],0.1],[[1,2],0.75]]);const k=P([4,8,12,20]);const v=rd((p[0]/p[1]+q)*k);return {q:`（{${p[0]}/${p[1]}} ＋ ${q}）× ${k} ＝ ？`,steps:[
+    pick('先算哪裡？',['括號裡面','先乘'],0,'對！括號最優先。',''),
+    num('括號裡是多少？（寫小數）',rd(p[0]/p[1]+q),'對！',`{${p[0]}/${p[1]}} ＝ ${fd(rd(p[0]/p[1]))}。`),
+    num('答案是多少？',v,'對！','')],
+   sol:`{${p[0]}/${p[1]}} ＋ ${q} ＝ ${fd(rd(p[0]/p[1]+q))}，再乘 ${k} ＝ ${fd(v)}。`}}],
+ hard:[
+  ()=>{const c=P([2.5,1.5,0.5,3.5,4.5,1.2]),m=P([99,101,98,102]);const near=100,df=m-near;return {q:`${m} × ${c} ＝ ？（用簡單的方法算）`,steps:[
+    pick(`${m} 可以拆成什麼？`,[`100 ${df>0?'＋':'−'} ${Math.abs(df)}`,`90 ＋ ${m-90}`],0,'對！湊成 100 最好算。',''),
+    num(`100 × ${c} 是多少？`,rd(100*c),'對！',''),
+    num('答案是多少？',rd(m*c),`對！${fd(rd(100*c))} ${df>0?'＋':'−'} ${fd(rd(Math.abs(df)*c))} ＝ ${fd(rd(m*c))}。`,'')],
+   sol:`${m} × ${c} ＝（100 ${df>0?'＋':'−'} ${Math.abs(df)}）× ${c} ＝ ${fd(rd(100*c))} ${df>0?'＋':'−'} ${fd(rd(Math.abs(df)*c))} ＝ ${fd(rd(m*c))}。`}},
+  ()=>{const n=R(3,5);const ds=[...Array(n)].map((_,i)=>Math.pow(2,i+1));return {q:`1 − ${ds.map(d=>`{1/${d}}`).join(' − ')} ＝ ？`,steps:[
+    pick('有什麼規律？',['每減一次，剩下的就是最後減掉的那一個','每次都剩一半的一半的一半'],0,`對！1 − {1/2} ＝ {1/2}，再減 {1/4} 剩 {1/4}……`,'先算前兩個看看。'),
+    num('答案是多少？',{n:1,d:ds[n-1]},`對！剩 {1/${ds[n-1]}}。`,'',{simp:1})],
+   sol:`每減一次剩下的正好是最後減的那一個，所以答案是 {1/${ds[n-1]}}。`}}],
+ dr:[
+  ()=>{const [n,d,s]=P(DECF);return Q(`${s} 寫成最簡分數`,num('最簡分數',{n,d},'對！','先寫成分母 10 或 100。',{simp:1}),`{${n}/${d}}`)},
+  ()=>{const [n,d,s]=P(DECF);let a,b;do{b=P([2,4,5,10]);a=R(1,b-1)}while(gcd(a,b)>1);return Q(`{${a}/${b}} ＋ ${s} ＝ ？（寫小數）`,num('答案',rd(a/b+n/d),'對！','分數先換成小數。'),`${fd(rd(a/b+n/d))}`)},
+  ()=>{const k=R(2,30),[c,inv]=P([[0.25,4],[0.125,8],[0.5,2],[0.2,5]]);return Q(`${c} × ${k} × ${inv} ＝ ？`,num('答案',k,'對！',`先算 ${c} × ${inv}。`),`${c} × ${inv} ＝ 1，答案 ${k}`)},
+  ()=>{const c=R(2,9),x=R(11,89);return Q(`${c} × ${x} ＋ ${c} × ${100-x} ＝ ？`,num('答案',c*100,'對！','用分配律。'),`${c} × 100 ＝ ${c*100}`)},
+  ()=>{let a,b;do{b=P([2,4,5]);a=R(1,b-1)}while(gcd(a,b)>1);const x=R(1,9)/10;return Q(`{${a}/${b}} − ${fd(x)} ＝ ？（寫小數，可能有負的就換題）`,num('答案',Math.abs(rd(a/b-x)),'對！','分數換小數再減，大的減小的。'),`${fd(Math.abs(rd(a/b-x)))}`)}]},
+
+{id:'6b2',n:2,t:'速率的應用',d:'相遇、追趕、順流逆流：先想兩個人的速率要加還是減',
+ ideas:[
+  {h:'相遇：速率相加',p:'兩人從兩頭面對面走，每分鐘距離會縮短「兩人的速率加起來」那麼多。相遇時間 ＝ 距離 ÷ 速率和。',q:'兩人一起往反方向走呢？',a:'每分鐘拉開速率和那麼多，也是用加的。'},
+  {h:'追趕：速率相減',p:'同方向，後面的人比較快，每分鐘追近「速率差」那麼多。追上時間 ＝ 相差的距離 ÷ 速率差。',q:'速率一樣快的話會追上嗎？',a:'不會，速率差是 0，距離不會縮短。'},
+  {h:'平均速率要用總距離 ÷ 總時間',p:'去程 60 公里/時、回程 40 公里/時，平均不是 50！如果單程 120 公里，去 2 小時、回 3 小時，總共 240 ÷ 5 ＝ 48 公里/時。',q:'為什麼不能直接平均？',a:'慢的那段花的時間比較久，占比較多。'}],
+ parent:['問他：兩人面對面走，為什麼速率要相加？','畫一條線，請他說明追趕問題的「相差距離」是哪一段。','問他：去程快、回程慢，平均速率為什麼不是直接平均？'],
+ gens:[
+  ()=>{const a=R(5,9)*10,b=R(4,8)*10,t=R(3,12);const D=(a+b)*t;return {q:`甲乙兩人相距 ${D} 公尺，同時面對面走過來。甲每分鐘走 ${a} 公尺，乙每分鐘走 ${b} 公尺，幾分鐘後相遇？`,steps:[
+    pick('兩人的速率要怎麼算？',['相加','相減'],0,'對！面對面走，一起把距離縮短。',''),
+    num('每分鐘一共縮短幾公尺？',a+b,'對！','',{unit:'公尺'}),
+    num('幾分鐘後相遇？',t,`對！${D} ÷ ${a+b} ＝ ${t}。`,'',{unit:'分'})],
+   sol:`速率和 ${a+b}，${D} ÷ ${a+b} ＝ ${t} 分鐘相遇。`}},
+  ()=>{let a,k,t,d;do{a=P([50,60,70,80]);k=R(5,15);t=R(5,30);d=a*k/t}while(!Number.isInteger(d)||d<10||d>90);const b=a+d;return {q:`哥哥每分鐘走 ${a} 公尺，先出發 ${k} 分鐘後，弟弟騎腳踏車每分鐘 ${b} 公尺從同一地點出發去追。弟弟幾分鐘後追上？`,steps:[
+    num('弟弟出發時，哥哥已經走了幾公尺？',a*k,'對！','',{unit:'公尺'}),
+    pick('每分鐘弟弟追近多少？',['兩人的速率差','兩人的速率和'],0,'對！同方向用相減。',''),
+    num('速率差是多少？',d,'對！','',{unit:'公尺/分'}),
+    num('幾分鐘追上？',t,`對！${a*k} ÷ ${d} ＝ ${t}。`,'',{unit:'分'})],
+   sol:`相差 ${a*k} 公尺，速率差 ${d}，${a*k} ÷ ${d} ＝ ${t} 分鐘。`}},
+  ()=>{const [v1,v2]=P([[60,40],[30,20],[12,6],[60,30],[15,10],[20,5]]);const L=lcm(v1,v2)*R(1,3);const avg=2*L/(L/v1+L/v2);return {q:`小林開車去程速率 ${v1} 公里/時，回程走同一條路，速率 ${v2} 公里/時。單程 ${L} 公里，來回的平均速率是多少？`,steps:[
+    num('去程幾小時？',L/v1,'對！','',{unit:'小時'}),
+    num('回程幾小時？',L/v2,'對！','',{unit:'小時'}),
+    num('平均速率是多少？',avg,`對！${2*L} ÷ ${L/v1+L/v2} ＝ ${avg}。`,'總距離 ÷ 總時間。',{unit:'公里/時'})],
+   sol:`總距離 ${2*L}，總時間 ${L/v1+L/v2}，平均 ${avg} 公里/時（不是 ${(v1+v2)/2}）。`}},
+  ()=>{const b=R(10,25),w=R(2,6),t=R(2,5);const D=(b+w)*t;return {q:`一艘船在靜水中每小時 ${b} 公里，河水每小時流 ${w} 公里。順流而下 ${D} 公里要幾小時？`,steps:[
+    pick('順流的時候，速率怎麼算？',[`船速 ＋ 水速`,`船速 − 水速`],0,'對！水幫忙推。',''),
+    num('順流速率是多少？',b+w,'對！','',{unit:'公里/時'}),
+    num('要幾小時？',t,'對！','',{unit:'小時'})],
+   sol:`順流 ${b} ＋ ${w} ＝ ${b+w} 公里/時，${D} ÷ ${b+w} ＝ ${t} 小時。`}},
+  ()=>{const a=R(50,80),b=R(50,80),t=R(5,20);return {q:`兩人從同一點背對背出發，一人每分鐘走 ${a} 公尺，另一人每分鐘走 ${b} 公尺。${t} 分鐘後相距幾公尺？`,steps:[
+    pick('距離每分鐘變大多少？',['速率和','速率差'],0,'對！往相反方向，距離一起拉開。',''),
+    num('相距幾公尺？',(a+b)*t,`對！${a+b} × ${t} ＝ ${(a+b)*t}。`,'',{unit:'公尺'})],
+   sol:`（${a} ＋ ${b}）× ${t} ＝ ${(a+b)*t} 公尺。`}}],
+ hard:[
+  ()=>{const v=P([10,15,20,25]),t=R(20,60);const tot=v*t,L=R(1,4)*50;const B=tot-L;return {q:`一列長 ${L} 公尺的火車，每秒 ${v} 公尺，完全通過一座橋用了 ${t} 秒。橋長幾公尺？`,steps:[
+    pick('「完全通過」火車要走多遠？',['橋長 ＋ 車長','只有橋長','橋長 − 車長'],0,'對！車頭上橋到車尾離開橋。','想想車尾什麼時候才離開。'),
+    num('火車一共走了幾公尺？',tot,'對！','',{unit:'公尺'}),
+    num('橋長幾公尺？',B,'對！','',{unit:'公尺'})],
+   sol:`${v} × ${t} ＝ ${tot} 公尺是橋長加車長，橋長 ＝ ${tot} − ${L} ＝ ${B} 公尺。`}},
+  ()=>{const a=R(3,6)*10,b=R(3,6)*10,t=R(3,8);const C=(a+b)*t;return {q:`環形跑道一圈 ${C} 公尺。甲每分鐘跑 ${a} 公尺，乙每分鐘跑 ${b} 公尺，兩人同時從同一點往相反方向跑，幾分鐘後第一次相遇？`,steps:[
+    pick('相反方向跑，這像哪一種題目？',['相遇，用速率和','追趕，用速率差'],0,'對！',''),
+    num('幾分鐘後相遇？',t,`對！${C} ÷ ${a+b} ＝ ${t}。`,'',{unit:'分'})],
+   sol:`兩人合起來跑完一圈就相遇：${C} ÷（${a} ＋ ${b}）＝ ${t} 分鐘。`}}],
+ dr:[
+  ()=>{const a=R(3,9)*10,b=R(3,9)*10,t=R(2,10);return Q(`相距 ${(a+b)*t} 公尺，速率 ${a} 和 ${b} 公尺/分面對面走，幾分相遇？`,num('幾分',t,'對！','距離 ÷ 速率和。',{unit:'分'}),`${t}`)},
+  ()=>{const d=R(1,5)*10,t=R(2,10);return Q(`相差 ${d*t} 公尺，後面的人每分快 ${d} 公尺，幾分追上？`,num('幾分',t,'對！','距離 ÷ 速率差。',{unit:'分'}),`${t}`)},
+  ()=>{const b=R(10,20),w=R(1,5);return Q(`船速 ${b}、水速 ${w}（公里/時），逆流速率是多少？`,num('逆流速率',b-w,'對！','船速 − 水速。',{unit:'公里/時'}),`${b-w}`)},
+  ()=>{const b=R(10,20),w=R(1,5);return Q(`船速 ${b}、水速 ${w}（公里/時），順流速率是多少？`,num('順流速率',b+w,'對！','船速 ＋ 水速。',{unit:'公里/時'}),`${b+w}`)},
+  ()=>{const v=R(40,80),t1=R(1,3),t2=R(1,3);return Q(`前 ${t1} 小時開 ${v*t1} 公里，後 ${t2} 小時開 ${(v)*t2} 公里，平均速率？`,num('平均速率',v,'對！','總距離 ÷ 總時間。',{unit:'公里/時'}),`${v}`)}]},
+
+{id:'6b3',n:3,t:'柱體體積與表面積',d:'底面積 × 高，各種柱體都一樣',v3:1,v3k:'cyl',
+ ideas:[
+  {h:'柱體體積 ＝ 底面積 × 高',p:'長方體是一層一層疊起來的，三角柱、圓柱也一樣：一層的大小（底面積）乘有幾層（高）。',q:'三角柱的「底」是哪一面？',a:'是上下兩個一樣的三角形，不一定是放在桌上的那一面。'},
+  {h:'圓柱的體積',p:'圓柱的底是圓，底面積 ＝ 半徑 × 半徑 × 3.14，再乘高。',q:'半徑 2、高 10 的圓柱體積？',a:'2 × 2 × 3.14 × 10 ＝ 125.6。'},
+  {h:'表面積 ＝ 兩個底 ＋ 側面',p:'把圓柱的側面剪開攤平，是一個長方形，長是底面的圓周長，寬是高。',q:'側面積怎麼算？',a:'底面周長 × 高。'}],
+ parent:['拿一個罐頭，問他：側面剪開攤平是什麼形狀？','問他：柱體的體積為什麼都是底面積 × 高？','用 3D 立體教室看三角柱，請他指出哪兩面是底。'],
+ gens:[
+  ()=>{let b,h;do{b=R(3,12);h=R(2,10)}while((b*h)%2);const H=R(3,15);const A=b*h/2;return {q:`一個三角柱，底面是底 ${b} 公分、高 ${h} 公分的三角形，柱高 ${H} 公分。體積是多少？`,steps:[
+    num('底面積是多少？',A,`對！${b} × ${h} ÷ 2 ＝ ${A}。`,'三角形面積。',{unit:'平方公分'}),
+    num('體積是多少？',A*H,`對！${A} × ${H} ＝ ${A*H}。`,'底面積 × 高。',{unit:'立方公分'})],
+   sol:`底面積 ${A}，體積 ${A} × ${H} ＝ ${A*H} 立方公分。`}},
+  ()=>{const r=R(1,10),h=R(2,20);const A=pi(r*r);return {q:`半徑 ${r} 公分、高 ${h} 公分的圓柱，體積是多少？`,steps:[
+    num('底面積是多少？',A,'對！','半徑 × 半徑 × 3.14。',{unit:'平方公分'}),
+    num('體積是多少？',rd(A*h),'對！','底面積 × 高。',{unit:'立方公分'})],
+   sol:`${fd(A)} × ${h} ＝ ${fd(rd(A*h))} 立方公分。`}},
+  ()=>{const d=R(2,20),h=R(3,20);return {q:`直徑 ${d} 公分、高 ${h} 公分的圓柱，側面積是多少？`,steps:[
+    pick('側面攤開是什麼形狀？',['長方形','圓形','三角形'],0,'對！',''),
+    num('底面周長是多少？',pi(d),'對！','直徑 × 3.14。',{unit:'公分'}),
+    num('側面積是多少？',rd(pi(d)*h),'對！','周長 × 高。',{unit:'平方公分'})],
+   sol:`側面是長方形，${fd(pi(d))} × ${h} ＝ ${fd(rd(pi(d)*h))} 平方公分。`}},
+  ()=>{const r=R(1,8),h=R(2,15);const base=pi(r*r),side=rd(pi(2*r)*h);return {q:`半徑 ${r} 公分、高 ${h} 公分的圓柱，表面積是多少？`,steps:[
+    num('一個底面的面積是多少？',base,'對！','',{unit:'平方公分'}),
+    num('側面積是多少？',side,'對！','底面周長 × 高。',{unit:'平方公分'}),
+    num('表面積是多少？',rd(2*base+side),'對！','兩個底 ＋ 側面。',{unit:'平方公分'})],
+   sol:`${fd(base)} × 2 ＋ ${fd(side)} ＝ ${fd(rd(2*base+side))} 平方公分。`}},
+  ()=>{let a,b,h;do{a=R(2,8);b=a+R(1,6);h=R(2,8)}while(((a+b)*h)%2);const H=R(3,12);const A=(a+b)*h/2;return {q:`底面是梯形的柱體：上底 ${a}、下底 ${b}、梯形高 ${h} 公分，柱高 ${H} 公分。體積是多少？`,steps:[
+    num('梯形底面積是多少？',A,`對！（${a} ＋ ${b}）× ${h} ÷ 2 ＝ ${A}。`,'',{unit:'平方公分'}),
+    num('體積是多少？',A*H,'對！','',{unit:'立方公分'})],
+   sol:`底面積 ${A} × 高 ${H} ＝ ${A*H} 立方公分。`}}],
+ hard:[
+  ()=>{const l=R(8,15),w=R(8,15),H=R(5,12),r=P([1,2,3]);const box=l*w*H,hole=pi(r*r*H);return {q:`一塊長 ${l}、寬 ${w}、高 ${H} 公分的長方體木頭，從上到下鑽一個半徑 ${r} 公分的圓柱形洞。剩下的體積是多少？`,steps:[
+    num('長方體的體積是多少？',box,'對！','',{unit:'立方公分'}),
+    num('洞的體積是多少？',hole,`對！${r} × ${r} × 3.14 × ${H}。`,'洞是一個圓柱，高和木頭一樣。',{unit:'立方公分'}),
+    num('剩下多少？',rd(box-hole),'對！','',{unit:'立方公分'})],
+   sol:`${box} − ${fd(hole)} ＝ ${fd(rd(box-hole))} 立方公分。`}},
+  ()=>{const r=P([5,10]),h=R(2,6)*2,l=P([20,25,40,50]),w=P([10,20,25]);const V=pi(r*r*h);const d=rd(V/(l*w));return {q:`把半徑 ${r} 公分、水深 ${h} 公分的圓柱水杯裡的水，全部倒進底面長 ${l}、寬 ${w} 公分的長方體盒子，水深幾公分？`,steps:[
+    num('水有多少立方公分？',V,'對！','',{unit:'立方公分'}),
+    num('盒子的水深幾公分？',d,`對！${fd(V)} ÷ ${l*w} ＝ ${fd(d)}。`,'體積 ÷ 底面積。',{unit:'公分'})],
+   sol:`水的體積 ${fd(V)}，÷ ${l*w} ＝ ${fd(d)} 公分。`}}],
+ dr:[
+  ()=>{const A=R(5,60),H=R(2,15);return Q(`底面積 ${A} 平方公分、高 ${H} 公分的柱體，體積是多少？`,num('體積',A*H,'對！','底面積 × 高。',{unit:'立方公分'}),`${A*H}`)},
+  ()=>{const r=R(1,10),h=R(1,10);return Q(`半徑 ${r}、高 ${h} 公分的圓柱體積？`,num('體積',pi(r*r*h),'對！','',{unit:'立方公分'}),`${fd(pi(r*r*h))}`)},
+  ()=>{const V=R(2,30)*R(2,10),A=0;const H=R(2,10),B=R(2,30);return Q(`柱體體積 ${B*H} 立方公分，高 ${H} 公分，底面積是多少？`,num('底面積',B,'對！','體積 ÷ 高。',{unit:'平方公分'}),`${B}`)},
+  ()=>{let b,h;do{b=R(2,10);h=R(2,10)}while((b*h)%2);const H=R(2,12);return Q(`三角柱：三角形底 ${b}、高 ${h}，柱高 ${H}（公分），體積？`,num('體積',b*h/2*H,'對！','',{unit:'立方公分'}),`${b*h/2*H}`)},
+  ()=>{const d=R(2,12),h=R(2,12);return Q(`直徑 ${d}、高 ${h} 公分的圓柱，側面積？`,num('側面積',pi(d*h),'對！','直徑 × 3.14 × 高。',{unit:'平方公分'}),`${fd(pi(d*h))}`)}]},
+
+{id:'6b4',n:4,t:'基準量與比較量',d:'誰是「全部」？誰跟誰比？先找出基準量',
+ ideas:[
+  {h:'基準量是拿來比的標準',p:'「弟弟的零用錢是哥哥的 {3/4}」，拿哥哥來比，哥哥是基準量，弟弟是比較量。',q:'「蘋果比橘子多 20%」，誰是基準量？',a:'橘子，因為是跟橘子比。'},
+  {h:'比較量 ＝ 基準量 × 比值',p:'哥哥有 200 元，弟弟是哥哥的 {3/4}，弟弟有 200 × {3/4} ＝ 150 元。',q:'知道弟弟 150 元，怎麼求哥哥？',a:'基準量 ＝ 比較量 ÷ 比值：150 ÷ {3/4} ＝ 200。'},
+  {h:'兩量和、兩量差',p:'甲是乙的 1.5 倍，兩人一共 250 元：把乙看成 1，甲是 1.5，合起來 2.5，乙 ＝ 250 ÷ 2.5 ＝ 100。',q:'甲比乙多 0.5 倍，差 50 元，乙是多少？',a:'50 ÷ 0.5 ＝ 100 元。'}],
+ parent:['問他：「是誰的幾分之幾」那個「誰」就是什麼？','看到打折標籤，請他說原價和售價誰是基準量。','請他畫線段圖說明兩量和的題目。'],
+ gens:[
+  ()=>{let a,b,k;do{b=R(2,9);a=R(1,b+3);k=R(2,20)}while(gcd(a,b)>1||a===b);const B=b*k*5;return {q:`哥哥有 ${B} 張貼紙，弟弟的貼紙是哥哥的 {${a}/${b}}。弟弟有幾張？`,steps:[
+    pick('誰是基準量？',['哥哥','弟弟'],0,'對！是跟哥哥比。',''),
+    num('弟弟有幾張？',B*a/b,`對！${B} × {${a}/${b}} ＝ ${B*a/b}。`,'比較量 ＝ 基準量 × 比值。',{unit:'張'})],
+   sol:`弟弟 ＝ ${B} × {${a}/${b}} ＝ ${B*a/b} 張。`}},
+  ()=>{const r=P([20,25,40,50,60,75,80,120,125,150]),k=R(2,20);const B=k*(100/gcd(r,100))*1;const C=B*r/100;return {q:`${C} 是某數的 ${r}%，某數是多少？`,steps:[
+    pick('某數是什麼量？',['基準量','比較量'],0,'對！',''),
+    pick('要怎麼算？',[`${C} ÷ ${r}%`,`${C} × ${r}%`],0,'對！基準量 ＝ 比較量 ÷ 比值。',''),
+    num('某數是多少？',B,'對！','')],
+   sol:`某數 ＝ ${C} ÷ ${r/100} ＝ ${B}。`}},
+  ()=>{const B=P([20,25,40,50,80,200]),C=R(Math.ceil(B/2),Math.floor(B*1.5));return {q:`班上有男生 ${B} 人，女生 ${C} 人。女生人數是男生的百分之幾？`,steps:[
+    pick('基準量是誰？',['男生','女生'],0,'對！「是男生的」。',''),
+    num('是百分之幾？',rd(C/B*100),`對！${C} ÷ ${B} ＝ ${fd(rd(C/B))}。`,'比較量 ÷ 基準量，再換百分率。',{unit:'%'})],
+   sol:`${C} ÷ ${B} ＝ ${fd(rd(C/B))} ＝ ${fd(rd(C/B*100))}%。`}},
+  ()=>{const k=P([1.5,2,2.5,3,1.25,0.5]),y=R(2,30)*20;const S=rd(y*(1+k));return {q:`甲的錢是乙的 ${k} 倍，兩人一共有 ${fd(S)} 元。乙有多少元？`,steps:[
+    pick('把乙看成 1，兩人合起來是多少？',[`1 ＋ ${k} ＝ ${fd(rd(1+k))}`,`${k}`,`${k} − 1`],0,'對！',''),
+    num('乙有多少元？',y,`對！${fd(S)} ÷ ${fd(rd(1+k))} ＝ ${y}。`,'',{unit:'元'})],
+   sol:`乙是 1，甲是 ${k}，合起來 ${fd(rd(1+k))}，乙 ＝ ${fd(S)} ÷ ${fd(rd(1+k))} ＝ ${y} 元。`}},
+  ()=>{let a,b,k;do{b=R(3,9);a=R(1,b-1);k=R(2,15)}while(gcd(a,b)>1);const y=b*k;const D=y-y*a/b;return {q:`甲的身高是乙的 {${a}/${b}}，乙比甲高 ${D} 公分。乙多高？`,steps:[
+    num('乙比甲多乙的幾分之幾？分子是多少？（分母 '+b+'）',b-a,`對！1 − {${a}/${b}} ＝ {${b-a}/${b}}。`,''),
+    num('乙多高？',y,`對！${D} ÷ {${b-a}/${b}} ＝ ${y}。`,'',{unit:'公分'})],
+   sol:`差是乙的 {${b-a}/${b}}，乙 ＝ ${D} ÷ {${b-a}/${b}} ＝ ${y} 公分。`}}],
+ hard:[
+  ()=>{const [nm,r]=P([['八折',80],['七五折',75],['九折',90],['六折',60]]);const P0=R(5,40)*100;const S=P0*r/100;return {q:`一雙鞋打${nm}後賣 ${S} 元，原價是多少元？`,steps:[
+    pick('原價是基準量還是比較量？',['基準量','比較量'],0,'對！打折是跟原價比。',''),
+    num('原價是多少元？',P0,`對！${S} ÷ ${r/100} ＝ ${P0}。`,'',{unit:'元'})],
+   sol:`售價 ＝ 原價 × ${r}%，原價 ＝ ${S} ÷ ${r/100} ＝ ${P0} 元。`}},
+  ()=>{const r=P([10,20,25,50]),B=R(2,20)*(100/gcd(r,100));const X=B*(100+r)/100;return {q:`今年學校的學生比去年多了 ${r}%，今年有 ${X} 人。去年有幾人？`,steps:[
+    pick('基準量是誰？',['去年','今年'],0,'對！「比去年多」。',''),
+    num('今年是去年的百分之幾？',100+r,'對！','',{unit:'%'}),
+    num('去年有幾人？',B,`對！${X} ÷ ${(100+r)/100} ＝ ${B}。`,'',{unit:'人'})],
+   sol:`今年是去年的 ${100+r}%，去年 ＝ ${X} ÷ ${(100+r)/100} ＝ ${B} 人。`}}],
+ dr:[
+  ()=>{let a,b,k;do{b=R(2,9);a=R(1,b-1);k=R(2,20)}while(gcd(a,b)>1);return Q(`${b*k} 的 {${a}/${b}} 是多少？`,num('比較量',a*k,'對！','基準量 × 比值。'),`${a*k}`)},
+  ()=>{let a,b,k;do{b=R(2,9);a=R(1,b-1);k=R(2,20)}while(gcd(a,b)>1);return Q(`某數的 {${a}/${b}} 是 ${a*k}，某數是多少？`,num('基準量',b*k,'對！','比較量 ÷ 比值。'),`${b*k}`)},
+  ()=>{const r=P([10,20,25,40,50,75]),B=R(2,20)*4;return Q(`${B} 的 ${r}% 是多少？`,num('比較量',rd(B*r/100),'對！',''),`${fd(rd(B*r/100))}`)},
+  ()=>{const B=P([20,40,50,80]),C=R(1,B);return Q(`${C} 是 ${B} 的百分之幾？`,num('百分之幾',rd(C/B*100),'對！','',{unit:'%'}),`${fd(rd(C/B*100))}%`)},
+  ()=>{const k=P([2,3,4]),y=R(5,40);return Q(`甲是乙的 ${k} 倍，兩人共 ${y*(k+1)}，乙是多少？`,num('乙',y,'對！','合起來是乙的幾倍？'),`${y}`)}]},
+
+{id:'6b5',n:5,t:'怎樣解題',d:'畫線段圖、列表、假設，私中考題常常這樣考',
+ ideas:[
+  {h:'和差問題',p:'兩數的和是 50，差是 10。把小的補成和大的一樣，和變成 60，大數 ＝ 60 ÷ 2 ＝ 30，小數 ＝ 20。',q:'也可以先求小數嗎？',a:'可以，把大的去掉多的 10，和變 40，小數 ＝ 20。'},
+  {h:'雞兔同籠：先假設',p:'10 隻雞和兔共 28 隻腳。假設全是雞，有 20 隻腳，少了 8 隻。每把一隻雞換成兔多 2 隻腳，所以兔有 8 ÷ 2 ＝ 4 隻。',q:'假設全是兔可以嗎？',a:'可以，40 隻腳多了 12，每換一隻雞少 2，雞有 6 隻。'},
+  {h:'年齡差不變',p:'爸爸比兒子大 30 歲，不管過幾年都差 30。「爸爸是兒子的 3 倍」時，差 30 是兒子的 2 倍，兒子 15 歲。',q:'這種題目為什麼要先找差？',a:'因為差不會變，是最好用的線索。'}],
+ parent:['和他一起畫一題和差問題的線段圖。','問他：雞兔同籠為什麼先假設全是雞？','請他用年齡差不變的方法，出一題考你。'],
+ gens:[
+  ()=>{const b=R(10,60),s=R(2,40);const big=b+s;return {q:`兩個數的和是 ${b+big}，差是 ${s}。大的數是多少？`,steps:[
+    pick('把小數補成和大數一樣，和會變成多少？',[`${b+big} ＋ ${s}`,`${b+big} − ${s}`],0,'對！',''),
+    num('那是大數的幾倍？',2,'對！兩個大數。','',{unit:'倍'}),
+    num('大數是多少？',big,`對！（${b+big} ＋ ${s}）÷ 2 ＝ ${big}。`,'')],
+   sol:`大數 ＝（和 ＋ 差）÷ 2 ＝（${b+big} ＋ ${s}）÷ 2 ＝ ${big}，小數 ${b}。`}},
+  ()=>{let s,k,y,F0;do{s=R(4,12);k=P([2,3,4]);y=R(1,15);F0=k*(s+y)-y}while(F0-s<22||F0>60);const diff=F0-s;return {q:`爸爸今年 ${F0} 歲，兒子 ${s} 歲。幾年後爸爸的年齡是兒子的 ${k} 倍？`,steps:[
+    num('兩人相差幾歲？',diff,'對！這個差永遠不變。','',{unit:'歲'}),
+    num(`爸爸是兒子 ${k} 倍時，差是兒子的幾倍？`,k-1,'對！','',{unit:'倍'}),
+    num('那時兒子幾歲？',diff/(k-1),'對！','',{unit:'歲'}),
+    num('是幾年後？',y,'對！','',{unit:'年'})],
+   sol:`差 ${diff} 歲是兒子的 ${k-1} 倍，兒子那時 ${diff/(k-1)} 歲，所以是 ${y} 年後。`}},
+  ()=>{const ch=R(3,15),ra=R(2,12);const H=ch+ra,L=2*ch+4*ra;return {q:`籠子裡有雞和兔共 ${H} 隻，腳一共 ${L} 隻。兔有幾隻？`,steps:[
+    num('假設全部都是雞，有幾隻腳？',2*H,'對！','',{unit:'隻'}),
+    num('比實際少了幾隻腳？',L-2*H,'對！','',{unit:'隻'}),
+    pick('把一隻雞換成兔，腳會多幾隻？',['2 隻','4 隻','1 隻'],0,'對！',''),
+    num('兔有幾隻？',ra,`對！${L-2*H} ÷ 2 ＝ ${ra}。`,'',{unit:'隻'})],
+   sol:`全是雞 ${2*H} 隻腳，少 ${L-2*H}，每換一隻兔多 2，兔 ＝ ${ra} 隻，雞 ${ch} 隻。`}},
+  ()=>{const n=R(5,15);return {q:`${n} 個人，每兩個人都要握一次手，一共握幾次？`,steps:[
+    num('每個人要和幾個人握手？',n-1,'對！','',{unit:'人'}),
+    pick(`${n} × ${n-1} 會怎樣？`,['每次握手算了兩次，要除以 2','剛好'],0,'對！甲跟乙、乙跟甲是同一次。',''),
+    num('一共握幾次？',n*(n-1)/2,'對！','',{unit:'次'})],
+   sol:`${n} × ${n-1} ÷ 2 ＝ ${n*(n-1)/2} 次。`}},
+  ()=>{const n=R(5,20);return {q:`把罐頭堆成三角形：最上面 1 罐，下面每一層多 1 罐，一共 ${n} 層。總共有幾罐？`,steps:[
+    pick('要算什麼？',[`1 ＋ 2 ＋ 3 ＋ … ＋ ${n}`,`${n} × ${n}`],0,'對！',''),
+    pick('有什麼快的方法？',[`（1 ＋ ${n}）× ${n} ÷ 2`,`${n} × 2`],0,'對！頭尾配對。',''),
+    num('總共有幾罐？',n*(n+1)/2,'對！','',{unit:'罐'})],
+   sol:`（1 ＋ ${n}）× ${n} ÷ 2 ＝ ${n*(n+1)/2} 罐。`}}],
+ hard:[
+  ()=>{const N=P([10,15,20]),w=R(1,Math.floor(N/2));const sc=5*(N-w)-2*w;return {q:`考試有 ${N} 題，答對一題得 5 分，答錯一題扣 2 分。小美每題都作答，得了 ${sc} 分，答錯幾題？`,steps:[
+    num('全部答對是幾分？',5*N,'對！','',{unit:'分'}),
+    num('比全對少了幾分？',5*N-sc,'對！','',{unit:'分'}),
+    pick('答錯一題，和全對比少幾分？',['7 分（沒拿到 5 分，又扣 2 分）','2 分','5 分'],0,'對！',''),
+    num('答錯幾題？',w,'對！','',{unit:'題'})],
+   sol:`全對 ${5*N} 分，少了 ${5*N-sc} 分，每錯一題少 7 分，錯 ${w} 題。`}},
+  ()=>{const a=R(30,45),b=R(5,12),n=R(3,8);const S=a+b;return {q:`媽媽和女兒今年的年齡加起來是 ${S} 歲，${n} 年後兩人年齡加起來是多少？`,steps:[
+    pick(`${n} 年後，兩人一共多了幾歲？`,[`${n} × 2`,`${n}`],0,'對！兩個人各長 '+n+' 歲。',''),
+    num('加起來是多少？',S+2*n,'對！','',{unit:'歲'})],
+   sol:`每人各多 ${n} 歲，和多 ${2*n} 歲：${S} ＋ ${2*n} ＝ ${S+2*n} 歲。`}}],
+ dr:[
+  ()=>{const b=R(10,50),s=R(2,30);return Q(`和是 ${2*b+s}，差是 ${s}，小的數是多少？`,num('小數',b,'對！','（和 − 差）÷ 2。'),`${b}`)},
+  ()=>{const ch=R(2,12),ra=R(2,12);return Q(`雞兔共 ${ch+ra} 隻，腳 ${2*ch+4*ra} 隻，雞有幾隻？`,num('雞',ch,'對！','假設全是兔。',{unit:'隻'}),`${ch}`)},
+  ()=>{const n=R(4,20);return Q(`${n} 支球隊，每兩隊比賽一場，共幾場？`,num('幾場',n*(n-1)/2,'對！','n ×（n − 1）÷ 2。',{unit:'場'}),`${n*(n-1)/2}`)},
+  ()=>{const n=R(5,30);return Q(`1 ＋ 2 ＋ … ＋ ${n} ＝ ？`,num('答案',n*(n+1)/2,'對！','頭尾配對。'),`${n*(n+1)/2}`)},
+  ()=>{const d=R(20,35),y=R(2,15);return Q(`爸爸比我大 ${d} 歲，${y} 年後大幾歲？`,num('幾歲',d,'對！','差不變。',{unit:'歲'}),`${d}`)}]},
+
+{id:'6b6',n:6,t:'圓形圖',d:'整個圓是 100%，每一塊是一部分',
+ ideas:[
+  {h:'圓形圖看部分和全部',p:'圓形圖把全部畫成一個圓，每一塊的大小代表占全部的百分之幾，加起來是 100%。',q:'想看一年氣溫怎麼變，用圓形圖好嗎？',a:'不好，看變化用折線圖比較清楚。'},
+  {h:'百分率 × 總數 ＝ 人數',p:'全班 40 人，喜歡籃球的占 25%，就是 40 × 0.25 ＝ 10 人。',q:'畫圓形圖時，25% 的那塊圓心角幾度？',a:'360 × 25% ＝ 90 度。'},
+  {h:'可能性',p:'一定會發生、可能會發生、不可能發生。丟一顆骰子，出現 7 點是不可能，出現比 7 小的點數是一定。',q:'丟骰子出現偶數的可能性大概多少？',a:'2、4、6 三種，占 6 種裡的一半。'}],
+ parent:['看到新聞的圓形圖，問他：哪一塊最大？大約占幾成？','問他：長條圖、折線圖、圓形圖各適合什麼？','玩擲骰子，請他說說看哪些事一定、可能、不可能。'],
+ gens:[
+  ()=>{const names=['籃球','躲避球','跳繩','游泳'];let ps;do{ps=[R(2,8),R(2,8),R(2,6)].map(x=>x*5);ps.push(100-ps[0]-ps[1]-ps[2])}while(ps[3]<5);const N=P([20,40,60,80,100,200]);const i=R(0,3);return {q:`全年級 ${N} 人最喜歡的運動畫成圓形圖。喜歡${names[i]}的有幾人？`,pic:picPie(names,ps),steps:[
+    num(`${names[i]}占百分之幾？`,ps[i],'對！','看那一塊上面的數字。',{unit:'%'}),
+    num('有幾人？',N*ps[i]/100,`對！${N} × ${ps[i]}% ＝ ${N*ps[i]/100}。`,'總人數 × 百分率。',{unit:'人'})],
+   sol:`${N} × ${ps[i]}% ＝ ${N*ps[i]/100} 人。`}},
+  ()=>{const p=P([5,10,15,20,25,30,40,50,60,75]);return {q:`畫圓形圖時，占 ${p}% 的那一塊，圓心角是幾度？`,steps:[
+    pick('整個圓是幾度？',['360 度','100 度','180 度'],0,'對！',''),
+    num('圓心角是幾度？',360*p/100,`對！360 × ${p}% ＝ ${360*p/100}。`,'',{unit:'度'})],
+   sol:`360 × ${p}% ＝ ${360*p/100} 度。`}},
+  ()=>{const names=['蘋果','香蕉','芭樂','葡萄'];let ps;do{ps=shuffle([40,25,20,15].map(x=>x+R(-3,3)*0));}while(new Set(ps).size<4);const mi=ps.indexOf(Math.max(...ps));return {q:'這是全班最喜歡的水果。哪一種最多人喜歡？大約是全班的幾分之幾？',pic:picPie(names,ps),steps:[
+    pick('哪一種最多？',names,mi,`對！${names[mi]}占 ${ps[mi]}%。`,'看最大的那一塊。'),
+    num(`${ps[mi]}% 寫成最簡分數`,{n:ps[mi],d:100},'對！','',{simp:1})],
+   sol:`${names[mi]}最多，占 ${ps[mi]}% ＝ ${ftxt(ps[mi],100)}。`}},
+  ()=>{const ev=P([['丟一顆骰子，出現 7 點',2],['丟一顆骰子，出現的點數比 7 小',0],['丟一顆骰子，出現 6 點',1],['明天太陽從東邊升起',0],['從只有紅球的袋子裡摸出藍球',2],['丟硬幣出現正面',1]]);return {q:`「${ev[0]}」這件事是：`,steps:[
+    pick('選選看',['一定會發生','可能會發生','不可能發生'],ev[1],'對！','想想有沒有別的結果。')],
+   sol:`「${ev[0]}」是${['一定會發生','可能會發生','不可能發生'][ev[1]]}。`}},
+  ()=>{const t=P([['想看每個月雨量的變化',1],['想看每一種花費占零用錢的多少',2],['想比較各班捐的發票張數',0],['想看一天氣溫怎麼升降',1],['想知道午餐的各種營養占多少',2]]);return {q:`${t[0]}，用哪一種統計圖最適合？`,steps:[
+    pick('選選看',['長條圖','折線圖','圓形圖'],t[1],'對！','比多少用長條圖，看變化用折線圖，看部分占全部用圓形圖。')],
+   sol:`${['比較多少用長條圖','看變化用折線圖','看部分占全部用圓形圖'][t[1]]}。`}}],
+ hard:[
+  ()=>{const names=['看書','運動','看電視','其他'];let ps;do{ps=[R(4,8),R(3,6),R(2,5)].map(x=>x*5);ps.push(100-ps[0]-ps[1]-ps[2])}while(ps[3]<5||ps[0]===ps[1]);const N=P([40,60,80,120]);return {q:`${N} 個同學假日最常做的事畫成圓形圖。看書比運動多幾人？`,pic:picPie(names,ps),steps:[
+    num('看書比運動多百分之幾？',Math.abs(ps[0]-ps[1]),'對！','',{unit:'%'}),
+    num('多幾人？',N*Math.abs(ps[0]-ps[1])/100,'對！','',{unit:'人'})],
+   sol:`差 ${Math.abs(ps[0]-ps[1])}%，${N} × ${Math.abs(ps[0]-ps[1])}% ＝ ${N*Math.abs(ps[0]-ps[1])/100} 人${ps[0]<ps[1]?'（是運動比較多）':''}。`}},
+  ()=>{const k=R(1,5);const cnt=6-k;return {q:`丟一顆骰子，出現比 ${k} 大的點數，可能性是幾分之幾？`,steps:[
+    num(`比 ${k} 大的點數有幾種？`,cnt,'對！',`${k+1} 到 6。`,{unit:'種'}),
+    num('可能性是幾分之幾？',{n:cnt,d:6},'對！','一共 6 種結果。',{simp:1})],
+   sol:`比 ${k} 大的有 ${cnt} 種，6 種裡占 ${ftxt(cnt,6)}。`}}],
+ dr:[
+  ()=>{const N=P([20,40,50,100,200]),p=P([5,10,20,25,30,40,50]);return Q(`${N} 人的 ${p}% 是幾人？`,num('幾人',N*p/100,'對！','',{unit:'人'}),`${N*p/100}`)},
+  ()=>{const p=P([10,20,25,30,50,75]);return Q(`${p}% 的扇形，圓心角幾度？`,num('幾度',360*p/100,'對！','360 × 百分率。',{unit:'度'}),`${360*p/100}`)},
+  ()=>{const d=P([36,72,90,108,144,180]);return Q(`圓心角 ${d}° 的那一塊占百分之幾？`,num('百分之幾',d/360*100,'對！','圓心角 ÷ 360。',{unit:'%'}),`${d/360*100}%`)},
+  ()=>{const a=R(10,40),b=R(10,30),c=R(5,20);return Q(`圓形圖有三塊：${a}%、${b}%、${c}%，還有一塊，是百分之幾？`,num('百分之幾',100-a-b-c,'對！','全部是 100%。',{unit:'%'}),`${100-a-b-c}%`)},
+  ()=>{const k=R(1,6);return Q(`丟一顆骰子，出現 ${k} 點的可能性是幾分之幾？`,num('幾分之幾',{n:1,d:6},'對！','',{simp:1}),`{1/6}`)}]}
+];
+
+const SEMS=[{k:'a',nm:'五上',full:'五年級上學期',L:U5A},{k:'b',nm:'五下',full:'五年級下學期',L:U5B},{k:'c',nm:'六上',full:'六年級上學期',L:U6A},{k:'d',nm:'六下',full:'六年級下學期',L:U6B}];
+SEMS.forEach(S0=>S0.L.forEach(u=>{u.sem=S0.k;if(u.dr)DRILL[u.id]=[...u.dr,...u.gens]}));
+const ALLU=[].concat(U5A,U5B,U6A,U6B);
+const SEMOF=U=>SEMS.find(x=>x.k===U.sem)||SEMS[0];
+const UNIT=id=>ALLU.find(u=>u.id===id);
 const DICON=`<svg viewBox="0 0 48 48" width="34" height="34"><ellipse cx="19" cy="24" rx="15" ry="11" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M38 8v32" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>`;
 const DRICON=`<svg viewBox="0 0 48 48" width="32" height="32"><rect x="9" y="6" width="30" height="36" rx="4" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M16 17h16M16 25h16M16 33h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>`;
 const MODES={d:{name:'畫圈畫線',n:5,say:'畫圈畫線'},p:{name:'練習題庫',n:10,say:'練習題庫'},b:{name:'積木數數',n:5,say:'積木數數'},v:{name:'3D 立體教室',n:0,say:'3D 立體教室'},s:{name:'一步一步解題',n:5,say:'一步一步解題'},t:{name:'說說看你怎麼想',n:3,say:'說說看'},c:{name:'動腦挑戰',n:3,say:'動腦挑戰'}};
@@ -4765,44 +6063,44 @@ function speak(s){hush();sayMixed(ms(s))}
 
 /* ---------- 首頁 ---------- */
 function renderHome(el){
-  const tot=U5A.reduce((a,u)=>a+['s','t','c','p'].reduce((b,m)=>b+starsOf(u.id,m),0),0);
+  const tot=ALLU.reduce((a,u)=>a+['s','t','c','p'].reduce((b,m)=>b+starsOf(u.id,m),0),0);
   el.innerHTML=`<div class="mhello"><div class="petbox">${petSVG(myPet(),'happy')}</div><div><h2>數學小偵探</h2><p>先想為什麼，再一步一步說出來。</p></div></div>
    <div class="setup mrules"><h4>小偵探的三個習慣</h4><ol>
     <li><b>先想為什麼</b>：不背公式，知道它從哪裡來。</li>
     <li><b>一步一步寫</b>：卡住的時候，就知道是卡在哪一步。</li>
     <li><b>說給老師聽</b>：說得出來，才是真的懂了。</li></ol>
     <button class="ghost" id="mRulesHear" type="button">${SPK}<span>聽一聽</span></button></div>
-   <div class="seg" id="mSem"><button data-s="a" class="on">五年級上學期</button><button data-s="b">五年級下學期</button></div>
+   <div class="seg" id="mSem">${SEMS.map(x=>`<button data-s="${x.k}" type="button">${x.nm}</button>`).join('')}</div>
    <p class="tip mtot">已經拿到 ${tot} 顆數學星星，每個單元最多 12 顆。</p>
    <div class="mlist" id="mList"></div>`;
   $('#mRulesHear').onclick=()=>speak('小偵探的三個習慣。第一，先想為什麼，不背公式。第二，一步一步寫，卡住的時候就知道卡在哪一步。第三，說給老師聽，說得出來才是真的懂了。');
   const L=$('#mList');
   const sem=s=>{$$('#mSem button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
-    if(s==='a')L.innerHTML=U5A.map(u=>{const n=['s','t','c','p'].reduce((b,m)=>b+starsOf(u.id,m),0);return `<button class="stage" data-mu="${u.id}" data-say="${u.t}"><span class="n">${u.n}</span><span><h4>${u.t}</h4><p>${u.d}</p></span><span class="mst">${n}<small>/12</small> ${STAR(n>0)}</span></button>`}).join('');
-    else L.innerHTML=`<p class="tip">下學期的單元會在你上到時加進來。也可以把課本拍給爸爸媽媽，讓我照你的課本做。</p>`+U5B.map((t,i)=>`<div class="stage lock"><span class="n">${i+1}</span><span><h4>${t}</h4><p>下學期開放</p></span></div>`).join('');
+    const S1=SEMS.find(x=>x.k===s)||SEMS[0];
+    L.innerHTML=(S1.k==='a'?'':`<p class="tip" style="grid-column:1/-1;margin:0 0 4px">${S1.full}的單元，還沒上到也可以先預習。單元順序照康軒公開的課程計畫，講解和題目都是自己寫的。</p>`)+S1.L.map(u=>{const n=['s','t','c','p'].reduce((b,m)=>b+starsOf(u.id,m),0);return `<button class="stage" data-mu="${u.id}" data-say="${u.t}"><span class="n">${u.n}</span><span><h4>${u.t}</h4><p>${u.d}</p></span><span class="mst">${n}<small>/12</small> ${STAR(n>0)}</span></button>`}).join('');
     L.querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>{hush();go('math/'+b.dataset.mu)})};
-  $$('#mSem button').forEach(b=>b.onclick=()=>sem(b.dataset.s));sem('a');
+  $$('#mSem button').forEach(b=>b.onclick=()=>sem(b.dataset.s));sem((UNIT(prog.mLast||'')||{}).sem||'a');
 }
 
 /* ---------- 單元頁 ---------- */
 function renderUnit(el,U){
-  el.innerHTML=`<div class="mtop"><span class="mn">第 ${U.n} 單元</span><h2>${U.t}</h2><p class="lead">${U.d}</p></div>
+  el.innerHTML=`<div class="mtop"><span class="mn">${SEMOF(U).nm}・第 ${U.n} 單元</span><h2>${U.t}</h2><p class="lead">${U.d}</p></div>
    <h3 class="sub">先想一想</h3>
    <div class="mideas">${U.ideas.map((x,i)=>`<div class="midea"><h4>${mh(x.h)}</h4><p>${mh(x.p)}</p>
      <details><summary data-say="想一想">想一想：${mh(x.q)}</summary><p class="mans">${mh(x.a)}</p></details>
      <button class="ghost mhear" data-i="${i}" type="button">${SPK}<span>聽</span></button></div>`).join('')}</div>
    <h3 class="sub">開始練習</h3>
    <div class="mmodes">${U.id==='5a8'?`<button class="stage mdraw" data-mm="d" data-say="畫圈畫線"><span class="n">${DICON}</span><span><h4>畫圈畫線</h4><p>${MODES.d.n} 題，＋ − 畫線切開，× ÷ 和括號圈起來先算</p></span>${stars3(starsOf(U.id,'d'))}</button>`:''}
-    ${U.id==='5a9'?`<button class="stage m3dbtn a2btn" data-mm="a" data-say="剪拼教室"><span class="n">✂</span><span><h4>剪拼教室</h4><p>長方形、三角形、梯形、圓、半圓……剪一剪、拼一拼，看懂面積公式從哪裡來</p></span></button>`:''}
-    ${U.id==='5a10'?`<button class="stage m3dbtn" data-mm="v" data-say="3D 立體教室"><span class="n">3D</span><span><h4>3D 立體教室</h4><p>用手指轉一轉，數面、邊、頂點，還可以把它攤開成展開圖</p></span></button>
-    <button class="stage m3dbtn blk" data-mm="b" data-say="積木數數"><span class="n">▦</span><span><h4>積木數數</h4><p>${MODES.b.n} 題，轉到不同方向數積木，練空間感</p></span>${stars3(starsOf(U.id,'b'))}</button>`:''}
+    ${U.id==='5a9'||U.area?`<button class="stage m3dbtn a2btn" data-mm="a" data-say="剪拼教室"><span class="n">✂</span><span><h4>剪拼教室</h4><p>長方形、三角形、梯形、圓、半圓……剪一剪、拼一拼，看懂面積公式從哪裡來</p></span></button>`:''}
+    ${U.id==='5a10'||U.v3?`<button class="stage m3dbtn" data-mm="v" data-say="3D 立體教室"><span class="n">3D</span><span><h4>3D 立體教室</h4><p>用手指轉一轉，數面、邊、頂點，還可以把它攤開成展開圖</p></span></button>`:''}
+    ${U.id==='5a10'||U.blk?`<button class="stage m3dbtn blk" data-mm="b" data-say="積木數數"><span class="n">▦</span><span><h4>積木數數</h4><p>${MODES.b.n} 題，轉到不同方向數積木，練空間感</p></span>${stars3(starsOf(U.id,'b'))}</button>`:''}
     <button class="stage mdrill" data-mm="p" data-say="練習題庫"><span class="n">${DRICON}</span><span><h4>練習題庫</h4><p>${MODES.p.n} 題一回，${DRILL[U.id].length} 種題型，數字每次都換，可以一直練</p></span>${stars3(starsOf(U.id,'p'))}</button>
     <button class="stage" data-mm="s" data-say="一步一步解題"><span class="n">1</span><span><h4>一步一步解題</h4><p>${MODES.s.n} 題，每題分成幾個小步驟，錯了會告訴你卡在哪一步</p></span>${stars3(starsOf(U.id,'s'))}</button>
     <button class="stage talk" data-mm="t" data-say="說說看"><span class="n">${petSVG(myPet(),'happy')}</span><span><h4>說說看你怎麼想</h4><p>${MODES.t.n} 題，用自己的話告訴老師你會怎麼算</p></span>${stars3(starsOf(U.id,'t'))}</button>
     <button class="stage mhard" data-mm="c" data-say="動腦挑戰"><span class="n">★</span><span><h4>動腦挑戰</h4><p>${MODES.c.n} 題，私立國中入學考常見的動腦題</p></span>${stars3(starsOf(U.id,'c'))}</button>
    </div>
    <details class="setup mpar"><summary>給爸爸媽媽：陪讀時可以這樣問</summary><ul>${U.parent.map(x=>`<li>${mh(x)}</li>`).join('')}</ul>
-    <p class="tip">這裡的講解和題目都是照康軒五年級上學期的單元順序自己寫的，數字每次都會換。</p></details>`;
+    <p class="tip">這裡的講解和題目都是照康軒${SEMOF(U).full}的單元順序自己寫的，數字每次都會換。${U.sem!=='a'?'還沒上到的單元，先看「先想一想」再練「一步一步解題」最好。':''}</p></details>`;
   el.querySelectorAll('.mhear').forEach(b=>b.onclick=()=>{const x=U.ideas[+b.dataset.i];const d=b.parentElement.querySelector('details');speak(x.h+'。'+x.p+'。想一想，'+x.q+(d&&d.open?'。'+x.a:''))});
   el.querySelectorAll('details summary').forEach(s=>s.addEventListener('click',()=>{const d=s.parentElement;setTimeout(()=>{if(d.open){const a=d.querySelector('.mans');if(a)speak(a.textContent)}},0)}));
   el.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{hush();go(`math/${U.id}/${b.dataset.mm}`)});
@@ -5034,13 +6332,13 @@ function route(h){
   const m=p[2];
   if(m==='t'){if(!M||M.U!==U||M.mode!=='t')startTalk(U);renderTalk(el);speak(M.qs[M.i].q);return}
   if(m==='d'&&U.id==='5a8'){if(!M||M.U!==U||M.mode!=='d')startDraw(U);renderDraw(el);speak('先畫線。在每個加號和減號上面點一下。');return}
-  if(m==='v'&&U.id==='5a10'){renderViewer(el,U);return}
-  if(m==='a'&&U.id==='5a9'){renderArea(el,U);return}
-  if(m==='s'||m==='c'||m==='p'||(m==='b'&&U.id==='5a10')){if(!M||M.U!==U||M.mode!==m)startRun(U,m);renderRun(el);speak(M.qs[M.i].q);return}
+  if(m==='v'&&(U.id==='5a10'||U.v3)){if(U.v3k&&!(M&&M.U===U&&M.key))M={U,key:U.v3k};renderViewer(el,U);return}
+  if(m==='a'&&(U.id==='5a9'||U.area)){if(U.akey&&!(M&&M.U===U&&M.akey))M={U,akey:U.akey};renderArea(el,U);return}
+  if(m==='s'||m==='c'||m==='p'||(m==='b'&&(U.id==='5a10'||U.blk))){if(!M||M.U!==U||M.mode!==m)startRun(U,m);renderRun(el);speak(M.qs[M.i].q);return}
   go('math/'+U.id);
 }
 const title=h=>{const p=h.split('/');return ({s:'解題中',t:'說說看',c:'動腦挑戰',d:'畫圈畫線',p:'練習題庫',v:'3D 立體教室',b:'積木數數',a:'剪拼教室'})[p[2]]||'數學小偵探'};
-return {route,title,U5A,_t:{parse,same,ftxt,mh,ms,makeSet,gcd,DRILL,D3,BLK},_m:()=>M};
+return {route,title,U5A,ALLU,_t:{parse,same,ftxt,mh,ms,makeSet,gcd,DRILL,D3,BLK},_m:()=>M};
 })();
 
 $('#tbMath').innerHTML='<svg viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="9" fill="none" stroke="currentColor" stroke-width="4"/><path d="M13 17h9M17.5 12.5v9M27 17h9M14 29l7 7M21 29l-7 7M27 30h9M27 36h9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';$('#icMath').innerHTML='<svg viewBox="0 0 64 64"><rect x="4" y="4" width="26" height="26" rx="7" fill="#ff6b4a"/><rect x="34" y="4" width="26" height="26" rx="7" fill="#2f6fe4"/><rect x="4" y="34" width="26" height="26" rx="7" fill="#1f9d57"/><rect x="34" y="34" width="26" height="26" rx="7" fill="#ffc93c"/><path d="M11 17h12M17 11v12M41 17h12M11 41l12 12M23 41l-12 12M41 44h12M41 50h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
@@ -5389,7 +6687,7 @@ const zhShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()
 const zhLen=t=>[...String(t||'').replace(/\s/g,'')].length;
 const zhDKey=id=>'zh-draft-'+ROOT.cur+'-'+id;
 const zhDraft=(id,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(zhDKey(id))||'null');if(v===null)localStorage.removeItem(zhDKey(id));else localStorage.setItem(zhDKey(id),JSON.stringify(v))}catch(e){return null}};
-const ZHTAG={rd:'閱讀',pat:'句型',rh:'修辭',pa:'短文',es:'作文',po:'新詩'};
+const ZHTAG={bk:'課本預習',rd:'閱讀',pat:'句型',rh:'修辭',pa:'短文',es:'作文',po:'新詩'};
 const ZHICO={
  pat:'<svg viewBox="0 0 64 64"><rect x="6" y="22" width="16" height="20" rx="4" fill="#ff6b4a"/><rect x="24" y="22" width="16" height="20" rx="4" fill="#ffc93c"/><rect x="42" y="22" width="16" height="20" rx="4" fill="#2f6fe4"/><path d="M14 18v-6M32 18v-6M50 18v-6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
  rh:'<svg viewBox="0 0 64 64"><path d="M14 50 L44 20" stroke="#8b4fd6" stroke-width="6" stroke-linecap="round"/><path d="M46 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffc93c"/><circle cx="20" cy="18" r="3" fill="#ff6b4a"/><circle cx="52" cy="40" r="3" fill="#1f9d57"/></svg>',
@@ -5521,13 +6819,300 @@ function zhChips(list,cls){return `<div class="zhchips ${cls||''}">${list.map(x=
 function zhBindChips(host,ta){host.querySelectorAll('.zhchip').forEach(b=>b.onclick=()=>zhInsert(typeof ta==='function'?ta():ta,b.dataset.v))}
 
 /* ---------- 首頁和清單 ---------- */
+/* ---------- 國語課本預習：翰林五下、六上、六下。課名和每課要學的寫法，照學校公開的課程計畫整理；講解、範例和題目都是自己寫的，不是課本原文 ---------- */
+const ZH_BKSEM=[{k:'b',n:'五下',f:'五年級下學期'},{k:'c',n:'六上',f:'六年級上學期'},{k:'d',n:'六下',f:'六年級下學期'}];
+const ZH_BK=[
+// ===== 五下 =====
+{id:'b01',s:'b',u:'壹',n:1,t:'鵝鑾鼻',ty:'現代詩',sk:'用景物寫出心裡的感覺',
+ ex:'寫地方的詩，不只寫看到什麼，還會把景物變成會說話、有心情的東西。讀詩的時候，想一想：作者看到這個景，心裡是什麼感覺？',
+ eg:'燈塔站在海角，\n一夜不睡，\n替回家的船\n點亮一條回家的路。',
+ qs:[['範例詩裡的燈塔「一夜不睡」，是什麼寫法？',['把燈塔當成人來寫','寫燈塔有多高','寫燈塔的顏色'],0,'燈塔不會睡覺，說它不睡，是把它當成人，這叫擬人。'],
+  ['「替回家的船點亮一條回家的路」，讀起來有什麼感覺？',['溫暖、被照顧','害怕、緊張','無聊'],0,'燈塔幫船找到路，讓人覺得很溫暖。這就是作者藏在景物裡的心情。'],
+  ['讀現代詩，最好怎麼讀？',['慢慢讀，想像畫面和心情','越快讀完越好','只看第一行'],0,'詩的字很少，每個詞都很重要，慢慢讀、想像畫面，才讀得出味道。']],
+ w:{k:'poem',task:'寫一首四行的小詩，寫一個你去過的地方，讓一樣東西像人一樣',ph:'第一行寫地方，第二、三行讓一樣東西像人一樣做事，最後一行寫你的心情',chips:['站在','守著','對我說','好像','我覺得'],min:12}},
+{id:'b02',s:'b',u:'壹',n:2,t:'山與海的交響樂',ty:'記敘文',sk:'插敘：故事中間插進一段回憶',
+ ex:'插敘就是正在說現在的事，中間忽然插進一段以前的回憶，說完再回到現在。插進來的回憶，通常是要讓讀者更懂主角現在的心情。',
+ eg:'我站在海邊，浪一波一波打上來。記得小時候，爸爸牽著我的手，教我數浪花，一、二、三……現在換我牽著妹妹，教她數浪花。',
+ qs:[['範例裡哪一句是插進來的回憶？',['記得小時候，爸爸牽著我的手，教我數浪花','我站在海邊','現在換我牽著妹妹'],0,'「記得小時候」帶出以前的事，這段就是插敘。'],
+  ['插敘常用哪些詞把回憶帶進來？',['記得、想起、那年','雖然、但是','因為、所以'],0,'「記得」「想起」「那年」都是打開回憶的門。'],
+  ['插敘說完回憶以後，要怎麼做？',['回到現在的事情','結束文章','再插一段更早的回憶'],0,'插敘說完要回到原來的時間，文章才不會亂。']],
+ w:{k:'para',task:'寫一小段：先寫你現在在做的事，中間插進一段回憶，再回到現在',ph:'現在我正在……。記得……。現在……',chips:['記得','想起','那時候','現在','我才明白'],min:40}},
+{id:'b03',s:'b',u:'壹',n:3,t:'我眼中的東方之最',ty:'遊記',sk:'總分總：先總說，再分開說，最後總結',
+ ex:'總分總的文章，第一段先用一兩句話說整體印象，中間分成幾點仔細介紹，最後一段再總結一次，加上自己的感受。',
+ eg:'這次去宜蘭，讓我愛上這個地方。第一，那裡的空氣很清新；第二，溫泉泡起來好舒服；第三，三星蔥餅香得讓人流口水。宜蘭真是一個讓人想再去的好地方。',
+ qs:[['範例的第一句「讓我愛上這個地方」是哪一部分？',['總說','分說','總結'],0,'先說整體的感覺，就是開頭的「總」。'],
+  ['「第一、第二、第三」是在做什麼？',['分開介紹幾個重點','說故事的結局','寫天氣'],0,'把重點分開一點一點說，就是中間的「分」。'],
+  ['總分總的結尾通常會寫什麼？',['再總結一次，加上感受','加一個新的重點','什麼都不寫'],0,'最後的「總」要和開頭呼應，再說出自己的感受。']],
+ w:{k:'para',task:'用總分總寫一段介紹你喜歡的地方，中間至少寫兩個重點',ph:'我最喜歡的地方是……。第一，……；第二，……。……真是……',chips:['第一','第二','第三','還有','真是一個'],min:50}},
+{id:'b04',s:'b',u:'貳',n:4,t:'滿修女採訪記',ty:'記敘文（人物採訪）',sk:'用具體的事情寫出人物的特質',
+ ex:'寫一個人，不要只說「他很善良」，要寫出他做的一件事，讓讀者自己看出他很善良。事情越具體，人物越立體。',
+ eg:'阿嬤每天清晨五點就起床，替整條巷子的流浪貓準備早餐。下大雨那天，她撐著傘，一碗一碗送到每隻貓的面前。',
+ qs:[['範例沒有直接說阿嬤怎麼樣，但讀完你覺得她是什麼樣的人？',['很有愛心','很愛睡覺','很急躁'],0,'作者用她每天餵貓、下雨也不停的事，讓我們看出她有愛心。'],
+  ['哪一句寫法比較好？',['他下課總是留下來幫同學講解數學','他是一個很好的人','他人很好很好很好'],0,'寫出具體做了什麼事，比只說「很好」更有說服力。'],
+  ['採訪別人以前，要先準備什麼？',['想好要問的問題','準備零食','什麼都不用'],0,'先了解對方、想好問題，採訪才問得到重點。']],
+ w:{k:'para',task:'寫一段介紹一個你佩服的人，用一件具體的事情讓人看出他的特質',ph:'我很佩服……。有一次，……。從這件事可以看出……',chips:['有一次','每天','總是','從這件事','我很佩服'],min:50}},
+{id:'b05',s:'b',u:'貳',n:5,t:'誰該被派去非洲',ty:'書信',sk:'書信的格式和寫法',
+ ex:'一封信有：稱謂（寫給誰）、問候、正文（想說的事）、祝福語、署名和日期。寫信像跟對方說話，語氣要有禮貌、真誠。',
+ eg:'親愛的表哥：\n　　好久不見，最近好嗎？上次你教我騎腳踏車，現在我已經可以騎一整圈操場了！謝謝你那天那麼有耐心。\n　　祝\n天天開心\n表弟 小傑 敬上',
+ qs:[['範例的「親愛的表哥：」是書信的哪一部分？',['稱謂','祝福語','署名'],0,'開頭寫給誰，叫稱謂。'],
+  ['「祝　天天開心」放在信的哪裡？',['正文的後面','最前面','稱謂的前面'],0,'祝福語放在正文寫完以後，署名之前。'],
+  ['寫給長輩的信，署名後面常加什麼表示尊敬？',['敬上','好','啦'],0,'寫給長輩常用「敬上」，表示尊敬。']],
+ w:{k:'para',task:'寫一封短信給一個你想感謝的人，要有稱謂、正文、祝福語和署名',ph:'親愛的……：\n　　……\n　　祝\n……\n……敬上',chips:['親愛的','謝謝你','祝','身體健康','敬上'],min:40}},
+{id:'b06',s:'b',u:'貳',n:6,t:'幸福的味道',ty:'記敘文',sk:'間接抒情：不直接說心情，藉事物讓人感受',
+ ex:'直接抒情是說「我好開心」，間接抒情是寫一件事、一個東西，讓讀者自己感覺到你的心情。間接抒情常常更動人。',
+ eg:'放學回家，桌上擺著一碗冒著熱氣的蛋花湯。媽媽沒說什麼，只是把湯推到我面前。那天考試沒考好，但湯一入口，心就暖了起來。',
+ qs:[['範例裡哪一個東西藏著媽媽的關心？',['一碗蛋花湯','考試卷','桌子'],0,'媽媽沒有說話，用一碗熱湯表達關心，這就是間接抒情。'],
+  ['下面哪一句是間接抒情？',['外婆把最大的橘子留給我，一直放到我回家','我很喜歡外婆','我好開心好開心'],0,'用留橘子這件事，讓人感覺到外婆的愛。'],
+  ['「心就暖了起來」想表達什麼？',['心裡覺得被安慰、很感動','天氣變熱了','湯太燙'],0,'這裡的暖是心裡的感覺，不是溫度。']],
+ w:{k:'para',task:'寫一段：用一樣食物或東西，讓人感覺到家人對你的愛，不要直接寫「我很開心」',ph:'那天……。……把……放在我面前。……',chips:['那天','冒著熱氣','沒說什麼','只是','心裡'],min:40}},
+{id:'b07',s:'b',u:'參',n:7,t:'詩兩首',ty:'古典詩（七言絕句）',sk:'認識七言絕句：四句、每句七個字',
+ ex:'七言絕句一共四句，每句七個字。第一句起頭，第二句接著說，第三句轉一下，第四句收尾。第二句和第四句的最後一個字通常押韻。',
+ eg:'李白〈早發白帝城〉：\n朝辭白帝彩雲間，千里江陵一日還。\n兩岸猿聲啼不住，輕舟已過萬重山。',
+ qs:[['七言絕句一共有幾個字？',['28 個字','20 個字','14 個字'],0,'四句，每句七個字，4 × 7 ＝ 28。'],
+  ['〈早發白帝城〉裡，哪兩句最後一個字押韻？',['間、還、山','雲、日、聲','白、里、岸'],0,'間、還、山讀起來韻母相近，這就是押韻。'],
+  ['「輕舟已過萬重山」讓人感覺船走得怎樣？',['很快','很慢','停下來了'],0,'一下子就過了萬重山，寫出船好快、心情很輕鬆。']],
+ w:{k:'poem',task:'模仿七言的節奏，寫兩行每行七個字的句子，寫一個季節的景色',ph:'例如：春風吹過小山坡，花朵笑著點點頭',chips:['春風','夏日','秋天','冬夜','點點頭'],min:10}},
+{id:'b08',s:'b',u:'參',n:8,t:'別把重點當全部',ty:'說明文',sk:'說明文：清楚說明一件事，舉例和比較',
+ ex:'說明文的目的是讓讀者懂一件事。常用的方法有舉例子、做比較、列數字。讀說明文，先找它想說明的「主題」，再看用了哪些方法。',
+ eg:'駱駝能在沙漠活下來，靠的是很多本領。例如，牠的長睫毛能擋住風沙；牠的駝峰儲存脂肪，幾天不吃東西也不怕。和馬比起來，駱駝更能忍受缺水。',
+ qs:[['範例主要在說明什麼？',['駱駝為什麼能在沙漠生活','沙漠有多大','馬跑得多快'],0,'第一句就點出主題：駱駝靠很多本領活下來。'],
+  ['「和馬比起來，駱駝更能忍受缺水」用了什麼說明方法？',['做比較','打比方','說故事'],0,'拿駱駝和馬比較，讓讀者更清楚駱駝的特點。'],
+  ['「例如，牠的長睫毛能擋住風沙」用了什麼方法？',['舉例子','列數字','引用名言'],0,'「例如」後面就是舉例子。']],
+ w:{k:'para',task:'寫一段說明文，介紹一種你熟悉的動物或東西，至少用「舉例子」或「做比較」其中一種方法',ph:'……有很多特別的地方。例如，……。和……比起來，……',chips:['例如','比起來','首先','另外','所以'],min:50}},
+{id:'b09',s:'b',u:'參',n:9,t:'良言一句三冬暖',ty:'議論文',sk:'議論文：論點、論據、結論',
+ ex:'議論文是說出自己的看法，讓別人相信。論點是你的看法，論據是支持看法的例子或道理，結論是最後再肯定一次看法。',
+ eg:'我認為說話要先想再說。有一次同學不小心打翻我的水，我差點罵他，後來忍住了，只說「沒關係」，他反而很感謝我，我們成了好朋友。所以，好好說話能讓關係變得更好。',
+ qs:[['範例的論點是哪一句？',['我認為說話要先想再說','有一次同學打翻我的水','我們成了好朋友'],0,'「我認為」後面就是作者的看法，也就是論點。'],
+  ['「有一次同學不小心打翻我的水……」是什麼？',['論據','論點','標題'],0,'用一件事來支持看法，這是論據。'],
+  ['「所以，好好說話能讓關係變得更好」是什麼？',['結論','論據','開頭'],0,'最後用「所以」再肯定一次看法，是結論。']],
+ w:{k:'para',task:'用「論點、論據、結論」寫一段，主題是「多運動的好處」或你自己想的看法',ph:'我認為……。例如……。所以……',chips:['我認為','例如','有一次','因此','所以'],min:50}},
+{id:'b10',s:'b',u:'肆',n:10,t:'擅長推理的人',ty:'記敘文（故事）',sk:'順敘和倒敘',
+ ex:'順敘是照事情發生的先後說；倒敘是先說結果，再回頭說事情怎麼發生。倒敘一開始就吸引人，讓讀者好奇「怎麼會這樣」。',
+ eg:'我的新球鞋上全是泥巴，媽媽看了倒抽一口氣。事情要從今天早上說起：下課時，小狗跑進操場，我為了抱牠，一路追進了花圃……',
+ qs:[['範例用的是什麼方法？',['倒敘','順敘','插敘'],0,'先說球鞋全是泥巴的結果，再回頭說原因，是倒敘。'],
+  ['「事情要從今天早上說起」的作用是什麼？',['把時間帶回事情的開頭','結束故事','介紹人物的長相'],0,'這句話告訴讀者：接下來要回頭說經過了。'],
+  ['如果用順敘寫，應該先寫什麼？',['下課時小狗跑進操場','媽媽倒抽一口氣','球鞋全是泥巴'],0,'順敘照時間先後，要從最早發生的事寫起。']],
+ w:{k:'para',task:'用倒敘寫一小段：先寫一個讓人好奇的結果，再寫「事情是這樣的」，接著說經過',ph:'……（結果）。事情是這樣的：……',chips:['事情是這樣的','要從','說起','原來','結果'],min:40}},
+{id:'b11',s:'b',u:'肆',n:11,t:'草船借箭',ty:'劇本',sk:'認識劇本：角色、對話和舞臺提示',
+ ex:'劇本是給演員演的故事，用人物的對話推動情節。括號裡的字叫舞臺提示，告訴演員要做什麼動作、用什麼語氣。',
+ eg:'小明：（氣喘吁吁地跑進教室）老師，對不起，我遲到了！\n老師：（看看手錶，微笑）還差一分鐘，你沒有遲到喔。\n小明：（鬆了一口氣）太好了！',
+ qs:[['範例裡「（氣喘吁吁地跑進教室）」是什麼？',['舞臺提示','角色的名字','旁白'],0,'括號裡告訴演員動作，就是舞臺提示。'],
+  ['劇本主要用什麼推動故事？',['人物的對話','很長的風景描寫','數字表格'],0,'劇本靠對話讓故事往前走。'],
+  ['「（鬆了一口氣）」告訴演員什麼？',['要表現放心的樣子','要大哭','要跑出去'],0,'鬆一口氣代表放心了。']],
+ w:{k:'para',task:'寫一段四句以上的小劇本，兩個角色，至少有一個舞臺提示',ph:'角色甲：（動作）……\n角色乙：……',chips:['（笑著說）','（生氣地）','（小聲地）','（拍拍他的肩）'],min:30}},
+{id:'b12',s:'b',u:'肆',n:12,t:'三個問題',ty:'寓言故事',sk:'讀出故事的寓意',
+ ex:'寓言用一個故事說一個道理，這個道理叫寓意。讀完故事，問自己：作者想告訴我什麼？這個道理可以用在我的生活裡嗎？',
+ eg:'小松鼠整個夏天都在玩，看見螞蟻搬食物，還笑牠們太認真。冬天一到，螞蟻的洞裡滿滿是糧食，小松鼠卻餓著肚子，在雪地裡發抖。',
+ qs:[['範例故事的寓意是什麼？',['要為以後做準備','夏天很好玩','雪很冷'],0,'螞蟻提早準備，冬天就不怕，告訴我們要未雨綢繆。'],
+  ['寓意通常是什麼？',['故事背後的道理','故事的主角','故事的地點'],0,'寓意是作者藏在故事裡要說的道理。'],
+  ['哪一句成語最符合範例的寓意？',['未雨綢繆','畫蛇添足','對牛彈琴'],0,'未雨綢繆是下雨前先修好門窗，比喻事先做準備。']],
+ w:{k:'para',task:'寫幾句話：說說範例故事的寓意，再舉一個你生活中也可以用到這個道理的例子',ph:'這個故事告訴我們……。在我的生活中，……',chips:['這個故事告訴我們','就像','例如','以後我會'],min:40}},
+// ===== 六上 =====
+{id:'c01',s:'c',u:'壹',n:1,t:'遇見自己',ty:'現代詩',sk:'象徵：用一樣東西代表一種想法',
+ ex:'象徵是用一個看得見的東西，代表一種看不見的想法或感覺。例如種子象徵希望，橋象徵溝通。讀詩時想一想：這個東西還代表什麼？',
+ eg:'我是一顆小小的種子，\n躲在黑黑的土裡，\n等一場雨，\n等一個長大的春天。',
+ qs:[['範例裡「種子」象徵什麼？',['還沒長大、充滿希望的自己','一種水果','很髒的東西'],0,'種子會發芽長大，常用來象徵希望和成長。'],
+  ['「黑黑的土裡」可能代表什麼？',['還在努力、別人看不到的時候','晚上很黑','土很髒'],0,'在土裡默默準備，代表努力的過程。'],
+  ['下面哪一個象徵配對比較常見？',['鴿子—和平','石頭—快樂','雨傘—生氣'],0,'鴿子常常象徵和平。']],
+ w:{k:'poem',task:'仿寫：「我是一____，____，____，等____。」用一樣東西象徵你自己，寫四行',ph:'我是一……，\n……，\n……，\n等……',chips:['我是一','顆','朵','座','等待'],min:12}},
+{id:'c02',s:'c',u:'壹',n:2,t:'為什麼大家不理我？',ty:'書信',sk:'在信裡用話語真誠地表達感受、和人溝通',
+ ex:'遇到不愉快時，寫信可以讓自己冷靜下來，把想法說清楚。好的溝通先說感受，再說原因，最後說希望怎麼做，不責怪對方。',
+ eg:'小雅：\n　　今天下課你們玩遊戲沒找我，我心裡有點難過。也許你們以為我想看書。其實我也很想一起玩，下次可以找我嗎？\n　　祝\n快樂\n佳佳',
+ qs:[['範例的寫信人先說了什麼？',['自己的感受','對方的缺點','一個笑話'],0,'先說「我有點難過」，讓對方知道自己的心情。'],
+  ['「也許你們以為我想看書」這句的作用是什麼？',['替對方想原因，不責怪','罵對方','換話題'],0,'站在對方的角度想，讓溝通更順利。'],
+  ['最後「下次可以找我嗎？」是什麼？',['說出希望怎麼做','說出感受','說出原因'],0,'最後說出具體的希望，對方才知道可以怎麼做。']],
+ w:{k:'para',task:'寫一封短信給朋友或家人，說出一件讓你不開心的事：先說感受，再說原因，最後說希望',ph:'……：\n　　我覺得……，因為……。我希望……\n　　祝\n……\n……',chips:['我覺得','因為','也許','我希望','下次可以'],min:40}},
+{id:'c03',s:'c',u:'壹',n:3,t:'孔子說的',ty:'文言文（《論語》）',sk:'讀懂文言文：「之」和「其」常常代替人或東西',
+ ex:'《論語》記錄孔子和學生說的話。文言文字少意思多，讀的時候先找人物，再一個字一個字對照白話。「之」常常代替前面說過的人或事，「其」常常是「他的」。',
+ eg:'《論語》：「學而時習之，不亦說乎？」\n白話：學了以後時常溫習它，不是很快樂嗎？（說，在這裡讀作ㄩㄝˋ，是快樂的意思。）',
+ qs:[['「學而時習之」的「之」指什麼？',['學過的東西','孔子','朋友'],0,'「之」代替前面說的「學」的內容。'],
+  ['「不亦說乎」的「說」是什麼意思？',['快樂','說話','解釋'],0,'這裡的說通「悅」，是快樂。'],
+  ['讀文言文的好方法是什麼？',['一個字一個字對照白話','只讀第一個字','用猜的就好'],0,'文言文一個字常常就是一個詞，對照白話最清楚。']],
+ w:{k:'sent',task:'用自己的話寫兩三句，說說「學了要常常溫習」為什麼重要，舉一個你的例子',ph:'學了要常常溫習，因為……。例如我……',chips:['因為','例如','後來','所以','溫習'],min:20}},
+{id:'c04',s:'c',u:'貳',n:4,t:'向大自然學習',ty:'說明文（科普）',sk:'用舉例說明，讓科學知識變好懂',
+ ex:'科普文章把科學知識寫得讓一般人看得懂。最常用舉例：先說一個道理，再舉生活中的例子。也會用「就像……」打比方。',
+ eg:'人類常從動物身上找到發明的靈感。例如，科學家觀察蒼耳的果實會黏在衣服上，發明了魔鬼氈。蒼耳的小鉤子，就像一隻隻小手，緊緊抓住布料。',
+ qs:[['範例說明的主要道理是什麼？',['人類從動物植物得到發明靈感','魔鬼氈很便宜','衣服很容易髒'],0,'第一句就是要說明的道理。'],
+  ['「就像一隻隻小手」用了什麼方法？',['打比方','列數字','做比較'],0,'用小手比喻小鉤子，讓人一下就懂，是打比方。'],
+  ['「例如，科學家觀察蒼耳……」的作用是什麼？',['舉例讓道理更清楚','結束文章','介紹作者'],0,'用具體的例子支持前面的道理。']],
+ w:{k:'para',task:'寫一段科普小短文：說一個你知道的自然小知識，用「例如」舉例，再用「就像」打個比方',ph:'……。例如，……。……就像……',chips:['例如','就像','科學家發現','所以','原來'],min:50}},
+{id:'c05',s:'c',u:'貳',n:5,t:'樹的聯想',ty:'記敘文',sk:'首尾呼應：開頭和結尾互相照應',
+ ex:'首尾呼應是結尾回到開頭提過的東西或句子，讓文章像畫了一個圓，讀起來完整又有餘味。',
+ eg:'開頭：校門口那棵老榕樹，每天都在等我上學。\n……（中間寫和榕樹的故事）……\n結尾：畢業那天，我回頭看，老榕樹還在等，等下一個上學的孩子。',
+ qs:[['範例的開頭和結尾都出現了什麼？',['老榕樹在等','校長','下雨'],0,'開頭和結尾都寫「榕樹在等」，這就是首尾呼應。'],
+  ['首尾呼應的好處是什麼？',['讓文章完整、有餘味','讓文章變很長','讓人看不懂'],0,'結尾回到開頭，讀者會覺得文章是完整的。'],
+  ['如果開頭寫「我一直很怕水」，結尾怎麼寫最能呼應？',['現在的我，已經不怕水了','我今天吃了麵','天空很藍'],0,'結尾回到「怕水」，又寫出改變，就是呼應。']],
+ w:{k:'para',task:'寫一段短文，開頭和結尾要呼應，主題自己選，例如「我的書包」「家裡的那盞燈」',ph:'開頭：……\n中間：……\n結尾（回到開頭說的東西）：……',chips:['每天','還記得','直到','現在','依然'],min:50}},
+{id:'c06',s:'c',u:'貳',n:6,t:'善用自嘲，展現幽默',ty:'議論文',sk:'用正面和反面的例子支持論點',
+ ex:'議論文除了舉支持自己的例子（正例），也可以舉相反的例子（反例），說明「不這樣做會怎樣」。正反一起說，論點更有說服力。',
+ eg:'論點：遇到尷尬時，笑笑自己能化解氣氛。\n正例：小安跌倒時自己說「地板太愛我了」，大家都笑了，他也不尷尬。\n反例：小志跌倒後生氣地罵人，結果大家更不敢靠近他。',
+ qs:[['範例的反例是哪一個？',['小志跌倒後生氣罵人','小安跌倒時開自己玩笑','遇到尷尬時笑笑自己'],0,'小志的例子說明不這樣做的結果，是反例。'],
+  ['為什麼要同時舉正例和反例？',['讓論點更有說服力','讓文章變好笑','湊字數'],0,'兩邊都說，讀者更能相信你的看法。'],
+  ['「遇到尷尬時，笑笑自己能化解氣氛」是什麼？',['論點','反例','結尾的祝福'],0,'這是作者的看法，是論點。']],
+ w:{k:'para',task:'寫一段議論：選一個看法（例如「做錯事要勇敢承認」），寫一個正例和一個反例',ph:'我認為……。例如……（正例）。相反的，……（反例）。所以……',chips:['我認為','例如','相反的','如果','所以'],min:60}},
+{id:'c07',s:'c',u:'參',n:7,t:'跟著公共藝術去旅行',ty:'遊記',sk:'遊記裡寫出學到什麼、有什麼收穫',
+ ex:'好的遊記不只寫去了哪裡、看到什麼，還會寫自己學到什麼、想到什麼。最後的收穫讓遊記更有深度。',
+ eg:'我們在車站前看到一座大鐵雕，遠看像一隻展翅的鳥，走近才發現是用舊腳踏車零件做的。原來廢物也能變藝術，回家後我也把舊瓶子做成了筆筒。',
+ qs:[['範例中作者的收穫是什麼？',['原來廢物也能變成藝術','車站很大','鳥會飛'],0,'作者從看到的作品學到新想法，這就是收穫。'],
+  ['「遠看像……，走近才發現……」是什麼寫法？',['從不同距離觀察','倒敘','書信'],0,'遠看和近看不一樣，讓描寫更有層次。'],
+  ['遊記最後寫收穫有什麼好處？',['讓讀者知道這趟旅行的意義','讓文章更短','可以不寫地點'],0,'收穫讓遊記不只是流水帳。']],
+ w:{k:'para',task:'寫一段遊記：寫一個你去過的地方，最後寫出你學到或想到什麼',ph:'我們來到……，看到……。……原來……。這次我學到……',chips:['遠遠看','走近一看','原來','這次我學到','讓我想到'],min:50}},
+{id:'c08',s:'c',u:'參',n:8,t:'街頭藝術家',ty:'記敘文',sk:'靜態結合動態的描寫',
+ ex:'靜態描寫寫不動的樣子，像顏色、形狀；動態描寫寫動作和變化。把靜態和動態放在一起，畫面就會活起來。',
+ eg:'公園的角落有一位老爺爺，戴著灰色的帽子，坐在小板凳上（靜態）。他的手指在二胡上飛快地滑動，琴聲一下高一下低，引來一群鴿子在他腳邊走來走去（動態）。',
+ qs:[['哪一句是動態描寫？',['手指在二胡上飛快地滑動','戴著灰色的帽子','坐在小板凳上'],0,'飛快地滑動是動作，是動態描寫。'],
+  ['「戴著灰色的帽子」是什麼描寫？',['靜態','動態','聲音'],0,'帽子的顏色是不動的樣子，是靜態。'],
+  ['靜態結合動態的好處是什麼？',['畫面更生動','句子比較短','不用寫人物'],0,'有靜有動，讀者好像親眼看到。']],
+ w:{k:'para',task:'寫一段描寫一個人或一個地方，要有靜態描寫，也要有動態描寫',ph:'……（不動的樣子：顏色、形狀、位置）。……（動作、變化）……',chips:['靜靜地','穿著','飛快地','一下……一下……','走來走去'],min:50}},
+{id:'c09',s:'c',u:'參',n:9,t:'戲臺上的她與他',ty:'應用文（採訪稿）',sk:'採訪的提問技巧和採訪稿的結構',
+ ex:'好的採訪問題是「開放式」的，讓對方能說很多，例如「為什麼……」「當時你有什麼感覺」。採訪稿通常有前言、問答、結語。',
+ eg:'問：您為什麼會開始學布袋戲？\n答：小時候看阿公演戲，覺得戲偶好像活過來，我就想學。\n問：學的時候遇過什麼困難？\n答：手常常痠到舉不起來，但一想到觀眾的笑聲就撐下去了。',
+ qs:[['哪一個是開放式的問題？',['您為什麼會開始學布袋戲？','您喜歡布袋戲嗎？','您今年幾歲？'],0,'「為什麼」讓對方可以說很多，是開放式問題。'],
+  ['「您喜歡布袋戲嗎？」有什麼問題？',['對方可能只回答「喜歡」','問題太長','沒有禮貌'],0,'只能回答是或不是的問題，得到的內容比較少。'],
+  ['採訪稿的結構通常是？',['前言、問答、結語','只有一句話','只有問題'],0,'先介紹採訪的人，再寫問答，最後寫結語。']],
+ w:{k:'para',task:'假如你要採訪一位家人，寫出三個開放式的問題，並猜猜他可能怎麼回答',ph:'問：……為什麼……？\n答：……\n問：……的時候有什麼感覺？\n答：……',chips:['為什麼','有什麼感覺','最難忘的是','怎麼做到的'],min:40}},
+{id:'c10',s:'c',u:'肆',n:10,t:'過故人莊',ty:'古典詩（五言律詩）',sk:'認識律詩，讀出藉景物抒發的心情',
+ ex:'律詩有八句，五言律詩每句五個字，共四十字。詩人常常不直接說心情，而是寫景物，讓心情藏在景物裡。',
+ eg:'孟浩然〈過故人莊〉前四句：\n故人具雞黍，邀我至田家。\n綠樹村邊合，青山郭外斜。\n（老朋友準備了雞肉和黃米飯，邀我到農家。綠樹圍著村子，青山在城外斜斜地延伸。）',
+ qs:[['五言律詩有幾句？',['八句','四句','十句'],0,'律詩八句，絕句四句。'],
+  ['「綠樹村邊合，青山郭外斜」讓人感覺這個村子怎樣？',['寧靜、美麗','吵鬧','危險'],0,'綠樹青山的景色，藏著詩人輕鬆愉快的心情。'],
+  ['五言律詩一共有幾個字？',['40 個字','28 個字','20 個字'],0,'八句，每句五字，8 × 5 ＝ 40。']],
+ w:{k:'poem',task:'用五個字一句的節奏，寫四句描寫鄉下或公園的景色，讓景色帶出你的心情',ph:'例如：綠草鋪滿地，小河輕輕唱',chips:['綠樹','青山','小河','微風','白雲'],min:12}},
+{id:'c11',s:'c',u:'肆',n:11,t:'來一碗溫暖的羹湯',ty:'記敘文（抒情）',sk:'用日常食物鋪陳情感，用轉折句收尾',
+ ex:'用一樣常吃的食物當主角，一段一段寫出和它有關的回憶，情感就慢慢累積。結尾用「雖然……但是……」這種轉折句，讓感情更深。',
+ eg:'每次感冒，爸爸都會煮一鍋薑湯。辣辣的薑味嗆得我直皺眉，他就在旁邊說：「喝完就好了。」雖然那碗湯很難喝，但是現在想起來，卻是最溫暖的味道。',
+ qs:[['範例用哪一樣食物鋪陳情感？',['薑湯','蛋糕','白飯'],0,'作者用感冒時的薑湯，帶出爸爸的關心。'],
+  ['結尾「雖然……但是……」是什麼句型？',['轉折句','因果句','並列句'],0,'前後意思相反，是轉折。'],
+  ['為什麼結尾用轉折句很動人？',['先說不好，再翻出真正的感情','因為句子比較長','因為比較好笑'],0,'先說難喝，再說最溫暖，對比讓感情更深。']],
+ w:{k:'para',task:'寫一段：用一樣家裡常吃的食物寫一段回憶，最後用「雖然……但是……」收尾',ph:'每次……，……都會……。……雖然……，但是……',chips:['每次','都會','記得','雖然','但是'],min:50}},
+{id:'c12',s:'c',u:'肆',n:12,t:'存根',ty:'小說',sk:'順敘和伏筆',
+ ex:'伏筆是前面先輕輕提到一個東西，當時看起來不重要，後面才發現它很關鍵。好的伏筆會讓讀者恍然大悟：「原來前面就說了！」',
+ eg:'出門前，弟弟把一顆糖偷偷放進我的口袋。我沒在意。下午爬山時，我餓得頭昏眼花，一摸口袋——那顆糖救了我。',
+ qs:[['範例的伏筆是哪一句？',['弟弟把一顆糖偷偷放進我的口袋','下午爬山','我餓得頭昏眼花'],0,'前面放糖看起來不重要，後面卻很關鍵，這就是伏筆。'],
+  ['「我沒在意」這句有什麼作用？',['讓讀者也先不注意這顆糖','結束故事','介紹天氣'],0,'作者故意輕輕帶過，讓後面的轉折更讓人驚喜。'],
+  ['範例是照什麼順序寫的？',['順敘，照時間先後','倒敘','插敘'],0,'從出門前寫到下午，是順敘。']],
+ w:{k:'para',task:'寫一小段故事，前面先埋一個伏筆，後面讓它派上用場',ph:'……（先輕輕提到一樣東西）。……後來……，原來……',chips:['隨手','沒想到','原來','幸好','那時候'],min:50}},
+// ===== 六下 =====
+{id:'d01',s:'d',u:'壹',n:1,t:'遊走在世界的市場裡',ty:'記敘文（散文）',sk:'用短語和成語讓文章更精彩',
+ ex:'寫熱鬧的場景時，可以用四個字的短語或成語，讀起來有節奏又精簡，例如「人山人海」「琳瑯滿目」「五顏六色」。',
+ eg:'週末的夜市人山人海，攤位上的商品琳瑯滿目。炸雞排的香味撲鼻而來，叫賣聲此起彼落，五顏六色的燈泡把整條街照得亮晶晶。',
+ qs:[['「琳瑯滿目」是什麼意思？',['好東西很多，看都看不完','人很少','東西很貴'],0,'琳瑯滿目形容美好的東西很多。'],
+  ['「叫賣聲此起彼落」寫出什麼？',['這裡喊完那裡喊，聲音不停','很安靜','只有一個人在叫賣'],0,'此起彼落是這邊停了那邊又起來。'],
+  ['形容人很多，可以用哪一個成語？',['人山人海','鴉雀無聲','一乾二淨'],0,'人山人海形容人多得像山像海。']],
+ w:{k:'para',task:'寫一段描寫一個熱鬧的地方（市場、夜市、園遊會），至少用兩個四字短語或成語',ph:'……人山人海……',chips:['人山人海','琳瑯滿目','五顏六色','此起彼落','熱鬧非凡'],min:50}},
+{id:'d02',s:'d',u:'壹',n:2,t:'到不來梅當個樂師吧',ty:'記敘文',sk:'從不同的角度觀察同一件事',
+ ex:'同一件事，站在不同人的角度，看到的可能完全不一樣。換個角度想，會發現新的想法，也更能體諒別人。',
+ eg:'下雨了。對想去郊遊的小華來說，這是一場壞天氣；對田裡的農夫來說，這是盼了好久的及時雨；對小蝸牛來說，這是出門散步的好日子。',
+ qs:[['範例裡，誰覺得下雨是好事？',['農夫和小蝸牛','小華','沒有人'],0,'農夫需要雨，小蝸牛喜歡濕濕的天氣。'],
+  ['範例想告訴我們什麼？',['同一件事，角度不同看法就不同','下雨很討厭','郊遊很好玩'],0,'換個角度，看法就會不一樣。'],
+  ['學會換角度想，有什麼好處？',['更能體諒別人','可以不用寫功課','比較會跑步'],0,'站在別人的位置想，就比較能理解他們。']],
+ w:{k:'para',task:'選一件事（例如「放暑假」「停電」），寫出三個不同的人或動物各有什麼看法',ph:'……了。對……來說，……；對……來說，……；對……來說，……',chips:['對','來說','卻','反而','原來'],min:50}},
+{id:'d03',s:'d',u:'壹',n:3,t:'大小剛好的鞋子',ty:'記敘兼議論',sk:'分辨客觀事實和主觀判斷',
+ ex:'客觀事實是可以查證、大家都同意的事，例如「這雙鞋 25 公分」。主觀判斷是個人的看法，例如「這雙鞋很好看」。讀文章、看新聞時要分得出來。',
+ eg:'這家店的麵一碗八十元（事實）。我覺得它是全世界最好吃的麵（判斷）。店門口每天中午都排了二十個人（事實）。',
+ qs:[['哪一句是客觀事實？',['這碗麵八十元','這碗麵最好吃','這碗麵太貴了'],0,'價錢可以查證，是事實。'],
+  ['「我覺得它是全世界最好吃的麵」是什麼？',['主觀判斷','客觀事實','數字'],0,'「我覺得」是個人的看法，是判斷。'],
+  ['為什麼要分辨事實和判斷？',['才不會把別人的看法當成真相','因為比較好玩','沒有原因'],0,'分得清楚，才能自己思考、做決定。']],
+ w:{k:'para',task:'介紹一樣你的東西，先寫兩個客觀事實，再寫一個你的主觀判斷，並說明理由',ph:'我的……是……（事實）。它……（事實）。我覺得……，因為……',chips:['它有','一共','我覺得','因為','所以'],min:40}},
+{id:'d04',s:'d',u:'貳',n:4,t:'王戎辨苦李',ty:'文言文',sk:'用注釋和語譯讀懂古文',
+ ex:'讀古文的三個步驟：先讀原文，再看注釋懂每個難字，最後看語譯懂整句意思。〈王戎辨苦李〉出自《世說新語》，說小王戎從路邊李子沒人摘，推理出李子一定是苦的。',
+ eg:'原文：樹在道邊而多子，此必苦李。\n語譯：樹長在路邊，卻還結了很多果子，這一定是苦的李子。',
+ qs:[['「樹在道邊而多子」的「子」是什麼意思？',['果子','兒子','子時'],0,'這裡的子是果實。'],
+  ['王戎怎麼知道李子是苦的？',['路邊的李子很多卻沒人摘','他先吃了一顆','別人告訴他'],0,'如果好吃早就被摘光了，他用推理判斷。'],
+  ['讀古文時，注釋的作用是什麼？',['解釋難懂的字詞','寫作者的生日','畫插圖'],0,'注釋幫我們懂每個難字的意思。']],
+ w:{k:'sent',task:'學王戎推理：觀察生活中一件事，寫出「因為看到……，所以我推想……」',ph:'因為看到……，所以我推想……',chips:['因為看到','所以','我推想','一定是','原來'],min:20}},
+{id:'d05',s:'d',u:'貳',n:5,t:'童年‧夏日‧棉花糖',ty:'記敘文（抒情）',sk:'借物抒情和三大意義段',
+ ex:'借物抒情是借一樣東西，寫出對一段時光或一個人的感情。文章可以分成三大段：開頭引出東西、中間寫回憶、結尾寫現在的感受。',
+ eg:'一：看到街角的棉花糖，我停下了腳步。\n二：小時候，外婆每個夏天都牽我去廟口買棉花糖，粉紅色的糖雲甜甜地黏在嘴邊。\n三：現在外婆走不動了，我買了一支帶回家，想讓她也嘗嘗夏天的味道。',
+ qs:[['範例借什麼東西抒發感情？',['棉花糖','廟口','夏天的太陽'],0,'作者借棉花糖寫出對外婆的感情。'],
+  ['第二段主要在寫什麼？',['小時候的回憶','現在的感受','天氣'],0,'中間的意義段寫回憶。'],
+  ['第三段的作用是什麼？',['回到現在，說出感受','介紹棉花糖怎麼做','寫另一個故事'],0,'結尾寫現在的心情，讓感情更深。']],
+ w:{k:'para',task:'借一樣小時候的東西，分三段寫：看到它、想起回憶、現在的感受',ph:'看到……\n\n小時候……\n\n現在……',chips:['看到','小時候','記得','現在','我想'],min:60}},
+{id:'d06',s:'d',u:'貳',n:6,t:'兒童的保護傘',ty:'非連續文本',sk:'讀懂標題、圖表和流程圖',
+ ex:'非連續文本不是一段一段的文章，而是用小標題、表格、圖片、流程圖組成，像說明書、海報、公告。讀的時候先看大標題，再看小標題，最後找需要的資訊。',
+ eg:'【遇到危險怎麼辦？】\n第一步：大聲說「不要！」\n第二步：快跑到人多的地方\n第三步：告訴信任的大人\n求助電話：113（保護專線）',
+ qs:[['範例用什麼方式整理資訊？',['小標題和步驟','長長的故事','詩'],0,'用步驟和標題，一眼就看懂。'],
+  ['遇到危險，第二步要做什麼？',['快跑到人多的地方','打電動','回家睡覺'],0,'照流程讀：第二步是跑到人多的地方。'],
+  ['讀海報或說明書，先看什麼最有效率？',['大標題','最下面的小字','圖片的顏色'],0,'先看大標題，知道它在說什麼。']],
+ w:{k:'para',task:'設計一張「班級公告」：寫一個大標題，再用三個步驟說明一件事（例如下課怎麼排隊），可以加一行提醒',ph:'【……】\n第一步：……\n第二步：……\n第三步：……\n提醒：……',chips:['【】','第一步','第二步','第三步','提醒'],min:30}},
+{id:'d07',s:'d',u:'參',n:7,t:'你為何而學',ty:'演講稿',sk:'演講稿的結構：開場、主體、結尾',
+ ex:'演講稿是要說給人聽的。開場要吸引注意，例如問一個問題；主體說兩三個重點和例子；結尾再強調一次，讓聽眾記住。',
+ eg:'各位同學，你有沒有想過：我們為什麼要讀書？（開場）我覺得讀書讓我們看見更大的世界。例如……（主體）所以，讓我們一起保持好奇心，繼續學下去！（結尾）',
+ qs:[['範例的開場用了什麼方法吸引人？',['問一個問題','講一個笑話','念一首詩'],0,'用問題開場，聽眾會跟著想。'],
+  ['演講稿和一般作文最大的不同是什麼？',['它是要說給人聽的','它不用標點','它一定很短'],0,'演講要對著聽眾說，所以常用「各位」「我們」。'],
+  ['結尾「讓我們一起……」有什麼作用？',['呼籲聽眾一起行動','介紹自己','說明天氣'],0,'結尾的呼籲讓演講更有力量。']],
+ w:{k:'para',task:'寫一篇一分鐘的小演講稿，題目「我最想學會的一件事」：用問題開場，說一個理由，最後呼籲',ph:'各位同學，你們有沒有……？我最想學會……，因為……。所以，……',chips:['各位同學','你們有沒有想過','我認為','例如','讓我們一起'],min:60}},
+{id:'d08',s:'d',u:'參',n:8,t:'我的武俠大夢',ty:'記敘文',sk:'安排段落：每一段只寫一個重點',
+ ex:'好文章的每一段都有一個重點，段落之間用過渡句連起來，例如「後來」「沒想到」。寫之前先列大綱，想好每一段要寫什麼。',
+ eg:'大綱：\n第一段：小時候看武俠片，夢想當大俠。\n第二段：開始學跆拳道，練到腳都腫了。\n第三段：比賽輸了，才懂大俠也要堅持。\n第四段：現在的我，仍在努力當自己的大俠。',
+ qs:[['範例第二段的重點是什麼？',['開始學跆拳道很辛苦','比賽輸了','看武俠片'],0,'第二段只寫練習的辛苦。'],
+  ['寫作文前先列大綱有什麼好處？',['想清楚每一段要寫什麼','可以少寫字','不用寫結尾'],0,'大綱讓文章有條理，不會寫到一半不知道要寫什麼。'],
+  ['「沒想到」放在段落開頭，有什麼作用？',['連接上一段，帶出轉折','結束文章','介紹人物'],0,'過渡詞讓段落之間接得順。']],
+ w:{k:'para',task:'為作文「我的夢想」列一份四段的大綱，每一段寫一句重點',ph:'第一段：……\n第二段：……\n第三段：……\n第四段：……',chips:['第一段','第二段','第三段','第四段','後來'],min:40}},
+{id:'d09',s:'d',u:'參',n:9,t:'雛鳥試飛',ty:'現代詩',sk:'用自我提問讀懂詩，再仿寫',
+ ex:'讀詩時可以問自己：詩裡寫的是誰？他遇到什麼？心情怎麼變？最後想說什麼？問完這四個問題，就能讀懂一首詩。寫詩時，也能用同樣的四步來想。',
+ eg:'小鳥站在枝頭，\n風好大，地好遠，\n牠閉上眼睛，一跳——\n天空接住了牠。',
+ qs:[['範例詩寫的是誰？',['第一次飛的小鳥','一棵樹','風'],0,'詩的主角是站在枝頭、準備飛的小鳥。'],
+  ['「風好大，地好遠」寫出小鳥什麼心情？',['害怕、緊張','開心','無聊'],0,'風大地遠，讓人感到小鳥的害怕。'],
+  ['「天空接住了牠」想說什麼？',['勇敢跨出去，就會成功','小鳥掉下去了','天空有手'],0,'鼓起勇氣一跳，世界會接住你，是在鼓勵勇敢。']],
+ w:{k:'poem',task:'仿寫一首四行小詩，寫你第一次做一件有點害怕的事（例如第一次上台、第一次游泳）',ph:'第一行：我在哪裡\n第二行：遇到什麼困難\n第三行：我怎麼做\n第四行：結果',chips:['第一次','好大','好遠','我深吸一口氣','原來'],min:12}}
+];
+
+/* ---------- 課本預習：每一課先懂寫法，再做 3 題，最後自己寫 ---------- */
+let ZHBKSEM='b';
+const zhBkL=id=>ZH_BK.find(x=>x.id===id);
+const zhBkSemOf=L=>ZH_BKSEM.find(x=>x.k===L.s)||ZH_BKSEM[0];
+const zhBkStars=id=>[zhStarsOf('bk:'+id+':q'),zhStarsOf('bk:'+id+':w')];
+function zhBk(id,sub){
+  if(!id)return zhBkList();
+  const L=zhBkL(id);if(!L)return zhBkList();
+  ZHBKSEM=L.s;
+  if(sub==='q')return zhBkQuiz(L);
+  if(sub==='w')return zhBkWrite(L);
+  zhBkLesson(L);
+}
+function zhBkList(){
+  const S=ZH_BKSEM.find(x=>x.k===ZHBKSEM)||ZH_BKSEM[0];
+  zhCoach('上課前先來預習！每一課先看這課要學的寫法和範例，再做 3 題小練習，最後自己寫一小段。範例和題目都是老師自己寫的，不是課本原文。');
+  const L=ZH_BK.filter(x=>x.s===S.k);
+  zhBody().innerHTML=`<div class="seg zhbkseg" id="zhBkSeg">${ZH_BKSEM.map(x=>`<button type="button" data-s="${x.k}" class="${x.k===S.k?'on':''}">${x.n}</button>`).join('')}</div>
+   <p class="note">${S.f}・翰林國語。課名和每課的重點照學校公開的課程計畫整理，上課時的順序可能會稍微不同。</p>
+   <div class="zhlist">${L.map(x=>{const [q,w]=zhBkStars(x.id);return `<button type="button" class="zhitem ${q&&w?'done':''}" data-go="zh/bk/${x.id}"><b>第 ${x.n} 課　${esc(x.t)}</b><small>${esc(x.ty)}・${esc(x.sk)}</small><span class="zhst">${q||w?`<span class="zhbkst">練習 ${'★'.repeat(q)}${'☆'.repeat(3-q)}<br>寫寫看 ${'★'.repeat(w)}${'☆'.repeat(3-w)}</span>`:'開始'}</span></button>`}).join('')}</div>`;
+  $$('#zhBkSeg button').forEach(b=>b.onclick=()=>{ZHBKSEM=b.dataset.s;zhBkList()});
+}
+function zhBkLesson(L){
+  const S=zhBkSemOf(L),[q,w]=zhBkStars(L.id);
+  zhCoach(`${S.n}第 ${L.n} 課「${L.t}」。這課要學：${L.sk}。先讀一讀下面的說明和範例，再去練習。`);
+  zhBody().innerHTML=`<div class="zhcard zhbk"><p class="zhsmall">${S.n}・第 ${L.n} 課・${esc(L.ty)}</p><h3>${esc(L.t)}</h3>
+     <h4>這課要學的寫法</h4><p class="zhbksk">${esc(L.sk)}</p><p>${esc(L.ex)}</p>${zhSpkBtn('zhBkH1','聽說明')}
+     <h4>範例</h4><div class="zheg">${esc(L.eg)}</div>${zhSpkBtn('zhBkH2','聽範例')}
+     <p class="note">範例是老師自己寫的，用來示範這課的寫法；古詩和古文是古人的作品。</p></div>
+   <div class="zhlist zhbkgo">
+     <button type="button" class="zhitem ${q?'done':''}" data-go="zh/bk/${L.id}/q"><b>小練習</b><small>${L.qs.length} 題，看看你懂了沒</small><span class="zhst">${q?'★'.repeat(q)+'☆'.repeat(3-q):'開始'}</span></button>
+     <button type="button" class="zhitem ${w?'done':''}" data-go="zh/bk/${L.id}/w"><b>寫寫看</b><small>${esc(L.w.task)}</small><span class="zhst">${w?'★'.repeat(w)+'☆'.repeat(3-w):'開始'}</span></button>
+   </div>`;
+  zhHear($('#zhBkH1'),L.sk+'。'+L.ex);zhHear($('#zhBkH2'),L.eg.replace(/\n/g,'。'));
+}
+function zhBkQuiz(L){
+  zhQuiz({title:`${L.t}・小練習`,lid:'bk:'+L.id+':q',back:'zh/bk/'+L.id,intro:`「${L.t}」的小練習，一共 ${L.qs.length} 題。這課要學的是：${L.sk}。`,
+    items:L.qs.map(x=>({html:`<p class="zhex">${esc(x[0])}</p>`,opts:x[1].slice(),ans:x[2],ex:x[3],say:x[0]}))});
+}
+function zhBkWrite(L){
+  const dk='bk:'+L.id;
+  zhCoach(`寫寫看：${L.w.task}。不知道怎麼開始，可以點下面的字卡，或回頭看看範例。`);
+  zhBody().innerHTML=`<details class="zhpeek"><summary>再看一次這課的寫法和範例</summary><div class="zhcard"><p class="zhbksk">${esc(L.sk)}</p><div class="zheg">${esc(L.eg)}</div></div></details>
+   <div class="zhcard"><p class="zhq2">${esc(L.w.task)}</p>${zhArea('zhTA',L.w.ph,zhDraft(dk)||'',L.w.k==='sent'?3:6)}${zhChips(L.w.chips)}</div>`;
+  const ta=$('#zhTA');ta.oninput=()=>zhDraft(dk,ta.value);zhBindChips(zhBody().querySelector('.zhcard:last-child'),ta);
+  zhFinishBox(zhBody(),{kind:L.w.k,task:L.w.task,get:()=>ta.value,title:L.t+'・寫寫看',tag:'bk',lid:dk+':w',min:L.w.min,onSave:()=>zhDraft(dk,null),back:'zh/bk/'+L.id});
+}
+
 function zhHome(){
   const z=zhP(),n=Object.keys(z.done).length;
   zhCoach(n?`歡迎回來！你已經完成 ${n} 課，寫了 ${z.works.length} 篇作品。今天想練哪一個？`:'寫作文不用怕！我們先從一小步開始：排積木造句子。每一課都是先看例子、再跟著做、最後自己寫。');
   const T=[['wd','字詞小達人','錯字、成語、注音',ZH_WORD.length],['rd','閱讀小偵探','讀短文、回答問題',ZH_READ.length],['pat','句型積木','排積木造句子',ZH_PAT.length],['rh','修辭小魔法','讓句子變生動',ZH_RHET.length],['pa','短文三明治','開頭、中間、結尾',ZH_PARA.length],['es','作文小建築師','先想、再排、再寫',ZH_ESSAY.length],['po','新詩遊樂場','用五感和想像寫詩',ZH_POEM.length]];
   const cnt=k=>Object.keys(z.done).filter(x=>x.startsWith(k+':')).length;
   const dd=zhStarsOf('day:'+logToday());
-  zhBody().innerHTML=`<button class="zhday" type="button" data-go="zh/day" data-say="今日十題"><span class="tic">${ZHICO.day}</span><span><b>今日十題</b><small>${dd?'今天做過了，還可以再挑戰一次':'字詞、句型、修辭混在一起，每天都不一樣'}</small></span><em>${dd?'★'.repeat(dd):'開始'}</em></button><div class="zhtiles">${T.map(([k,n,s,all])=>`<button class="zhtile" type="button" data-go="zh/${k}" data-say="${n}"><span class="tic">${ZHICO[k]}</span><b>${n}</b><small>${s}</small><em>${cnt(k)} / ${all+(['wd','pat','rh'].includes(k)?1:0)}</em></button>`).join('')}</div>
+  zhBody().innerHTML=`<button class="zhday" type="button" data-go="zh/day" data-say="今日十題"><span class="tic">${ZHICO.day}</span><span><b>今日十題</b><small>${dd?'今天做過了，還可以再挑戰一次':'字詞、句型、修辭混在一起，每天都不一樣'}</small></span><em>${dd?'★'.repeat(dd):'開始'}</em></button><button class="zhday zhbkbar" type="button" data-go="zh/bk" data-say="課本預習"><span class="tic">${ZHICO.rd}</span><span><b>課本預習</b><small>五下、六上、六下的每一課：先懂寫法，再練習、再寫</small></span><em>${Object.keys(z.done).filter(x=>/^bk:.*:q$/.test(x)).length} / ${ZH_BK.length}</em></button><div class="zhtiles">${T.map(([k,n,s,all])=>`<button class="zhtile" type="button" data-go="zh/${k}" data-say="${n}"><span class="tic">${ZHICO[k]}</span><b>${n}</b><small>${s}</small><em>${cnt(k)} / ${all+(['wd','pat','rh'].includes(k)?1:0)}</em></button>`).join('')}</div>
    <button class="morebar zhmy" type="button" data-go="zh/my" data-say="我的作品"><span class="tic">${ZHICO.my}</span>我的作品 <small>${z.works.length} 篇</small></button>
    <p class="note">建議：每天先做「今日十題」，再練一課句型或修辭。寫作的順序是句型積木 → 修辭小魔法 → 短文三明治 → 作文小建築師；新詩隨時都可以玩。</p>`;
 }
@@ -5818,16 +7403,16 @@ function zhWork(id){
 }
 
 /* ---------- 路徑 ---------- */
-const ZHTTL={zh:'國語寫作小工坊',wd:'字詞小達人',rd:'閱讀小偵探',day:'今日十題',pat:'句型積木',rh:'修辭小魔法',pa:'短文三明治',es:'作文小建築師',po:'新詩遊樂場',my:'我的作品'};
+const ZHTTL={zh:'國語寫作小工坊',bk:'課本預習',wd:'字詞小達人',rd:'閱讀小偵探',day:'今日十題',pat:'句型積木',rh:'修辭小魔法',pa:'短文三明治',es:'作文小建築師',po:'新詩遊樂場',my:'我的作品'};
 const zhIsH=h=>h==='zh'||h.startsWith('zh/');
 function zhRoute(h){ // show('zh') 已經把別的畫面藏起來了
   const seg=h.split('/');const k=seg[1]||'',id=seg[2]||'';
   $('#ttl').textContent=ZHTTL[k]||ZHTTL.zh;
-  $('#back').hidden=!k;$('#back').textContent=id?'← 清單':'← 國語';
-  if(!k)zhHome();else if(k==='my')zhMy(id);else if(k==='day')zhDay();else if(!id)zhList(k);
+  $('#back').hidden=!k;$('#back').textContent=seg[3]?'← 這一課':id?'← 清單':'← 國語';
+  if(!k)zhHome();else if(k==='my')zhMy(id);else if(k==='day')zhDay();else if(k==='bk')zhBk(id,seg[3]||'');else if(!id)zhList(k);
   else ({pat:zhPat,rh:zhRh,pa:zhPa,es:zhEs,po:zhPo,wd:zhWd,rd:zhRd}[k]||(()=>zhHome()))(id);
 }
-function zhBackTo(h){const s=h.split('/');return s.length>2?'zh/'+s[1]:s.length===2?'zh':''}
+function zhBackTo(h){const s=h.split('/');return s.length>3?s.slice(0,3).join('/'):s.length>2?'zh/'+s[1]:s.length===2?'zh':''}
 document.addEventListener('keyup',zhCar,true);document.addEventListener('click',zhCar,true);document.addEventListener('focusout',zhCar,true);
 function zhCar(e){const t=e.target;if(t&&t.closest&&t.closest('#v-zh')&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT'))t._c=t.selectionEnd}
 
