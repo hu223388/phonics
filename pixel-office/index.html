@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 像素小人辦公室</title>
-<meta name="claude:search" content="A cozy pixel-art office with four little original characters at their desks, one for each AI assistant. The Gemini and Claude desks are open: click a character to chat with that AI using your own API key, which stays in your browser. A button under each answer passes it to the other desk so the next AI can add its view. Chats stay on this device after a refresh, with a button to clear them. The other desks sleep under a coming-soon sign. Retro game style, like a tiny pixel office sim.">
+<meta name="claude:search" content="A cozy pixel-art office with four little original characters at their desks, one for each AI assistant. Each open desk has a job: Gemini is the planner who brainstorms and writes first drafts, Claude is the editor who checks and polishes them. Click a character to chat with that AI using your own API key, which stays in your browser. A button under each answer hands it to the other desk, so the editor can review the planner's draft. Job titles and job notes can be changed in settings. Chats stay on this device after a refresh, with a button to clear them. The other desks sleep under a coming-soon sign. Retro game style, like a tiny pixel office sim.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -25,9 +25,11 @@ canvas#scene{display:block;width:100%;height:100%;image-rendering:pixelated;imag
 .desk[aria-disabled=true]{cursor:default}
 .tag{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,0);white-space:nowrap;background:#0c121ccc;border:2px solid var(--line);padding:3px 8px;font-size:clamp(7px,1.1vw,11px);line-height:1.4;text-align:center}
 .tag b{display:block;font-family:"Press Start 2P",monospace;font-weight:400}
-.tag span{font-family:"Noto Sans TC",sans-serif;font-size:clamp(10px,1.3vw,13px);color:var(--soft)}
+.tag span{display:block;font-family:"Noto Sans TC",sans-serif;font-size:clamp(10px,1.3vw,13px);color:var(--soft)}
+.tag i{display:block;font-style:normal;font-family:"Noto Sans TC",sans-serif;font-size:clamp(9px,1.1vw,12px);color:var(--soft)}
 .desk.live .tag{border-color:var(--gem)}
 .desk.live .tag span{color:var(--acc)}
+.desk.live .tag i{color:var(--ink)}
 .desk.live:hover .tag{background:#2b4b8acc}
 .hint{position:absolute;left:50%;top:-6%;transform:translateX(-50%);font-size:clamp(11px,1.4vw,14px);background:var(--acc);color:#1b1b1b;padding:2px 8px;white-space:nowrap;animation:bob 1.2s steps(2) infinite}
 @keyframes bob{50%{transform:translate(-50%,-4px)}}
@@ -69,6 +71,10 @@ dialog::backdrop{background:#000a}
 .dlg .row{display:flex;flex-wrap:wrap;gap:8px}
 .dlg .check{display:flex;gap:8px;align-items:center;font-weight:400}
 .dlg .check input{width:22px;height:22px}
+.dlg fieldset{border:2px solid var(--line);padding:10px 12px 12px;margin:0;display:grid;gap:10px}
+.dlg legend{font-weight:700;padding:0 6px}
+.dlg textarea{resize:vertical;min-height:84px}
+.dlg small{font-weight:400;color:var(--soft);font-size:13px}
 .tabs{display:flex;gap:8px}
 .tabs button[aria-pressed=true]{background:var(--acc);color:#1b1b1b;box-shadow:inset -4px -4px 0 #c99a1e}
 .note{font-size:14px;color:var(--soft);background:#0f1724;border-left:4px solid var(--acc);padding:8px 10px}
@@ -82,9 +88,9 @@ footer a{color:var(--gem)}
 <header>
   <div>
     <h1>AI 像素小人辦公室</h1>
-    <p>點一下正在上班的小人（Gemini 或 Claude），就可以跟它聊天。回答下面的「轉給」按鈕，可以請另一個小人接著回。對話會留在這台裝置上，重新整理也不會不見。</p>
+    <p>每個小人都有自己的工作：Gemini 是企劃員，負責想點子、寫初稿；Claude 是審稿主管，負責檢查、修順、定稿。先問 Gemini，覺得可以了再按「轉給 Claude」請它把關。對話會留在這台裝置上，重新整理也不會不見。</p>
   </div>
-  <button class="pix ghost" id="openSettings" type="button">⚙ 金鑰設定</button>
+  <button class="pix ghost" id="openSettings" type="button">⚙ 金鑰和角色設定</button>
 </header>
 
 <main id="main">
@@ -108,13 +114,13 @@ footer a{color:var(--gem)}
 </main>
 
 <footer>
-  <p>GPT 和 Grok 的桌子還在準備中，之後接上金鑰就會開工。<br>
+  <p>GPT（美術設計）和 Grok 的桌子還在準備中，之後接上金鑰就會開工。<br>
   拿金鑰：Gemini 在 <a href="https://aistudio.google.com/apikey">Google AI Studio</a>，Claude 在 <a href="https://platform.claude.com/settings/keys">Claude Console</a>。</p>
 </footer>
 
 <dialog id="settings">
   <form class="dlg" id="setForm" method="dialog">
-    <h2 id="setTitle">金鑰設定</h2>
+    <h2 id="setTitle">設定</h2>
     <div class="tabs" role="group" aria-label="選擇要設定哪一個 AI">
       <button class="pix ghost" type="button" id="tab-gemini" aria-pressed="true">Gemini</button>
       <button class="pix ghost" type="button" id="tab-claude" aria-pressed="false">Claude</button>
@@ -127,6 +133,17 @@ footer a{color:var(--gem)}
       <select id="model"></select>
     </label>
     <div class="status" id="modelStatus"></div>
+    <fieldset>
+      <legend>角色</legend>
+      <label>職稱
+        <input id="roleTitle" type="text" maxlength="12" autocomplete="off" placeholder="例如：企劃員">
+      </label>
+      <label>工作說明 <small id="roleHint">這段話會在每次聊天時告訴小人它的工作。</small>
+        <textarea id="rolePrompt" maxlength="600"></textarea>
+      </label>
+      <div class="row"><button class="pix ghost" id="resetRole" type="button">還原預設角色</button></div>
+      <div class="status" id="roleStatus"></div>
+    </fieldset>
     <div class="note">
       <p id="noteWhere">金鑰只存在你這台裝置的瀏覽器裡，聊天時直接從你的瀏覽器送到 AI 公司，不會經過其他地方。</p>
       <p id="noteRisk">要小心：用這台裝置的人、或這個網頁的修改者，都有機會看到金鑰。</p>
@@ -156,7 +173,27 @@ const store = {
 /* ---------- AI providers ---------- */
 const GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta/';
 const CLAUDE_API = 'https://api.anthropic.com/v1/';
-const SYSTEM = name => '你是「AI 像素小人辦公室」裡的 '+name+' 小幫手。請用繁體中文，親切、簡短（大約三五句話）、適合家人和小朋友閱讀的方式回答。';
+/* ---------- roles (saved on this device only, separate from keys) ---------- */
+const ROLE_DEF = {
+  gemini:{ title:'企劃員', prompt:'你的職位是企劃員，負責想點子、寫初稿、列清單。可以多給幾個方向，內容寫完整一點；之後會交給審稿主管檢查和定稿。' },
+  claude:{ title:'審稿主管', prompt:'你的職位是審稿主管。收到初稿時，改正錯誤、把文字修順，直接給出可以用的定稿，最後用一兩句說明改了哪裡。回答要精簡。' }
+};
+const ROLES='pixoffice.roles', roleMem={};
+function loadRoles(){ try{ return JSON.parse(localStorage.getItem(ROLES)||'{}')||{}; }catch{ return roleMem; } }
+function roleOf(pid){
+  const d=ROLE_DEF[pid]||{title:'',prompt:''}, r=loadRoles()[pid]||{};
+  const title = typeof r.title==='string' && r.title.trim() ? r.title.trim().slice(0,12) : d.title;
+  const prompt = typeof r.prompt==='string' ? r.prompt.trim().slice(0,600) : d.prompt;
+  return { title, prompt };
+}
+function saveRole(pid, role){
+  const all=loadRoles();
+  if(role) all[pid]={ title:String(role.title||'').trim().slice(0,12), prompt:String(role.prompt||'').trim().slice(0,600) }; else delete all[pid];
+  try{ localStorage.setItem(ROLES, JSON.stringify(all)); }catch{ Object.assign(roleMem, all); if(!role) delete roleMem[pid]; }
+}
+const label = pid => { const t=roleOf(pid).title; return t ? t+' '+PROVIDERS[pid].name : PROVIDERS[pid].name; };
+const SYSTEM = pid => { const name=PROVIDERS[pid].name, r=roleOf(pid);
+  return '你是「AI 像素小人辦公室」裡的 '+name+' 小人。請用繁體中文、親切清楚的方式回答，適合家人和小朋友閱讀。' + (r.prompt ? '\n'+r.prompt : '回答簡短，大約三五句話。'); };
 
 const PROVIDERS = {
   gemini: {
@@ -169,7 +206,7 @@ const PROVIDERS = {
     stale:/^gemini-(1|2)\./,
     async ask(key, model, msgs){
       const body = {
-        systemInstruction:{ parts:[{ text:SYSTEM('Gemini') }] },
+        systemInstruction:{ parts:[{ text:SYSTEM('gemini') }] },
         contents: msgs.slice(-20).map(m=>({ role:m.role==='user'?'user':'model', parts:[{text:m.text}] }))
       };
       const res = await net(GEMINI_API+'models/'+encodeURIComponent(model)+':generateContent', {
@@ -215,7 +252,7 @@ const PROVIDERS = {
     async ask(key, model, msgs, noFb){
       const fallback = !noFb && /^claude-(opus-5|sonnet-5-[56]|fable-5)/.test(model);
       const body = {
-        model, max_tokens:2048, system:SYSTEM('Claude'),
+        model, max_tokens:2048, system:SYSTEM('claude'),
         output_config:{ effort:'low' },
         messages: msgs.slice(-20).map(m=>({ role:m.role==='user'?'user':'assistant', content:m.text }))
       };
@@ -276,7 +313,7 @@ const BASE = [
   "SBBBBBBBBS"
 ];
 const crew = [
-  { id:'gpt',    name:'GPT',    x:34,  hair:'#2f6b4f', shirt:'#4fae84', acc:'#e8f5ec', extra:[[2,-1],[3,-1],[4,-1],[5,-1],[6,-1],[7,-1],[1,0],[8,0],[9,0]], cap:'#2b4a3a', live:false },
+  { id:'gpt',    name:'GPT',    x:34,  hair:'#2f6b4f', shirt:'#4fae84', acc:'#e8f5ec', extra:[[2,-1],[3,-1],[4,-1],[5,-1],[6,-1],[7,-1],[1,0],[8,0],[9,0]], cap:'#2b4a3a', live:false, soon:'美術設計' },
   { id:'gemini', name:'Gemini', x:98,  hair:'#5b3fa8', shirt:'#4f7de0', acc:'#ffd65a', extra:[[0,0],[-1,0],[0,-1],[9,0],[10,0],[9,-1]], live:true },
   { id:'claude', name:'Claude', x:162, hair:'#7a4a2a', shirt:'#e0875a', acc:'#fff1e6', glasses:true, live:true },
   { id:'grok',   name:'Grok',   x:226, hair:'#d9d9e3', shirt:'#4a4f5c', acc:'#c7ced9', extra:[[2,-1],[5,-1],[7,-1]], live:false }
@@ -366,15 +403,23 @@ crew.forEach(p=>{
   const b=document.createElement('button');
   b.type='button'; b.className='desk'+(p.live?' live':''); b.id='desk-'+p.id;
   b.style.left=(p.x/W*100)+'%';
-  b.setAttribute('aria-label', p.live ? '和 '+p.name+' 聊天' : p.name+'，即將開放');
   if(!p.live) b.setAttribute('aria-disabled','true');
-  b.innerHTML = (p.live?'<span class="hint">點我聊天</span>':'') + '<span class="tag"><b></b><span></span></span>';
+  b.innerHTML = (p.live?'<span class="hint">點我聊天</span>':'') + '<span class="tag"><b></b><span></span><i></i></span>';
   b.querySelector('b').textContent=p.name;
-  b.querySelector('.tag span').textContent = p.live ? '上班中' : '即將開放';
   b.addEventListener('click',()=>{ if(p.live) openChat(p.id); else flash(b); });
   stage.appendChild(b);
 });
-function flash(b){ const s=b.querySelector('.tag span'); s.textContent='還在準備中'; setTimeout(()=>s.textContent='即將開放',1400); }
+function deskTags(){
+  crew.forEach(p=>{
+    const b=$('desk-'+p.id), s=b.querySelector('.tag span'), i=b.querySelector('.tag i');
+    if(p.live){ s.textContent=roleOf(p.id).title; i.textContent='上班中'; b.setAttribute('aria-label','和 '+label(p.id)+' 聊天'); }
+    else if(p.soon){ s.textContent=p.soon; i.textContent='（待加入）'; b.setAttribute('aria-label',p.name+'，'+p.soon+'，待加入'); }
+    else { s.textContent='即將開放'; i.textContent=''; b.setAttribute('aria-label',p.name+'，即將開放'); }
+    s.hidden=!s.textContent; i.hidden=!i.textContent;
+  });
+}
+deskTags();
+function flash(b){ const i=b.querySelector('.tag i'), s=b.querySelector('.tag span'), el=i.textContent?i:s, old=el.textContent; el.textContent='還在準備中'; setTimeout(()=>el.textContent=old,1400); }
 
 /* ---------- chat ---------- */
 const log=$('log');
@@ -382,15 +427,16 @@ function addMsg(kind,text){ const d=document.createElement('div'); d.className='
 function renderLog(){
   const P=PROVIDERS[state.cur];
   log.textContent='';
-  $('whoName').textContent=P.name; $('chat').setAttribute('aria-label','和 '+P.name+' 聊天');
-  $('whoState').textContent = state.busy===state.cur ? '思考中…' : '上班中';
-  addMsg('sys','嗨！我是像素辦公室的 '+P.name+'。有什麼想問的都可以問我。');
+  const R=roleOf(state.cur);
+  $('whoName').textContent=P.name; $('chat').setAttribute('aria-label','和 '+label(state.cur)+' 聊天');
+  whoState();
+  addMsg('sys','嗨！我是像素辦公室的 '+P.name+(R.title?'，職位是'+R.title:'')+'。有什麼想問的都可以問我。');
   state.msgs[state.cur].forEach((m,i)=> m.role==='user' ? addMe(m) : addAi(m.text, i));
 }
 function addMe(m){
   if(!m.from) return addMsg('me', m.text);
   const d=document.createElement('details'); d.className='msg me fw';
-  const s=document.createElement('summary'); s.textContent='📨 從 '+PROVIDERS[m.from].name+' 轉來的回答（點開看內容）';
+  const s=document.createElement('summary'); s.textContent='📨 '+label(m.from)+' 交來的內容（點開看）';
   const b=document.createElement('div'); b.textContent=m.text;
   d.append(s,b); log.appendChild(d); log.scrollTop=log.scrollHeight; return d;
 }
@@ -404,8 +450,9 @@ function addAi(text, idx){
   const row=document.createElement('div'); row.className='fwd';
   others.forEach(to=>{
     const b=document.createElement('button'); b.type='button';
-    b.textContent='轉給 '+PROVIDERS[to].name+' →';
-    b.setAttribute('aria-label','把這則回答轉給 '+PROVIDERS[to].name+'，請它接著回');
+    const T=roleOf(to).title;
+    b.textContent='轉給 '+PROVIDERS[to].name+(T?'（'+T+'）':'')+' →';
+    b.setAttribute('aria-label','把這則回答轉給 '+label(to)+'，請它接手');
     b.disabled=!!state.busy;
     b.addEventListener('click',()=>forward(state.cur, idx, to));
     row.appendChild(b);
@@ -417,12 +464,14 @@ function forward(from, idx, to){
   const msgs=state.msgs[from], ans=msgs[idx];
   if(!ans || ans.role==='user') return;
   let q=''; for(let i=idx-1;i>=0;i--){ if(msgs[i].role==='user'){ q=msgs[i].q || msgs[i].text; break; } }
-  const F=PROVIDERS[from].name;
-  const text = (q ? '我原本的問題：'+cut(q,FWD_Q)+'\n\n' : '') + F+' 的回答：'+cut(ans.text,FWD_A)+'\n\n請看看 '+F+' 的回答，接著回答或補充；如果你有不同的看法，也請說出來。';
+  const F=PROVIDERS[from].name, FL=label(from), TT=roleOf(to).title;
+  const ask = TT ? '這是'+FL+' 交給你的內容。請你用'+TT+'的身分接手，照你的工作說明處理它；如果有不同的看法，也請說出來。'
+                 : '請看看 '+F+' 的回答，接著回答或補充；如果你有不同的看法，也請說出來。';
+  const text = (q ? '我原本的問題：'+cut(q,FWD_Q)+'\n\n' : '') + FL+' 交來的內容：\n'+cut(ans.text,FWD_A)+'\n\n'+ask;
   openChat(to, true);
   if(!store.get(PROVIDERS[to].KEY)){
     $('draft').value=text; state.draft=text; save();
-    addMsg('sys','還沒有 '+PROVIDERS[to].name+' 的金鑰。設定好之後，按「送出」就會把 '+F+' 的回答轉過來。');
+    addMsg('sys','還沒有 '+PROVIDERS[to].name+' 的金鑰。設定好之後，按「送出」就會把 '+FL+' 交來的內容轉過來。');
     return;
   }
   send(to, text, {from, q});
@@ -482,7 +531,8 @@ async function send(pid, text, extra){
     }
   }finally{ setBusy(''); save(); }
 }
-function setBusy(pid){ state.busy=pid; $('send').disabled=!!pid; log.querySelectorAll('.fwd button').forEach(b=>b.disabled=!!pid); $('whoState').textContent = pid && pid===state.cur ? '思考中…' : '上班中'; }
+function whoState(){ const t=roleOf(state.cur).title; $('whoState').textContent=(t?t+'・':'')+(state.busy && state.busy===state.cur ? '思考中…' : '上班中'); }
+function setBusy(pid){ state.busy=pid; $('send').disabled=!!pid; log.querySelectorAll('.fwd button').forEach(b=>b.disabled=!!pid); whoState(); }
 
 /* ---------- settings ---------- */
 const dlg=$('settings');
@@ -506,14 +556,16 @@ async function fillModels(pid, key){
 function showTab(pid){
   setPid=pid; const P=PROVIDERS[pid];
   ['gemini','claude'].forEach(id=>$('tab-'+id).setAttribute('aria-pressed', String(id===pid)));
-  $('setTitle').textContent=P.name+' 金鑰設定';
+  $('setTitle').textContent=P.name+' 設定';
   $('keyLabel').textContent='你的 '+P.keyName;
   $('apiKey').value='';
   $('apiKey').placeholder = store.get(P.KEY) ? '已存好一把金鑰（要換就貼上新的）' : '貼上你的 '+P.keyName;
   $('remember').checked = store.persisted(P.KEY);
   $('noteWhere').textContent='金鑰只存在你這台裝置的瀏覽器裡，聊天時直接從你的瀏覽器送到 '+P.where+'，不會經過其他地方。';
   $('noteRisk').textContent='要小心：用這台裝置的人、或這個網頁的修改者，都有機會看到金鑰。'+P.risk;
-  $('setStatus').textContent=''; $('modelStatus').textContent='';
+  $('setStatus').textContent=''; $('modelStatus').textContent=''; $('roleStatus').textContent='';
+  const R=roleOf(pid); $('roleTitle').value=R.title; $('rolePrompt').value=R.prompt;
+  $('roleHint').textContent = ' 這段話會在每次聊天時告訴小人它的工作。' + (pid==='claude' ? '寫短一點比較省錢（和拼音網站共用每月上限）。' : '');
   fillOptions(pid);
   const k0=store.get(P.KEY); if(k0) fillModels(pid, k0);
 }
@@ -530,12 +582,20 @@ $('saveKey').addEventListener('click',()=>{
   const pid=setPid, P=PROVIDERS[pid];
   const k=$('apiKey').value.trim(), persist=$('remember').checked;
   const cur=store.get(P.KEY);
-  if(!k && !cur){ $('setStatus').textContent='請先貼上金鑰。'; return; }
+  const before=roleOf(pid).title;
+  saveRole(pid, { title:$('roleTitle').value, prompt:$('rolePrompt').value }); roleChanged();
+  if(!k && !cur){ $('setStatus').textContent='角色已存好。要聊天的話，還需要貼上金鑰。'; return; }
   store.set(P.KEY, k||cur, persist);
   store.set(P.MODEL, $('model').value, true);
   closeSettings();
-  if(state.open && state.cur===pid) addMsg('sys','金鑰已設定好，可以開始聊天了。');
+  if(state.open && state.cur===pid) addMsg('sys', before!==roleOf(pid).title ? '設定已儲存，'+P.name+' 現在的職位是'+roleOf(pid).title+'。' : '設定已儲存，可以開始聊天了。');
   else openChat(pid);
+});
+function roleChanged(){ deskTags(); if(state.open) renderLog(); }
+$('resetRole').addEventListener('click',()=>{
+  saveRole(setPid, null); const R=roleOf(setPid);
+  $('roleTitle').value=R.title; $('rolePrompt').value=R.prompt; roleChanged();
+  $('roleStatus').textContent='已還原成預設角色：'+R.title+'。';
 });
 $('clearKey').addEventListener('click',()=>{ store.del(PROVIDERS[setPid].KEY); $('apiKey').value=''; $('setStatus').textContent='金鑰已從這台裝置刪除。'; });
 
