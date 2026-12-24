@@ -233,6 +233,60 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:7px;z-index:4;
 .zonebtn.bigfish{background:#b7cce3}body.z-bigfish{--zone:#4a7fb8;--bg:#edf4fb}
 .zonebtn.nmmba{background:#b2d2df}body.z-nmmba{--zone:#3f8fb0;--bg:#ecf6fa}
 .zonebtn.zoo{background:#ecd0b7}body.z-zoo{--zone:#d08a4a;--bg:#fdf4ea}
+.semrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.semb{min-height:76px;border-radius:20px;background:var(--card);border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;font-weight:700}
+.semb small{font-size:15px;color:var(--soft);font-weight:600}
+.big.wl{justify-content:flex-start;text-align:left;font-size:22px;min-height:72px}.big.wl small{display:block;font-size:16px;color:var(--soft);font-weight:600}
+#over.on{justify-content:flex-start;overflow-y:auto;padding-top:28px}
+#calm{position:relative;z-index:1;max-width:780px;width:100%}
+#calm h2{color:#fff;font-size:28px}
+.feels{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.feel{background:rgba(255,255,255,.95);color:#1d3327;border-radius:22px;padding:8px;display:flex;flex-direction:column;align-items:center;min-height:150px}
+.feel b{font-size:22px}.feel small{font-size:14px;color:#5d7266;line-height:1.3}
+.calmacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.cact{min-height:60px;padding:8px 18px;border-radius:999px;background:#fff;color:#1d3327;font-size:21px;font-weight:700}
+.cact.soft{background:rgba(255,255,255,.65)}.calmacts.big2 .cact{min-height:72px;font-size:24px}
+.cact.hold{min-height:88px;font-size:24px;touch-action:none;user-select:none;-webkit-user-select:none}
+.ct{font-size:26px;line-height:1.6;margin:12px 0}.calmf{display:flex;flex-direction:column;align-items:center}
+.jelly{transition:transform 4s ease-in-out;transform:scale(.7)}.jelly.in{transform:scale(1.25);transition-duration:4s}.jelly.out{transform:scale(.7);transition-duration:5s}
+.dots5{display:flex;gap:10px;justify-content:center;margin-top:10px}.dots5 i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.3)}.dots5 i.on{background:#ffd23f}
+.bubarea{height:260px;position:relative;width:100%}
+.bub{position:absolute;left:50%;bottom:10px;width:0;height:0;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(160,220,255,.35));border:2px solid rgba(255,255,255,.85)}
+.bub.fly{transition:bottom 1.3s ease-in,opacity 1.3s;bottom:260px;opacity:0}
+.sea{position:relative;height:300px;width:100%;overflow:hidden}.sea .tt{position:absolute;left:10px;bottom:10px}
+.sf{position:absolute;left:var(--x);animation:swimin 2.4s ease-out}
+@keyframes swimin{from{left:105%}to{left:var(--x)}}
+.pose{font-size:110px;display:inline-block;animation:breath 8s ease-in-out infinite}.pose.sq{animation:sq 2.5s ease-in-out infinite}
+@keyframes sq{50%{transform:scale(.78)}}
+.pbar{height:14px;border-radius:999px;background:rgba(255,255,255,.25);width:80%;margin:10px auto;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:#ffd23f;transition:width 9s linear}
+.pzsize{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pzs{min-height:52px;padding:6px 16px;border-radius:999px;background:var(--card);border:3px solid var(--line);font-size:20px;font-weight:700;display:inline-flex;align-items:center}
+.pzs.on{background:var(--zone);color:#fff;border-color:var(--zone)}.pzs.lock{opacity:.5}
+.pzthumb{width:100px;height:100px;object-fit:cover;border-radius:14px}
+.pzbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pzarea{position:relative;margin:0 auto;user-select:none;-webkit-user-select:none}
+.pzboard{position:absolute;left:0;top:0;outline:3px dashed var(--zone);background-image:linear-gradient(to right,rgba(0,0,0,.1) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,.1) 1px,transparent 1px);background-color:#fff}
+.pzghost{position:absolute;inset:0;opacity:0;transition:opacity .3s}.pzghost.on{opacity:.22}
+.pztray{position:absolute;left:0;right:0;background:rgba(0,0,0,.05);border-radius:16px}
+.pzp{position:absolute;touch-action:none;box-shadow:0 2px 6px rgba(0,0,0,.35);border-radius:3px;cursor:grab;z-index:2;background-repeat:no-repeat}
+.pzp.drag{box-shadow:0 8px 16px rgba(0,0,0,.4);transform:scale(1.06)}.pzp.ok{box-shadow:none;border-radius:0;cursor:default}
+.pzp.hint{outline:4px solid #ffd23f}.pzmark{position:absolute;background:rgba(255,210,63,.65);animation:pulse 1s infinite}
+.cvwrap{display:flex;justify-content:center;margin:8px 0;overflow:auto}
+.cvwrap canvas,.cvwrap svg{background:#fff;border:3px solid var(--line);border-radius:22px;touch-action:none;max-width:100%}
+.tools3{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}
+.t3{min-height:56px;padding:6px 16px;border-radius:999px;background:var(--card);border:3px solid var(--line);font-size:19px;font-weight:700}.t3.go{background:var(--acc);border-color:#e9b224}
+.note3{text-align:center;font-size:21px;font-weight:600;margin:8px 0;min-height:32px}
+.solgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.solb{position:relative;min-height:140px;border-radius:24px;background:var(--card);border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px}
+.solb .e{font-size:52px}.solb b{font-size:22px}.solb small{font-size:15px;color:var(--soft)}.solb i{position:absolute;top:6px;right:10px;font-style:normal}
+.bstep{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:8px;margin:6px 0}
+.bsl{flex:1;min-width:180px;font-size:20px}.bsl b{display:block;color:var(--zone)}.bcard{border:3px solid #ff3b6b;border-radius:14px;background:#fffdf4}
+.lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.lcard{background:#fff;border:3px solid var(--line);border-radius:20px;padding:14px;font-size:20px}.lcard h3{margin:0 0 8px;font-size:24px}
+.lrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.lpc{display:flex;flex-direction:column;align-items:center;text-align:center}.lpc img{width:110px}.lmod{width:220px;max-width:100%}
+.lnav{display:flex;gap:8px;justify-content:center;margin:8px 0}
+body.oneup .lcard{display:none}body.oneup .lcard.cur{display:block;font-size:26px}body.oneup .lcard.cur .lmod{width:min(420px,100%)}
+@media print{body.printing #app>*:not(#lc),body.printing .rest,body.printing .noprint,body.printing #over{display:none!important}body.printing .lcards{grid-template-columns:1fr 1fr}body.printing .lcard{break-inside:avoid;border:2px solid #999}}
 </style>
 </head>
 <body class="z-forest">
@@ -240,9 +294,8 @@ body:before{content:"";position:fixed;left:0;right:0;top:0;height:7px;z-index:4;
 <button class="rest" id="restBtn" type="button">😌 休息一下</button>
 <div id="over" role="dialog" aria-label="休息一下">
   <div id="swim"></div>
-  <div class="breath" id="breathT">吸氣</div>
-  <p style="font-size:24px;margin-top:26px;position:relative">跟著圓圈，慢慢吸氣、慢慢吐氣。</p>
-  <button class="big go" id="backBtn" type="button" style="position:relative">我好了，回去探險</button>
+  <div id="calm"></div>
+  <button class="big go" id="backBtn" type="button" style="position:relative;margin-top:22px">我好了，回去探險</button>
 </div>
 <script>
 (function(){
@@ -1552,20 +1605,21 @@ const WW={木:'木頭的木',林:'森林的林',森:'森林的森',土:'泥土�
 function writePage(){
   trip=null;BK=home;setZone('forest');stopSay();if(!S.written)S.written={};
   render(top('✍️ 寫字練習')+buddyHTML('先看筆順，再用手指照著淡淡的字描。')+
-    '<div class="bdg">'+WG.map(g=>{const done=[...g.c].every(ch=>S.written[ch]);return '<button class="bd wg" data-act="wg" data-id="'+g.id+'"><span class="m">'+(done?'✅':g.e)+'</span><span class="wgc">'+g.c+'</span></button>'}).join('')+'</div>'+
+    '<div class="bdg">'+WG.map(g=>{const done=[...g.c].every(ch=>S.written[ch]);return '<button class="bd wg" data-act="wg" data-id="'+g.id+'"><span class="m">'+(done?'✅':g.e)+'</span><span class="wgc">'+g.c+'</span></button>'}).join('')+'</div>'+semRow()+
     '<p class="sub" style="margin-top:12px">用手指或觸控筆寫。寫錯的那一筆會自己消失，再試一次就好；錯兩次，會出現提示。筆順來自開放的筆順資料，少數字可能和學校教的稍有不同。</p>');
   say([['先看筆順，再用手指照著淡淡的字描。','zh']]);
 }
 function startWrite(gid){const g=WG.find(x=>x.id===gid);trip={zone:g.z,list:['write'],mi:0,collected:[],writeG:gid};setZone(g.z);startMission()}
 let hwP=null;
-function loadHW(){if(window.HanziWriter&&window.HZD)return Promise.resolve();if(hwP)return hwP;hwP=new Promise((res,rej)=>{let n=0;['hanzi-writer.min.js','hanzi-data.js'].forEach(src=>{const s=document.createElement('script');s.src=src;s.onload=()=>{if(++n===2)res()};s.onerror=()=>{hwP=null;rej()};document.head.appendChild(s)})});return hwP}
+const HWL={};function ldS(src){if(!HWL[src])HWL[src]=new Promise((res,rej)=>{const t=document.createElement('script');t.src=src;t.onload=res;t.onerror=()=>{delete HWL[src];rej()};document.head.appendChild(t)});return HWL[src]}
+function loadHW(code){if(window.HanziWriter&&window.HZD&&(!code||(window.HZL&&window.HZL[code])))return Promise.resolve();return ldS('hanzi-writer.min.js').then(()=>window.HZD?0:ldS('hanzi-data.js')).then(()=>code?ldS('hz/hanzi-'+code+'.js'):0)}
 function showWrite(it){
-  render(topBar()+'<div class="q"><div class="p">寫寫看：「'+it.write+'」</div><p class="sub" style="font-size:20px">'+(WW[it.write]||'')+'</p>'+
+  render(topBar()+'<div class="q"><div class="p">寫寫看：「'+it.write+'」</div><p class="sub" style="font-size:20px">'+wword(it.write)+'</p>'+
     '<div class="hwbox" id="hw"><span class="hwload">準備中…</span></div>'+
     '<div class="hwbtns"><button class="listen" data-act="hwshow">👀 再看一次筆順</button><button class="listen alt" data-act="hwagain">🔄 重新寫</button></div></div>'+
     '<div class="praise" id="praise">'+buddyHTML('')+'<button class="big go" data-act="next">'+(trip.qi+1<trip.items.length?'下一個字 →':'收集卡片！')+'</button></div>');
-  say([['我們來寫「'+it.write+'」，'+(WW[it.write]||'')+'。先看筆順。','zh']]);
-  loadHW().then(()=>hwStart(it,true)).catch(()=>{const b=$('hw');if(b)b.innerHTML='<span class="hwload">寫字的資料沒有載入，請檢查網路，再按「重新寫」。</span>'});
+  say([['我們來寫「'+it.write+'」，'+wword(it.write)+'。先看筆順。','zh']]);
+  loadHW(trip.writeL?SEMC[trip.writeL[0]]:null).then(()=>hwStart(it,true)).catch(()=>{const b=$('hw');if(b)b.innerHTML='<span class="hwload">寫字的資料沒有載入，請檢查網路，再按「重新寫」。</span>'});
 }
 let hwW=null;
 function hwStart(it,demo){
@@ -1740,7 +1794,7 @@ function buildMission(type,zone){
     return [itEnHear(rest[0]),itEnSee(rest[1]),itEnTile(t),itEnS(rnd(ENS[zone]))]}
   if(type==='unit'){const u=UNITS.find(x=>x.id===trip.unitId);return [itStory(u.intro,null,u.name)].concat(pickN(u.qs,4).map(itQ))}
   if(type==='math'){const m=MATH.find(x=>x.id===trip.mathId);return [itStory(m.learn,m.scene||null,m.n)].concat(Array.from({length:4},()=>m.gen()))}
-  if(type==='write'){const g=WG.find(x=>x.id===trip.writeG)||rnd(WG.filter(x=>x.z===zone));return [...g.c].map(ch=>({write:ch,ok:[['寫好了！「'+ch+'」，'+(WW[ch]||'')+'。','zh']]}))}
+  if(type==='write'){const g=trip.writeL?{c:wlChars(trip.writeL)}:(WG.find(x=>x.id===trip.writeG)||rnd(WG.filter(x=>x.z===zone)));return [...g.c].map(ch=>({write:ch,ok:[['寫好了！「'+ch+'」，'+wword(ch)+'。','zh']]}))}
   if(type==='hist'){const h=HIST[trip.histId];return [itStory(h.text,null,h.zh)].concat(h.qs.map(itQ))}
 }
 
@@ -1761,7 +1815,7 @@ const speedBtn=()=>'<button class="speed" data-act="speed" aria-label="說話速
 let BK=null;
 const navRow=()=>'<div class="navrow">'+(BK||trip?'<button class="back" data-act="back">← 上一頁</button>':'<a class="back site" href="index.html">← 回家裡網站</a>')+'<button class="rest2" data-act="rest">😌 休息一下</button></div>';
 function top(title){return '<div class="top"><button class="home" data-act="home" aria-label="回首頁">🏠</button><div class="title">'+title+'</div>'+speedBtn()+'</div>'+navRow()}
-function goBack(){stopSay();hwW=null;if(trip)return trip.unitId?unitsPage():trip.mathId?mathPage():trip.writeG?writePage():chooseZone(!!trip.strong);return BK?BK():home()}
+function goBack(){stopSay();hwW=null;if(trip)return trip.unitId?unitsPage():trip.mathId?mathPage():trip.writeG?writePage():trip.writeL?wlesPage(trip.writeL[0],trip.writeL[1]):chooseZone(!!trip.strong);return BK?BK():home()}
 
 function home(){
   trip=null;BK=null;setZone('forest');stopSay();
@@ -1777,6 +1831,9 @@ function home(){
     '<button class="big" data-act="units"><span class="e">📚</span>課本小學堂</button>'+
     '<button class="big" data-act="maths"><span class="e">🔢</span>數學小探險</button>'+
     '<button class="big" data-act="writes"><span class="e">✍️</span>寫字練習</button>'+
+    '<button class="big" data-act="puzzles"><span class="e">🧩</span>動物拼圖</button>'+
+    '<button class="big" data-act="space"><span class="e">🧊</span>立體積木教室</button>'+
+    '<button class="big" data-act="rest"><span class="e">🪼</span>心情小幫手</button>'+
     '<div class="parent"><button data-hold="parent">家長區（按住 2 秒）</button></div>'
   );
 }
@@ -2034,6 +2091,7 @@ function parent(){
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act;
+  if(PLUS[a]){stopSay();return PLUS[a](b)}
   if(a==='home')return home();
   if(a==='back')return goBack();
   if(a==='rest')return $('restBtn').onclick();
@@ -2068,18 +2126,466 @@ app.addEventListener('click',e=>{
 let holdT=null;
 app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hold]');if(!b)return;b.textContent='繼續按住…';holdT=setTimeout(()=>{holdT=null;parent()},2000)});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>app.addEventListener(ev,()=>{if(holdT){clearTimeout(holdT);holdT=null;const b=app.querySelector('[data-hold]');if(b)b.textContent='家長區（按住 2 秒）'}}));
-let breathI=null;
 window.addEventListener('popstate',()=>{if($('over').classList.contains('on'))return;if(BK||trip)goBack()});
-$('restBtn').onclick=()=>{
-  stopSay();$('over').classList.add('on');let inh=true;$('breathT').textContent='吸氣';
-  breathI=setInterval(()=>{inh=!inh;$('breathT').textContent=inh?'吸氣':'吐氣'},4000);
-  say([['休息一下。看小魚游泳，跟著圓圈，慢慢吸氣，慢慢吐氣。','zh']]);
-};
-$('backBtn').onclick=()=>{
-  stopSay();clearInterval(breathI);$('over').classList.remove('on');
-  if(trip&&trip.items&&!trip.answered){const it=trip.items[trip.qi];if(it)say([['歡迎回來！我們接著玩。','zh']].concat(it.story?[]:it.say))}
-};
+$('restBtn').onclick=()=>calmOpen();
+$('backBtn').onclick=()=>calmClose();
 $('swim').innerHTML=['clownfish','puffer','seaturtle'].map((id,i)=>'<div class="swim" style="top:'+[14,70,44][i]+'%;animation-duration:'+[11,8,14][i]+'s;animation-delay:-'+[0,3,6][i]+'s">'+art(id,70)+'</div>').join('');
+/* ---------- PLUS：課本生字、放鬆小幫手、動物拼圖 ---------- */
+const PLUS={};
+const LES={"3上":[["第一課 字的小旅行","字舟灑載航忌妒失讓",""],["第二課 妙故事點點名","窗戶名板答案專賽已傘似追喊","穫"],["第三課 繞口令村","由暴迷岸撞扶店闆機料實繞留","觀"],["第四課 小丑魚和海葵","擺露懷準射刺痛使毒欺負感遇危",""],["第五課 飛舞的絲帶","球練習努總段利壓秒整該必通場",""],["第六課 小女生","非關澡怕奮應平毛肚柔揉副膠","蓋"],["第七課 淡水小鎮","統商古阿婆鐵硬愈坡憶夕盪網","蒼"],["第八課 安平古堡參觀記","育博史型功敗守勇兵附瞭頂標","護"],["第九課 馬太鞍的巴拉告","濕族別式造語層植或釣智慧態","蓮"],["第十課 狐狸的故事","狐里兄密呀踢泥棄酸鴉肉塊計壯",""],["第十一課 巨人的花園","曲悅拜訪免離漫盼枯鑽悟拆盛隨",""],["第十二課 模仿貓","農羨仿冠優雅救淚松咬羽易揮","慕"]],"3下":[["第一課 許願","願晨徐嫩築巢虔誠爛杜鮮耀翔","苗"],["第二課 下雨的時候","披紗順垂股涼覺舒味軟踩陷連摺",""],["第三課 遇見美如奶奶","髮鏡架拾區吵麻腦電展術助製椅",""],["第四課 工匠之祖","匠祖宮惱便解斧割鋒速善察考尺",""],["第五課 學田鼠開路","市倫決糾紛律改挖設議員付費建",""],["第六課 神奇密碼","慶目程結資影周例產券包類技","描"],["第七課 油桐花．五月雪","桐初夏腰取抬梢禮肩掌瓣鋪童染",""],["第八課 大自然的美術館","野柳質岬趴仙列潤岩豆雕塑鬼","菇"],["第九課 臺灣的山椒魚","灣冰爬陸肺膚黏液保持敵縫伐球",""],["第十課 漁夫和金魚","漁夫婦拖求恩報盆值寬暴聊隆破",""],["第十一課 聰明的鼠鹿","鹿虎布夠損威餐填理胃撲槍逃","幕"],["第十二課 還要跌幾次","跌陡民措編謠提伯糟糕唉救毫","萬"]],"4上":[["第一課 水陸小高手","泳串般姿溜耳鷹滑遨緩陀螺轉躍煩",""],["第二課 放學後","招湯拋糧姐爭偷則繩依捨束暫幸","警"],["第三課 我的籃球夢","社邀與遙投熟巧彈曾揮彼秒喧優弧",""],["第四課 永遠的馬偕","偕醫命奉獻療衛治翻嶺捐宿堂濃","藥"],["第五課 假如給我三天光明","凱勒業寧視注憑何毯適繽盡","勵蓓蕾"],["第六課 攀登生命的高峰","秀稱朗登穆瑪峰母酷磨攀氧訓谷響",""],["第七課 美味的一堂課","烙沾咖哩印甩材醬義麵郁壽醋未","薄"],["第八課 建築界的長頸鹿","臨樓頸代濟阻尼器震京晴訊吉橋","塔"],["第九課 請到我的家鄉來","佛泰廟尚逛埃羅勢窪堤防潮鬱划","華"],["第十課 奇幻旋律","幻旋扁瞬驗牙盜困龐搓榮富遍","芝邁"],["第十一課 兔子先生等等我","背錶掉深鎖鑰匙汁示迫袋哭盒扇遲",""],["第十二課 老鞋匠和小精靈","妻耐革賣倍謎鐘敲靈嘖足蹈蹦內","鎚"]],"4下":[["第一課 一束鮮花","潔環境甚至懶梳髒臭雜調叢暢格言",""],["第二課 心動不如行動","川缺窮繼研既租備缽緣達慚愧慮絆",""],["第三課 選拔動物之星","啟宣選勤健蝸寸駱駝皺眉艘艇拭","厲"],["第四課 米食飄香","稻米粒漿鹹財康粽推陳","蘿蔔蒸粿艾"],["第五課 讀書報告-藍色小洋裝","籍繪版介峽玉泣敏癢麥封淺查酵讚",""],["第六課 我愛鹿港","插拌磚昂繁彎狹窄喻曉井","葫蘆芬芳"],["第七課 未來的模樣","跡移輸鍵盤饑配均遷致惡攜眨","搭荒"],["第八課 動物老師的智慧","眾領獨厚蹼趾構潛易壁舉究肢絕","膜"],["第九課 向太空出發","僅號姆斯仍津嘗試測署億翁嚮引催",""],["第十課 小青蛙想看海","豪忽瞧灘滾禁際廣丈災旱耗遺憾","苔"],["第十一課 窗前的月光","皎瘦嫦娥搗吳霜映勾浮盞否淚孤","舊"],["第十二課 如來佛的手掌心","乖筋斗箍喚掀修咒橘擋掏齊聖砰壓",""]],"5上":[["第一課 蚊帳大使","蚊帳洲瘧疾死叮存集寄贈獎狀誌基赴","募藏"],["第二課 從空中看臺灣","德乎血攝颱錄哀巒縱臍禍殘檳榔降鏟斷","汙"],["第三課 攀岩高手","峭勁聳飢隱扯銳箭韌鬚止豐挫折","虯茂蔓藉"],["第四課 恆久的美","恆澄穗養源樸堆撿巾素尊嚴勞怨慷慨滋","藝痠"],["第五課 它抓得住你—商標的故事","譽務聯核申局松註冊企毅歷銷售勝霸項","英"],["第六課 故事「動」起來","娛汽哨典框劇父責判鳴穎佳膩效隊益貌官增","獲"],["第七課 為生命找到出口","逆穩憐競抗逸鄰脈絡緻弱噴嚏織碌盎膽圈疲",""],["第八課 最勇敢的女孩","坦性恐怖組占播控制傷攻擊脅復武撼懼","權"],["第九課 在挫折中成長","維戰崎嶇拳癌症銅牌屢減予幼椰即腐衝鍛鍊",""],["第十課 山中寄情","唐恬罷掩柴扉歸畢陋傍確閒詠幽眠職吟曠","暮"],["第十一課 與達駭黑熊走入山林","駭疤痕咚碰傾寮營殺崇置奄翼祈禱吼喉嚨","罐"],["第十二課 荒島上的國王","烈暈昏艙途捲喪獸渾擱礁筏塌捏燒臼烤爐欲",""]],"5下":[["第一課 你會怎麼回答","簽遞傻瓜續痺患握艱博聆埋稿雷擔談懸符","若"],["第二課 智救養馬人","匹怒廷妥諫閉覷犯罪仁政斥羞委婉","蒙懂勸"],["第三課 真正的「聰明」","輛抵迅返率梭隼較贏逐遭評普價承搏","姍"],["第四課 小記者，出動！","診繃緒疫篩偉雄補驟罩塵槌餘撥廓拼湊骨","菊"],["第五課 奇幻光芒的祕密","盈浸稀儲寵寂螢仿彿悉賦龍冠鳳紋飾閱激湧",""],["第六課 人「聲」就是戲","份睹杯奏盯燦魔嗓啞咳促喘吁伏唷須憂詮魅",""],["第七課 題西林壁","淵凡擅亦橫側廬江寺霧瀰延含哲謂",""],["第八課 海洋的殺手","珊瑚積噸垃圾循鉤鏈孔倖鯨據宜估廢踐殼","菌"],["第九課 你想做人魚嗎？","涵鯊豚抹汐鏽牧窺筒琉璃凸襯托玻","葵譟錨"],["第十課 玉米人的奇蹟","蹟吶洪誕沼澤豹栩跺堪洶鵡狼雅挑剔","蕩葦"],["第十一課 幸福的火苗","婪嚎群抖疼魂規違駕屑瀑瀉燃噬籠焰霆俯啄",""],["第十二課 神農嘗百草","穀亡授誤眩燥咀嗚犧牲赭鞭檢摘佑","臟藤"]],"6上":[["第一課 跑道","軸奪屈偏搬抑拒尷尬悔拱距默鬥扭猛愣","芥蒂"],["第二課 朱子治家格言選","粥縷碗綢繆毋掘纏縛瓦缶饈腹陶施惠勿預悲","蔬"],["第三課 談遇見更好的自己","卓培裁瑣仲耕賺異惋欠砥驕傲耘隔","礪茁"],["第四課 臺灣美食詩選","鼎颳廚淋晒筍丁醃攪炸瑩饗宴彰煮豬",""],["第五課 最好的味覺禮物","削沫嗅按碎舍熬砂混焦舀勺熄騰啜淌沛舔","茶"],["第六課 珍珠奶茶","靡嫁贊干烹末添擴袂稠衡徜徉撫乳","薯薩"],["第七課 大小剛好的鞋子","仰緬甸踝絨濺弄恣批徑謹恰乏皆嗤嗯","襬"],["第八課 狐假虎威","策劉纂寓鷸蚌述赫畏詢曰吾遂諷妨虛誘","蔽"],["第九課 空城計","亭支縣懿剩魏旗幟崗姓倘僮撤諸慎丞","薰葛"],["第十課 耶誕節","耶郊慈祥劈啪零厭倦辯私貧係趁稍罕烘衷鋼",""],["第十一課 下午茶風波","楓恢潑廳額醉釀替諒脣奔乞某煥橇鈴迴","莓灌"],["第十二課 橘子","廂頰袱瘡狽憊淒隧卯貫岔欄柵矮陰扔悶","茫"]],"6下":[["第一課 馬達加斯加，出發！","嶼獨馳輾櫛鱗幣瀕撒掠覓紳亢凌岌","莊濛"],["第二課 沉睡的天空之城","址屏秘魯璀璨愜振氛序澎湃砌梯玄拴盎眸杏",""],["第三課 走進太陽之城","瑞霍唯爆供府購碳騎駛箱嬉乒乓鬆欄","萊茅"],["第四課 送友人","郭征澈辭臥蹤逢抒泊暉摯誼","茲蕭"],["第五課 蚵鄉風情","蚵嬸攏柄笨拙疲憊鈔剖棚裹樁巡甦豎媒沸宛",""],["第六課 童年‧夏日‧棉花糖","碧疏凰株巔戀紡緯纖裊袖鋁廠孜猶陰逝斑","蔭"],["第七課 我的少年夢","斜閣匱攤冥篷徒籌埡訝脈紮窸窣誦宇宙浩瀚",""],["第八課 如何張開追夢的翅膀","瞻愚汲庶鍥垮嶄輩赴構諺羹坪斤貫拓",""],["第九課 成為人生的開拓者","恭份棘俗窘溝闖涯曙帆槳","荊"]]};
+const WWX={"字":"名字","舟":"方舟","灑":"瀟灑","載":"載貨","航":"導航","忌":"禁忌","妒":"嫉妒","失":"失去","讓":"讓開","窗":"窗戶","戶":"客戶","名":"名字","板":"黑板","答":"回答","案":"答案","專":"專業","賽":"比賽","已":"已經","傘":"雨傘","似":"似乎","追":"追趕","喊":"吶喊","由":"自由","暴":"暴風雨","迷":"迷路","岸":"海岸","撞":"撞到","扶":"扶手","店":"商店","機":"飛機","料":"資料","實":"其實","繞":"圍繞","留":"留下","擺":"擺放","露":"露水","懷":"懷抱","準":"準備","射":"射門","刺":"刺蝟","痛":"頭痛","使":"天使","毒":"毒蛇","欺":"欺負","負":"負責","感":"感覺","遇":"遇到","危":"危險","球":"地球","練":"訓練","習":"習慣","努":"努力","總":"總是","段":"階段","利":"利用","壓":"壓力","秒":"一秒","整":"整個","該":"應該","必":"必須","通":"通過","場":"現場","非":"非常","關":"關係","澡":"洗澡","怕":"害怕","奮":"興奮","應":"應該","平":"公平","毛":"毛病","肚":"肚子","柔":"溫柔","揉":"揉搓","副":"副手","膠":"膠水","統":"統一","商":"商店","古":"古老","阿":"阿姨","婆":"外婆","鐵":"鐵路","硬":"堅硬","愈":"愈來愈","坡":"山坡","憶":"記憶","夕":"夕陽","盪":"盪鞦韆","網":"漁網","育":"教育","博":"博物館","史":"歷史","型":"大型","功":"成功","敗":"失敗","守":"遵守","勇":"勇敢","兵":"士兵","附":"附近","瞭":"瞭解","頂":"屋頂","標":"目標","濕":"潮濕","族":"家族","別":"別人","式":"方式","造":"造成","語":"語言","層":"樓層","植":"植物","或":"或者","釣":"釣魚","智":"智慧","慧":"智慧","態":"姿態","狐":"狐狸","里":"鄰里","兄":"兄弟","密":"秘密","呀":"哎呀","踢":"踢腿","泥":"水泥","棄":"放棄","酸":"酸甜","鴉":"烏鴉","肉":"肉食","塊":"冰塊","計":"計算","壯":"強壯","曲":"歌曲","悅":"愉悅","拜":"拜訪","訪":"採訪","免":"免費","離":"離開","漫":"漫畫","盼":"盼望","枯":"枯燥","鑽":"鑽石","悟":"感悟","拆":"拆除","盛":"豐盛","隨":"跟隨","農":"農場","羨":"羨慕","仿":"模仿","冠":"冠軍","優":"優秀","雅":"優雅","救":"救命","淚":"眼淚","松":"松樹","咬":"咬一口","羽":"羽毛","易":"容易","揮":"發揮","願":"願意","晨":"早晨","徐":"徐徐","嫩":"稚嫩","築":"建築","巢":"巢穴","虔":"虔誠","誠":"誠實","爛":"燦爛","杜":"杜鵑","鮮":"新鮮","耀":"閃耀","翔":"飛翔","披":"披風","紗":"婚紗","順":"順利","垂":"垂直","股":"股票","涼":"涼快","覺":"覺得","舒":"舒服","味":"味道","軟":"柔軟","踩":"踩水","陷":"陷阱","連":"連續","摺":"摺紙","髮":"頭髮","鏡":"鏡頭","架":"書架","拾":"收拾","區":"地區","吵":"吵鬧","麻":"麻煩","腦":"電腦","電":"電話","展":"發展","術":"美術","助":"幫助","製":"製造","椅":"椅子","匠":"鐵匠","祖":"祖父","宮":"宮殿","惱":"煩惱","便":"隨便","解":"了解","斧":"斧頭","割":"割草","鋒":"鋒利","速":"速度","善":"慈善","察":"警察","考":"考試","尺":"尺寸","市":"城市","倫":"倫敦","決":"決定","糾":"糾正","紛":"紛紛","律":"規律","改":"改變","挖":"挖掘","設":"設計","議":"建議","員":"人員","付":"付出","費":"免費","建":"建議","慶":"慶祝","目":"節目","程":"過程","結":"結束","資":"資料","影":"電影","周":"周圍","例":"例如","產":"產生","券":"禮券","包":"書包","類":"人類","技":"科技","桐":"梧桐","初":"當初","夏":"夏天","腰":"腰帶","取":"取出","抬":"抬頭","梢":"髮梢","禮":"禮物","肩":"肩膀","掌":"手掌","瓣":"花瓣","鋪":"鋪路","童":"兒童","染":"染色","野":"野生","柳":"柳樹","質":"物質","岬":"海岬","趴":"趴下","仙":"仙女","列":"系列","潤":"滋潤","岩":"岩石","豆":"豆子","雕":"雕刻","塑":"塑膠","鬼":"小鬼","灣":"港灣","冰":"冰箱","爬":"爬樹","陸":"登陸","肺":"肺部","膚":"皮膚","黏":"黏土","液":"血液","保":"保護","持":"支持","敵":"敵人","縫":"裂縫","伐":"步伐","漁":"漁夫","夫":"丈夫","婦":"夫婦","拖":"拖地","求":"要求","恩":"感恩","報":"報紙","盆":"臉盆","值":"值得","寬":"寬大","聊":"無聊","隆":"隆起","破":"破洞","鹿":"麋鹿","虎":"老虎","布":"布料","夠":"能夠","損":"損失","威":"威風","餐":"晚餐","填":"填空","理":"處理","胃":"胃口","撲":"撲向","槍":"水槍","逃":"逃跑","跌":"跌倒","陡":"陡峭","民":"人民","措":"措施","編":"編織","謠":"童謠","提":"提供","伯":"伯伯","糟":"糟糕","糕":"糟糕","唉":"唉呀","毫":"毫米","泳":"游泳","串":"一串","般":"一般","姿":"姿勢","溜":"溜滑梯","耳":"耳朵","鷹":"老鷹","滑":"滑雪","遨":"遨遊","緩":"緩慢","陀":"陀螺","螺":"螺絲","轉":"轉圈","躍":"跳躍","煩":"麻煩","招":"招手","湯":"喝湯","拋":"拋球","糧":"糧食","姐":"姐姐","爭":"爭先","偷":"偷偷","則":"規則","繩":"繩子","依":"依靠","捨":"捨得","束":"結束","暫":"暫時","幸":"幸福","社":"社會","邀":"邀請","與":"參與","遙":"遙遠","投":"投球","熟":"成熟","巧":"巧手","彈":"彈跳","曾":"曾經","彼":"彼此","喧":"喧鬧","弧":"弧線","偕":"偕同","醫":"醫生","命":"生命","奉":"奉獻","獻":"貢獻","療":"治療","衛":"衛生","治":"治療","翻":"翻身","嶺":"山嶺","捐":"捐錢","宿":"宿舍","堂":"禮堂","濃":"濃湯","凱":"凱旋","勒":"勒住","業":"事業","寧":"安寧","視":"電視","注":"注意","憑":"憑著","何":"任何","毯":"地毯","適":"適合","繽":"繽紛","盡":"盡力","秀":"優秀","稱":"稱讚","朗":"開朗","登":"登山","穆":"穆斯林","瑪":"瑪瑙","峰":"高峰","母":"母親","酷":"很酷","磨":"磨刀","攀":"攀登","氧":"氧氣","訓":"訓練","谷":"峽谷","響":"影響","烙":"烙印","沾":"沾滿","咖":"咖啡","哩":"咖哩","印":"腳印","甩":"甩掉","材":"木材","醬":"醬油","義":"意義","麵":"麵包","郁":"濃郁","壽":"壽司","醋":"醋酸","未":"未來","臨":"光臨","樓":"大樓","頸":"長頸鹿","代":"代表","濟":"經濟","阻":"阻止","尼":"尼龍","器":"樂器","震":"地震","京":"北京","晴":"晴天","訊":"訊息","吉":"吉他","橋":"橋樑","佛":"大佛","泰":"泰國","廟":"寺廟","尚":"和尚","逛":"逛街","埃":"埃及","羅":"羅盤","勢":"姿勢","窪":"低窪","堤":"堤防","防":"消防","潮":"潮水","鬱":"憂鬱","划":"划船","幻":"幻想","旋":"旋轉","扁":"扁扁","瞬":"一瞬間","驗":"實驗","牙":"牙齒","盜":"海盜","困":"困難","龐":"龐大","搓":"搓手","榮":"光榮","富":"財富","遍":"普遍","背":"背包","錶":"手錶","掉":"掉下","深":"深海","鎖":"鎖頭","鑰":"鑰匙","匙":"鑰匙","汁":"果汁","示":"表示","迫":"強迫","袋":"口袋","哭":"哭泣","盒":"盒子","扇":"風扇","遲":"遲到","妻":"妻子","耐":"耐心","革":"皮革","賣":"賣東西","倍":"加倍","謎":"謎語","鐘":"分鐘","敲":"敲門","靈":"機靈","嘖":"嘖嘖","足":"足球","蹈":"舞蹈","蹦":"蹦蹦跳","內":"內容","潔":"清潔","環":"環境","境":"環境","甚":"甚至","至":"甚至","懶":"懶惰","梳":"梳子","髒":"骯髒","臭":"臭蟲","雜":"雜誌","調":"調查","叢":"叢林","暢":"流暢","格":"格子","言":"語言","川":"河川","缺":"缺乏","窮":"貧窮","繼":"繼續","研":"研究","既":"既然","租":"房租","備":"準備","缽":"飯缽","緣":"邊緣","達":"到達","慚":"慚愧","愧":"羞愧","慮":"考慮","絆":"絆倒","啟":"開啟","宣":"宣傳","選":"選擇","勤":"勤奮","健":"健康","蝸":"蝸牛","寸":"一寸","駱":"駱駝","駝":"駱駝","皺":"皺紋","眉":"眉毛","艇":"潛艇","拭":"擦拭","稻":"稻田","米":"玉米","粒":"米粒","漿":"豆漿","鹹":"鹹味","財":"財富","康":"健康","粽":"粽子","推":"推車","陳":"陳列","籍":"書籍","繪":"繪畫","版":"出版","介":"介紹","峽":"峽谷","玉":"玉米","泣":"哭泣","敏":"敏捷","癢":"很癢","麥":"小麥","封":"封面","淺":"淺水","查":"調查","酵":"發酵","讚":"讚美","插":"插花","拌":"攪拌","磚":"磚頭","昂":"昂首","繁":"繁多","彎":"轉彎","狹":"狹窄","窄":"狹窄","喻":"比喻","曉":"曉得","井":"水井","跡":"足跡","移":"移動","輸":"運輸","鍵":"鍵盤","盤":"盤子","饑":"饑餓","配":"配合","均":"平均","遷":"遷移","致":"一致","惡":"惡作劇","攜":"攜帶","眨":"眨眼","眾":"大眾","領":"帶領","獨":"孤獨","厚":"厚紙","蹼":"腳蹼","趾":"腳趾","構":"構造","潛":"潛水","壁":"隔壁","舉":"舉手","究":"研究","肢":"四肢","絕":"絕對","僅":"僅僅","號":"號碼","姆":"保姆","斯":"斯文","仍":"仍然","津":"津津有味","嘗":"嘗試","試":"考試","測":"預測","署":"署名","億":"億萬","翁":"漁翁","嚮":"嚮往","引":"引起","催":"催促","豪":"自豪","忽":"忽然","瞧":"瞧見","灘":"海灘","滾":"滾動","禁":"禁止","際":"國際","廣":"廣場","丈":"丈夫","災":"災難","旱":"乾旱","耗":"消耗","遺":"遺憾","憾":"遺憾","皎":"皎潔","瘦":"瘦小","娥":"嫦娥","搗":"搗蛋","霜":"冰霜","映":"上映","勾":"勾起","浮":"浮雲","盞":"燈盞","否":"是否","孤":"孤單","乖":"乖巧","筋":"筋骨","斗":"北斗","箍":"髮箍","喚":"呼喚","掀":"掀起","修":"修理","咒":"咒語","橘":"橘子","擋":"擋住","掏":"掏出","齊":"整齊","聖":"神聖","砰":"砰砰","蚊":"蚊子","帳":"帳篷","洲":"綠洲","瘧":"瘧疾","疾":"疾病","死":"死掉","叮":"叮咬","存":"存錢","集":"收集","寄":"寄信","贈":"捐贈","獎":"獎勵","狀":"獎狀","誌":"日誌","基":"基本","赴":"赴約","德":"道德","乎":"似乎","血":"血液","攝":"攝影","颱":"颱風","錄":"記錄","哀":"悲哀","巒":"山巒","縱":"操縱","臍":"肚臍","禍":"災禍","殘":"殘缺","檳":"檳榔","榔":"檳榔","降":"降落","鏟":"鏟子","斷":"不斷","峭":"峭壁","勁":"強勁","聳":"聳肩","飢":"飢餓","隱":"隱藏","扯":"拉扯","銳":"敏銳","箭":"火箭","韌":"堅韌","鬚":"鬍鬚","止":"阻止","豐":"豐富","挫":"挫折","折":"折斷","恆":"恆久","澄":"澄清","穗":"麥穗","養":"養育","源":"來源","樸":"樸素","堆":"堆積","撿":"撿拾","巾":"毛巾","素":"素食","尊":"尊重","嚴":"嚴格","勞":"勞動","怨":"抱怨","慷":"慷慨","慨":"慷慨","滋":"滋味","譽":"榮譽","務":"任務","聯":"聯絡","核":"核對","申":"申請","局":"結局","註":"註冊","冊":"冊子","企":"企業","毅":"毅力","歷":"經歷","銷":"銷售","售":"銷售","勝":"勝利","霸":"霸王龍","項":"選項","娛":"娛樂","汽":"汽車","哨":"口哨","典":"經典","框":"框架","劇":"劇場","父":"父親","責":"負責","判":"判斷","鳴":"共鳴","穎":"新穎","佳":"最佳","膩":"細膩","效":"效果","隊":"隊伍","益":"利益","貌":"禮貌","官":"官員","增":"增加","逆":"逆風","穩":"穩定","憐":"可憐","競":"競賽","抗":"抵抗","逸":"安逸","鄰":"鄰居","脈":"動脈","絡":"聯絡","緻":"精緻","弱":"脆弱","噴":"噴泉","嚏":"噴嚏","織":"組織","碌":"忙碌","盎":"盎然","膽":"膽小","圈":"圈子","疲":"疲倦","坦":"坦白","性":"個性","恐":"恐龍","怖":"恐怖","組":"組合","占":"占地","播":"播種","控":"控制","制":"控制","傷":"傷害","攻":"攻打","擊":"打擊","脅":"脅迫","復":"恢復","武":"武術","撼":"震撼","懼":"恐懼","維":"維持","戰":"挑戰","崎":"崎嶇","嶇":"崎嶇","拳":"拳頭","癌":"癌細胞","症":"癌症","銅":"銅牌","牌":"品牌","屢":"屢次","減":"減少","予":"給予","幼":"幼蟲","椰":"椰子","即":"即使","腐":"腐爛","衝":"衝刺","鍛":"鍛鍊","唐":"唐朝","恬":"恬靜","罷":"罷休","掩":"掩護","柴":"木柴","扉":"門扉","歸":"回歸","畢":"畢業","陋":"簡陋","傍":"傍晚","確":"確定","閒":"休閒","詠":"歌詠","幽":"幽默","眠":"失眠","職":"職業","吟":"吟唱","曠":"空曠","駭":"驚駭","疤":"傷疤","痕":"痕跡","咚":"叮咚","碰":"碰到","傾":"傾斜","寮":"工寮","營":"露營","殺":"殺蟲","崇":"崇高","置":"位置","奄":"奄奄一息","翼":"機翼","祈":"祈禱","禱":"祈禱","吼":"吼叫","喉":"喉嚨","嚨":"喉嚨","烈":"強烈","暈":"頭暈","昏":"昏倒","艙":"船艙","途":"路途","捲":"捲起","喪":"喪氣","獸":"野獸","渾":"渾身","擱":"耽擱","礁":"暗礁","筏":"木筏","塌":"倒塌","捏":"捏黏土","燒":"燃燒","臼":"石臼","烤":"燒烤","爐":"火爐","欲":"欲望","簽":"簽名","遞":"快遞","傻":"傻瓜","瓜":"西瓜","續":"繼續","痺":"麻痺","患":"患者","握":"掌握","艱":"艱難","聆":"聆聽","埋":"埋藏","稿":"手稿","雷":"打雷","擔":"擔心","談":"談話","懸":"懸掛","符":"符合","匹":"一匹馬","怒":"憤怒","廷":"朝廷","妥":"妥當","諫":"諫言","閉":"關閉","覷":"面面相覷","犯":"犯錯","罪":"罪人","仁":"仁慈","政":"政府","斥":"排斥","羞":"害羞","委":"委託","婉":"委婉","輛":"車輛","抵":"抵抗","迅":"迅速","返":"返回","率":"頻率","梭":"穿梭","隼":"隼鳥","較":"比較","贏":"贏得","逐":"逐漸","遭":"遭遇","評":"評論","普":"普通","價":"價值","承":"承認","搏":"搏鬥","診":"診所","繃":"繃帶","緒":"情緒","疫":"疫苗","篩":"篩選","偉":"偉大","雄":"英雄","補":"補充","驟":"步驟","罩":"口罩","塵":"灰塵","槌":"鐵槌","餘":"多餘","撥":"撥打","廓":"輪廓","拼":"拼圖","湊":"湊在一起","骨":"骨頭","盈":"充盈","浸":"沉浸","稀":"稀有","儲":"儲存","寵":"寵物","寂":"寂靜","螢":"螢火蟲","彿":"彷彿","悉":"熟悉","賦":"賦予","龍":"恐龍","鳳":"鳳凰","紋":"指紋","飾":"裝飾","閱":"閱讀","激":"激動","湧":"湧出","份":"一份","睹":"目睹","杯":"杯子","奏":"演奏","盯":"盯住","燦":"燦爛","魔":"魔術","嗓":"嗓子","啞":"啞巴","咳":"咳嗽","促":"促進","喘":"喘氣","吁":"氣喘吁吁","伏":"起伏","唷":"哎唷","須":"必須","憂":"憂愁","詮":"詮釋","魅":"魅力","淵":"深淵","凡":"平凡","擅":"擅長","亦":"亦然","橫":"橫線","側":"側面","廬":"草廬","江":"長江","寺":"寺廟","霧":"霧氣","瀰":"瀰漫","延":"延長","含":"含有","哲":"哲學","謂":"所謂","珊":"珊瑚","瑚":"珊瑚","積":"累積","噸":"一噸","垃":"垃圾","圾":"垃圾","循":"循環","鉤":"魚鉤","鏈":"鐵鏈","孔":"孔雀","倖":"倖存","鯨":"鯨魚","據":"證據","宜":"便宜","估":"估算","廢":"廢紙","踐":"實踐","殼":"貝殼","涵":"內涵","鯊":"鯊魚","豚":"海豚","抹":"抹布","汐":"潮汐","鏽":"鐵鏽","牧":"牧場","窺":"窺看","筒":"筆筒","琉":"琉璃","璃":"琉璃","凸":"凸出","襯":"襯衫","托":"托住","玻":"玻璃","蹟":"奇蹟","吶":"吶喊","洪":"洪水","誕":"誕生","沼":"沼澤","澤":"沼澤","豹":"花豹","栩":"栩栩如生","跺":"跺腳","堪":"難堪","洶":"洶湧","鵡":"鸚鵡","狼":"野狼","挑":"挑選","剔":"挑剔","婪":"貪婪","嚎":"嚎叫","群":"人群","抖":"發抖","疼":"頭疼","魂":"靈魂","規":"圓規","違":"違反","駕":"駕駛","屑":"木屑","瀑":"瀑布","瀉":"一瀉千里","燃":"燃燒","噬":"吞噬","籠":"鳥籠","焰":"火焰","霆":"雷霆","俯":"俯視","啄":"啄木鳥","穀":"五穀","亡":"滅亡","授":"教授","誤":"錯誤","眩":"頭眩","燥":"乾燥","咀":"咀嚼","嗚":"嗚咽","犧":"犧牲","牲":"犧牲","赭":"赭色","鞭":"鞭子","檢":"檢查","摘":"摘花","佑":"保佑","軸":"車軸","奪":"爭奪","屈":"委屈","偏":"偏心","搬":"搬家","抑":"壓抑","拒":"拒絕","尷":"尷尬","尬":"尷尬","悔":"後悔","拱":"拱橋","距":"距離","默":"沉默","鬥":"戰鬥","扭":"扭動","猛":"勇猛","愣":"發愣","粥":"米粥","縷":"一縷","碗":"飯碗","綢":"絲綢","繆":"綢繆","毋":"毋忘","掘":"挖掘","纏":"纏繞","縛":"束縛","瓦":"瓦片","缶":"瓦缶","饈":"珍饈","腹":"腹部","陶":"陶土","施":"施工","惠":"恩惠","勿":"請勿","預":"預測","悲":"悲傷","卓":"卓越","培":"培養","裁":"裁判","瑣":"瑣事","仲":"仲夏","耕":"耕耘","賺":"賺錢","異":"奇異","惋":"惋惜","欠":"欠缺","砥":"砥礪","驕":"驕傲","傲":"驕傲","耘":"耕耘","隔":"隔壁","鼎":"大鼎","颳":"颳風","廚":"廚房","淋":"淋雨","晒":"晒太陽","筍":"竹筍","丁":"丁香","醃":"醃肉","攪":"攪拌","炸":"炸雞","瑩":"晶瑩","饗":"饗宴","宴":"宴會","彰":"表彰","煮":"煮飯","豬":"小豬","削":"削鉛筆","沫":"泡沫","嗅":"嗅覺","按":"按鈕","碎":"碎片","舍":"宿舍","熬":"熬湯","砂":"砂石","混":"混合","焦":"焦黑","舀":"舀水","勺":"勺子","熄":"熄燈","騰":"奔騰","啜":"啜飲","淌":"流淌","沛":"充沛","舔":"舔一舔","靡":"風靡","嫁":"出嫁","贊":"贊成","干":"干擾","烹":"烹飪","末":"末尾","添":"添加","擴":"擴大","袂":"聯袂","稠":"濃稠","衡":"平衡","徜":"徜徉","徉":"徜徉","撫":"撫摸","乳":"乳牛","仰":"信仰","緬":"緬甸","甸":"緬甸","踝":"腳踝","絨":"羽絨","濺":"噴濺","弄":"弄丟","恣":"恣意","批":"一批","徑":"小徑","謹":"謹慎","恰":"恰好","乏":"缺乏","皆":"人人皆知","嗤":"嗤之以鼻","嗯":"嗯嗯","策":"策略","劉":"劉備","纂":"編纂","寓":"寓言","鷸":"鷸鳥","蚌":"河蚌","述":"描述","赫":"顯赫","畏":"畏懼","詢":"詢問","曰":"子曰","吾":"吾愛","遂":"順遂","諷":"諷刺","妨":"妨礙","虛":"虛心","誘":"誘餌","亭":"涼亭","支":"支持","縣":"縣長","懿":"司馬懿","剩":"剩下","魏":"魏國","旗":"國旗","幟":"旗幟","崗":"山崗","姓":"姓名","倘":"倘若","僮":"書僮","撤":"撤退","諸":"諸葛亮","慎":"謹慎","丞":"丞相","耶":"耶誕節","郊":"郊外","慈":"慈善","祥":"吉祥","劈":"劈柴","啪":"噼啪","零":"零食","厭":"討厭","倦":"厭倦","辯":"辯論","私":"私人","貧":"貧窮","係":"關係","趁":"趁早","稍":"稍微","罕":"罕見","烘":"烘焙","衷":"衷心","鋼":"鋼琴","楓":"楓葉","恢":"恢復","潑":"活潑","廳":"餐廳","額":"額頭","醉":"陶醉","釀":"醞釀","替":"代替","諒":"原諒","奔":"奔跑","乞":"乞求","某":"某人","煥":"煥然一新","橇":"雪橇","鈴":"鈴聲","迴":"迴轉","廂":"車廂","頰":"臉頰","袱":"包袱","瘡":"凍瘡","狽":"狼狽","憊":"疲憊","淒":"淒涼","隧":"隧道","卯":"卯時","貫":"貫穿","岔":"岔路","欄":"欄杆","柵":"柵欄","矮":"矮小","陰":"陰天","扔":"扔掉","悶":"悶熱","嶼":"島嶼","馳":"飛馳","輾":"輾轉","櫛":"櫛比","鱗":"魚鱗","幣":"金幣","瀕":"瀕臨","撒":"撒網","掠":"掠過","覓":"尋覓","紳":"紳士","亢":"高亢","凌":"凌空","岌":"岌岌可危","址":"地址","屏":"屏東","秘":"秘密","魯":"粗魯","璀":"璀璨","璨":"璀璨","愜":"愜意","振":"振作","氛":"氣氛","序":"順序","澎":"澎湃","湃":"澎湃","砌":"堆砌","梯":"電梯","玄":"玄關","拴":"拴住","眸":"回眸","杏":"杏花","瑞":"瑞雪","霍":"霍亂","唯":"唯一","爆":"爆米花","供":"提供","府":"政府","購":"購物","碳":"二氧化碳","騎":"騎車","駛":"駕駛","箱":"箱子","嬉":"嬉戲","乒":"乒乓","乓":"乒乓","鬆":"放鬆","郭":"城郭","征":"征服","澈":"清澈","辭":"辭別","臥":"臥室","蹤":"蹤跡","逢":"相逢","抒":"抒情","泊":"停泊","暉":"餘暉","摯":"真摯","誼":"情誼","蚵":"蚵仔","嬸":"嬸嬸","攏":"靠攏","柄":"手柄","笨":"笨重","拙":"笨拙","鈔":"鈔票","剖":"剖開","棚":"棚子","裹":"包裹","樁":"木樁","巡":"巡邏","甦":"甦醒","豎":"豎起","媒":"媒體","沸":"沸騰","宛":"宛如","碧":"碧綠","疏":"稀疏","株":"一株","巔":"巔峰","戀":"留戀","紡":"紡織","緯":"北緯","纖":"纖維","裊":"裊裊","袖":"袖子","鋁":"鋁箔","廠":"工廠","孜":"孜孜不倦","猶":"猶豫","逝":"流逝","斑":"斑馬","斜":"傾斜","閣":"樓閣","匱":"匱乏","攤":"攤子","冥":"冥王星","篷":"帳篷","徒":"徒步","籌":"籌備","埡":"埡口","訝":"驚訝","紮":"包紮","窸":"窸窣","窣":"窸窣","誦":"背誦","宇":"宇宙","宙":"宇宙","浩":"浩大","瀚":"浩瀚","瞻":"瞻仰","愚":"愚公移山","汲":"汲水","庶":"庶民","垮":"垮掉","嶄":"嶄新","輩":"長輩","諺":"諺語","羹":"羹湯","坪":"草坪","斤":"公斤","拓":"拓展","恭":"恭喜","棘":"荊棘","俗":"習俗","窘":"窘迫","溝":"溝通","闖":"闖關","涯":"天涯","曙":"曙光","帆":"帆船","槳":"船槳","屁":"屁股","闆":"老闆","艘":"一艘船","嫦":"嫦娥","吳":"吳剛","鍊":"鍛鍊","脣":"嘴脣","凰":"鳳凰","鍥":"鍥而不捨","卷":"卷尺"};
+const SEMC={'3上':'3a','3下':'3b','4上':'4a','4下':'4b','5上':'5a','5下':'5b','6上':'6a','6下':'6b'};
+function wword(ch){return WW[ch]||(WWX[ch]?WWX[ch]+'的'+ch:'')}
+function wlGroups(s){const a=[...s],g=[];for(let i=0;i<a.length;i+=3)g.push(a.slice(i,i+3).join(''));if(g.length>1&&g[g.length-1].length===1){g[g.length-2]+=g.pop()}return g}
+function wlChars(w){return wlGroups(LES[w[0]][w[1]][1])[w[2]]}
+const wDone=s=>[...s].filter(c=>S.written&&S.written[c]).length;
+function wsemPage(sem){
+  trip=null;BK=writePage;setZone('forest');stopSay();
+  render(top('📗 '+sem+' 課本生字')+buddyHTML('選一課，一次只寫三個字。')+
+    LES[sem].map((l,i)=>{const n=l[1].length,d=wDone(l[1]);return '<button class="big unit wl" data-act="wles" data-s="'+sem+'" data-l="'+i+'"><span class="e">'+(n&&d===n?'✅':'📝')+'</span><span>'+esc(l[0])+'<small>'+d+' / '+n+' 個字</small></span></button>'}).join(''));
+  say([['選一課，一次只寫三個字。','zh']]);
+}
+function wlesPage(sem,li){
+  trip=null;BK=()=>wsemPage(sem);setZone('forest');stopSay();const l=LES[sem][li];
+  render(top('📗 '+sem+' '+esc(l[0].split(' ')[0]))+buddyHTML(esc(l[0].replace(/^\S+\s/,''))+'：選一組來寫。')+
+    '<div class="bdg">'+wlGroups(l[1]).map((g,gi)=>'<button class="bd wg" data-act="wlg" data-s="'+sem+'" data-l="'+li+'" data-g="'+gi+'"><span class="m">'+(wDone(g)===g.length?'✅':'✏️')+'</span><span class="wgc">'+g+'</span></button>').join('')+'</div>'+
+    (l[2]?'<p class="warn">這一課還有「'+[...l[2]].join('、')+'」先不放：這些字的筆順資料和臺灣課本寫法不同（像草字頭學校教四畫），請照課本寫。</p>':''));
+  say([['選一組來寫。','zh']]);
+}
+function startWriteL(sem,li,gi){trip={zone:rnd(['forest','sky','land','pond','aquarium']),list:['write'],mi:0,collected:[],writeL:[sem,+li,+gi]};setZone(trip.zone);startMission()}
+function semRow(){return '<h2 class="zgroup">📗 課本生字（康軒國語 三到六年級）</h2><div class="semrow">'+Object.keys(LES).map(sem=>{const all=LES[sem].map(l=>l[1]).join('');return '<button class="semb" data-act="wsem" data-s="'+sem+'"><b>'+sem+'</b><small>'+wDone(all)+' / '+all.length+'</small></button>'}).join('')+'</div>'}
+PLUS.wsem=b=>wsemPage(b.dataset.s);
+PLUS.wles=b=>wlesPage(b.dataset.s,+b.dataset.l);
+PLUS.wlg=b=>startWriteL(b.dataset.s,b.dataset.l,b.dataset.g);
+
+/* ---------- 放鬆小幫手 ---------- */
+const FEEL=[
+ {k:'happy',id:'dolphin',n:'開心',d:'像跳起來的海豚',t:'開心真好！想把好心情留久一點，可以跟水母一起呼吸。',a:['jelly','count']},
+ {k:'calm',id:'seaturtle',n:'平靜',d:'像慢慢游的海龜',t:'平靜的感覺很棒。想玩一個安靜的小活動嗎？',a:['count','jelly']},
+ {k:'angry',id:'puffer',n:'生氣',d:'像鼓起來的河豚',t:'生氣是可以的，每個人都會生氣。河豚鼓起來以後，也會慢慢消下去。我們一起讓身體鬆下來。',a:['bubble','squeeze','jelly']},
+ {k:'sad',id:'frog',n:'難過',d:'像淋雨的小青蛙',t:'難過的時候，可以先停下來。你也可以去找爸爸媽媽抱一抱。',a:['count','jelly','adult']},
+ {k:'worry',id:'hermitcrab',n:'擔心',d:'像躲進殼裡的寄居蟹',t:'擔心的時候，心會跳很快。我們用眼睛、耳朵找一找身邊的東西，讓心回到這裡。',a:['senses','jelly','adult']},
+ {k:'tired',id:'koala',n:'好累',d:'像想睡覺的無尾熊',t:'累了，休息一下沒關係。',a:['stretch','jelly']},
+ {k:'wiggly',id:'monkey',n:'靜不下來',d:'像跳來跳去的猴子',t:'身體很想動，那我們就先動一動！',a:['stretch','squeeze','bubble']}
+];
+const ACT={jelly:['🪼','跟水母呼吸'],bubble:['🫧','吹泡泡'],count:['🐢','跟海龜數小魚'],senses:['👀','五感找一找'],stretch:['🐱','動物伸展操'],squeeze:['🍋','擠檸檬'],adult:['🤗','去找大人']};
+let calmRun=0;const cw=ms=>{const my=calmRun;return new Promise(r=>setTimeout(()=>r(my===calmRun),ms))};
+const calmEl=()=>$('calm');
+function calmSet(h){const c=calmEl();if(c)c.innerHTML=h}
+function calmFeel(again){
+  calmRun++;
+  calmSet('<h2>'+(again?'現在覺得怎麼樣？':'你現在的心情，像哪一隻？')+'</h2><div class="feels">'+FEEL.map(f=>'<button class="feel" data-c="feel" data-k="'+f.k+'">'+art(f.id,74)+'<b>'+f.n+'</b><small>'+f.d+'</small></button>').join('')+'</div>'+
+    '<div class="calmacts">'+Object.keys(ACT).filter(k=>k!=='adult').map(k=>'<button class="cact" data-c="act" data-k="'+k+'">'+ACT[k][0]+' '+ACT[k][1]+'</button>').join('')+'</div>');
+  say([[again?'現在覺得怎麼樣？選一隻最像你的。':'休息一下。你現在的心情，像哪一隻？也可以直接選一個小活動。','zh']]);
+}
+function calmPick(k){
+  const f=FEEL.find(x=>x.k===k);calmRun++;
+  calmSet('<div class="calmf">'+art(f.id,110)+'<p class="ct">'+f.t+'</p></div><div class="calmacts big2">'+f.a.map(a=>'<button class="cact" data-c="act" data-k="'+a+'">'+ACT[a][0]+' '+ACT[a][1]+'</button>').join('')+'<button class="cact soft" data-c="menu">🔁 看其他活動</button></div>');
+  say([[f.t+'想做哪一個？','zh']]);
+}
+function calmDone(msg){
+  calmSet('<p class="ct">'+msg+'</p><div class="calmacts"><button class="cact" data-c="again">😊 好一點了</button><button class="cact" data-c="menu">🔁 再做一個</button><button class="cact" data-c="act" data-k="adult">🤗 我想找大人</button></div>');
+  say([[msg+'你覺得好一點了嗎？','zh']]);
+}
+async function calmAct(k){
+  calmRun++;const my=calmRun;stopSay();
+  if(k==='adult'){calmSet('<div class="calmf"><span style="font-size:80px">🤗</span><p class="ct">去找爸爸、媽媽或老師，跟他們說：<br><b>「我需要休息一下。」</b><br>或是<b>「可以抱我一下嗎？」</b></p></div><div class="calmacts"><button class="cact" data-c="menu">🔁 回到小活動</button></div>');return say([['去找爸爸、媽媽或老師，跟他們說：我需要休息一下。或是：可以抱我一下嗎？','zh']])}
+  if(k==='jelly'){
+    calmSet('<div class="jelly" id="jl">'+JELLY+'</div><p class="ct" id="jt">準備好了嗎？</p><div class="dots5" id="jd">'+'<i></i>'.repeat(5)+'</div>');
+    await say([['看著水母。水母變大的時候，用鼻子吸氣；水母變小的時候，用嘴巴慢慢吐氣。','zh']]);
+    for(let i=0;i<5;i++){if(my!==calmRun)return;
+      const j=$('jl'),t=$('jt');if(!j)return;j.className='jelly in';t.textContent='吸氣…';say1('吸氣','zh');if(!await cw(4000))return;
+      j.className='jelly out';t.textContent='慢慢吐氣…';say1('吐氣','zh');if(!await cw(5000))return;
+      const d=$('jd');if(d)d.children[i].className='on'}
+    return calmDone('做得很好！你跟水母一起呼吸了五次。');
+  }
+  if(k==='bubble'){
+    calmSet('<div class="bubarea" id="ba"><div class="bub" id="bub"></div></div><button class="cact hold" id="bbtn">按住，慢慢吐氣 🫧</button><p class="ct" id="bt">吹三個泡泡</p>');
+    say([['先吸一口氣。然後按住按鈕，像吹泡泡一樣，嘴巴慢慢吐氣。','zh']]);
+    let n=0,sz=0,tm=null;const b=$('bbtn'),bub=$('bub');
+    const grow=()=>{sz=Math.min(200,sz+3);bub.style.width=bub.style.height=sz+'px'};
+    b.addEventListener('pointerdown',e=>{e.preventDefault();if(tm)return;sz=20;bub.className='bub';tm=setInterval(grow,100)});
+    const up=async()=>{if(!tm)return;clearInterval(tm);tm=null;if(sz<40)return;bub.className='bub fly';n++;const t=$('bt');if(t)t.textContent='吹了 '+n+' 個泡泡';chime();
+      if(n>=3){if(await cw(1400))calmDone('好大的泡泡！你吐氣吐得好慢，很棒。')}else{say([['很好，再吸一口氣，吹下一個。','zh']]);await cw(1300);if(my===calmRun&&$('bub')){bub.className='bub';bub.style.width=bub.style.height='0px'}}};
+    ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,up));
+    return;
+  }
+  if(k==='count'){
+    calmSet('<div class="sea" id="sea">'+art('seaturtle',90,'tt')+'</div><p class="ct" id="ctt">跟著海龜，小小聲數小魚。</p>');
+    await say([['跟著海龜，看小魚一隻一隻游過來，小小聲數。','zh']]);
+    const fish=['clownfish','goldfish','butterflyfish','puffer','seahorse','clownfish','goldfish','butterflyfish','puffer','seahorse'];
+    for(let i=0;i<10;i++){if(my!==calmRun)return;const s=$('sea');if(!s)return;const d=document.createElement('div');d.className='sf';d.style.top=(8+((i*37)%70))+'%';d.style.setProperty('--x',(22+(i*13)%62)+'%');d.innerHTML=art(fish[i],54);s.appendChild(d);$('ctt').textContent=zhN(i+1);say1(zhN(i+1),'zh');if(!await cw(2600))return}
+    return calmDone('十隻小魚都游過來了。你數得好慢、好穩。');
+  }
+  if(k==='senses'){
+    const st=[['👀','五','找 5 樣你看得到的東西。'],['✋','四','摸一摸 4 樣東西，像衣服、桌子。'],['👂','三','聽一聽，找 3 種聲音。'],['👃','二','聞一聞，找 2 種味道。'],['💛','一','想 1 件你喜歡的事。']];
+    for(let i=0;i<st.length;i++){if(my!==calmRun)return;
+      calmSet('<div class="calmf"><span style="font-size:90px">'+st[i][0]+'</span><p class="ct">'+st[i][2]+'</p></div><div class="calmacts"><button class="cact" id="sok">找到了 ✔</button></div><div class="dots5">'+st.map((x,j)=>'<i class="'+(j<i?'on':'')+'"></i>').join('')+'</div>');
+      say([[st[i][2].replace(/\d/,st[i][1])+'找到了，就按找到了。','zh']]);
+      await new Promise(r=>{const b=$('sok');if(b)b.onclick=r});}
+    return calmDone('你用眼睛、手、耳朵、鼻子和心，找到好多東西。');
+  }
+  if(k==='stretch'){
+    const ps=[['🐱','像貓咪一樣，把背拱起來，再慢慢放下。'],['🦒','像長頸鹿，脖子慢慢往上伸長。'],['⭐','像海星，手腳張開，變得好大。'],['🐢','像烏龜，抱住膝蓋，縮成一顆小球。'],['🦥','像樹懶，全身軟軟的，慢慢放鬆。']];
+    for(let i=0;i<ps.length;i++){if(my!==calmRun)return;
+      calmSet('<div class="calmf"><span class="pose">'+ps[i][0]+'</span><p class="ct">'+ps[i][1]+'</p></div><div class="pbar"><i id="pb"></i></div>');
+      say([[ps[i][1],'zh']]);requestAnimationFrame(()=>{const p=$('pb');if(p)p.style.width='100%'});if(!await cw(9000))return}
+    return calmDone('伸展完了，身體是不是比較舒服？');
+  }
+  if(k==='squeeze'){
+    const rd=[['🍋','想像手裡有一顆檸檬。用力擠、擠、擠…','好，放開！手變得軟軟的。'],['🍋','再擠一次檸檬，擠出果汁…','放開！感覺手鬆鬆的。'],['🐢','像烏龜一樣，肩膀聳到耳朵旁邊，縮起來…','放下來！肩膀好舒服。']];
+    for(const r of rd){if(my!==calmRun)return;calmSet('<div class="calmf"><span class="pose sq">'+r[0]+'</span><p class="ct">'+r[1]+'</p></div>');await say([[r[1],'zh']]);if(!await cw(2500))return;
+      calmSet('<div class="calmf"><span class="pose">'+r[0]+'</span><p class="ct">'+r[2]+'</p></div>');await say([[r[2],'zh']]);if(!await cw(2500))return}
+    return calmDone('你讓身體從緊緊的變成鬆鬆的。');
+  }
+}
+const JELLY='<svg viewBox="0 0 120 140" width="150" height="175"><path d="M20 62 Q20 14 60 14 Q100 14 100 62 Q90 70 80 62 Q70 70 60 62 Q50 70 40 62 Q30 70 20 62Z" fill="#f7b6d8" stroke="#fff" stroke-width="3"/><path d="M34 68 Q28 96 36 130 M50 68 Q46 100 52 134 M70 68 Q74 100 68 134 M86 68 Q92 96 84 130" stroke="#fbd3e8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="48" cy="42" r="4" fill="#4a3530"/><circle cx="72" cy="42" r="4" fill="#4a3530"/><path d="M52 52 Q60 58 68 52" stroke="#4a3530" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+function calmOpen(){stopSay();$('over').classList.add('on');calmFeel(false)}
+function calmClose(){calmRun++;stopSay();$('over').classList.remove('on');
+  if(trip&&trip.items&&!trip.answered){const it=trip.items[trip.qi];if(it)say([['歡迎回來！我們接著玩。','zh']].concat(it.story||!it.say?[]:it.say))}}
+$('over').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;
+  if(c==='feel')return calmPick(b.dataset.k);if(c==='act')return calmAct(b.dataset.k);if(c==='menu')return calmFeel(false);
+  if(c==='again'){calmRun++;calmSet('<p class="ct">太好了！準備好，就按「我好了，回去探險」。</p>');return say([['太好了！準備好，就按我好了。','zh']])}});
+
+/* ---------- 動物拼圖 ---------- */
+const PZ=[3,4,5,6,7,8,9,10];
+const PZFREE=['clownfish','seaturtle','ladybug','owl','panda','dolphin'];
+function pzInit(){if(!S.puz)S.puz={max:3,cnt:0,big:0,done:{}};return S.puz}
+let pzN=3;
+function puzzlePage(){
+  trip=null;BK=home;setZone('aquarium');stopSay();const P=pzInit();if(pzN>P.max)pzN=P.max;
+  const pics=[...new Set(PZFREE.concat(Object.keys(S.cards).filter(id=>C[id])))];
+  render(top('🧩 動物拼圖')+buddyHTML('先選幾片，再選一張你收集到的動物。')+
+    '<div class="pzsize">'+PZ.map(n=>n<=P.max?'<button class="pzs'+(n===pzN?' on':'')+'" data-act="pzn" data-n="'+n+'">'+n*n+' 片</button>':'<span class="pzs lock">🔒 '+n*n+' 片</span>').join('')+'</div>'+
+    '<p class="sub">拼好一次 '+P.max*P.max+' 片，就會打開下一關。</p>'+
+    '<div class="grid">'+pics.map(id=>'<button class="cardmini" data-act="pzgo" data-id="'+id+'">'+(PH[id]?'<img class="pzthumb" src="photos/'+encodeURIComponent(id)+'.jpg" alt="" loading="lazy">':cardPic(id,90))+'<span class="w">'+cardName(id)+(P.done[id+'_'+pzN]?' ✅':'')+'</span></button>').join('')+'</div>');
+  say([['先選幾片，再選一張你收集到的動物。','zh']]);
+}
+PLUS.puzzles=()=>puzzlePage();
+PLUS.pzn=b=>{pzN=+b.dataset.n;puzzlePage();say([[(pzN*pzN)+'片。','zh']])};
+PLUS.pzgo=b=>puzzleGame(b.dataset.id,pzN);
+let PZG=null;
+function puzzleGame(id,n){
+  BK=puzzlePage;stopSay();
+  const W=Math.min(560,(app.clientWidth||600)-8),p=W/n,TH=Math.round(W*(n>6?1:.8));
+  render(top('🧩 '+cardName(id)+' '+n*n+' 片')+
+    '<div class="pzbar"><button class="listen" data-act="pzhint">💡 提示</button><button class="listen alt" data-act="pzghost">👻 淡淡的圖</button><button class="listen alt" data-act="pzmix">🧺 整理散開的片</button></div>'+
+    '<div class="pzarea" id="pza" style="width:'+W+'px;height:'+(W+12+TH)+'px"><div class="pzboard" id="pzb" style="width:'+W+'px;height:'+W+'px;background-size:'+p+'px '+p+'px"><div class="pzghost on" id="pzgh"></div></div><div class="pztray" style="top:'+(W+12)+'px;height:'+TH+'px"></div></div>'+
+    '<div id="pzdone"></div>');
+  say([['把一片一片拖到上面的框框裡。放對了，會自己吸住。','zh']]);
+  const src=PH[id]?'photos/'+encodeURIComponent(id)+'.jpg':QART[qfile(id)]?'qart/'+qfile(id):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="400" height="400">'+(ART[id]||'')+'</svg>');
+  const img=new Image();img.onload=()=>build(img.naturalWidth||400,img.naturalHeight||400);img.onerror=()=>build(400,400);img.src=src;
+  function build(w,h){
+    const s=Math.min(w,h),k=W/s,bw=w*k,bh=h*k,ox=(w-s)/2*k,oy=(h-s)/2*k;
+    const area=$('pza');if(!area)return;
+    $('pzgh').style.cssText='background-image:url("'+src+'");background-size:'+bw+'px '+bh+'px;background-position:'+(-ox)+'px '+(-oy)+'px';
+    PZG={id,n,p,W,TH,left:n*n,z:10,pieces:[]};
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+      const d=document.createElement('div');d.className='pzp';d.style.width=d.style.height=p+'px';
+      d.style.backgroundImage='url("'+src+'")';d.style.backgroundSize=bw+'px '+bh+'px';d.style.backgroundPosition=(-ox-c*p)+'px '+(-oy-r*p)+'px';
+      d.dataset.r=r;d.dataset.c=c;area.appendChild(d);PZG.pieces.push(d);drag(d);
+    }
+    pzMix();
+  }
+  function drag(d){
+    let sx,sy,ox,oy,on=false;
+    d.addEventListener('pointerdown',e=>{if(d.classList.contains('ok'))return;e.preventDefault();on=true;try{d.setPointerCapture(e.pointerId)}catch(x){}sx=e.clientX;sy=e.clientY;ox=parseFloat(d.style.left);oy=parseFloat(d.style.top);d.style.zIndex=++PZG.z;d.classList.add('drag')});
+    d.addEventListener('pointermove',e=>{if(!on)return;d.style.left=Math.max(-p/2,Math.min(PZG.W-p/2,ox+e.clientX-sx))+'px';d.style.top=Math.max(-p/2,Math.min(PZG.W+12+PZG.TH-p/2,oy+e.clientY-sy))+'px'});
+    const end=()=>{if(!on)return;on=false;d.classList.remove('drag');const tx=d.dataset.c*p,ty=d.dataset.r*p;
+      if(Math.abs(parseFloat(d.style.left)-tx)<p*.38&&Math.abs(parseFloat(d.style.top)-ty)<p*.38)pzSnap(d)};
+    d.addEventListener('pointerup',end);d.addEventListener('pointercancel',end);
+  }
+}
+function pzSnap(d){
+  const p=PZG.p;d.style.left=d.dataset.c*p+'px';d.style.top=d.dataset.r*p+'px';d.style.zIndex=1;d.classList.add('ok');d.classList.remove('hint');PZG.left--;
+  if(PZG.left>0){if(PZG.left%5===0||PZG.n<=4)chime();return}
+  chime();const P=pzInit(),id=PZG.id,n=PZG.n;P.cnt++;P.big=Math.max(P.big,n*n);P.done[id+'_'+n]=1;let unl='';
+  if(n===P.max&&P.max<10){P.max++;unl='新的一關打開了：'+P.max*P.max+' 片！'}
+  save();const nb=checkBadges();
+  const line='拼好了！這是'+cardName(id)+'。'+unl+(nb.length?' 你得到新徽章：'+nb.map(b=>b.n).join('、')+'！':'');
+  $('pzdone').innerHTML=buddyHTML(line,true)+'<button class="big go" data-act="puzzles"><span class="e">🧩</span>再拼一張</button>';
+  $('pzdone').scrollIntoView({behavior:'smooth',block:'center'});
+  say([[line+cardFact(id),'zh']]);
+}
+PLUS.pzmix=()=>pzMix();
+function pzMix(){if(!PZG)return;const {p,W,TH}=PZG;const free=PZG.pieces.filter(d=>!d.classList.contains('ok'));
+  free.forEach(d=>{d.style.left=Math.random()*(W-p)+'px';d.style.top=(W+12+Math.random()*Math.max(1,TH-p))+'px'})}
+PLUS.pzhint=()=>{if(!PZG)return;const f=PZG.pieces.filter(d=>!d.classList.contains('ok'));if(!f.length)return;const d=rnd(f);
+  PZG.pieces.forEach(x=>x.classList.remove('hint'));d.classList.add('hint');d.style.zIndex=++PZG.z;
+  const b=$('pzb');const m=document.createElement('div');m.className='pzmark';m.style.cssText='left:'+d.dataset.c*PZG.p+'px;top:'+d.dataset.r*PZG.p+'px;width:'+PZG.p+'px;height:'+PZG.p+'px';b.appendChild(m);setTimeout(()=>m.remove(),2500);
+  say([['亮亮的那一片，放到閃閃的格子裡。','zh']])};
+PLUS.pzghost=()=>{const g=$('pzgh');if(g)g.classList.toggle('on')};
+BADGE_SP.push({id:'puz1',e:'🧩',n:'拼圖新手',h:'拼好第一張拼圖',ok:()=>S.puz&&S.puz.cnt>=1},{id:'puz100',e:'🏆',n:'百片拼圖王',h:'拼好一張 100 片的拼圖',ok:()=>S.puz&&S.puz.big>=100});
+
+/* ---------- 3D 小引擎 ---------- */
+const v3={s:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],a:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],m:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],d:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+ x:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],n:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l]},
+ c:ps=>{const r=[0,0,0];ps.forEach(p=>{r[0]+=p[0];r[1]+=p[1];r[2]+=p[2]});return v3.m(r,1/ps.length)}};
+function rotAx(q,a,u,t){const v=v3.s(q,a),c=Math.cos(t),s=Math.sin(t);return v3.a(a,v3.a(v3.a(v3.m(v,c),v3.m(v3.x(u,v),s)),v3.m(u,v3.d(u,v)*(1-c))))}
+function rot2(p,ax,ay){let [x,y,z]=p;let c=Math.cos(ay),s=Math.sin(ay);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(ax);s=Math.sin(ax);[y,z]=[y*c-z*s,y*s+z*c];return [x,y,z]}
+function hexA(h,a){const n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
+function shade(h,k){const n=parseInt(h.slice(1),16);const f=x=>Math.max(0,Math.min(255,Math.round(x*k)));return 'rgb('+f(n>>16)+','+f((n>>8)&255)+','+f(n&255)+')'}
+function inPoly(x,y,P){let o=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])o=!o}return o}
+function segD(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1];const t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)}
+function View3(cv,o){
+  const V={cv,ax:o.ax==null?-.45:o.ax,ay:o.ay==null?.65:o.ay,sc:o.sc||70,ctr:o.ctr||[0,0,0],faces:[],two:false,see:false,dots:[],segs:[],auto:false,onTap:null,onDraw:null};
+  const dpr=Math.min(2,window.devicePixelRatio||1);const W=cv.width,H=cv.height;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';
+  const ctx=cv.getContext&&cv.getContext('2d');V.W=W;V.H=H;
+  V.pr=p=>{const q=rot2(v3.s(p,V.ctr),V.ax,V.ay);return [W/2+q[0]*V.sc,H/2-q[1]*V.sc,q[2]]};
+  V.draw=keep=>{const L=v3.n([.4,.8,.6]);
+    V.drawn=V.faces.map(f=>{const R=f.pts.map(p=>rot2(v3.s(p,V.ctr),V.ax,V.ay));const n=v3.n(v3.x(v3.s(R[1],R[0]),v3.s(R[2],R[0])));const P=R.map(q=>[W/2+q[0]*V.sc,H/2-q[1]*V.sc]);
+      return {f,P,z:v3.c(R)[2]+(f.bias||0),nz:n[2],lit:.62+.38*Math.max(0,v3.d(n,L)),flip:n[2]<0}});
+    if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);if(keep!==true)ctx.clearRect(0,0,W,H);
+    const vis=V.drawn.filter(d=>V.two||V.see||d.nz>-1e-6).sort((a,b)=>a.z-b.z);
+    vis.forEach(d=>{const f=d.f;ctx.beginPath();d.P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
+      const col=f.hl||f.fill;const lit=V.two&&d.flip?.75:d.lit;
+      ctx.fillStyle=V.see?hexA(col,f.hl?.7:.28):shade(col,lit);ctx.fill();
+      if(!f.noEdge){ctx.strokeStyle=f.strokeC||'#4a3530';ctx.lineWidth=f.lw||2.2;ctx.setLineDash(V.see&&d.nz<0?[6,6]:[]);ctx.stroke();ctx.setLineDash([])}
+      if(f.label){const c=v3.c(d.P);ctx.fillStyle='#fff';ctx.strokeStyle='#4a3530';ctx.lineWidth=4;ctx.font='bold 24px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeText(f.label,c[0],c[1]);ctx.fillText(f.label,c[0],c[1])}});
+    V.segs.forEach(s=>{const a=V.pr(s.a),b=V.pr(s.b);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=s.hl||'#4a3530';ctx.lineWidth=s.hl?7:2.2;ctx.setLineDash(s.hid?[6,6]:[]);ctx.stroke();ctx.setLineDash([]);
+      if(s.label){ctx.fillStyle='#4a3530';ctx.font='bold 18px sans-serif';ctx.textAlign='center';ctx.fillText(s.label,(a[0]+b[0])/2+10,(a[1]+b[1])/2-8)}});
+    V.dots.forEach(t=>{const a=V.pr(t.p);ctx.beginPath();ctx.arc(a[0],a[1],t.hl?11:7,0,7);ctx.fillStyle=t.hl||(t.hid?'rgba(255,255,255,.6)':'#fff');ctx.fill();ctx.strokeStyle='#4a3530';ctx.lineWidth=2.5;ctx.stroke();
+      if(t.label){ctx.fillStyle='#4a3530';ctx.font='bold 18px sans-serif';ctx.textAlign='left';ctx.fillText(t.label,a[0]+12,a[1]-10)}});
+    if(V.onDraw)V.onDraw(ctx)};
+  V.faceAt=(x,y)=>{if(!V.drawn)return null;const c=V.drawn.filter(d=>(V.two||d.nz>1e-6)&&inPoly(x,y,d.P)).sort((a,b)=>b.z-a.z);return c.length?c[0].f:null};
+  let st=null,mv=0;
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();st=[e.clientX,e.clientY,V.ax,V.ay];mv=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}V.auto=false});
+  cv.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st[0],dy=e.clientY-st[1];mv=Math.max(mv,Math.abs(dx)+Math.abs(dy));if(mv<6)return;
+    V.ay=st[3]+dx*.012;V.ax=Math.max(-1.55,Math.min(1.55,st[2]+dy*.012));V.draw()});
+  cv.addEventListener('pointerup',e=>{if(!st)return;st=null;if(mv<8&&V.onTap){const r=cv.getBoundingClientRect();V.onTap(e.clientX-r.left,e.clientY-r.top)}});
+  V.spin=()=>{V.auto=true;const my=++V.tok;const f=()=>{if(!V.auto||my!==V.tok||!document.body.contains(cv))return;V.ay+=.012;V.draw();requestAnimationFrame(f)};requestAnimationFrame(f)};V.tok=0;
+  V.anim=(to,ms,done)=>{V.auto=false;const my=++V.tok;const fr={ax:V.ax,ay:V.ay,sc:V.sc},t0=performance.now();const f=t=>{if(my!==V.tok||!document.body.contains(cv))return;const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    Object.keys(to).forEach(key=>V[key]=fr[key]+(to[key]-fr[key])*e);V.draw();if(k<1)requestAnimationFrame(f);else if(done)done()};requestAnimationFrame(f)};
+  return V;
+}
+function fixOut(faces,ctr){faces.forEach(f=>{const R=f.pts;const n=v3.x(v3.s(R[1],R[0]),v3.s(R[2],R[0]));if(v3.d(n,v3.s(v3.c(R),ctr))<0)f.pts=R.slice().reverse()});return faces}
+function boxFaces(x0,y0,z0,x1,y1,z1,col,id){const P=[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]];
+  const F=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[0,3,7,4]].map(ix=>({pts:ix.map(i=>P[i]),fill:col,id}));return fixOut(F,[(x0+x1)/2,(y0+y1)/2,(z0+z1)/2])}
+
+/* ---------- 立體形狀 ---------- */
+const ngon=(n,r,rot)=>Array.from({length:n},(_,i)=>{const a=(rot||0)+i*2*Math.PI/n;return [r*Math.cos(a),r*Math.sin(a)]});
+const SOL={
+ cube:{n:'正方體',e:'🎲',life:'骰子、方糖',base:[[-1,-1],[1,-1],[1,1],[-1,1]],h:2,c:'#f6b26b',F:6,E:12,Vx:8},
+ box:{n:'長方體',e:'🐠',life:'魚缸、牛奶盒',base:[[-1.5,-.8],[1.5,-.8],[1.5,.8],[-1.5,.8]],h:1.4,c:'#7fb8e6',F:6,E:12,Vx:8},
+ tri:{n:'三角柱',e:'⛺',life:'帳篷、三角形巧克力',base:ngon(3,1.25,Math.PI/2),h:2.2,c:'#a8d77a',F:5,E:9,Vx:6,lay:1},
+ quad:{n:'四角柱',e:'🧱',life:'積木、鉛筆盒',base:[[-1,-.7],[1,-.7],[1,.7],[-1,.7]],h:2.4,c:'#f7a8c4',F:6,E:12,Vx:8},
+ pent:{n:'五角柱',e:'⭐',life:'五角形的鉛筆',base:ngon(5,1.15,Math.PI/2),h:2,c:'#c9a6f0',F:7,E:15,Vx:10},
+ hex:{n:'六角柱',e:'🐝',life:'蜂巢的一格、六角鉛筆',base:ngon(6,1.15),h:2,c:'#ffd45c',F:8,E:18,Vx:12},
+ tpyr:{n:'三角錐',e:'🔺',life:'三角形的粽子',base:ngon(3,1.3,Math.PI/2),apex:1.9,c:'#ff9a76',F:4,E:6,Vx:4},
+ qpyr:{n:'四角錐',e:'🏜️',life:'金字塔',base:[[-1.2,-1.2],[1.2,-1.2],[1.2,1.2],[-1.2,1.2]],apex:1.8,c:'#e8c27a',F:5,E:8,Vx:5},
+ cyl:{n:'圓柱',e:'🎋',life:'竹子、罐頭',round:'cyl',c:'#8fd0c8',txt:'圓柱有 2 個圓形的平面，上面一個、下面一個，旁邊是 1 個彎彎的曲面，可以滾來滾去。'},
+ cone:{n:'圓錐',e:'🍦',life:'冰淇淋甜筒、海螺殼',round:'cone',c:'#f6c6a0',txt:'圓錐有 1 個圓形的平面，和 1 個彎彎的曲面，尖尖的地方是 1 個頂點。'},
+ ball:{n:'球',e:'🐡',life:'鼓起來的河豚、海膽',round:'ball',c:'#ffb3c7',txt:'球只有 1 個彎彎的曲面，沒有邊，也沒有頂點，往哪裡都能滾。'}
+};
+function solidFaces(k){
+  const s=SOL[k],F=[];
+  if(s.round==='cyl'||s.round==='cone'){const N=36,b=ngon(N,1.2),y0=-1.1,y1=1.1;
+    F.push({pts:b.map(p=>[p[0],y0,p[1]]),fill:s.c,id:'b',noEdge:0});
+    if(s.round==='cyl'){F.push({pts:b.map(p=>[p[0],y1,p[1]]),fill:s.c,id:'t'});b.forEach((p,i)=>{const q=b[(i+1)%N];F.push({pts:[[p[0],y0,p[1]],[q[0],y0,q[1]],[q[0],y1,q[1]],[p[0],y1,p[1]]],fill:s.c,id:'s',noEdge:1})})}
+    else b.forEach((p,i)=>{const q=b[(i+1)%N];F.push({pts:[[p[0],y0,p[1]],[q[0],y0,q[1]],[0,y1+.4,0]],fill:s.c,id:'s',noEdge:1})});
+    return fixOut(F,[0,0,0]);}
+  if(s.round==='ball'){const N=24,M=14,r=1.4;for(let i=0;i<M;i++)for(let j=0;j<N;j++){const t0=Math.PI*i/M-Math.PI/2,t1=Math.PI*(i+1)/M-Math.PI/2,p0=2*Math.PI*j/N,p1=2*Math.PI*(j+1)/N;
+    const P=(t,p)=>[r*Math.cos(t)*Math.cos(p),r*Math.sin(t),r*Math.cos(t)*Math.sin(p)];F.push({pts:[P(t0,p0),P(t0,p1),P(t1,p1),P(t1,p0)].filter((p,ix,a)=>ix===0||Math.hypot(...v3.s(p,a[ix-1]))>1e-6),fill:s.c,id:'s',noEdge:1})}
+    return fixOut(F.filter(f=>f.pts.length>=3),[0,0,0]);}
+  const n=s.base.length,h=s.h||0,y0=s.apex?-.9:-h/2,y1=h/2;
+  const B=s.base.map(p=>[p[0],y0,p[1]]);F.push({pts:B,fill:s.c,id:'f0'});
+  if(s.apex){const A=[0,y0+s.apex,0];B.forEach((p,i)=>F.push({pts:[p,B[(i+1)%n],A],fill:s.c,id:'f'+(i+1)}))}
+  else{const T=s.base.map(p=>[p[0],y1,p[1]]);F.push({pts:T,fill:s.c,id:'f1'});B.forEach((p,i)=>F.push({pts:[p,B[(i+1)%n],T[(i+1)%n],T[i]],fill:s.c,id:'f'+(i+2)}))}
+  const ctr=v3.c(F.map(f=>v3.c(f.pts)));return fixOut(F,ctr);
+}
+function solidGraph(F){const key=p=>p.map(x=>x.toFixed(3)).join(','),V={},E={};
+  F.forEach(f=>f.pts.forEach((p,i)=>{const k=key(p);(V[k]=V[k]||{p,f:new Set()}).f.add(f.id);const q=f.pts[(i+1)%f.pts.length],ek=[k,key(q)].sort().join('|');(E[ek]=E[ek]||{a:p,b:q,f:new Set()}).f.add(f.id)}));
+  return {V:Object.values(V),E:Object.values(E)}}
+let SV=null;
+function solidsPage(){trip=null;BK=spacePage;setZone('pond');stopSay();
+  render(top('🔷 立體形狀教室')+buddyHTML('選一個形狀，用手指轉轉看。')+'<div class="solgrid">'+Object.keys(SOL).map(k=>'<button class="solb" data-act="sol" data-k="'+k+'"><span class="e">'+SOL[k].e+'</span><b>'+SOL[k].n+'</b><small>像'+SOL[k].life.split('、')[0]+'</small>'+(S.solid&&S.solid[k]?'<i>✅</i>':'')+'</button>').join('')+'</div>');
+  say([['選一個形狀，用手指轉轉看。','zh']])}
+function solidView(k){
+  BK=solidsPage;stopSay();const s=SOL[k],W=Math.min(520,(app.clientWidth||540)-8),H=Math.round(W*.78);
+  render(top(s.e+' '+s.n)+buddyHTML(s.n+'，生活裡像'+s.life+'。用手指轉一轉。')+
+    '<div class="cvwrap"><canvas id="cv3" width="'+W+'" height="'+H+'"></canvas></div>'+
+    '<div class="tools3">'+(s.round?'':'<button class="t3" data-act="sm" data-m="f">🟦 數面</button><button class="t3" data-act="sm" data-m="e">📏 數邊</button><button class="t3" data-act="sm" data-m="v">🔴 數頂點</button><button class="t3" data-act="sunf">📦 攤開</button>')+
+    '<button class="t3" data-act="ssee">👓 看透透</button><button class="t3" data-act="sspin">🔄 自己轉</button>'+(s.round?'':'<button class="t3 go" data-act="squiz">❓ 考考我</button>')+'</div>'+
+    '<div class="note3" id="n3">'+(s.round?s.txt:'選上面的按鈕：一個一個點，數數看。')+'</div><div id="qz3"></div>');
+  const F=solidFaces(k),G=s.round?null:solidGraph(F);
+  SV={k,F,G,mode:null,cnt:new Set(),unf:0,v:View3($('cv3'),{sc:W/(s.round?4.4:5),ax:-.42,ay:.6})};SV.base=F.map(f=>f.pts);SV.v.faces=F;SV.v.draw();SV.v.spin();
+  SV.v.onTap=solidTap;say([[s.n+'，生活裡像'+s.life+'。'+(s.round?s.txt:'用手指轉一轉，也可以數一數它有幾個面。'),'zh']]);
+}
+function solidMode(m){if(!SV)return;const s=SOL[SV.k];SV.mode=m;SV.cnt=new Set();if(SV.unf)solidUnfold(true);SV.v.faces.forEach(f=>{f.hl=null;f.label=null});SV.v.dots=[];SV.v.segs=[];
+  const name={f:'面',e:'邊',v:'頂點'}[m];if(m==='v')SV.v.dots=SV.G.V.map(o=>({p:o.p,o}));if(m==='e')SV.v.segs=SV.G.E.map(o=>({a:o.a,b:o.b,o}));
+  visFix();SV.v.draw();$('n3').textContent='一個一個點'+name+'，點過的會變色。轉一轉，找找背面還有沒有。';say([['一個一個點'+name+'，點過的會變色。轉一轉，找找看背面。','zh']])}
+function visFix(){if(!SV||!SV.v.drawn)SV.v.draw();const front=new Set(SV.v.drawn.filter(d=>d.nz>1e-6).map(d=>d.f.id));
+  SV.v.dots.forEach(t=>t.hid=![...t.o.f].some(id=>front.has(id)));SV.v.segs.forEach(t=>t.hid=![...t.o.f].some(id=>front.has(id)))}
+function solidTap(x,y){if(!SV||!SV.mode)return;const s=SOL[SV.k],m=SV.mode,tot={f:s.F,e:s.E,v:s.Vx}[m],name={f:'面',e:'邊',v:'頂點'}[m];visFix();let hit=null;
+  if(m==='f'){const f=SV.v.faceAt(x,y);if(f&&!SV.cnt.has(f.id)){hit=f.id;SV.cnt.add(f.id);SV.v.faces.filter(g=>g.id===f.id).forEach(g=>{g.hl='#ffd23f';g.label=String(SV.cnt.size)})}}
+  else{const L=m==='v'?SV.v.dots:SV.v.segs;let best=null,bd=1e9;L.forEach(t=>{if(t.hid||t.hl)return;const d=m==='v'?Math.hypot(SV.v.pr(t.p)[0]-x,SV.v.pr(t.p)[1]-y):segD(x,y,SV.v.pr(t.a),SV.v.pr(t.b));if(d<bd){bd=d;best=t}});
+    if(best&&bd<26){SV.cnt.add(best);best.hl='#ff6b9a';best.label=String(SV.cnt.size);hit=1}}
+  SV.v.draw();if(!hit)return;const n=SV.cnt.size;
+  if(n>=tot){chime();if(!S.solid)S.solid={};S.solid[SV.k]=1;save();checkBadges();$('n3').textContent='全部找到了！'+s.n+'有 '+tot+' 個'+name+'。';say([['全部找到了！'+s.n+'有'+tot+'個'+name+'。','zh']])}
+  else{$('n3').textContent='找到 '+n+' 個'+name+'了。';say1(zhN(n),'zh')}}
+function solidUnfold(close){if(!SV||SOL[SV.k].round)return;const s=SOL[SV.k],F=SV.v.faces,base=SV.base,to=close?0:1,from=SV.unf;SV.unf=to;
+  if(!close){SV.mode=null;SV.v.dots=[];SV.v.segs=[];F.forEach(f=>{f.hl=null;f.label=null})}
+  const B=base[0],ctr=v3.c(B);const n=s.base.length;
+  const flap=(pts,a,b,rep,target,k)=>{const u=v3.n(v3.s(b,a));const foot=v3.a(a,v3.m(u,v3.d(v3.s(rep,a),u)));const w=v3.n(v3.s(rep,foot));const tg=v3.n(target);let th=Math.acos(Math.max(-1,Math.min(1,v3.d(w,tg))));
+    const sg=v3.d(v3.n(v3.s(rotAx(rep,foot,u,.01),foot)),tg)>v3.d(w,tg)?1:-1;return pts.map(p=>rotAx(p,a,u,sg*th*k))};
+  const out=(a,b)=>{const m=v3.c([a,b]);const o=v3.s(m,ctr);o[1]=0;return o};
+  SV.v.two=true;const t0=performance.now(),ms=1600,my=++SV.v.tok;SV.v.auto=false;
+  const step=t=>{if(my!==SV.v.tok||!document.body.contains(SV.v.cv))return;const kk=Math.min(1,(t-t0)/ms),k=from+(to-from)*(kk<.5?2*kk*kk:1-Math.pow(-2*kk+2,2)/2);
+    const yb=B[0][1],eg=(P,y)=>P.filter(q=>Math.abs(q[1]-y)<1e-6);
+    if(s.apex){for(let i=1;i<=n;i++){const P=base[i],e=eg(P,yb);F[i].pts=flap(P,e[0],e[1],v3.c(P),out(e[0],e[1]),k)}}
+    else{const yt=base[1][0][1];for(let i=0;i<n;i++){const P=base[i+2],e=eg(P,yb);F[i+2].pts=flap(P,e[0],e[1],v3.c(P),out(e[0],e[1]),k)}
+      const S0=base[2],T=base[1],e=eg(S0,yb),et=eg(S0,yt);const tp=flap(T,et[0],et[1],v3.c(T),[0,1,0],k);F[1].pts=flap(tp,e[0],e[1],v3.c(S0),out(e[0],e[1]),k)}
+    SV.v.draw();if(kk<1)requestAnimationFrame(step);else if(!to)SV.v.two=false};
+  requestAnimationFrame(step);if(!close){SV.sc0=SV.sc0||SV.v.sc;SV.v.anim({ax:-1.45,ay:0,sc:SV.sc0*.48},1600);$('n3').textContent=s.n+'攤開來，變成平平的展開圖。再按一次「攤開」會合起來。';say([['攤開來，變成平平的展開圖。數一數，有幾塊？','zh']])}
+  else{SV.v.anim({ax:-.42,ay:.6,sc:SV.sc0||SV.v.sc},1200)}}
+function solidQuiz(){if(!SV)return;const s=SOL[SV.k];const qs=shuf([['面',s.F],['邊',s.E],['頂點',s.Vx]]);SV.q={qs,i:0};solidQ()}
+function solidQ(){const q=SV.q,c=q.qs[q.i],s=SOL[SV.k];if(!c){$('qz3').innerHTML='';$('n3').textContent='三題都答完了，你好厲害！';chime();return say([['三題都答完了，你好厲害！','zh']])}
+  const opts=shuf([...new Set([c[1],c[1]+1,c[1]-1,c[1]+2].filter(x=>x>0))].slice(0,3));
+  $('qz3').innerHTML='<div class="q"><div class="p">'+s.n+'有幾個'+c[0]+'？</div><div class="opts">'+opts.map(o=>'<button class="opt txt" data-act="sqa" data-v="'+o+'"><span class="w">'+o+'</span></button>').join('')+'</div></div>';
+  $('qz3').scrollIntoView({behavior:'smooth',block:'center'});say([[s.n+'有幾個'+c[0]+'？','zh']])}
+PLUS.sqa=b=>{const q=SV.q,c=q.qs[q.i];if(!c)return;if(+b.dataset.v===c[1]){b.classList.add('yay');chime();say([['對了！'+c[1]+'個'+c[0]+'。','zh']]);q.i++;setTimeout(solidQ,1300)}
+  else{b.classList.add('fade');say([['再想想看。可以按「數'+c[0]+'」，一個一個點點看。','zh']])}};
+PLUS.sol=b=>solidView(b.dataset.k);PLUS.solids=()=>solidsPage();
+PLUS.sm=b=>solidMode(b.dataset.m);PLUS.sunf=()=>solidUnfold(!!(SV&&SV.unf));
+PLUS.ssee=()=>{if(!SV)return;SV.v.see=!SV.v.see;visFix();SV.v.draw()};PLUS.sspin=()=>{if(SV)SV.v.spin()};PLUS.squiz=()=>solidQuiz();
+
+/* ---------- 積木數數 ---------- */
+let BQ=null;
+function blkGen(lv){const N=lv===1?2+Math.floor(Math.random()*3):lv===2?4+Math.floor(Math.random()*3):6+Math.floor(Math.random()*4);
+  const fp=lv===1?2:3;const set=new Map();const k=(x,y,z)=>x+','+y+','+z;let tries=0;
+  while(set.size<N&&tries++<500){const x=Math.floor(Math.random()*fp),z=Math.floor(Math.random()*fp);let y=0;while(set.has(k(x,y,z)))y++;if(y>2)continue;if(lv<3&&y>0&&Math.random()<.4)continue;set.set(k(x,y,z),[x,y,z])}
+  return [...set.values()]}
+const BCOL=['#f6b26b','#7fb8e6','#a8d77a','#f7a8c4','#ffd45c','#c9a6f0'];
+function blkPage(){trip=null;BK=spacePage;setZone('pond');stopSay();if(!S.blk)S.blk={lv:1,ok:0};const lv=S.blk.lv;
+  const cubes=blkGen(lv);const W=Math.min(520,(app.clientWidth||540)-8),H=Math.round(W*.72);
+  const qt=Math.random()<.6||lv===1?'n':'top';BQ={cubes,qt};
+  render(top('🧊 積木數數 第 '+lv+' 關')+buddyHTML(qt==='n'?'一共有幾塊積木？可以轉一轉看看。':'從上面往下看，會是哪一個樣子？')+
+    '<div class="cvwrap"><canvas id="cv3" width="'+W+'" height="'+H+'"></canvas></div>'+
+    '<div class="tools3"><button class="t3" data-act="btop">👆 從上面看</button><button class="t3" data-act="bfront">👀 從前面看</button><button class="t3" data-act="blayer">🔢 一層一層數</button><button class="t3" data-act="bsee">👓 看透透</button></div><div class="note3" id="n3">'+(lv>=3?'小提醒：上面的積木，下面一定有積木撐著喔。':'用手指轉一轉。')+'</div>'+
+    '<div class="q"><div class="p">'+(qt==='n'?'一共有幾塊積木？':'從上面看，是哪一個？')+'</div><div class="opts" id="bo"></div></div>');
+  const v=View3($('cv3'),{sc:W/6.2,ax:-.5,ay:.7,ctr:[1.5,1,1.5]});BQ.v=v;v.faces=[];cubes.forEach((c,i)=>v.faces.push(...boxFaces(c[0],c[1],c[2],c[0]+1,c[1]+1,c[2]+1,BCOL[c[1]%BCOL.length],'c'+i)));v.draw();
+  let opts;if(qt==='n'){const n=cubes.length;opts=shuf([...new Set([n,n+1,n-1>0?n-1:n+2,n+2])].slice(0,3)).map(x=>({v:String(x),h:'<span class="w">'+x+'</span>'}))}
+  else{const tv=c=>{const s=new Set(c.map(q=>q[0]+','+q[2]));return s};const right=tv(cubes);const key=s=>[...s].sort().join(';');const cand=[right];
+    for(let t=0;t<40&&cand.length<3;t++){const s=new Set(right);const arr=[...s];if(Math.random()<.5&&arr.length>1)s.delete(rnd(arr));else s.add(Math.floor(Math.random()*3)+','+Math.floor(Math.random()*3));if(s.size&&!cand.some(c=>key(c)===key(s)))cand.push(s)}
+    opts=shuf(cand).map(s=>({v:key(s)===key(right)?'R':'X'+Math.random(),h:topSVG(s)}))}
+  BQ.ans=qt==='n'?String(cubes.length):'R';$('bo').innerHTML=opts.map(o=>'<button class="opt'+(qt==='n'?' txt':'')+'" data-act="bans" data-v="'+o.v+'">'+o.h+'</button>').join('');
+  say([[qt==='n'?'一共有幾塊積木？可以用手指轉一轉。':'從上面往下看，會是哪一個樣子？可以按從上面看。','zh']])}
+function topSVG(s){let h='<svg viewBox="0 0 96 96" width="110" height="110">';for(let x=0;x<3;x++)for(let z=0;z<3;z++)h+='<rect x="'+(x*30+3)+'" y="'+(z*30+3)+'" width="28" height="28" rx="4" fill="'+(s.has(x+','+z)?'#7fb8e6':'#f1f1f1')+'" stroke="#4a3530" stroke-width="'+(s.has(x+','+z)?2:.6)+'"/>';return h+'</svg>'}
+PLUS.btop=()=>{if(BQ)BQ.v.anim({ax:-1.5707,ay:0},900)};PLUS.bfront=()=>{if(BQ)BQ.v.anim({ax:0,ay:0},900)};
+PLUS.bsee=()=>{if(!BQ)return;BQ.v.see=!BQ.v.see;BQ.v.draw()};
+PLUS.blayer=async()=>{if(!BQ)return;const v=BQ.v,c=BQ.cubes;v.faces.forEach(f=>f.hl=null);v.draw();let tot=0;const my=++BQ.tk||(BQ.tk=1);
+  for(let y=0;y<3;y++){const ids=c.map((q,i)=>q[1]===y?'c'+i:null).filter(Boolean);if(!ids.length)break;v.faces.forEach(f=>{f.hl=ids.includes(f.id)?'#ffd23f':null});v.draw();tot+=ids.length;
+    if(!$('n3')||!document.body.contains(v.cv))return;$('n3').textContent='第 '+(y+1)+' 層有 '+ids.length+' 塊，加起來 '+tot+' 塊。';await say([['第'+(y+1)+'層有'+ids.length+'塊，加起來'+tot+'塊。','zh']]);if(BQ.tk!==my)return}
+  v.faces.forEach(f=>f.hl=null);v.draw()};
+PLUS.bans=b=>{if(b.dataset.v===BQ.ans){b.classList.add('yay');chime();S.blk.ok++;let up='';if(S.blk.ok>=3&&S.blk.lv<3){S.blk.lv++;S.blk.ok=0;up='升到第 '+S.blk.lv+' 關！'}save();checkBadges();
+    $('n3').innerHTML='答對了！'+up+'<button class="big go" data-act="blocks" style="margin-top:10px">下一題 →</button>';say([['答對了！'+up,'zh']])}
+  else{b.classList.add('fade');say([[BQ.qt==='n'?'再數一次。可以按一層一層數。':'再看看。可以按從上面看。','zh']])}};
+PLUS.blocks=()=>blkPage();
+
+/* ---------- 積木動物（畫面上拼、樂高任務卡） ---------- */
+const BRC={紅:'#e3402f',黑:'#3a3a3a',黃:'#f6c93c',橘:'#f08a24',綠:'#49a84a',淺綠:'#8fd06a',白:'#f4f4f4',藍:'#3f7fd8'};
+const MODELS=[
+ {k:'lady',n:'小瓢蟲',e:'🐞',b:[[0,0,0,4,2,'黑','先放一塊黑色的 2×4 當身體下面。'],[0,1,0,3,2,'紅','紅色 2×3 疊在上面，靠左邊放，右邊留一排。'],[3,1,0,1,2,'黑','黑色 1×2 放在右邊空的那一排，當頭。'],[0,2,0,1,1,'黑','黑色 1×1 放在紅色上面的左前角，當斑點。'],[2,2,1,1,1,'黑','再放一個黑色 1×1 在紅色上面的右後邊，第二個斑點。']]},
+ {k:'duck',n:'小鴨',e:'🦆',b:[[0,0,0,4,2,'黃','黃色 2×4 當身體。'],[0,1,0,4,2,'黃','再疊一塊黃色 2×4，對齊放好。'],[0,2,0,1,2,'黃','黃色 1×2 放在最左邊，當尾巴。'],[1,2,0,2,2,'黃','黃色 2×2 放在尾巴旁邊，當頭。'],[3,2,0,1,2,'橘','橘色 1×2 放在最右邊，當嘴巴。'],[1,3,0,2,2,'黃','最後黃色 2×2 疊在頭上面。']]},
+ {k:'turtle',n:'小烏龜',e:'🐢',b:[[0,0,0,4,2,'淺綠','淺綠色 2×4 當龜殼的前半邊。'],[0,0,2,4,2,'淺綠','再一塊淺綠色 2×4 靠在後面，龜殼變大了。'],[1,1,1,2,2,'綠','綠色 2×2 放在龜殼正中間，壓住兩塊，龜殼就黏在一起了。'],[3,1,1,2,2,'綠','綠色 2×2 放在右邊，一半伸出去，當頭。'],[0,-1,0,1,1,'綠','把烏龜翻過來，綠色 1×1 裝在左前角下面，當腳。'],[3,-1,0,1,1,'綠','綠色 1×1 裝在右前角下面。'],[0,-1,3,1,1,'綠','綠色 1×1 裝在左後角下面。'],[3,-1,3,1,1,'綠','綠色 1×1 裝在右後角下面，四隻腳都好了！']]},
+ {k:'fish',n:'小魚',e:'🐟',b:[[0,0,0,4,2,'橘','橘色 2×4 當身體。'],[-1,1,0,2,2,'橘','橘色 2×2 放在左邊，一半伸出去，當尾巴。'],[1,1,0,3,2,'橘','橘色 2×3 放在尾巴旁邊。'],[3,2,0,1,1,'黑','黑色 1×1 放在右前角，當眼睛。'],[1,2,0,2,1,'白','白色 1×2 放在背上，當背鰭。']]},
+ {k:'crab',n:'小螃蟹',e:'🦀',b:[[0,0,0,4,2,'紅','紅色 2×4 當身體。'],[0,1,0,4,2,'紅','再疊一塊紅色 2×4。'],[-1,2,0,2,2,'紅','紅色 2×2 放在左邊，一半伸出去，當左邊的大鉗子。'],[3,2,0,2,2,'紅','紅色 2×2 放在右邊，一半伸出去，當右邊的大鉗子。'],[1,2,0,1,1,'白','白色 1×1 當左眼。'],[2,2,0,1,1,'白','白色 1×1 當右眼。']]}
+];
+const BH=1.2;
+function brickFaces(b,id,hl){const [x,y,z,w,d,c]=b;const col=hl||BRC[c];const F=boxFaces(x,y*BH,z,x+w,y*BH+BH,z+d,col,id);
+  for(let i=0;i<w;i++)for(let j=0;j<d;j++){const cx=x+i+.5,cz=z+j+.5,y1=y*BH+BH,r=.3;const ring=ngon(10,r);F.push({pts:ring.map(p=>[cx+p[0],y1+.22,cz+p[1]]),fill:col,id,lw:1.4,bias:.02});
+    ring.forEach((p,k)=>{const q=ring[(k+1)%10];F.push({pts:[[cx+p[0],y1,cz+p[1]],[cx+q[0],y1,cz+q[1]],[cx+q[0],y1+.22,cz+q[1]],[cx+p[0],y1+.22,cz+p[1]]],fill:col,id,noEdge:1})})}
+  return fixOut(F.slice(0,6),[x+w/2,y*BH+BH/2,z+d/2]).concat(F.slice(6).map(f=>{const n=v3.x(v3.s(f.pts[1],f.pts[0]),v3.s(f.pts[2],f.pts[0]));const cc=v3.c(f.pts);const o=f.pts.length===10?[0,1,0]:v3.s(cc,[cc[0]-(cc[0]-Math.floor(cc[0])-.5),cc[1],cc[2]-(cc[2]-Math.floor(cc[2])-.5)]);if(v3.d(n,o)<0)f.pts=f.pts.slice().reverse();return f}))}
+function modelCtr(m){const xs=m.b.flatMap(b=>[b[0],b[0]+b[3]]),zs=m.b.flatMap(b=>[b[2],b[2]+b[4]]),ys=m.b.map(b=>(b[1]+1)*BH);return [(Math.min(...xs)+Math.max(...xs))/2,Math.max(...ys)/2,(Math.min(...zs)+Math.max(...zs))/2]}
+function renderModel(m,upto,hlLast,size){const cv=document.createElement('canvas');cv.width=size;cv.height=Math.round(size*.8);const v=View3(cv,{sc:size/8,ax:-.55,ay:.75,ctr:modelCtr(m)});
+  m.b.slice(0,upto).forEach((b,i)=>v.faces.push(...brickFaces(b,'b'+i)));v.draw();
+  if(hlLast&&upto){const b=m.b[upto-1];const g=boxFaces(b[0]-.06,b[1]*BH-.06,b[2]-.06,b[0]+b[3]+.06,b[1]*BH+BH+.3,b[2]+b[4]+.06,'#ffe14d','g');g.forEach(f=>{f.strokeC='#ff3b6b';f.lw=4});v.faces=g;v.see=true;v.draw(true)}
+  return cv}
+function brickPic(b,size){const cv=document.createElement('canvas');cv.width=size;cv.height=size;const v=View3(cv,{sc:size/(Math.max(b[3],b[4])+2.4),ax:-.6,ay:.6,ctr:[b[3]/2,.7,b[4]/2]});v.faces=brickFaces([0,0,0,b[3],b[4],b[5]],'p');v.draw();return cv}
+let BD=null;
+function buildPage(){trip=null;BK=spacePage;setZone('forest');stopSay();
+  render(top('🐞 照圖拼一隻')+buddyHTML('選一隻動物，一步放一塊積木。')+'<div class="seg" style="margin-bottom:12px"><button class="'+(S.bmode!=='card'?'on':'')+'" data-act="bmode" data-m="easy">⭐ 跟著亮亮的放</button><button class="'+(S.bmode==='card'?'on':'')+'" data-act="bmode" data-m="card">⭐⭐ 看說明圖找位置</button></div>'+
+    '<div class="solgrid">'+MODELS.map(m=>'<button class="solb" data-act="bgo" data-k="'+m.k+'"><span class="e">'+m.e+'</span><b>'+m.n+'</b><small>'+m.b.length+' 步</small>'+(S.built&&S.built[m.k]?'<i>✅</i>':'')+'</button>').join('')+'</div>');
+  say([['選一隻動物，一步放一塊積木。','zh']])}
+PLUS.bmode=b=>{S.bmode=b.dataset.m;save();buildPage()};
+function buildGo(k){const m=MODELS.find(x=>x.k===k);BK=buildPage;stopSay();const W=Math.min(520,(app.clientWidth||540)-8),H=Math.round(W*.8);
+  render(top(m.e+' 拼'+m.n)+'<div class="bstep" id="bs"></div><div class="cvwrap"><canvas id="cv3" width="'+W+'" height="'+H+'"></canvas></div><div class="note3" id="n3"></div><div id="bdone"></div>');
+  BD={m,i:0,card:S.bmode==='card',v:View3($('cv3'),{sc:W/8,ax:-.55,ay:.75,ctr:modelCtr(m)})};BD.v.onTap=buildTap;buildStep()}
+function buildStep(){const {m,i,v}=BD;v.faces=[];m.b.slice(0,i).forEach((b,j)=>v.faces.push(...brickFaces(b,'b'+j)));
+  if(i>=m.b.length){v.draw();v.spin();chime();if(!S.built)S.built={};S.built[m.k]=1;save();const nb=checkBadges();$('bs').innerHTML='';$('n3').textContent='';
+    $('bdone').innerHTML=buddyHTML(m.n+'拼好了！你一步一步都做到了。'+(nb.length?' 新徽章：'+nb.map(b=>b.n).join('、'):''),true)+'<button class="big go" data-act="lego" data-k="'+m.k+'"><span class="e">🖨️</span>做成樂高任務卡</button><button class="big" data-act="build"><span class="e">🐞</span>再拼一隻</button>';
+    return say([[m.n+'拼好了！你一步一步都做到了。','zh']])}
+  const b=m.b[i];const pc=brickPic(b,90);
+  $('bs').innerHTML='<div class="bsl"><b>第 '+(i+1)+' / '+m.b.length+' 步</b><span>'+b[6]+'</span></div>';$('bs').insertBefore(pc,$('bs').firstChild);
+  const cands=[[b[0],b[1],b[2]]];
+  if(BD.card){const occ=(x,y,z,w,d)=>m.b.slice(0,i).some(o=>o[1]===y&&x<o[0]+o[3]&&o[0]<x+w&&z<o[2]+o[4]&&o[2]<z+d);
+    for(const dd of shuf([[2,0,0],[-2,0,0],[0,0,2],[0,0,-2],[1,0,0],[-1,0,0],[0,1,0]])){if(cands.length>=3)break;const c=[b[0]+dd[0],b[1]+dd[1],b[2]+dd[2]];if(!occ(c[0],c[1],c[2],b[3],b[4]))cands.push(c)}
+    const ic=renderModel(m,i+1,true,170);ic.className='bcard';$('bs').appendChild(ic)}
+  BD.cands=shuf(cands).map((c,j)=>({c,ok:c[0]===b[0]&&c[1]===b[1]&&c[2]===b[2],id:'g'+j}));
+  BD.cands.forEach(o=>{const f=boxFaces(o.c[0],o.c[1]*BH,o.c[2],o.c[0]+b[3],o.c[1]*BH+BH,o.c[2]+b[4],BD.card?'#cfd8dc':BRC[b[5]],o.id);f.forEach(x=>{x.ghost=1;x.strokeC=BD.card?'#607d8b':'#ff3b6b';x.lw=3});v.faces.push(...f)});
+  if(!v.base){v.base=v.draw;v.draw=()=>{const g=v.faces.filter(f=>f.ghost),r=v.faces.filter(f=>!f.ghost),all=v.faces;v.faces=r;v.see=false;v.base();v.faces=g;v.see=true;v.base(true);v.see=false;v.faces=all;v.drawn=null}}
+  v.draw();$('n3').textContent=BD.card?'看右邊的說明圖，新的積木在哪裡？點那個灰灰的位置。':'點一下亮亮的位置，把積木放上去。';
+  say([['第'+(i+1)+'步。'+b[6]+(BD.card?'看說明圖，點灰灰的位置。':'點一下亮亮的位置。'),'zh']])}
+function buildTap(x,y){if(!BD||BD.i>=BD.m.b.length)return;const v=BD.v;const ghosts=v.faces.filter(f=>f.ghost);let hit=null,bz=-1e9;
+  const rr=f=>f.pts.map(p=>v.pr(p));ghosts.forEach(f=>{const P=rr(f);if(inPoly(x,y,P)){const z=v3.c(f.pts.map(p=>rot2(v3.s(p,v.ctr),v.ax,v.ay)))[2];if(z>bz){bz=z;hit=f.id}}});
+  if(!hit)return;const o=BD.cands.find(c=>c.id===hit);if(o.ok){chime();BD.i++;buildStep()}else{say([['不是這裡喔。看說明圖，亮亮的積木在哪裡？','zh']]);$('n3').textContent='不是這裡喔，再看一下說明圖。'}}
+PLUS.build=()=>buildPage();PLUS.bgo=b=>buildGo(b.dataset.k);
+function legoPage(){trip=null;BK=spacePage;setZone('forest');stopSay();
+  render(top('🖨️ 樂高任務卡')+buddyHTML('選一隻，印出一步一張的任務卡，照著用真的樂高拼。')+'<div class="solgrid">'+MODELS.map(m=>'<button class="solb" data-act="lego" data-k="'+m.k+'"><span class="e">'+m.e+'</span><b>'+m.n+'</b><small>'+m.b.length+' 張卡</small></button>').join('')+'</div>'+
+  '<p class="sub">沒有一樣的積木也沒關係，用大小差不多的就可以。</p>');say([['選一隻，印出任務卡，照著用真的樂高拼。','zh']])}
+let LG=null;
+function legoCards(k){const m=MODELS.find(x=>x.k===k);BK=legoPage;stopSay();LG={m,i:0};
+  render(top(m.e+' '+m.n+'任務卡')+'<div class="tools3 noprint"><button class="t3 go" data-act="lprint">🖨️ 印出來</button><button class="t3" data-act="lone">👆 一張一張看</button></div><div class="lcards" id="lc"></div>');
+  const box=$('lc');const parts={};m.b.forEach(b=>{const key=b[5]+' '+b[4]+'×'+b[3];parts[key]=(parts[key]||0)+1});
+  const c0=document.createElement('div');c0.className='lcard';c0.innerHTML='<h3>'+m.e+' '+m.n+'：要準備的積木</h3><ul>'+Object.keys(parts).map(p=>'<li>'+p+' × '+parts[p]+'</li>').join('')+'</ul>';box.appendChild(c0);
+  m.b.forEach((b,i)=>{const c=document.createElement('div');c.className='lcard';c.innerHTML='<h3>第 '+(i+1)+' 步</h3><div class="lrow"><div class="lpc"><small>拿這一塊：</small><b>'+b[5]+'色 '+b[4]+'×'+b[3]+'</b></div></div><p>'+b[6]+'</p><button class="listen noprint" data-act="lsay" data-i="'+i+'">🔊 聽</button>';
+    const pi=new Image();pi.src=brickPic(b,120).toDataURL();pi.alt='';c.querySelector('.lpc').prepend(pi);const mi=new Image();mi.src=renderModel(m,i+1,true,240).toDataURL();mi.alt='第'+(i+1)+'步完成的樣子';mi.className='lmod';c.querySelector('.lrow').appendChild(mi);box.appendChild(c)});
+  say([[m.n+'的任務卡做好了。可以按印出來，也可以一張一張看。','zh']])}
+PLUS.lego=b=>legoCards(b.dataset.k);PLUS.legos=()=>legoPage();
+PLUS.lsay=b=>{const m=LG.m,i=+b.dataset.i,x=m.b[i];say([['第'+(i+1)+'步。拿一塊'+x[5]+'色的'+x[4]+'乘'+x[3]+'積木。'+x[6],'zh']])};
+PLUS.lprint=()=>{document.body.classList.add('printing');setTimeout(()=>{try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('printing'),500)},100)};
+PLUS.lone=()=>{const cs=[...document.querySelectorAll('.lcard')];if(!cs.length)return;LG.i=(LG.i||0)%cs.length;document.body.classList.add('oneup');cs.forEach((c,j)=>c.classList.toggle('cur',j===LG.i));
+  if(!$('lnav')){const n=document.createElement('div');n.id='lnav';n.className='lnav';n.innerHTML='<button class="t3" data-act="lprev">← 上一張</button><button class="t3" data-act="loff">✖ 全部看</button><button class="t3 go" data-act="lnext">下一張 →</button>';$('lc').before(n)}
+  if(LG.i>0)PLUS.lsay({dataset:{i:LG.i-1}})};
+PLUS.lnext=()=>{LG.i++;const n=document.querySelectorAll('.lcard').length;if(LG.i>=n){LG.i=n-1;chime();return say([['全部做完了！你的'+LG.m.n+'拼好了嗎？','zh']])}PLUS.lone()};
+PLUS.lprev=()=>{LG.i=Math.max(0,LG.i-1);PLUS.lone()};PLUS.loff=()=>{document.body.classList.remove('oneup');const n=$('lnav');if(n)n.remove()};
+
+/* ---------- 剪拼教室（面積） ---------- */
+const AREA=[{n:'小魚',e:'🐟',g:['..XX....','.XXXX..X','XXXXXXXX','.XXXX..X','..XX....']},{n:'烏龜',e:'🐢',g:['..XXX..','.XXXXX.','XXXXXXX','.XXXXX.','.X...X.']},{n:'螃蟹',e:'🦀',g:['X.....X','XX...XX','.XXXXX.','XXXXXXX','.X.X.X.']}];
+let AR=null;
+function areaPage(){trip=null;BK=spacePage;setZone('pond');stopSay();
+  render(top('✂️ 剪拼教室')+buddyHTML('面積，就是一個形狀裡面有幾個小方格。')+'<h2>🔲 數方格</h2><div class="solgrid">'+AREA.map((a,i)=>'<button class="solb" data-act="agrid" data-i="'+i+'"><span class="e">'+a.e+'</span><b>'+a.n+'</b></button>').join('')+'</div>'+
+  '<h2>✂️ 剪一剪、拼一拼</h2><button class="big" data-act="acut"><span class="e">▱</span>斜斜的四邊形，變成長方形</button>');say([['面積，就是一個形狀裡面有幾個小方格。','zh']])}
+function areaGrid(i){const a=AREA[i];BK=areaPage;stopSay();const R=a.g.length,Cn=a.g[0].length,s=Math.min(56,Math.floor(((app.clientWidth||520)-20)/Cn));let tot=0;
+  let h='<svg id="ag" viewBox="0 0 '+Cn*s+' '+R*s+'" width="'+Cn*s+'" height="'+R*s+'">';for(let r=0;r<R;r++)for(let c=0;c<Cn;c++){const on=a.g[r][c]==='X';if(on)tot++;h+='<rect x="'+c*s+'" y="'+r*s+'" width="'+s+'" height="'+s+'" fill="'+(on?'#d6ecff':'#fff')+'" stroke="#9bb" '+(on?'data-act="acell" class="acell"':'')+'/>'}
+  AR={tot,n:0,a};render(top(a.e+' 數方格')+buddyHTML('一個小方格是 1 平方公分。一格一格點，數數看'+a.n+'有幾格。')+'<div class="cvwrap">'+h+'</svg></div><div class="note3" id="n3">點了 0 格</div>');
+  say([['一個小方格是1平方公分。一格一格點，數數看'+a.n+'有幾格。','zh']])}
+PLUS.acell=b=>{if(b.getAttribute('fill')==='#ffd23f')return;b.setAttribute('fill','#ffd23f');AR.n++;const sv=$('ag');const x=+b.getAttribute('x'),y=+b.getAttribute('y'),w=+b.getAttribute('width');
+  const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',x+w/2);t.setAttribute('y',y+w/2+7);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','20');t.setAttribute('font-weight','700');t.textContent=AR.n;sv.appendChild(t);
+  if(AR.n>=AR.tot){chime();$('n3').textContent=AR.a.n+'的面積是 '+AR.tot+' 平方公分！';say([[AR.a.n+'有'+AR.tot+'格，面積是'+AR.tot+'平方公分！','zh']])}else{$('n3').textContent='點了 '+AR.n+' 格';say1(zhN(AR.n),'zh')}};
+PLUS.agrid=b=>areaGrid(+b.dataset.i);PLUS.area=()=>areaPage();
+PLUS.acut=()=>{BK=areaPage;stopSay();const s=40;
+  render(top('✂️ 剪一剪、拼一拼')+buddyHTML('把左邊的三角形拖到右邊，斜斜的四邊形就變成長方形了。')+
+  '<div class="cvwrap"><svg id="cut" viewBox="0 0 360 200" width="360" height="200" style="touch-action:none">'+
+  Array.from({length:10},(_,i)=>'<line x1="'+i*s+'" y1="0" x2="'+i*s+'" y2="200" stroke="#e3e3e3"/>').join('')+Array.from({length:6},(_,i)=>'<line x1="0" y1="'+i*s+'" x2="360" y2="'+i*s+'" stroke="#e3e3e3"/>').join('')+
+  '<polygon points="80,40 280,40 280,160 120,160" fill="#a8d77a" stroke="#4a3530" stroke-width="2"/><polygon points="280,160 320,160 280,40" fill="none" stroke="#ff6b9a" stroke-width="3" stroke-dasharray="6 6"/>'+
+  '<g id="tri"><polygon points="80,40 120,160 80,160" fill="#ffd23f" stroke="#4a3530" stroke-width="2"/></g></svg></div><div class="note3" id="n3">黃色的三角形可以剪下來，拖到右邊粉紅色的虛線裡。</div>');
+  say([['黃色的三角形可以剪下來，拖到右邊粉紅色的虛線裡。','zh']]);
+  const g=$('tri'),sv=$('cut');let st=null,dx=0,dy=0;const sc=()=>{const r=sv.getBoundingClientRect();return 360/r.width};
+  g.addEventListener('pointerdown',e=>{e.preventDefault();st=[e.clientX,e.clientY,dx,dy];try{g.setPointerCapture(e.pointerId)}catch(x){}});
+  g.addEventListener('pointermove',e=>{if(!st)return;dx=st[2]+(e.clientX-st[0])*sc();dy=st[3]+(e.clientY-st[1])*sc();g.setAttribute('transform','translate('+dx+','+dy+')')});
+  g.addEventListener('pointerup',()=>{if(!st)return;st=null;if(Math.abs(dx-200)<30&&Math.abs(dy)<30){dx=200;dy=0;g.setAttribute('transform','translate(200,0)');chime();
+    $('n3').textContent='變成長方形了！長 5 格、寬 3 格，面積是 15 格，和原來一樣大。';say([['變成長方形了！長5格，寬3格，面積是15格。剪一剪、拼一拼，面積不會變。','zh']])}});};
+
+/* ---------- 立體積木教室入口 ---------- */
+function spacePage(){trip=null;BK=home;setZone('pond');stopSay();
+  render(top('🧊 立體積木教室')+buddyHTML('用手指轉一轉，一步一步拼。')+
+   '<button class="big" data-act="solids"><span class="e">🔷</span>立體形狀教室</button><button class="big" data-act="blocks"><span class="e">🧊</span>積木數數</button>'+
+   '<button class="big" data-act="build"><span class="e">🐞</span>照圖拼一隻</button><button class="big" data-act="legos"><span class="e">🖨️</span>樂高任務卡</button><button class="big" data-act="area"><span class="e">✂️</span>剪拼教室（面積）</button>');
+  say([['用手指轉一轉，一步一步拼。','zh']])}
+PLUS.space=()=>spacePage();
+BADGE_SP.push({id:'solid',e:'🔷',n:'立體小偵探',h:'數完一個立體形狀',ok:()=>S.solid&&Object.keys(S.solid).length>=1},{id:'build1',e:'🧱',n:'積木小建築師',h:'在畫面上拼好一隻動物',ok:()=>S.built&&Object.keys(S.built).length>=1},{id:'blk3',e:'🧊',n:'積木數數高手',h:'積木數數升到第 3 關',ok:()=>S.blk&&S.blk.lv>=3});
+
 loadV();if(synth){try{synth.onvoiceschanged=loadV}catch(e){}setTimeout(loadV,800)}
 home();
 
