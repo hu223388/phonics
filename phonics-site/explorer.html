@@ -301,6 +301,21 @@ body.oneup .lcard{display:none}body.oneup .lcard.cur{display:block;font-size:26p
 .zonebtn.volcano{background:#e6b9b0}body.z-volcano{--zone:#c0503a;--bg:#fbefec}
 img.cp.ph{object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .scene3{text-align:center;margin:6px 0 12px}.scene3 canvas{border-radius:22px;border:3px solid var(--line);touch-action:none;max-width:100%}.scene3 small{display:block;color:var(--soft);font-size:16px}.zbg{display:block;width:100%;border-radius:22px;margin:6px 0}
+.mtools{display:flex;gap:10px;justify-content:center;margin:4px 0 10px;flex-wrap:wrap}.mt{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-size:18px;font-weight:700}
+.wmapwrap{overflow:auto;height:min(68vh,680px);border-radius:28px;border:3px solid var(--line);background:linear-gradient(180deg,#d7f1fb,#b9e3f6 60%,#a9d8f2);touch-action:pan-x pan-y;cursor:grab;-webkit-overflow-scrolling:touch}
+.wmap{position:relative}.wmin{position:absolute;left:0;top:0;transform-origin:0 0}
+.msea{position:absolute;left:0;top:0}.mwave{fill:none;stroke:#fff;stroke-width:3;opacity:.55;stroke-linecap:round}
+.mroad{fill:none;stroke:#fff8e6;stroke-width:9;stroke-dasharray:2 16;stroke-linecap:round;opacity:.95}.mroad.on{stroke:#ffd45c}
+.isl{position:absolute;border:0;padding:0;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:#9fd38a center/cover;box-shadow:0 0 0 8px #f6e2b0,0 12px 0 8px rgba(70,120,150,.25);cursor:pointer;transition:transform .15s}
+.isl:active{transform:scale(.96)}.isl.seen{box-shadow:0 0 0 8px #f6e2b0,0 0 0 15px rgba(255,214,92,.75),0 12px 0 14px rgba(70,120,150,.22)}
+.isl .ie{position:absolute;left:-6px;top:-10px;font-size:38px;background:#fff;border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.isl .it{position:absolute;right:-8px;top:-10px;font-size:30px}
+.isl.full::after{content:'⭐';position:absolute;right:-10px;bottom:22px;font-size:30px}
+.isl .il{position:absolute;left:50%;bottom:-48px;transform:translateX(-50%);white-space:nowrap;background:#fff;border-radius:999px;padding:4px 14px;font-size:20px;font-weight:800;color:#5a4a3a;box-shadow:0 3px 0 rgba(0,0,0,.1);line-height:1.15}
+.isl .il small{display:block;font-size:14px;font-weight:600;color:#8a7a6a}
+.isl .ibud{position:absolute;left:50%;top:-58px;transform:translateX(-50%);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-8px)}}
+.calmbud{text-align:center}.calmbud:empty{display:none}
 </style>
 </head>
 <body class="z-forest">
@@ -480,7 +495,7 @@ function stNymph(c,c2){return `<path d="M40 70 L22 60 M40 82 L20 86 M44 94 L28 1
 let QART={};
 const qfile=(id,st)=>C[id]?(C[id].no?String(C[id].no).padStart(3,'0'):'extra')+'_'+id+(st?'_stage'+st:'')+'.png':'';
 const qimg=(f,size)=>'<img class="cp qa" src="qart/'+f+'" width="'+size+'" height="'+size+'" alt="" loading="lazy">';
-function art(id,size,cls){size=size||96;if(QART[qfile(id)])return qimg(qfile(id),size);const a=ART[id];if(!a)return C[id]?'<img class="cp ph" src="photos/'+encodeURIComponent(id)+'.jpg" width="'+size+'" height="'+size+'" alt="" loading="lazy">':'';return `<svg class="cp ${cls||''}" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true" focusable="false">${a}</svg>`}
+function art(id,size,cls){size=size||96;if(QART[qfile(id)])return qimg(qfile(id),size);const a=ART[id];if(!a)return C[id]?'<img class="cp ph" src="photos/'+encodeURIComponent(id)+'.jpg" width="'+size+'" height="'+size+'" alt="" loading="lazy">':'';return `<svg class="cp ${cls||''}" data-q="${qfile(id)}" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true" focusable="false">${a}</svg>`}
 function svgOf(inner,size){return `<svg class="cp" viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true" focusable="false">${inner}</svg>`}
 /* ---------- 圖鑑資料：[中文, 英文, 住在哪裡, 大小, 小知識, 特徵題] ---------- */
 const RAW={
@@ -1957,7 +1972,7 @@ const pickN=(a,n)=>shuf(a).slice(0,n);
 const SIMPLE=Object.keys(C).filter(k=>!/ /.test(C[k].en));
 const others=(id,n,pool)=>pickN((pool||Object.keys(C)).filter(k=>k!==id),n);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-const cardName=id=>C[id]?C[id].zh:HIST[id].zh;
+const cardName=id=>C[id]?C[id].zh:HIST[id]?HIST[id].zh:(window.PZN&&PZN[id])||'拼圖';
 const cardFact=id=>C[id]?C[id].fact:HIST[id].fact;
 const cardPic=(id,size)=>C[id]?art(id,size):`<span class="hist" style="font-size:${Math.round((size||96)*.8)}px">${HIST[id].e}</span>`;
 
@@ -2063,14 +2078,14 @@ function buildMission(type,zone){
 /* ---------- 畫面 ---------- */
 let PH={};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-if(window.fetch)fetch('qart/list.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{(j||[]).forEach(f=>QART[f]=1)}).catch(()=>{});
+if(window.fetch)fetch('qart/list.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{(j||[]).forEach(f=>QART[f]=1);if(window.qSwap)qSwap()}).catch(()=>{});
 if(window.fetch)fetch('photos/credits.json').then(r=>r.ok?r.json():{}).then(j=>{PH=j||{}}).catch(()=>{});
 function photoHTML(id){const p=PH[id];if(!p)return '';const src=/^https:\/\/commons\.wikimedia\.org\//.test(p.src||'')?p.src:'https://commons.wikimedia.org/';
   return '<figure class="photo"><img src="photos/'+encodeURIComponent(id)+'.jpg" alt="'+esc(cardName(id))+'的照片" loading="lazy"><figcaption>真實照片：'+esc(p.by)+'，'+esc(p.lic)+'，來自 <a href="'+esc(src)+'">Wikimedia Commons</a></figcaption></figure>'}
 const app=$('app');
 let trip=null;
 function setZone(z){document.body.className='z-'+(z||'forest')}
-function buddyHTML(text,hop){return '<div class="buddy"><div class="face'+(hop?' hop':'')+'" id="bf">'+art(buddy().id,84)+'</div><div class="bubble" id="bb">'+text+'</div></div>'}
+function buddyHTML(text,hop){return '<div class="buddy"><div class="face'+(hop?' hop':'')+'" id="bf" data-bpose="'+(hop?'cheer':'wave')+'" data-bsize="84">'+(window.bpose?bpose(hop?'cheer':'wave',84):art(buddy().id,84))+'</div><div class="bubble" id="bb">'+text+'</div></div>'}
 function hopBuddy(){const f=$('bf');if(!f)return;f.classList.remove('hop');void f.offsetWidth;f.classList.add('hop')}
 function render(h){app.innerHTML=h;window.scrollTo(0,0);try{if((BK||trip)&&location.hash!=='#p')history.pushState(null,'','#p')}catch(e){}}
 const speedBtn=()=>'<button class="speed" data-act="speed" aria-label="說話速度">'+RATE[S.rate].e+' '+RATE[S.rate].n+'</button>';
@@ -2105,10 +2120,11 @@ function pickBuddy(first){
     '<div class="opts" style="margin-top:14px">'+BUDDIES.map(b=>'<button class="opt" data-act="buddy" data-id="'+b.id+'">'+art(b.id,110)+'<span class="w">'+b.n+'</span></button>').join('')+'</div>');
   say([['選一個探險夥伴，牠會一直陪著你。','zh']]);
 }
-function chooseZone(strong){
+function chooseZone(strong){if(!S.zlist&&window.mapPage)return mapPage(strong);return chooseZoneList(strong)}
+function chooseZoneList(strong){
   trip=null;BK=home;
   const zs=Object.keys(Z).filter(k=>!(strong&&Z[k].hist));
-  render(top(strong?'⭐ 我最拿手':'🧭 今天的探險')+buddyHTML('今天要去哪裡？你選！')+
+  render(top(strong?'⭐ 我最拿手':'🧭 今天的探險')+buddyHTML('今天要去哪裡？你選！')+'<div class="mtools"><button class="mt" data-act="mapshow" data-strong="'+(strong?1:0)+'">🗺️ 看地圖</button></div>'+
     [['🌳 基本區域',zs.filter(k=>!Z[k].adv&&!Z[k].hist),''],['🗺️ 進階探險（比較難）',zs.filter(k=>Z[k].adv),' sm'],['⏳ 時光隧道',zs.filter(k=>Z[k].hist),'']].filter(g=>g[1].length).map(g=>'<h2 class="zgroup">'+g[0]+'</h2><div class="zones'+g[2]+'">'+g[1].map(k=>{const got=Z[k].cards.filter(c=>S.cards[c]).length;const t=Z[k].hist?null:zoneTier(k);return '<button class="zonebtn '+k+g[2]+'" data-act="zone" data-z="'+k+'" data-strong="'+(strong?1:0)+'"><span class="e">'+Z[k].icon+'</span>'+Z[k].name+'<small>'+(t?t[1]+' ':'')+'圖鑑 '+got+' / '+Z[k].cards.length+'</small></button>'}).join('')+'</div>').join(''));
   say([['今天要去哪裡？你選！','zh']]);
 }
@@ -2286,7 +2302,7 @@ function badges(){
   render(top('🏅 我的徽章')+buddyHTML(nb?'你已經得到 '+nb+' 個徽章了！':'去探險，收集圖鑑，就能得到徽章！')+
     '<p class="sub">每個區域收集一半得到銅牌，八成得到銀牌，全部收集得到金牌。</p>'+
     grp('🌳 基本區域',Object.keys(Z).filter(k=>!Z[k].adv&&!Z[k].hist))+grp('🗺️ 進階探險',Object.keys(Z).filter(k=>Z[k].adv))+grp('⏳ 時光隧道',['time'])+
-    '<h2 class="zgroup">✨ 特別徽章</h2><div class="bdg">'+BADGE_SP.map(b=>{const g=S.badges&&S.badges[b.id];return '<div class="bd'+(g?'':' no')+'"><span class="m">'+b.e+'</span>'+b.n+'<small>'+b.h+'</small></div>'}).join('')+'</div>');
+    '<h2 class="zgroup">✨ 特別徽章</h2><div class="bdg">'+BADGE_SP.map(b=>{const g=S.badges&&S.badges[b.id];return '<div class="bd'+(g?'':' no')+'"><span class="m" data-badge="'+b.id+'">'+(QART['badge_'+b.id+'.png']?qimg('badge_'+b.id+'.png',64):b.e)+'</span>'+b.n+'<small>'+b.h+'</small></div>'}).join('')+'</div>');
   say([[nb?'你已經得到 '+nb+' 個徽章了！':'去探險，收集圖鑑，就能得到徽章！','zh']]);
 }
 function endTrip(){
@@ -2371,7 +2387,7 @@ app.addEventListener('click',e=>{
   if(a==='hwagain'){const it=trip.items[trip.qi];if(window.HanziWriter)return hwStart(it,false);return showWrite(it)}
   if(a==='book')return book(trip&&trip.zone||undefined);
   if(a==='tab')return book(b.dataset.z);
-  if(a==='zone')return startTrip(b.dataset.z,b.dataset.strong==='1');
+  if(a==='zone'){S.lastZone=b.dataset.z;save();return startTrip(b.dataset.z,b.dataset.strong==='1')}
   if(a==='go')return startMission();
   if(a==='buddy'){S.buddy=b.dataset.id;save();return home()}
   if(a==='rebuddy')return pickBuddy(false);
@@ -2437,7 +2453,7 @@ const calmEl=()=>$('calm');
 function calmSet(h){const c=calmEl();if(c)c.innerHTML=h}
 function calmFeel(again){
   calmRun++;
-  calmSet('<h2>'+(again?'現在覺得怎麼樣？':'你現在的心情，像哪一隻？')+'</h2><div class="feels">'+FEEL.map(f=>'<button class="feel" data-c="feel" data-k="'+f.k+'">'+art(f.id,74)+'<b>'+f.n+'</b><small>'+f.d+'</small></button>').join('')+'</div>'+
+  calmSet('<div class="calmbud" data-bpose="rest" data-bsize="96">'+(window.bpose&&QART['buddy_'+buddy().id+'_rest.png']?bpose('rest',96):'')+'</div><h2>'+(again?'現在覺得怎麼樣？':'你現在的心情，像哪一隻？')+'</h2><div class="feels">'+FEEL.map(f=>'<button class="feel" data-c="feel" data-k="'+f.k+'">'+art(f.id,74)+'<b>'+f.n+'</b><small>'+f.d+'</small></button>').join('')+'</div>'+
     '<div class="calmacts">'+Object.keys(ACT).filter(k=>k!=='adult').map(k=>'<button class="cact" data-c="act" data-k="'+k+'">'+ACT[k][0]+' '+ACT[k][1]+'</button>').join('')+'</div>');
   say([[again?'現在覺得怎麼樣？選一隻最像你的。':'休息一下。你現在的心情，像哪一隻？也可以直接選一個小活動。','zh']]);
 }
@@ -2521,7 +2537,7 @@ function puzzlePage(){
   render(top('🧩 動物拼圖')+buddyHTML('先選幾片，再選一張你收集到的動物。')+
     '<div class="pzsize">'+PZ.map(n=>n<=P.max?'<button class="pzs'+(n===pzN?' on':'')+'" data-act="pzn" data-n="'+n+'">'+n*n+' 片</button>':'<span class="pzs lock">🔒 '+n*n+' 片</span>').join('')+'</div>'+
     '<p class="sub">拼好一次 '+P.max*P.max+' 片，就會打開下一關。</p>'+
-    '<div class="grid">'+pics.map(id=>'<button class="cardmini" data-act="pzgo" data-id="'+id+'">'+(PH[id]?'<img class="pzthumb" src="photos/'+encodeURIComponent(id)+'.jpg" alt="" loading="lazy">':cardPic(id,90))+'<span class="w">'+cardName(id)+(P.done[id+'_'+pzN]?' ✅':'')+'</span></button>').join('')+'</div>');
+    (PZS.some(x=>QART[x[0]+'.jpg'])?'<h2 class="zgroup">🎨 主題拼圖</h2><div class="grid">'+PZS.filter(x=>QART[x[0]+'.jpg']).map(x=>'<button class="cardmini" data-act="pzgo" data-id="'+x[0]+'"><img class="pzthumb" src="qart/'+x[0]+'.jpg" alt="" loading="lazy"><span class="w">'+(P.done[x[0]+'_'+pzN]?'✅':'')+'</span></button>').join('')+'</div><h2 class="zgroup">🐾 我的動物</h2>':'')+'<div class="grid">'+pics.map(id=>'<button class="cardmini" data-act="pzgo" data-id="'+id+'">'+(PH[id]?'<img class="pzthumb" src="photos/'+encodeURIComponent(id)+'.jpg" alt="" loading="lazy">':cardPic(id,90))+'<span class="w">'+cardName(id)+(P.done[id+'_'+pzN]?' ✅':'')+'</span></button>').join('')+'</div>');
   say([['先選幾片，再選一張你收集到的動物。','zh']]);
 }
 PLUS.puzzles=()=>puzzlePage();
@@ -2536,7 +2552,7 @@ function puzzleGame(id,n){
     '<div class="pzarea" id="pza" style="width:'+W+'px;height:'+(W+12+TH)+'px"><div class="pzboard" id="pzb" style="width:'+W+'px;height:'+W+'px;background-size:'+p+'px '+p+'px"><div class="pzghost on" id="pzgh"></div></div><div class="pztray" style="top:'+(W+12)+'px;height:'+TH+'px"></div></div>'+
     '<div id="pzdone"></div>');
   say([['把一片一片拖到上面的框框裡。放對了，會自己吸住。','zh']]);
-  const src=PH[id]?'photos/'+encodeURIComponent(id)+'.jpg':QART[qfile(id)]?'qart/'+qfile(id):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="400" height="400">'+(ART[id]||'')+'</svg>');
+  const src=PZN[id]?'qart/'+id+'.jpg':PH[id]?'photos/'+encodeURIComponent(id)+'.jpg':QART[qfile(id)]?'qart/'+qfile(id):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="400" height="400">'+(ART[id]||'')+'</svg>');
   const img=new Image();img.onload=()=>build(img.naturalWidth||400,img.naturalHeight||400);img.onerror=()=>build(400,400);img.src=src;
   function build(w,h){
     const s=Math.min(w,h),k=W/s,bw=w*k,bh=h*k,ox=(w-s)/2*k,oy=(h-s)/2*k;
@@ -2900,6 +2916,55 @@ function sceneHTML(zone){const kind=SKIND[zone];if(!kind)return '';const bg=QART
   return bg+'<div class="scene3"><canvas id="sc3" width="'+Math.min(520,(app.clientWidth||540)-8)+'" height="'+Math.round(Math.min(520,(app.clientWidth||540)-8)*.62)+'" style="background:'+(SKY[kind]||'#e8f6ff')+'"></canvas><small>用手指轉一轉，看看'+Z[zone].name+'長什麼樣子</small></div>'}
 function sceneInit(zone){const cv=$('sc3');if(!cv)return;const kind=SKIND[zone];const v=View3(cv,{sc:cv.width/10.5,ax:.5,ay:.6,ctr:[0,1,0]});v.faces=sceneFaces(kind);v.draw();v.spin();SC=v}
 
+/* ---------- 探險島地圖 ---------- */
+const ISL={forest:[200,190],bugs:[360,120],beetle:[520,170],arthro:[250,350],worldbug:[640,80],worldarthro:[420,300],night:[90,330],
+ sky:[820,150],mtbird:[990,90],endemic:[1150,160],raptor:[880,300],songbird:[1060,290],parrot:[1250,300],
+ land:[140,560],zoo:[300,520],dogs:[110,730],cats:[270,700],homebird:[440,620],
+ pond:[600,470],fresh:[760,450],stream:[700,320],twfish:[560,640],turtles:[730,620],plants:[900,560],river:[1040,480],winter:[1180,450],
+ aquarium:[1030,690],reef:[1210,640],bigfish:[1360,520],nmmba:[1120,830],deep:[1350,820],
+ polar:[1380,120],desert:[420,880],volcano:[780,850],time:[160,960]};
+const ROUTE=['forest','bugs','beetle','worldbug','sky','mtbird','endemic','polar','parrot','songbird','raptor','stream','arthro','worldarthro','night','land','zoo','homebird','pond','fresh','plants','river','winter','bigfish','reef','aquarium','nmmba','deep','volcano','turtles','twfish','desert','cats','dogs','time'];
+const KX=1.32,KY=1.38;Object.keys(ISL).forEach(k=>{ISL[k]=[Math.round(ISL[k][0]*KX),Math.round(ISL[k][1]*KY)]});const MW=Math.round(1500*KX),MH=Math.round(1060*KY);
+let MZ=null;
+function mapPage(strong){
+  const zs=Object.keys(Z).filter(k=>!(strong&&Z[k].hist)&&ISL[k]);
+  const sc=S.mapScale||((app.clientWidth||600)<700?.5:.65);
+  const route=ROUTE.filter(k=>zs.includes(k));
+  const seen=k=>zoneGot(k)>0||(S.visits&&S.visits[k]);
+  let path='';for(let i=1;i<route.length;i++){const a=ISL[route[i-1]],b=ISL[route[i]];const mx=(a[0]+b[0])/2+(i%2?30:-30),my=(a[1]+b[1])/2+(i%2?-25:25);
+    path+='<path d="M'+a[0]+' '+a[1]+' Q'+mx+' '+my+' '+b[0]+' '+b[1]+'" class="mroad'+(seen(route[i-1])&&seen(route[i])?' on':'')+'"/>'}
+  const waves=Array.from({length:40},(_,i)=>{const x=(i*373)%MW,y=(i*211)%MH;return '<path d="M'+x+' '+y+' q12 -8 24 0 t24 0" class="mwave"/>'}).join('');
+  const isl=zs.map(k=>{const [x,y]=ISL[k],adv=Z[k].adv,s=adv?118:150,got=zoneGot(k),n=Z[k].cards.length,t=Z[k].hist?null:zoneTier(k);
+    const bg=QART['bg_'+k+'.jpg']?'background-image:url(qart/bg_'+k+'.jpg)':'';
+    return '<button class="isl '+k+(seen(k)?' seen':'')+(got===n?' full':'')+'" data-act="zone" data-z="'+k+'" data-strong="'+(strong?1:0)+'" style="left:'+(x-s/2)+'px;top:'+(y-s/2)+'px;width:'+s+'px;height:'+s+'px;'+bg+'" aria-label="'+Z[k].name+'">'+
+      '<span class="ie">'+Z[k].icon+'</span>'+(t?'<span class="it">'+t[1]+'</span>':'')+(S.lastZone===k?'<span class="ibud" data-bpose="map" data-bsize="64">'+bpose('map',64)+'</span>':'')+
+      '<span class="il">'+Z[k].name+'<small>'+got+' / '+n+(adv?' · 進階':'')+'</small></span></button>'}).join('');
+  render(top(strong?'⭐ 我最拿手':'🧭 今天的探險')+buddyHTML('今天要去哪一座島？用手指拖拖看地圖！')+
+    '<div class="mtools"><button class="mt" data-act="mapzoom" data-d="1">＋ 放大</button><button class="mt" data-act="mapzoom" data-d="-1">－ 縮小</button><button class="mt" data-act="maplist">📋 清單</button></div>'+
+    '<div class="wmapwrap" id="wmw"><div class="wmap" id="wm" style="width:'+MW*sc+'px;height:'+MH*sc+'px"><div class="wmin" style="width:'+MW+'px;height:'+MH+'px;transform:scale('+sc+')">'+
+    '<svg class="msea" viewBox="0 0 '+MW+' '+MH+'" width="'+MW+'" height="'+MH+'">'+waves+path+'</svg>'+isl+'</div></div></div>');
+  MZ=strong;
+  const w=$('wmw');if(w){const f=ISL[S.lastZone]||ISL.forest;w.scrollLeft=Math.max(0,f[0]*sc-w.clientWidth/2);w.scrollTop=Math.max(0,f[1]*sc-w.clientHeight/2);
+    let d=null,moved=0;w.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d=[e.clientX,e.clientY,w.scrollLeft,w.scrollTop];moved=0});
+    w.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d[0],dy=e.clientY-d[1];moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));w.scrollLeft=d[2]-dx;w.scrollTop=d[3]-dy});
+    ['pointerup','pointerleave'].forEach(ev=>w.addEventListener(ev,()=>{d=null}));
+    w.addEventListener('click',e=>{if(moved>8){e.stopPropagation();e.preventDefault();moved=0}},true)}
+  say([['今天要去哪一座島？用手指拖拖看地圖！','zh']]);
+}
+PLUS.mapzoom=b=>{const c=S.mapScale||((app.clientWidth||600)<700?.5:.65);S.mapScale=Math.max(.4,Math.min(1.2,+(c+(+b.dataset.d)*.15).toFixed(2)));save();mapPage(MZ)};
+PLUS.maplist=()=>{S.zlist=1;save();chooseZoneList(MZ)};
+PLUS.mapshow=b=>{S.zlist=0;save();mapPage(b.dataset.strong==='1')};
+
+window.mapPage=mapPage;
+/* ---------- 夥伴動作、徽章圖、主題拼圖、晚到的 Q 版圖 ---------- */
+const PZS=[["pz_001", "清晨的森林小徑，蝴蝶在野花間飛，獨角仙停在樹幹上"], ["pz_002", "雨後的草地，蝸牛、瓢蟲和小蘑菇"], ["pz_003", "螢火蟲點點的夏夜森林，小溪旁有青蛙"], ["pz_004", "大樹裡的螞蟻王國剖面圖，一間一間的小房間"], ["pz_005", "蜜蜂在向日葵花田採蜜，遠方有蜂箱"], ["pz_006", "秋天的楓樹林，松鼠收集橡果"], ["pz_007", "竹林裡的貓熊吃竹子，旁邊有小鳥"], ["pz_008", "熱帶雨林的樹冠層，鸚鵡、樹蛙和大葉子"], ["pz_009", "珊瑚礁裡小丑魚和海葵，旁邊有海星和海膽"], ["pz_010", "海龜在藍色大海裡游泳，陽光照進水裡"], ["pz_011", "深海裡發光的燈籠魚、水母和小潛水艇"], ["pz_012", "海豚一家在海面跳躍，遠方有小島"], ["pz_013", "海底沉船變成魚的家，章魚躲在寶箱旁"], ["pz_014", "鯨鯊和小魚群在大海裡一起游"], ["pz_015", "潮間帶的岩石，寄居蟹、螃蟹和小水池"], ["pz_016", "企鵝在冰塊上準備跳進海裡"], ["pz_017", "荷花池塘，青蛙坐在荷葉上，蜻蜓飛過"], ["pz_018", "清澈的高山溪流，石頭間有魚和溪蟹"], ["pz_019", "河口的紅樹林，彈塗魚和招潮蟹在泥灘上"], ["pz_020", "水獺在河邊玩石頭，旁邊有蘆葦"], ["pz_021", "小鴨一家排隊在池塘游泳"], ["pz_022", "溪邊的瀑布和彩虹，翠鳥停在樹枝上"], ["pz_023", "水族箱裡的金魚、水草和小石頭"], ["pz_024", "雨天的池塘，雨滴打出一圈圈的水紋，烏龜探頭"], ["pz_025", "藍天白雲裡，一群候鳥排成人字形飛過"], ["pz_026", "台灣藍鵲在山上的樹枝間玩耍"], ["pz_027", "貓頭鷹站在月光下的老樹上"], ["pz_028", "孔雀在花園開屏，羽毛五顏六色"], ["pz_029", "熱氣球飛過彩色的田野，小鳥在旁邊一起飛"], ["pz_030", "老鷹在山谷上空盤旋，下面是河流"], ["pz_031", "鳥屋旁邊，小麻雀和綠繡眼在吃種子"], ["pz_032", "黃昏的海邊，白鷺站在淺水裡"], ["pz_033", "非洲大草原，長頸鹿、斑馬和大象在水邊喝水"], ["pz_034", "動物園的親子日，孩子在看大象和獅子（孩子畫背影）"], ["pz_035", "可愛的農場，小豬、小羊、乳牛和雞"], ["pz_036", "袋鼠和無尾熊在澳洲的尤加利樹下"], ["pz_037", "小柴犬和小貓在公園草地追蝴蝶"], ["pz_038", "寵物店櫥窗裡的小狗、小貓和小兔子"], ["pz_039", "夜行動物館，眼睛亮亮的小動物"], ["pz_040", "馬兒在牧場奔跑，遠方有風車"], ["pz_041", "北極的冰原，北極熊和北極狐，天上有極光"], ["pz_042", "南極的企鵝群和大冰山"], ["pz_043", "雪地裡的馴鹿拉著小雪橇"], ["pz_044", "沙漠的金色沙丘，駱駝隊伍走過"], ["pz_045", "仙人掌花開的沙漠，小蜥蜴和跳鼠"], ["pz_046", "綠洲旁邊的棕櫚樹和小水池"], ["pz_047", "雪屋旁邊的海豹和小魚"], ["pz_048", "高山上的雪地，雪羊在岩石上跳"], ["pz_049", "春天的櫻花步道，小動物們野餐"], ["pz_050", "端午節的龍舟比賽（動物划船）"], ["pz_051", "夏天的海邊，沙堡和貝殼"], ["pz_052", "中秋節的月亮和柚子，小兔子賞月"], ["pz_053", "秋天的稻田和稻草人，小鳥飛過"], ["pz_054", "冬天的溫泉，小猴子泡溫泉"], ["pz_055", "元宵節的燈籠街，每個燈籠是動物的形狀"], ["pz_056", "過年的熱鬧早市，動物們買年貨"], ["pz_057", "滿天星星的露營地，帳篷和營火"], ["pz_058", "月亮下的海邊，海龜媽媽上岸生蛋"], ["pz_059", "夜晚的城市屋頂，貓咪看星星"], ["pz_060", "流星雨下的山頂，小動物們許願"], ["pz_061", "夜裡的森林，螢火蟲排成小路"], ["pz_062", "望遠鏡看到的土星和月亮（可愛風格）"], ["pz_063", "夜晚的水族館隧道，大魚游過頭頂"], ["pz_064", "聖誕夜的小屋，窗外下雪，動物圍著樹"], ["pz_065", "熱鬧的火車站，各種顏色的火車"], ["pz_066", "港口裡的大船、漁船和海鷗"], ["pz_067", "彩色的小鎮街道，麵包店、花店和書店"], ["pz_068", "遊樂園的摩天輪、旋轉木馬和雲霄飛車"], ["pz_069", "消防車、救護車和警車排排站"], ["pz_070", "飛機場的跑道，飛機起飛"], ["pz_071", "腳踏車小路穿過稻田"], ["pz_072", "未來城市，會飛的公車和空中花園"], ["pz_073", "恐龍時代的叢林，大恐龍和小恐龍"], ["pz_074", "火山旁邊的翼龍在天上飛"], ["pz_075", "恐龍蛋孵出小恐龍"], ["pz_076", "博物館裡的恐龍化石和小朋友"], ["pz_077", "長毛象在冰河時期的雪地"], ["pz_078", "古代的海底，菊石和三葉蟲"], ["pz_079", "時光機飛過不同的年代（可愛風格）"], ["pz_080", "原始人的洞穴壁畫和營火（可愛風格）"]];
+const PZN={};PZS.forEach(x=>PZN[x[0]]=x[1]);
+function bpose(pose,size){const f='buddy_'+buddy().id+'_'+pose+'.png';return QART[f]?qimg(f,size):art(buddy().id,size)}
+function qSwap(){document.querySelectorAll('svg.cp[data-q]').forEach(s=>{const f=s.getAttribute('data-q');if(QART[f]){const z=+s.getAttribute('width')||96;s.outerHTML=qimg(f,z)}});
+  document.querySelectorAll('[data-bpose]').forEach(e=>{const f='buddy_'+buddy().id+'_'+e.dataset.bpose+'.png';if(QART[f]&&!e.querySelector('img[src$="'+f+'"]')){const z=+e.dataset.bsize||84;e.innerHTML=qimg(f,z)}});
+  document.querySelectorAll('[data-badge]').forEach(e=>{const f='badge_'+e.dataset.badge+'.png';if(QART[f])e.innerHTML=qimg(f,64)})}
+
+window.qSwap=qSwap;window.bpose=bpose;
 loadV();if(synth){try{synth.onvoiceschanged=loadV}catch(e){}setTimeout(loadV,800)}
 home();
 
