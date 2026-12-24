@@ -117,7 +117,9 @@ function loadV(){
 }
 $('voice').onchange=e=>{cfg.voice=e.target.value;keep();say('This is my voice. three, father, city.','en').catch(()=>{})};
 const vEn=()=>voices.find(v=>v.name===cfg.voice)||voices.find(v=>/^en[-_]US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
-const vZh=()=>voices.find(v=>/^zh[-_](TW|Hant)/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang)&&!/CN|Hans/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang));
+const ZH_ODD=/^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/i;
+function zhScore(v){const l=String(v.lang||'').replace(/_/g,'-').toLowerCase(),n=String(v.name||''),u=String(v.voiceURI||'');let s;if(/^(zh|cmn)(-hant)?-tw/.test(l))s=100;else if(/^zh-hant/.test(l))s=90;else if(/^(zh-hk|zh-mo|yue)/.test(l))s=5;else if(/^(zh|cmn)/.test(l))s=40;else return -1;if(ZH_ODD.test(n)||/eloquence/i.test(u))s-=80;if(/premium|高品質/i.test(n+' '+u))s+=30;else if(/enhanced|加強|增強/i.test(n+' '+u))s+=20;if(/natural/i.test(n))s+=25;else if(/online/i.test(n))s+=15;if(/mei-?jia|美佳/i.test(n))s+=10;if(/google/i.test(n))s+=8;return s}
+const vZh=()=>{let k='';try{k=localStorage.getItem('zh-voice-v1')||''}catch(e){}const L=voices.map(v=>[zhScore(v),v]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);return (k&&L.find(v=>v.voiceURI===k))||L[0]};
 
 let run=0,paused=false,cur=null,lastWake=null;
 const HELD=new Set();

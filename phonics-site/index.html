@@ -752,6 +752,45 @@ a.dictlink{text-decoration:none;color:inherit;margin-top:10px}
 .tabbar.t6 button{font-size:15px;min-height:64px;padding:0}
 .tabbar.t6 svg{width:28px;height:28px}
 
+/* ---------- 背景音樂 ---------- */
+.musbtn{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;padding:0}
+.musbtn svg{width:24px;height:24px}
+@media (max-width:600px){header h1{flex-shrink:8}header .kid{flex-shrink:0}.musbtn{width:40px;height:40px;min-height:40px}.musbtn svg{width:21px;height:21px}}
+.musbtn.off{opacity:.7}
+.muspop{position:fixed;z-index:60;top:72px;right:max(3vw,10px);width:min(330px,calc(100vw - 20px));background:#fffaf0;color:#23323a;border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px 16px 12px;font-size:17px}
+.muspop[hidden]{display:none}
+.mus-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.mus-h b{font-size:20px}
+.mus-x{min-width:44px;min-height:44px;border-radius:999px;background:#eee4d0;font-size:18px}
+.mus-big{width:100%;min-height:52px;border-radius:14px;background:#e9e1d1;font-weight:800;font-size:18px;margin-bottom:10px}.mus-big.on{background:#2f8f83;color:#fff}
+.mus-vol{display:block;font-weight:700}.mus-vol input{width:100%;height:36px;accent-color:#2f8f83}
+.mus-n{margin:6px 0 0;font-size:13px;opacity:.7;line-height:1.4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .muspop{background:#1d3b44;color:#fbf3de}
+  :root:not([data-theme=light]) .mus-x,:root:not([data-theme=light]) .mus-big{background:#2a525d;color:#fbf3de}
+  :root:not([data-theme=light]) .mus-big.on{background:#2f8f83}}
+
+/* ---------- 放鬆一下 ---------- */
+.rlx{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(#24305e,#3b3f7a 55%,#4f6a8f);color:#f4f1ff;overflow:auto}
+.rlx[hidden]{display:none}
+html.rlx-open,html.rlx-open body{overflow:hidden}
+.rlx-top{width:100%;max-width:720px;display:flex;align-items:center;gap:12px}.rlx-top b{font-size:22px}
+.rlx button{font-family:inherit;border:0;cursor:pointer;color:inherit}
+.rlx-back{min-height:48px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.16);font-weight:800;font-size:18px}
+.rlx-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:300px}
+.rlx-ring{position:relative;flex:none;width:min(72vw,300px,42vh);height:min(72vw,300px,42vh);display:grid;place-items:center}
+.rlx-c{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#d9cff7,#9d8ee0 60%,#7e72cf);box-shadow:0 0 60px rgba(185,167,236,.6);transform:scale(.55);transition:transform 4s ease-in-out}
+.rlx-c.big{transform:scale(1)}
+.rlx-t{position:relative;font-size:32px;font-weight:800;color:#2d2560;letter-spacing:.1em}
+.rlx-hint{margin:0;text-align:center;font-size:17px;opacity:.85;max-width:22em}
+.rlx-time{width:100%;max-width:420px;display:grid;gap:6px;text-align:center;font-weight:800;font-size:20px}
+.rlx-time i{display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}.rlx-time i b{display:block;height:100%;width:100%;background:#b9a7ec;border-radius:9px;transition:width .5s linear}
+.rlx-snd{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px}
+.rlx-snd button{min-height:56px;border-radius:16px;background:rgba(255,255,255,.12);font-weight:800;font-size:18px;opacity:.7}
+.rlx-snd button.on{background:rgba(185,167,236,.45);opacity:1;box-shadow:inset 0 0 0 2px #d9cff7}
+.rlx-done{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,22,52,.72);padding:20px}.rlx-done[hidden]{display:none}
+.rlx-done>div{background:#f6f2ff;color:#2d2560;border-radius:24px;padding:24px;max-width:360px;width:100%;text-align:center}
+.rlx-done p{margin:0 0 14px;font-size:17px}.rlx-done .rlx-big{font-size:26px;font-weight:800;margin-bottom:6px}
+.rlx-go,.rlx-more{display:block;width:100%;min-height:54px;border-radius:16px;font-weight:800;font-size:19px;margin-top:10px}
+.rlx-go{background:#2f8f83;color:#fff!important}.rlx-more{background:#e6defa}
 </style>
 </head>
 <body>
@@ -960,13 +999,13 @@ a.dictlink{text-decoration:none;color:inherit;margin-top:10px}
     const emit=(list,x)=>list.forEach(f=>{try{f(x)}catch(e){}});
     return {
       onPartial(f){P.push(f)},onFinal(f){F.push(f)},onState(f){S.push(f)},
-      start(opt){opt=opt||{};return quietTTS().then(()=>new Promise((res,rej)=>{
+      start(opt){opt=opt||{};window.__micOn=true;return quietTTS().then(()=>new Promise((res,rej)=>{
         if(rec){try{rec.abort()}catch(e){}if(rec&&rec.__end)rec.__end('hidden');rec=null}
-        let r;try{r=new SR()}catch(e){return rej(err('error'))}
+        let r;try{r=new SR()}catch(e){window.__micOn=false;return rej(err('error'))}
         rec=r;r.lang='en-US';r.interimResults=true;r.continuous=!!opt.long;r.maxAlternatives=1;
         let started=false,ended=false,finalText='',live='',why='';
         /* iPad / iPhone 有時不會送出 onstart 或 onend，這裡自己收尾，畫面才不會卡住 */
-        const finish=reason=>{if(ended)return;ended=true;clearTimeout(t0);clearTimeout(t1);if(rec===r)rec=null;setTimeout(()=>{try{r.abort()}catch(e){}},0);
+        const finish=reason=>{if(ended)return;ended=true;window.__micOn=false;clearTimeout(t0);clearTimeout(t1);if(rec===r)rec=null;setTimeout(()=>{try{r.abort()}catch(e){}},0);
           if(!started){rej(err(reason==='hidden'?'dismissed':reason==='not_granted'?'not_granted':'error'));return}
           const txt=finalText||live.trim();if(txt)emit(F,{text:txt});emit(S,{state:'idle',reason:reason||(why==='aborted'?'hidden':why)})};
         r.__end=finish;
@@ -1058,22 +1097,53 @@ let voices=[];
 const loadV=()=>{try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}};
 loadV(); if(synth){try{synth.onvoiceschanged=loadV}catch(e){}}
 const vEn=()=>voices.find(v=>/^en[-_]US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
-const vZh=()=>voices.find(v=>/^zh[-_](TW|Hant)/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang)&&!/CN|Hans/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang));
+/* ---------- 中文聲音：挑台灣口音、避開 iPad 的特效聲音 ---------- */
+const ZHV_KEY='zh-voice-v1';
+const ZH_ODD=/^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Junior|Kathy|Ralph|Fred)\b/i;
+function zhScore(v){const l=String(v.lang||'').replace(/_/g,'-').toLowerCase(),n=String(v.name||''),u=String(v.voiceURI||'');let s;
+  if(/^(zh|cmn)(-hant)?-tw/.test(l))s=100;else if(/^zh-hant/.test(l))s=90;else if(/^(zh-hk|zh-mo|yue)/.test(l))s=5;else if(/^(zh|cmn)/.test(l))s=40;else return -1;
+  if(ZH_ODD.test(n)||/eloquence|speech\.synthesis\.voice\./i.test(u))s-=80;
+  if(/premium|高品質/i.test(n+' '+u))s+=30;else if(/enhanced|加強|增強/i.test(n+' '+u))s+=20;
+  if(/natural/i.test(n))s+=25;else if(/online/i.test(n))s+=15;
+  if(/mei-?jia|美佳/i.test(n))s+=10;if(/google/i.test(n))s+=8;
+  return s}
+let zhL=[],zhLFor=null;
+function zhVoices(){if(zhLFor!==voices){zhLFor=voices;zhL=voices.map(v=>[zhScore(v),v]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}return zhL}
+function zhPick(){try{return localStorage.getItem(ZHV_KEY)||''}catch(e){return ''}}
+const vZh=()=>{const L=zhVoices(),k=zhPick();return (k&&L.find(v=>v.voiceURI===k||v.name===k))||L[0]};
+function zhVName(v){const l=String(v.lang).replace(/_/g,'-').toUpperCase();const p=/TW|HANT/.test(l)?'台灣':/HK|MO|YUE/.test(l)?'香港':'大陸';const q=/premium|高品質/i.test(v.name+' '+v.voiceURI)?'・高品質':/enhanced|加強|增強/i.test(v.name+' '+v.voiceURI)?'・加強版':'';return v.name.replace(/\s*[\(（].*$/,'')+'（'+p+q+'）'}
+/* 中文要唸的字整理一下：符號唸成中文、去掉表情符號和多的空格 */
+function zhN(t){let s=String(t).replace(/<[a-zA-Z\/][^>]*>/g,'');
+  s=s.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}★☆▶◀←→✓✕⌫✎✏✂▦❚♪♫]/gu,'');
+  for(let i=0;i<3;i++)s=s.replace(/(\d),(\d{3})/g,'$1$2');
+  s=s.replace(/(\d+(?:\.\d+)?)\s*[%％]/g,'百分之$1').replace(/(\d)\s*°/g,'$1度');
+  s=s.replace(/×/g,'乘以').replace(/÷/g,'除以').replace(/−/g,'減').replace(/[＝=]/g,'等於').replace(/[＋+]/g,'加')
+   .replace(/≈/g,'大約是').replace(/≥/g,'大於或等於').replace(/≤/g,'小於或等於').replace(/[>＞]/g,'大於').replace(/[<＜]/g,'小於')
+   .replace(/□/g,'方格').replace(/∠/g,'角').replace(/△/g,'三角形').replace(/[＿_]{2,}/g,'，什麼，').replace(/…+|\.{3,}/g,'，').replace(/[–—]+/g,'，');
+  s=s.replace(/([\u3000-\u9fff\uff00-\uffef])\s+(?=[\d\u3000-\u9fff\uff00-\uffef])/g,'$1').replace(/(\d)\s+(?=[\u3000-\u9fff\uff00-\uffef])/g,'$1');
+  return s.replace(/\s+/g,' ').replace(/^[，、。\s]+/,'').trim()}
+const ZH_RATE={slow2:.85,slow:.93,norm:1};
+const zhRate=()=>{try{return ZH_RATE[prog&&prog.speed]||ZH_RATE.slow}catch(e){return ZH_RATE.slow}};
+function zhVoiceSeg(){const L=zhVoices().filter(v=>zhScore(v)>25),k=zhPick();
+  if(!L.length)return `<h4>中文聲音</h4><p class="tip">這台裝置找不到台灣中文的聲音。iPad：設定 › 輔助使用 › 朗讀內容 › 聲音 › 中文（台灣），下載「美佳」。</p>`;
+  return `<h4>中文聲音</h4><select class="zhvSel" style="font-size:17px;padding:8px;border-radius:10px;max-width:100%"><option value="">自動（${zhVName(L[0])}）</option>${L.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}" ${k===v.voiceURI?'selected':''}>${zhVName(v)}</option>`).join('')}</select>
+  <p class="tip" style="font-size:14px">想要更自然：iPad 到 設定 › 輔助使用 › 朗讀內容 › 聲音 › 中文（台灣），下載「美佳（加強版）」，回來再選它。</p>`}
 let tts=null;
 const SPEEDS={slow2:{name:'很慢',v:.75},slow:{name:'慢',v:.88},norm:{name:'正常',v:1}};
 const SPEED=()=>{try{return (SPEEDS[prog&&prog.speed]||SPEEDS.slow).v}catch(e){return SPEEDS.slow.v}};
-function speedSeg(){return `<h4>說話速度</h4><div class="seg spd">${Object.keys(SPEEDS).map(k=>`<button class="${(prog.speed||'slow')===k?'on':''}" data-sp="${k}">${SPEEDS[k].name}</button>`).join('')}</div>`}
-function bindSpeed(root,after){root.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{prog.speed=b.dataset.sp;save();after&&after();hush();sayMixed('這樣的速度可以嗎？cat, bed, pig.')})}
+function speedSeg(){return `<h4>說話速度</h4><div class="seg spd">${Object.keys(SPEEDS).map(k=>`<button class="${(prog.speed||'slow')===k?'on':''}" data-sp="${k}">${SPEEDS[k].name}</button>`).join('')}</div>`+zhVoiceSeg()}
+function bindSpeed(root,after){root.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{prog.speed=b.dataset.sp;save();after&&after();hush();sayMixed('這樣的速度可以嗎？cat, bed, pig.')});root.querySelectorAll('.zhvSel').forEach(s=>s.onchange=()=>{try{s.value?localStorage.setItem(ZHV_KEY,s.value):localStorage.removeItem(ZHV_KEY)}catch(e){}hush();sayMixed('你好，我是新的中文聲音。三分之二加六分之一，等於六分之五。')})}
 const UTTS=new Set();let ttsStuck=0,stuckAt=0;
 /* 等語音真的停下來（iPad 的 cancel 不是馬上生效），最多等 ms 毫秒 */
 async function quiet(ms=700){const end=Date.now()+ms;while(synth&&Date.now()<end){let busy=false;try{busy=synth.speaking||synth.pending}catch(e){}if(!busy)break;await wait(60)}}
 function say(text,lang='en',rate=1){
   return lastSay=new Promise(res=>{
+    if(lang!=='en')text=zhN(text);
     if(!text) return res();
     const v=lang==='en'?vEn():vZh();
     if(synth&&v&&(ttsStuck<3||Date.now()-stuckAt>20000)){
       try{
-        const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=(lang==='en'?.8:.85)*rate*SPEED();
+        const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=lang==='en'?.8*rate*SPEED():zhRate()*rate;
         let done=false,began=false;const tm=setTimeout(()=>fin(),2500+text.length*(lang==='en'?330:380)/(rate*SPEED()));
         /* 一秒半都沒開始唸，就當作語音卡住：清掉重來，連續三次就改成不出聲，不讓畫面停住 */
         const t0=setTimeout(()=>{if(!began&&!done){ttsStuck++;stuckAt=Date.now();try{synth.cancel()}catch(e){}fin()}},1500);
@@ -1085,7 +1155,7 @@ function say(text,lang='en',rate=1){
       }catch(e){}
     }
     if(tts){
-      const r=Math.max(.7,Math.min(1.5,(lang==='en'?.8:.85)*rate*SPEED()));
+      const r=Math.max(.7,Math.min(1.5,lang==='en'?.8*rate*SPEED():zhRate()*rate));
       tts.speak(text,{language:lang==='en'?'en':'zh-TW',rate:r}).then(res,res);return;
     }
     setTimeout(res,lang==='en'?900:Math.min(5000,700+text.length*140));
@@ -1095,13 +1165,13 @@ let LBL=0;
 function hush(){sayTok++;if(Date.now()<LBL)return;try{synth&&synth.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}}
 let lastSay=Promise.resolve(),sayTok=0;
 function mixSegs(text){
-  const out=[];const re=/[A-Za-z](?:[A-Za-z'\- ]*[A-Za-z])?/g;let m,last=0;const t=String(text).replace(/[（(]第 \d 次[^）)]*[）)]/g,'');
+  const out=[];const re=/[A-Za-z](?:[A-Za-z'\- ]*[A-Za-z])?/g;let m,last=0;const t=String(text).replace(/<[a-zA-Z\/][^>]*>/g,'').replace(/[（(]第 \d 次[^）)]*[）)]/g,'');
   while((m=re.exec(t))){const zh=t.slice(last,m.index);if(/[\u4e00-\u9fff0-9]/.test(zh))out.push([zh,'zh']);out.push([m[0].replace(/\s*-\s*/g,' '),'en']);last=m.index+m[0].length}
   const rest=t.slice(last);if(/[\u4e00-\u9fff0-9]/.test(rest))out.push([rest,'zh']);return out;
 }
 async function sayMixed(text,tok){
   if(tok==null){hush();tok=sayTok}
-  for(const [seg,lang] of mixSegs(text)){if(tok!==sayTok)return;await say(seg,lang,lang==='en'?.9:1);if(tok!==sayTok)return;await wait(180);}
+  for(const [seg,lang] of mixSegs(text)){if(tok!==sayTok)return;await say(seg,lang,lang==='en'?.9:1);if(tok!==sayTok)return;await wait(90);}
 }
 let expChain=Promise.resolve();
 function explain(text){setTimeout(()=>{const t=sayTok;expChain=expChain.then(async()=>{await lastSay.catch(()=>{});if(t!==sayTok)return;await wait(250);if(t!==sayTok)return;await sayMixed(text,t)}).catch(()=>{})},0)}
@@ -3824,7 +3894,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const mh=s=>esc(s).replace(/\{(?:(\d+)又)?([\d□]+)\/(\d+)\}/g,(m,w,n,d)=>`${w?`<span class="mw">${w}</span>`:''}<span class="mf"><span>${n}</span><span>${d}</span></span>`);
 const ms=s=>String(s).replace(/\{(?:(\d+)又)?([\d□]+)\/(\d+)\}/g,(m,w,n,d)=>`${w?w+'又':''}${d}分之${n}`)
   .replace(/×/g,' 乘以 ').replace(/÷/g,' 除以 ').replace(/＋|\+/g,' 加 ').replace(/−/g,' 減 ').replace(/＝|=/g,' 等於 ')
-  .replace(/□/g,'方格').replace(/∠/g,'角').replace(/°/g,'度').replace(/[<>]/g,' ');
+  .replace(/□/g,'方格').replace(/∠/g,'角').replace(/°/g,'度');
 /* 孩子打的答案 */
 function parse(t){
   t=String(t||'').replace(/\s+/g,'').replace(/又/g,'又');if(!t)return null;
@@ -7498,6 +7568,219 @@ route();
   setTimeout(check,20000);
   setInterval(check,20*60*1000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+})();
+</script>
+<script>
+/* ---------- 背景音樂（全部是這個網頁自己用 Web Audio 即時合成的，沒有用任何歌曲或錄音） ----------
+   輕快：C 大調五聲音階的柔和撥弦＋木琴旋律＋輕沙鈴，和弦循環、旋律每次隨機
+   放鬆：低音長音＋頌缽聲（冥想）、合成雨聲（濾波雜訊＋雨滴）
+   規則：第一次點畫面才會開始（瀏覽器規定）；老師說話時音樂自動變小，開麥克風時暫停；切到背景就停；設定存在這台裝置 */
+(function(){
+  const KEYM='site-music-v1';
+  const st={on:true,vol:35,relax:false,med:true,rain:true};
+  try{Object.assign(st,JSON.parse(localStorage.getItem(KEYM)||'{}'))}catch(e){}
+  st.relax=false;let room=null;
+  const saveM=()=>{try{localStorage.setItem(KEYM,JSON.stringify(Object.assign({},st,{relax:false},room?{on:room.on}:{})))}catch(e){}};
+  const AC=window.AudioContext||window.webkitAudioContext;
+  let ctx=null,out=null,duck=null,dry=null,wet=null,busL=null,busM=null,busR=null,noiseBuf=null,tick=null,rainNodes=null,droneNodes=null;
+  const mtof=m=>440*Math.pow(2,(m-69)/12);
+  const volG=()=>Math.pow(st.vol/100,2)*.9;
+  function impulse(sec,decay){const n=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(2,n,ctx.sampleRate);
+    for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,decay)}return b}
+  function pink(sec){const n=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);
+    let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+    for(let i=0;i<n;i++){const w=Math.random()*2-1;b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;
+      d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}
+    /* 頭尾接起來，循環時不會有喀一聲 */
+    const f=Math.floor(ctx.sampleRate*.05);for(let i=0;i<f;i++){const a=i/f;d[i]=d[i]*a+d[n-f+i]*(1-a)}
+    return b}
+  function init(){
+    if(ctx||!AC)return !!ctx;
+    try{ctx=new AC()}catch(e){ctx=null;return false}
+    const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;
+    out=ctx.createGain();out.gain.value=0;duck=ctx.createGain();duck.gain.value=1;
+    out.connect(duck);duck.connect(comp);comp.connect(ctx.destination);
+    const rev=ctx.createConvolver();rev.buffer=impulse(3.2,2.6);wet=ctx.createGain();wet.gain.value=.32;rev.connect(wet);wet.connect(out);
+    dry=ctx.createGain();dry.connect(out);
+    const mk=()=>{const g=ctx.createGain();g.gain.value=0;g.connect(dry);g.connect(rev);return g};
+    busL=mk();busM=mk();busR=ctx.createGain();busR.gain.value=0;busR.connect(out);
+    noiseBuf=pink(4);
+    return true}
+
+  /* ---- 音色 ---- */
+  function pluck(t,m,v,bus,dec){const f=mtof(m);dec=dec||.9;
+    const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dec);
+    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(5000,f*5);lp.connect(g);g.connect(bus);
+    const o1=ctx.createOscillator();o1.type='triangle';o1.frequency.value=f;o1.connect(lp);
+    const o2=ctx.createOscillator(),g2=ctx.createGain();o2.type='sine';o2.frequency.value=f*2;g2.gain.setValueAtTime(.35,t);g2.gain.exponentialRampToValueAtTime(.001,t+dec*.4);o2.connect(g2);g2.connect(lp);
+    [o1,o2].forEach(o=>{o.start(t);o.stop(t+dec+.05)})}
+  function mallet(t,m,v,bus){const f=mtof(m);
+    const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+1.4);g.connect(bus);
+    const o1=ctx.createOscillator();o1.type='sine';o1.frequency.value=f;o1.connect(g);
+    const o2=ctx.createOscillator(),g2=ctx.createGain();o2.type='sine';o2.frequency.value=f*4;g2.gain.setValueAtTime(.25,t);g2.gain.exponentialRampToValueAtTime(.001,t+.25);o2.connect(g2);g2.connect(g);
+    [o1,o2].forEach(o=>{o.start(t);o.stop(t+1.5)})}
+  function pad(t,ms,dur,v,bus,cut){
+    const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+dur*.35);g.gain.linearRampToValueAtTime(v*.8,t+dur*.75);g.gain.linearRampToValueAtTime(.0001,t+dur+.6);
+    const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=cut||900;lp.Q.value=.3;lp.connect(g);g.connect(bus);
+    ms.forEach((m,i)=>[-4,4].forEach(dt=>{const o=ctx.createOscillator();o.type=i?'triangle':'sine';o.frequency.value=mtof(m);o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+dur+.7)}))}
+  function bass(t,m,v,bus,dur){const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+dur);g.connect(bus);
+    const o=ctx.createOscillator();o.type='sine';o.frequency.value=mtof(m);o.connect(g);o.start(t);o.stop(t+dur+.05)}
+  function shaker(t,v,bus){const s=ctx.createBufferSource();s.buffer=noiseBuf;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=7000;
+    const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.07);
+    s.connect(hp);hp.connect(g);g.connect(bus);s.start(t,Math.random()*3,.1)}
+  function bowl(t,m,v,bus){const f=mtof(m);
+    [[1,1,9],[2.76,.45,6],[5.4,.22,3.5],[8.93,.1,2]].forEach(([r,a,d])=>[0,.6].forEach(beat=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f*r+beat;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*a*.5,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+      o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.1)}))}
+
+  /* ---- 輕快：和弦循環，旋律每次不一樣 ---- */
+  const CH={C:[48,[60,64,67]],Am:[45,[57,60,64]],F:[41,[53,57,60]],G:[43,[55,59,62]],Dm:[38,[50,53,57]],Em:[40,[52,55,59]]};
+  const PROG=[['C','G','Am','F'],['F','C','Dm','G'],['C','Am','F','G'],['Am','F','C','G']];
+  const PENTA=[67,69,72,74,76,79,81,84];
+  const BPM=88,EI=60/BPM/2;
+  let lt=0,step=0,pIdx=0,mel=4,restBars=0;
+  const ARP=[[0,1,2,1,3,2,1,2],[0,2,1,2,3,1,2,1],[0,1,2,3,2,1,2,0]];let arp=ARP[0];
+  function lightStep(t){
+    const bar=Math.floor(step/8),e=step%8,prog=PROG[pIdx%PROG.length],name=prog[bar%4],[root,tri]=CH[name];
+    if(e===0){
+      if(bar%4===0&&bar>0&&step%32===0){} 
+      pad(t,tri,EI*8,.035,busL,800);bass(t,root,.11,busL,EI*6);
+      if(Math.random()<.4)arp=ARP[Math.floor(Math.random()*ARP.length)];
+      restBars=Math.random()<.22?1:0;}
+    if(e===4)bass(t,root+7,.06,busL,EI*3);
+    const tones=[tri[0]+12,tri[1]+12,tri[2]+12,tri[0]+24];
+    if(Math.random()<.88)pluck(t,tones[arp[e]],e%2?.045:.07,busL,.8);
+    if(e%2===1)shaker(t,e===3||e===7?.03:.018,busL);
+    if(!restBars&&(e===0||e===3||e===4||e===6)&&Math.random()<(e===0?.75:.45)){
+      mel=Math.max(0,Math.min(PENTA.length-1,mel+[-2,-1,-1,0,1,1,2][Math.floor(Math.random()*7)]));
+      let n=PENTA[mel];if(e===0){const ct=tri.map(x=>x+12).concat(tri.map(x=>x+24));n=ct.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a);mel=PENTA.indexOf(n)>=0?PENTA.indexOf(n):mel}
+      mallet(t,n,.085,busL)}
+    step++;if(step%32===0)pIdx++;}
+
+  /* ---- 冥想：長音＋頌缽 ---- */
+  let nextBowl=0,nextPad=0,padI=0;
+  const MPAD=[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,67]];
+  function medTick(t){
+    if(t>=nextPad){pad(t,MPAD[padI%4],14,.03,busM,650);padI++;nextPad=t+12}
+    if(t>=nextBowl){bowl(t,[60,67,72,76,69,74][Math.floor(Math.random()*6)],.12,busM);nextBowl=t+7+Math.random()*7}}
+  function startDrone(){if(droneNodes)return;const g=ctx.createGain();g.gain.value=.05;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;lp.connect(g);g.connect(busM);
+    const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.05;lg.gain.value=160;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
+    const os=[36,43,48].map((m,i)=>{const o=ctx.createOscillator();o.type=i?'triangle':'sine';o.frequency.value=mtof(m);o.detune.value=(i-1)*3;o.connect(lp);o.start();return o});
+    droneNodes={g,os:os.concat([lfo])}}
+  function stopDrone(){if(!droneNodes)return;const d=droneNodes;droneNodes=null;const t=ctx.currentTime;d.g.gain.setTargetAtTime(0,t,.5);d.os.forEach(o=>{try{o.stop(t+3)}catch(e){}})}
+
+  /* ---- 雨聲 ---- */
+  let nextDrop=0;
+  function startRain(){if(rainNodes)return;const t=ctx.currentTime,rg=ctx.createGain();rg.gain.value=0;rg.gain.setTargetAtTime(1,t,1.2);rg.connect(busR);
+    const mkLayer=(type,freq,q,gain)=>{const s=ctx.createBufferSource();s.buffer=noiseBuf;s.loop=true;const f=ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=ctx.createGain();g.gain.value=gain;s.connect(f);f.connect(g);g.connect(rg);s.start(t,Math.random()*3);return [s,g]};
+    const [s1]=mkLayer('bandpass',2600,.6,.55),[s2]=mkLayer('lowpass',500,.5,.5),[s3,g3]=mkLayer('highpass',6500,.4,.12);
+    const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.07;lg.gain.value=.08;lfo.connect(lg);lg.connect(g3.gain);lfo.start();
+    rainNodes={rg,srcs:[s1,s2,s3,lfo]}}
+  function stopRain(){if(!rainNodes)return;const r=rainNodes;rainNodes=null;const t=ctx.currentTime;r.rg.gain.setTargetAtTime(0,t,.6);r.srcs.forEach(s=>{try{s.stop(t+4)}catch(e){}})}
+  function drops(t,until){if(!rainNodes)return;if(nextDrop<t)nextDrop=t;while(nextDrop<until){const s=ctx.createBufferSource();s.buffer=noiseBuf;
+      const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800+Math.random()*4200;bp.Q.value=4+Math.random()*6;
+      const g=ctx.createGain(),v=.02+Math.random()*.07,x=nextDrop;g.gain.setValueAtTime(.0001,x);g.gain.exponentialRampToValueAtTime(v,x+.003);g.gain.exponentialRampToValueAtTime(.0001,x+.02+Math.random()*.03);
+      const pn=ctx.createStereoPanner?ctx.createStereoPanner():null;s.connect(bp);bp.connect(g);if(pn){pn.pan.value=Math.random()*1.6-.8;g.connect(pn);pn.connect(rainNodes.rg)}else g.connect(rainNodes.rg);
+      s.start(x,Math.random()*3,.06);nextDrop+=.02+Math.random()*.09}}
+
+  /* ---- 排程 ---- */
+  function loop(){if(!ctx||ctx.state!=='running')return;const now=ctx.currentTime,ahead=now+.35;
+    if(!st.relax){if(lt<now)lt=now+.05;while(lt<ahead){lightStep(lt);lt+=EI*(step%2?.94:1.06)}}
+    else{if(st.med)medTick(now+.1);drops(now,ahead)}}
+  function apply(fade){if(!ctx)return;const t=ctx.currentTime,k=fade==null?.6:fade;
+    out.gain.setTargetAtTime(st.on?volG():0,t,.25);
+    busL.gain.setTargetAtTime(st.relax?0:1.6,t,k);
+    busM.gain.setTargetAtTime(st.relax&&st.med?1:0,t,k);
+    busR.gain.setTargetAtTime(st.relax&&st.rain?1:0,t,k);
+    wet.gain.setTargetAtTime(st.relax?.45:.3,t,k);
+    if(st.on&&st.relax&&st.rain)startRain();else stopRain();
+    if(st.on&&st.relax&&st.med)startDrone();else stopDrone();
+    if(st.relax){nextBowl=Math.max(nextBowl,t+1.5);if(nextPad<t)nextPad=t}else{lt=Math.max(lt,t+.1)}}
+  function run(){if(!st.on)return;if(!init())return;
+    const go=()=>{apply();if(!tick)tick=setInterval(loop,90)};
+    if(ctx.state!=='running')ctx.resume().then(go,()=>{});else go()}
+  function halt(){if(tick){clearInterval(tick);tick=null}if(ctx){apply(.2);const c=ctx;setTimeout(()=>{if(!st.on&&c.state==='running')c.suspend().catch(()=>{})},900)}}
+
+  /* ---- 老師說話時變小聲，開麥克風時停下來 ---- */
+  let micHeld=false;
+  setInterval(()=>{if(!ctx||!st.on)return;const t=ctx.currentTime;
+    const mic=!!window.__micOn;let talk=false;try{const s=window.speechSynthesis;talk=!!(s&&(s.speaking||s.pending))}catch(e){}
+    if(mic){if(!micHeld){micHeld=true;duck.gain.setTargetAtTime(0,t,.05);setTimeout(()=>{if(micHeld&&ctx.state==='running')ctx.suspend().catch(()=>{})},250)}return}
+    if(micHeld){micHeld=false;ctx.resume().catch(()=>{})}
+    duck.gain.setTargetAtTime(talk?.22:1,ctx.currentTime,talk?.08:.6)},150);
+  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend().catch(()=>{});else if(st.on&&!micHeld)ctx.resume().catch(()=>{})});
+  /* 第一次點畫面才開始（iPad 規定要點一下） */
+  const first=()=>{if(st.on)run()};
+  ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,first,{capture:true,passive:true}));
+
+  window.SiteMusic={get:()=>Object.assign({},st),
+    set(p){if(room&&'on' in p){room.on=p.on;delete p.on}Object.assign(st,p);saveM();if(st.on)run();else halt();if(ctx)apply();paint()},
+    /* 放鬆一下：進去時放冥想和雨聲（就算練習音樂關著），出來時回到原本的樣子 */
+    room(open){if(open&&!room){room={on:st.on};st.relax=true;st.on=true;run();if(ctx)apply(1.2)}
+      else if(!open&&room){st.on=room.on;room=null;st.relax=false;if(st.on)run();else halt();if(ctx)apply(1.2)}paint()},
+    chime(){if(!ctx||ctx.state!=='running')return;const t=ctx.currentTime+.05;bowl(t,72,.16,dry);bowl(t+.9,79,.1,dry)},
+    _ctx:()=>ctx};
+
+  /* ---- 音樂按鈕和小面板 ---- */
+  const IC={note:'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M9 17.5V6.2l10-2.4v11.2"/><path d="M9 6.2l10-2.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9 17V6.5M19 14.5V4" stroke="currentColor" stroke-width="2.2"/><ellipse cx="6.6" cy="17.6" rx="3.2" ry="2.5" fill="currentColor"/><ellipse cx="16.6" cy="15" rx="3.2" ry="2.5" fill="currentColor"/></svg>',
+    rain:'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 15a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.7 7.5 3.8 3.8 0 0 1 17.5 15z"/><path d="M8 18l-1 3M12.5 18l-1 3M17 18l-1 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    off:'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 17V6.5l10-2.4V14" stroke="currentColor" stroke-width="2.2" fill="none"/><ellipse cx="6.6" cy="17.6" rx="3.2" ry="2.5" fill="currentColor"/><ellipse cx="16.6" cy="15" rx="3.2" ry="2.5" fill="currentColor"/><path d="M3.5 3.5l17 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
+  function paint(){const b=document.getElementById('musBtn');if(b){b.classList.toggle('off',!st.on);b.setAttribute('aria-label',st.on?'音樂：開':'音樂：關');b.innerHTML=st.on?(st.relax?IC.rain:IC.note):IC.off}
+    const p=document.getElementById('musPop');if(!p||p.hidden)return;
+    const on=room?room.on:st.on;p.querySelector('[data-m=on]').textContent=on?'🎵 音樂開著':'🔇 音樂關了';p.querySelector('[data-m=on]').classList.toggle('on',on);
+    p.querySelector('input[type=range]').value=st.vol;p.querySelector('.mus-v').textContent=st.vol}
+  function ui(){
+    const hdr=document.querySelector('header');if(!hdr||document.getElementById('musBtn'))return;
+    const b=document.createElement('button');b.id='musBtn';b.className='musbtn';b.type='button';
+    const kid=document.getElementById('kidBtn');if(kid&&kid.nextSibling)hdr.insertBefore(b,kid.nextSibling);else hdr.appendChild(b);
+    const p=document.createElement('div');p.id='musPop';p.className='muspop';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-label','音樂');
+    p.innerHTML=`<div class="mus-h"><b>音樂</b><button type="button" class="mus-x" aria-label="關掉">✕</button></div>
+      <button type="button" class="mus-big" data-m="on"></button>
+      <label class="mus-vol">音量 <span class="mus-v"></span><input type="range" min="5" max="100" step="5" aria-label="音量"></label>
+      <p class="mus-n">練習時的輕快音樂。老師說話時會變小聲，你對麥克風說話時會先停下來。想聽雨聲，請到首頁的「放鬆一下」。</p>`;
+    document.body.appendChild(p);
+    const close=()=>{p.hidden=true};
+    b.onclick=e=>{e.stopPropagation();p.hidden=!p.hidden;paint()};
+    p.querySelector('.mus-x').onclick=close;
+    p.querySelector('[data-m=on]').onclick=()=>window.SiteMusic.set({on:!(room?room.on:st.on)});
+    const r=p.querySelector('input[type=range]');r.oninput=()=>{st.vol=+r.value;saveM();if(ctx)apply();p.querySelector('.mus-v').textContent=st.vol};
+    document.addEventListener('pointerdown',e=>{if(!p.hidden&&!p.contains(e.target)&&e.target!==b)close()},true);
+    paint()}
+  /* ---- 首頁「放鬆一下」：雨聲、冥想、跟著圓圈呼吸、3 分鐘計時 ---- */
+  const RLX_IC='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="54" r="38" fill="#b9a7ec"/><circle cx="50" cy="54" r="28" fill="#d9cff7"/><path d="M36 52q5 5 10 0M54 52q5 5 10 0" stroke="#4b3c86" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M42 66q8 6 16 0" stroke="#4b3c86" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="33" cy="62" r="4" fill="#f4a3c0" opacity=".8"/><circle cx="67" cy="62" r="4" fill="#f4a3c0" opacity=".8"/><path d="M22 14q-3 6 0 8q3-2 0-8M80 8q-3 6 0 8q3-2 0-8M88 26q-3 6 0 8q3-2 0-8" fill="#6fb6e8"/></svg>';
+  const MINS=3;let rT=null,rB=null,rEnd=0,rPh=0;
+  function rlxUI(){
+    const grid=document.querySelector('#v-today .htiles');if(!grid||document.getElementById('rlxGo'))return;
+    const t=document.createElement('button');t.className='htile';t.id='rlxGo';t.type='button';t.innerHTML='<span class="tic">'+RLX_IC+'</span>放鬆一下';grid.appendChild(t);
+    const r=document.createElement('div');r.id='rlxRoom';r.className='rlx';r.hidden=true;r.setAttribute('role','dialog');r.setAttribute('aria-label','放鬆一下');
+    r.innerHTML=`<div class="rlx-top"><button type="button" class="rlx-back" data-r="back">← 回去練習</button><b>放鬆一下</b></div>
+      <div class="rlx-mid"><div class="rlx-ring"><div class="rlx-c" id="rlxC"></div><div class="rlx-t" id="rlxT">吸氣</div></div>
+        <p class="rlx-hint">跟著圓圈慢慢呼吸：圓圈變大時吸氣，變小時吐氣。</p></div>
+      <div class="rlx-time"><span id="rlxLeft">還有 3:00</span><i><b id="rlxBar"></b></i></div>
+      <div class="rlx-snd"><button type="button" data-r="rain">🌧 下雨聲</button><button type="button" data-r="med">🧘 冥想音樂</button></div>
+      <div class="rlx-done" id="rlxDone" hidden><div><p class="rlx-big">休息好了嗎？</p><p>3 分鐘到了，我們慢慢回去練習吧。</p>
+        <button type="button" class="rlx-go" data-r="back">回去練習</button><button type="button" class="rlx-more" data-r="more">再休息 3 分鐘</button></div></div>`;
+    document.body.appendChild(r);
+    const paintR=()=>{r.querySelector('[data-r=rain]').classList.toggle('on',st.rain);r.querySelector('[data-r=med]').classList.toggle('on',st.med)};
+    const tickT=()=>{const left=Math.max(0,rEnd-Date.now()),s=Math.ceil(left/1000);
+      document.getElementById('rlxLeft').textContent='還有 '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+      document.getElementById('rlxBar').style.width=(100*left/(MINS*60000))+'%';
+      if(left<=0){clearInterval(rT);rT=null;document.getElementById('rlxDone').hidden=false;window.SiteMusic.chime()}};
+    const breathe=()=>{const c=document.getElementById('rlxC'),tx=document.getElementById('rlxT');rPh=1-rPh;const inn=rPh===1,d=inn?4:6;
+      c.style.transitionDuration=d+'s';c.classList.toggle('big',inn);tx.textContent=inn?'吸氣':'吐氣';rB=setTimeout(breathe,d*1000)};
+    const startT=()=>{rEnd=Date.now()+MINS*60000;document.getElementById('rlxDone').hidden=true;clearInterval(rT);rT=setInterval(tickT,500);tickT()};
+    const open=()=>{try{window.hush&&window.hush()}catch(e){}r.hidden=false;document.documentElement.classList.add('rlx-open');window.SiteMusic.room(true);paintR();startT();rPh=0;clearTimeout(rB);
+      const c=document.getElementById('rlxC');c.style.transitionDuration='0s';c.classList.remove('big');setTimeout(breathe,400);r.querySelector('.rlx-back').focus()};
+    const close=()=>{r.hidden=true;document.documentElement.classList.remove('rlx-open');clearInterval(rT);rT=null;clearTimeout(rB);window.SiteMusic.room(false)};
+    t.onclick=open;
+    r.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const k=b.dataset.r;
+      if(k==='back')close();else if(k==='more')startT();else{window.SiteMusic.set({[k]:!st[k]});paintR()}});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!r.hidden)close()});
+    window.SiteRelax={open,close};
+  }
+  const boot=()=>{ui();rlxUI()};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
 </body>
