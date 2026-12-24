@@ -2063,7 +2063,7 @@ function buildMission(type,zone){
 /* ---------- 畫面 ---------- */
 let PH={};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-if(window.fetch)fetch('qart/list.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{(j||[]).forEach(f=>QART[f]=1)}).catch(()=>{});
+if(window.fetch)fetch('qart/list-preview.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(j=>{(j||[]).forEach(f=>QART[f]=1)}).catch(()=>{});
 if(window.fetch)fetch('photos/credits.json').then(r=>r.ok?r.json():{}).then(j=>{PH=j||{}}).catch(()=>{});
 function photoHTML(id){const p=PH[id];if(!p)return '';const src=/^https:\/\/commons\.wikimedia\.org\//.test(p.src||'')?p.src:'https://commons.wikimedia.org/';
   return '<figure class="photo"><img src="photos/'+encodeURIComponent(id)+'.jpg" alt="'+esc(cardName(id))+'的照片" loading="lazy"><figcaption>真實照片：'+esc(p.by)+'，'+esc(p.lic)+'，來自 <a href="'+esc(src)+'">Wikimedia Commons</a></figcaption></figure>'}
