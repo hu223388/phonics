@@ -301,6 +301,20 @@ body.oneup .lcard{display:none}body.oneup .lcard.cur{display:block;font-size:26p
 .zonebtn.volcano{background:#e6b9b0}body.z-volcano{--zone:#c0503a;--bg:#fbefec}
 img.cp.ph{object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .scene3{text-align:center;margin:6px 0 12px}.scene3 canvas{border-radius:22px;border:3px solid var(--line);touch-action:none;max-width:100%}.scene3 small{display:block;color:var(--soft);font-size:16px}.zbg{display:block;width:100%;border-radius:22px;margin:6px 0}
+.mtools{display:flex;gap:10px;justify-content:center;margin:4px 0 10px;flex-wrap:wrap}.mt{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-size:18px;font-weight:700}
+.wmapwrap{overflow:auto;height:min(68vh,680px);border-radius:28px;border:3px solid var(--line);background:linear-gradient(180deg,#d7f1fb,#b9e3f6 60%,#a9d8f2);touch-action:pan-x pan-y;cursor:grab;-webkit-overflow-scrolling:touch}
+.wmap{position:relative}.wmin{position:absolute;left:0;top:0;width:1500px;height:1060px;transform-origin:0 0}
+.msea{position:absolute;left:0;top:0}.mwave{fill:none;stroke:#fff;stroke-width:3;opacity:.55;stroke-linecap:round}
+.mroad{fill:none;stroke:#fff8e6;stroke-width:9;stroke-dasharray:2 16;stroke-linecap:round;opacity:.95}.mroad.on{stroke:#ffd45c}
+.isl{position:absolute;border:0;padding:0;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:#9fd38a center/cover;box-shadow:0 0 0 8px #f6e2b0,0 12px 0 8px rgba(70,120,150,.25);cursor:pointer;transition:transform .15s}
+.isl:active{transform:scale(.96)}.isl.seen{box-shadow:0 0 0 8px #f6e2b0,0 0 0 15px rgba(255,214,92,.75),0 12px 0 14px rgba(70,120,150,.22)}
+.isl .ie{position:absolute;left:-6px;top:-10px;font-size:38px;background:#fff;border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.isl .it{position:absolute;right:-8px;top:-10px;font-size:30px}
+.isl.full::after{content:'⭐';position:absolute;right:-10px;bottom:22px;font-size:30px}
+.isl .il{position:absolute;left:50%;bottom:-48px;transform:translateX(-50%);white-space:nowrap;background:#fff;border-radius:999px;padding:4px 14px;font-size:20px;font-weight:800;color:#5a4a3a;box-shadow:0 3px 0 rgba(0,0,0,.1);line-height:1.15}
+.isl .il small{display:block;font-size:14px;font-weight:600;color:#8a7a6a}
+.isl .ibud{position:absolute;left:50%;top:-58px;transform:translateX(-50%);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-8px)}}
 </style>
 </head>
 <body class="z-forest">
@@ -2105,10 +2119,11 @@ function pickBuddy(first){
     '<div class="opts" style="margin-top:14px">'+BUDDIES.map(b=>'<button class="opt" data-act="buddy" data-id="'+b.id+'">'+art(b.id,110)+'<span class="w">'+b.n+'</span></button>').join('')+'</div>');
   say([['選一個探險夥伴，牠會一直陪著你。','zh']]);
 }
-function chooseZone(strong){
+function chooseZone(strong){if(!S.zlist&&window.mapPage)return mapPage(strong);return chooseZoneList(strong)}
+function chooseZoneList(strong){
   trip=null;BK=home;
   const zs=Object.keys(Z).filter(k=>!(strong&&Z[k].hist));
-  render(top(strong?'⭐ 我最拿手':'🧭 今天的探險')+buddyHTML('今天要去哪裡？你選！')+
+  render(top(strong?'⭐ 我最拿手':'🧭 今天的探險')+buddyHTML('今天要去哪裡？你選！')+'<div class="mtools"><button class="mt" data-act="mapshow" data-strong="'+(strong?1:0)+'">🗺️ 看地圖</button></div>'+
     [['🌳 基本區域',zs.filter(k=>!Z[k].adv&&!Z[k].hist),''],['🗺️ 進階探險（比較難）',zs.filter(k=>Z[k].adv),' sm'],['⏳ 時光隧道',zs.filter(k=>Z[k].hist),'']].filter(g=>g[1].length).map(g=>'<h2 class="zgroup">'+g[0]+'</h2><div class="zones'+g[2]+'">'+g[1].map(k=>{const got=Z[k].cards.filter(c=>S.cards[c]).length;const t=Z[k].hist?null:zoneTier(k);return '<button class="zonebtn '+k+g[2]+'" data-act="zone" data-z="'+k+'" data-strong="'+(strong?1:0)+'"><span class="e">'+Z[k].icon+'</span>'+Z[k].name+'<small>'+(t?t[1]+' ':'')+'圖鑑 '+got+' / '+Z[k].cards.length+'</small></button>'}).join('')+'</div>').join(''));
   say([['今天要去哪裡？你選！','zh']]);
 }
@@ -2371,7 +2386,7 @@ app.addEventListener('click',e=>{
   if(a==='hwagain'){const it=trip.items[trip.qi];if(window.HanziWriter)return hwStart(it,false);return showWrite(it)}
   if(a==='book')return book(trip&&trip.zone||undefined);
   if(a==='tab')return book(b.dataset.z);
-  if(a==='zone')return startTrip(b.dataset.z,b.dataset.strong==='1');
+  if(a==='zone'){S.lastZone=b.dataset.z;save();return startTrip(b.dataset.z,b.dataset.strong==='1')}
   if(a==='go')return startMission();
   if(a==='buddy'){S.buddy=b.dataset.id;save();return home()}
   if(a==='rebuddy')return pickBuddy(false);
@@ -2900,6 +2915,46 @@ function sceneHTML(zone){const kind=SKIND[zone];if(!kind)return '';const bg=QART
   return bg+'<div class="scene3"><canvas id="sc3" width="'+Math.min(520,(app.clientWidth||540)-8)+'" height="'+Math.round(Math.min(520,(app.clientWidth||540)-8)*.62)+'" style="background:'+(SKY[kind]||'#e8f6ff')+'"></canvas><small>用手指轉一轉，看看'+Z[zone].name+'長什麼樣子</small></div>'}
 function sceneInit(zone){const cv=$('sc3');if(!cv)return;const kind=SKIND[zone];const v=View3(cv,{sc:cv.width/10.5,ax:.5,ay:.6,ctr:[0,1,0]});v.faces=sceneFaces(kind);v.draw();v.spin();SC=v}
 
+/* ---------- 探險島地圖 ---------- */
+const ISL={forest:[200,190],bugs:[360,120],beetle:[520,170],arthro:[250,350],worldbug:[640,80],worldarthro:[420,300],night:[90,330],
+ sky:[820,150],mtbird:[990,90],endemic:[1150,160],raptor:[880,300],songbird:[1060,290],parrot:[1250,300],
+ land:[140,560],zoo:[300,520],dogs:[110,730],cats:[270,700],homebird:[440,620],
+ pond:[600,470],fresh:[760,450],stream:[700,320],twfish:[560,640],turtles:[730,620],plants:[900,560],river:[1040,480],winter:[1180,450],
+ aquarium:[1030,690],reef:[1210,640],bigfish:[1360,520],nmmba:[1120,830],deep:[1350,820],
+ polar:[1380,120],desert:[420,880],volcano:[780,850],time:[160,960]};
+const ROUTE=['forest','bugs','beetle','worldbug','sky','mtbird','endemic','polar','parrot','songbird','raptor','stream','arthro','worldarthro','night','land','zoo','homebird','pond','fresh','plants','river','winter','bigfish','reef','aquarium','nmmba','deep','volcano','turtles','twfish','desert','cats','dogs','time'];
+const MW=1500,MH=1060;
+let MZ=null;
+function mapPage(strong){
+  const zs=Object.keys(Z).filter(k=>!(strong&&Z[k].hist)&&ISL[k]);
+  const sc=S.mapScale||((app.clientWidth||600)<700?.55:.75);
+  const route=ROUTE.filter(k=>zs.includes(k));
+  const seen=k=>zoneGot(k)>0||(S.visits&&S.visits[k]);
+  let path='';for(let i=1;i<route.length;i++){const a=ISL[route[i-1]],b=ISL[route[i]];const mx=(a[0]+b[0])/2+(i%2?30:-30),my=(a[1]+b[1])/2+(i%2?-25:25);
+    path+='<path d="M'+a[0]+' '+a[1]+' Q'+mx+' '+my+' '+b[0]+' '+b[1]+'" class="mroad'+(seen(route[i-1])&&seen(route[i])?' on':'')+'"/>'}
+  const waves=Array.from({length:40},(_,i)=>{const x=(i*373)%MW,y=(i*211)%MH;return '<path d="M'+x+' '+y+' q12 -8 24 0 t24 0" class="mwave"/>'}).join('');
+  const isl=zs.map(k=>{const [x,y]=ISL[k],adv=Z[k].adv,s=adv?118:150,got=zoneGot(k),n=Z[k].cards.length,t=Z[k].hist?null:zoneTier(k);
+    const bg=QART['bg_'+k+'.jpg']?'background-image:url(qart/bg_'+k+'.jpg)':'';
+    return '<button class="isl '+k+(seen(k)?' seen':'')+(got===n?' full':'')+'" data-act="zone" data-z="'+k+'" data-strong="'+(strong?1:0)+'" style="left:'+(x-s/2)+'px;top:'+(y-s/2)+'px;width:'+s+'px;height:'+s+'px;'+bg+'" aria-label="'+Z[k].name+'">'+
+      '<span class="ie">'+Z[k].icon+'</span>'+(t?'<span class="it">'+t[1]+'</span>':'')+(S.lastZone===k?'<span class="ibud">'+art(buddy().id,64)+'</span>':'')+
+      '<span class="il">'+Z[k].name+'<small>'+got+' / '+n+(adv?' · 進階':'')+'</small></span></button>'}).join('');
+  render(top(strong?'⭐ 我最拿手':'🧭 今天的探險')+buddyHTML('今天要去哪一座島？用手指拖拖看地圖！')+
+    '<div class="mtools"><button class="mt" data-act="mapzoom" data-d="1">＋ 放大</button><button class="mt" data-act="mapzoom" data-d="-1">－ 縮小</button><button class="mt" data-act="maplist">📋 清單</button></div>'+
+    '<div class="wmapwrap" id="wmw"><div class="wmap" id="wm" style="width:'+MW*sc+'px;height:'+MH*sc+'px"><div class="wmin" style="transform:scale('+sc+')">'+
+    '<svg class="msea" viewBox="0 0 '+MW+' '+MH+'" width="'+MW+'" height="'+MH+'">'+waves+path+'</svg>'+isl+'</div></div></div>');
+  MZ=strong;
+  const w=$('wmw');if(w){const f=ISL[S.lastZone]||ISL.forest;w.scrollLeft=Math.max(0,f[0]*sc-w.clientWidth/2);w.scrollTop=Math.max(0,f[1]*sc-w.clientHeight/2);
+    let d=null,moved=0;w.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d=[e.clientX,e.clientY,w.scrollLeft,w.scrollTop];moved=0});
+    w.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d[0],dy=e.clientY-d[1];moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));w.scrollLeft=d[2]-dx;w.scrollTop=d[3]-dy});
+    ['pointerup','pointerleave'].forEach(ev=>w.addEventListener(ev,()=>{d=null}));
+    w.addEventListener('click',e=>{if(moved>8){e.stopPropagation();e.preventDefault();moved=0}},true)}
+  say([['今天要去哪一座島？用手指拖拖看地圖！','zh']]);
+}
+PLUS.mapzoom=b=>{const c=S.mapScale||((app.clientWidth||600)<700?.55:.75);S.mapScale=Math.max(.4,Math.min(1.2,+(c+(+b.dataset.d)*.15).toFixed(2)));save();mapPage(MZ)};
+PLUS.maplist=()=>{S.zlist=1;save();chooseZoneList(MZ)};
+PLUS.mapshow=b=>{S.zlist=0;save();mapPage(b.dataset.strong==='1')};
+
+window.mapPage=mapPage;
 loadV();if(synth){try{synth.onvoiceschanged=loadV}catch(e){}setTimeout(loadV,800)}
 home();
 
