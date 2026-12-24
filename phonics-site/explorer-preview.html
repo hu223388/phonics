@@ -300,6 +300,7 @@ body.oneup .lcard{display:none}body.oneup .lcard.cur{display:block;font-size:26p
 .zonebtn.plants{background:#b7d7bd}body.z-plants{--zone:#4a9a5a;--bg:#eef8f0}
 .zonebtn.volcano{background:#e6b9b0}body.z-volcano{--zone:#c0503a;--bg:#fbefec}
 img.cp.ph{object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.scene3{text-align:center;margin:6px 0 12px}.scene3 canvas{border-radius:22px;border:3px solid var(--line);touch-action:none;max-width:100%}.scene3 small{display:block;color:var(--soft);font-size:16px}.zbg{display:block;width:100%;border-radius:22px;margin:6px 0}
 </style>
 </head>
 <body class="z-forest">
@@ -2135,9 +2136,10 @@ function startTrip(zone,strong){
 function preview(first){
   const t=trip.list[trip.mi],total=trip.list.length;
   const line=first?(Z[trip.zone].hello+(total>1?' 今天有 '+total+' 關，第一關是'+MNAME[t]+'。':' 我們來玩'+MNAME[t]+'！')):('下一關是'+MNAME[t]+'，準備好了就按出發。');
-  render(top(Z[trip.zone].icon+' '+Z[trip.zone].name)+buddyHTML(line,true)+
+  render(top(Z[trip.zone].icon+' '+Z[trip.zone].name)+buddyHTML(line,true)+(first?sceneHTML(trip.zone):'')+
     '<div class="q"><div class="show bigicon">'+MICON[t]+'</div><div class="p">第 '+(trip.mi+1)+' 關（共 '+total+' 關）：'+MNAME[t]+'</div></div>'+
     '<button class="big go" data-act="go">出發！</button>');
+  if(first)sceneInit(trip.zone);
   say([[line,'zh']]);
 }
 function startMission(){
@@ -2846,6 +2848,53 @@ function spacePage(){trip=null;BK=home;setZone('pond');stopSay();
   say([['用手指轉一轉，一步一步拼。','zh']])}
 PLUS.space=()=>spacePage();
 BADGE_SP.push({id:'solid',e:'🔷',n:'立體小偵探',h:'數完一個立體形狀',ok:()=>S.solid&&Object.keys(S.solid).length>=1},{id:'build1',e:'🧱',n:'積木小建築師',h:'在畫面上拼好一隻動物',ok:()=>S.built&&Object.keys(S.built).length>=1},{id:'blk3',e:'🧊',n:'積木數數高手',h:'積木數數升到第 3 關',ok:()=>S.blk&&S.blk.lv>=3});
+
+/* ---------- 各區 3D 小場景 ---------- */
+const SKIND={forest:'forest',bugs:'forest',beetle:'forest',worldbug:'jungle',arthro:'forest',worldarthro:'forest',night:'night',sky:'mountain',raptor:'mountain',mtbird:'mountain',endemic:'mountain',
+ land:'meadow',zoo:'meadow',dogs:'home',cats:'home',homebird:'home',songbird:'meadow',pond:'pond',fresh:'pond',twfish:'pond',turtles:'pond',plants:'pond',stream:'stream',river:'wetland',winter:'wetland',
+ aquarium:'sea',reef:'reef',bigfish:'sea',nmmba:'sea',deep:'deep',desert:'desert',polar:'polar',volcano:'volcano',parrot:'jungle'};
+const SKY={night:'#2b3460',deep:'#0e1f3d',sea:'#bfe3f5',reef:'#c6ecf5',polar:'#e6f3fb',desert:'#fde9c4',volcano:'#f6d2c4'};
+function sRand(seed){let s=seed;return ()=>{s=(s*9301+49297)%233280;return s/233280}}
+function sceneFaces(kind){
+  const F=[],R=sRand(kind.length*97+7),G=(fs,b)=>{fs.forEach(f=>{if(b!=null)f.bias=b;F.push(f)})};
+  const disc=(r,y,col,n,b,cx,cz)=>G([{pts:ngon(n||24,r).map(p=>[(cx||0)+p[0],y,(cz||0)+p[1]]).reverse(),fill:col,noEdge:1}],b);
+  const box=(x,y,z,w,h,d,col)=>G(boxFaces(x-w/2,y,z-d/2,x+w/2,y+h,z+d/2,col));
+  const cone=(x,y,z,r,h,col,n)=>{const b=ngon(n||8,r);const A=[x,y+h,z];G(fixOut(b.map((p,i)=>{const q=b[(i+1)%b.length];return {pts:[[x+p[0],y,z+p[1]],[x+q[0],y,z+q[1]],A],fill:col,lw:1}}),[x,y+h/3,z]))};
+  const cyl=(x,y,z,r,h,col,n)=>{const b=ngon(n||8,r);G(fixOut([{pts:b.map(p=>[x+p[0],y+h,z+p[1]]),fill:col,lw:1}].concat(b.map((p,i)=>{const q=b[(i+1)%b.length];return {pts:[[x+p[0],y,z+p[1]],[x+q[0],y,z+q[1]],[x+q[0],y+h,z+q[1]],[x+p[0],y+h,z+p[1]]],fill:col,lw:1}})),[x,y+h/2,z]))};
+  const ball=(x,y,z,r,col)=>{const N=8,M=5,T=[];for(let i=0;i<M;i++)for(let j=0;j<N;j++){const P=(a,b)=>[x+r*Math.cos(a)*Math.cos(b),y+r*Math.sin(a),z+r*Math.cos(a)*Math.sin(b)];const a0=-Math.PI/2+Math.PI*i/M,a1=a0+Math.PI/M,b0=2*Math.PI*j/N,b1=b0+2*Math.PI/N;
+    const pts=[P(a0,b0),P(a0,b1),P(a1,b1),P(a1,b0)].filter((p,k,arr)=>k===0||Math.hypot(...v3.s(p,arr[k-1]))>1e-6);if(pts.length>=3)T.push({pts,fill:col,lw:.8})}G(fixOut(T,[x,y,z]))};
+  const tree=(x,z,s)=>{s=s||1;cyl(x,0,z,.18*s,.9*s,'#a8784a',6);cone(x,.7*s,z,.8*s,1.6*s,'#6fbf73',8);cone(x,1.5*s,z,.6*s,1.2*s,'#8fd38a',8)};
+  const leafy=(x,z,s)=>{s=s||1;cyl(x,0,z,.2*s,1.6*s,'#a8784a',6);ball(x,2*s,z,.9*s,'#5fb36a');ball(x+.5*s,1.7*s,z+.3*s,.6*s,'#7cc97a')};
+  const rock=(x,z,s,col)=>ball(x,.1,z,(s||.4),col||'#b8b0a8');
+  const flower=(x,z,col)=>{cyl(x,0,z,.04,.5,'#6fbf73',4);ball(x,.6,z,.16,col)};
+  const scatter=(n,fn,rad)=>{for(let i=0;i<n;i++){const a=R()*Math.PI*2,d=(rad||3.2)*Math.sqrt(R());fn(Math.cos(a)*d,Math.sin(a)*d,i)}};
+  const ground=(col,r)=>disc(r||4.2,0,col,32,-1000);
+  if(kind==='forest'||kind==='night'||kind==='jungle'){ground(kind==='night'?'#4d6b55':'#a8d98f');
+    scatter(kind==='jungle'?6:7,(x,z,i)=>i%2&&kind!=='jungle'?tree(x,z,.8+R()*.5):leafy(x,z,.8+R()*.4));cyl(-.5,0,.4,.25,.25,'#c98f5a',8);box(.6,0,-.2,1.6,.3,.35,'#a8784a');
+    scatter(6,(x,z)=>flower(x,z,['#ff9fc4','#ffd45c','#c9a6f0'][Math.floor(R()*3)]),2.5);if(kind==='night')ball(2.6,3.6,-2.6,.4,'#fff6b0');if(kind==='jungle')scatter(4,(x,z)=>cone(x,0,z,.5,.6,'#3fa860',5),3)}
+  else if(kind==='mountain'){ground('#b6dca0');cone(-1.2,0,-1,2,3.4,'#8fb6d8',7);cone(1.4,0,-1.4,1.6,2.6,'#a6c6e2',7);cone(-1.2,2.4,-1,.6,1,'#ffffff',7);cone(0,0,1.4,1.2,1.6,'#9fcf8a',7);tree(2,1.6,.7);tree(-2.4,1.2,.8);ball(1.6,3.4,.6,.5,'#ffffff');ball(2.1,3.5,.6,.4,'#ffffff')}
+  else if(kind==='meadow'||kind==='home'){ground('#b8e39a');scatter(4,(x,z)=>leafy(x,z,.7+R()*.3),3.4);for(let i=-3;i<=3;i+=1.5)box(i,0,2.8,.12,.7,.12,'#c9a27a');box(0,.45,2.8,6,.1,.06,'#c9a27a');
+    if(kind==='home'){box(-.6,0,-.8,2,1.4,1.6,'#fdf0d8');G(fixOut([{pts:[[-1.7,1.4,-1.7],[.5,1.4,-1.7],[-.6,2.3,-1.7]],fill:'#e57d6b'},{pts:[[-1.7,1.4,.1],[.5,1.4,.1],[-.6,2.3,.1]],fill:'#e57d6b'},{pts:[[-1.7,1.4,-1.7],[-.6,2.3,-1.7],[-.6,2.3,.1],[-1.7,1.4,.1]],fill:'#d96a5a'},{pts:[[.5,1.4,-1.7],[-.6,2.3,-1.7],[-.6,2.3,.1],[.5,1.4,.1]],fill:'#d96a5a'}],[-.6,1.7,-.8]));box(-.6,0,.05,.5,.8,.05,'#a8784a')}
+    scatter(8,(x,z)=>flower(x,z,['#ff9fc4','#ffd45c','#ffffff'][Math.floor(R()*3)]),2.8)}
+  else if(kind==='pond'||kind==='wetland'){ground(kind==='wetland'?'#c9b48a':'#a8d98f');disc(kind==='wetland'?3.4:2.4,.03,'#7fc4e8',28,-999,kind==='wetland'?.6:0,0);
+    scatter(5,(x,z)=>disc(.32,.06,'#6fbf73',10,-998,x*.6,z*.6),2.2);scatter(9,(x,z)=>{const a=Math.atan2(z,x);const r=kind==='wetland'?3.7:2.8;cyl(Math.cos(a)*r,0,Math.sin(a)*r,.05,1+R()*.6,'#8a9a4a',4)});
+    scatter(4,(x,z)=>{const a=Math.atan2(z,x);rock(Math.cos(a)*3,Math.sin(a)*3,.35)});if(kind==='wetland'){leafy(-3,-2,.6);leafy(-2.4,2.6,.5)}flower(.4,.3,'#ff9fc4')}
+  else if(kind==='stream'){ground('#a8d98f');G([{pts:[[-4,.03,-.7],[4,.03,-.3],[4,.03,.7],[-4,.03,.3]],fill:'#7fc4e8',noEdge:1}],-999);cone(-1.5,0,-2.6,1.4,2.6,'#8fb6d8',6);cone(1.6,0,-2.8,1.2,2.2,'#a6c6e2',6);
+    scatter(7,(x)=>rock(x,(R()-.5)*1.2,.25+R()*.2,'#c8c0b8'),3.5);tree(-2.4,2,.8);tree(2.2,1.8,.7);tree(0,2.6,.6)}
+  else if(kind==='sea'||kind==='reef'||kind==='deep'){ground(kind==='deep'?'#3a3f5a':'#f2dfb0');
+    if(kind==='deep'){[[-1.4,-1],[1.2,.4],[0,-2]].forEach(([x,z])=>{cone(x,0,z,.6,1.6,'#5a5f78',7);ball(x,1.8,z,.35,'#9aa0b8')});scatter(6,(x,z)=>rock(x,z,.4,'#4a4f68'));scatter(4,(x,z)=>{cyl(x,0,z,.06,1,'#f2f2f2',4);ball(x,1.05,z,.12,'#ff5a5a')},2)}
+    else{scatter(kind==='reef'?9:5,(x,z,i)=>{const c=['#ff8fa3','#ffb36b','#c9a6f0','#ff6b8a'][i%4];if(i%3===0)ball(x,.4,z,.45,c);else{cyl(x,0,z,.1,.8,c,5);ball(x,.9,z,.22,c);ball(x+.25,.6,z,.18,c)}},3.2);
+      scatter(6,(x,z)=>{for(let k=0;k<3;k++)cyl(x+k*.08,0,z,.05,.8+R(),'#5fb36a',4)},3.3);scatter(5,(x,z)=>rock(x,z,.35+R()*.2,'#c8b89a'),3.5)}}
+  else if(kind==='desert'){ground('#f2d49a');scatter(5,(x,z)=>ball(x,-.3,z,1+R()*.6,'#ecc47e'),3);scatter(4,(x,z)=>{cyl(x,0,z,.2,1.4,'#6fae5a',6);cyl(x+.35,.5,z,.12,.5,'#6fae5a',6);box(x+.2,.5,z,.3,.12,.12,'#6fae5a')},2.6);scatter(4,(x,z)=>rock(x,z,.3,'#c9a070'))}
+  else if(kind==='polar'){ground('#f4fbff');box(-1.2,0,-1,1.6,1.4,1.2,'#d6eefa');cone(1.4,0,-1.2,1.1,2.2,'#e2f4fc',5);box(.8,0,1.4,1.2,.4,.9,'#cbe8f7');disc(1.2,.02,'#9fd4f0',20,-999,-1.6,1.6);scatter(5,(x,z)=>ball(x,0,z,.35,'#ffffff'),3.2)}
+  else if(kind==='volcano'){ground('#7fc4e8',4.4);disc(3,.02,'#3a3a40',20,-999);cone(0,0,0,2.4,3,'#6a5a5a',9);disc(.75,2.08,'#ff6a3d',9,null,0,0);cyl(0,2.05,0,.75,.08,'#ff9a3d',9);
+    ball(0,3.2,0,.35,'#d8d8d8');ball(.3,3.7,.2,.45,'#e8e8e8');G([{pts:[[.2,2.1,.6],[.5,1.2,1.5],[.2,.4,2.2],[-.2,.4,2.1],[-.2,1.2,1.4],[-.15,2.1,.6]],fill:'#ff7a3d',noEdge:1,bias:.5}]);scatter(5,(x,z)=>rock(x,z,.3,'#4a4448'),3);leafy(2.6,1.4,.5);leafy(-2.6,1,.5)}
+  return F;
+}
+let SC=null;
+function sceneHTML(zone){const kind=SKIND[zone];if(!kind)return '';const bg=QART['bg_'+zone+'.png']?'<img class="zbg" src="qart/bg_'+zone+'.png" alt="">':'';
+  return bg+'<div class="scene3"><canvas id="sc3" width="'+Math.min(520,(app.clientWidth||540)-8)+'" height="'+Math.round(Math.min(520,(app.clientWidth||540)-8)*.62)+'" style="background:'+(SKY[kind]||'#e8f6ff')+'"></canvas><small>用手指轉一轉，看看'+Z[zone].name+'長什麼樣子</small></div>'}
+function sceneInit(zone){const cv=$('sc3');if(!cv)return;const kind=SKIND[zone];const v=View3(cv,{sc:cv.width/10.5,ax:.5,ay:.6,ctr:[0,1,0]});v.faces=sceneFaces(kind);v.draw();v.spin();SC=v}
 
 loadV();if(synth){try{synth.onvoiceschanged=loadV}catch(e){}setTimeout(loadV,800)}
 home();
