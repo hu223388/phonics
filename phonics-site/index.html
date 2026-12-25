@@ -802,6 +802,77 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
 .rlx-done p{margin:0 0 14px;font-size:17px}.rlx-done .rlx-big{font-size:26px;font-weight:800;margin-bottom:6px}
 .rlx-go,.rlx-more{display:block;width:100%;min-height:54px;border-radius:16px;font-weight:800;font-size:19px;margin-top:10px}
 .rlx-go{background:#2f8f83;color:#fff!important}.rlx-more{background:#e6defa}
+/* ---------- 發音和音標 ---------- */
+.kk-ipa{font-family:"Charis SIL","Doulos SIL","Helvetica Neue","Lucida Grande","Segoe UI",Arial,"Noto Sans",system-ui,sans-serif;font-weight:700;white-space:nowrap}
+.kk-hl{color:var(--coral);text-decoration:underline 3px;text-underline-offset:4px}
+.kk-sm{color:var(--coral)}
+.kk-loud{color:var(--coral);font-size:1.15em}
+.kk-hero{display:flex;gap:14px;align-items:center;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:14px 16px}
+.kk-hero .petbox{flex:none;width:84px;height:84px}.kk-hero h2{margin:0 0 4px;font-size:22px}.kk-hero p{margin:0;color:var(--soft)}
+.kk-cnt{font-size:15px;color:var(--soft);font-weight:700;margin-left:6px}
+.kk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.kk-chartbtn{width:100%;margin-bottom:12px;border-color:var(--vu)}.kk-chartbtn .n{background:var(--vu);font-size:20px}.kk-n2{font-size:18px!important}
+.kk-go{border-color:var(--ok)}.kk-go .n{background:var(--ok)}
+.kk-note{margin-top:18px;background:var(--card);border-radius:16px;padding:10px 14px;border:2px dashed var(--line)}
+.kk-pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.kk-pc{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 6px;min-height:110px;box-shadow:0 4px 0 var(--line)}
+.kk-pc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.kk-pp{font-size:28px;font-weight:800;line-height:1.1}.kk-ps{font-size:18px;color:light-dark(#2457c5,#9cc0ff)}.kk-pw{font-size:18px}
+.kk-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.kk-card{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px}
+.kk-card.kk-flat{border:0;padding:0;background:none}
+.kk-ch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kk-big{font-size:40px;line-height:1.1;font-weight:800}
+.kk-sps{display:flex;flex-wrap:wrap;gap:6px}.kk-sps i{font-style:normal;font-weight:800;font-size:18px;background:var(--bg);border-radius:10px;padding:2px 10px}
+.kk-sl{font-size:24px;border-radius:12px;padding:2px 8px;background:var(--bg);color:light-dark(#2457c5,#9cc0ff)}
+.kk-h{margin:8px 0 10px;font-size:17px}
+.kk-ws{display:flex;flex-wrap:wrap;gap:8px}
+.kk-wb{display:flex;flex-direction:column;align-items:center;gap:0;min-width:92px;min-height:76px;justify-content:center;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:6px 10px}
+.kk-wb .kk-w{font-size:22px;font-weight:700}.kk-wb .kk-ipa{font-size:17px;color:light-dark(#2457c5,#9cc0ff)}.kk-wb small{color:var(--soft);font-size:13px}
+.kk-wb.kk-said{border-color:var(--sun);background:light-dark(#fff3c7,#3a3a1a)}
+.kk-sub2{margin:12px 0 6px;font-size:17px}
+.kk-sp{display:grid;gap:8px}.kk-spr{display:flex;align-items:center;gap:12px}.kk-spr>b{min-width:96px;font-size:18px}
+.kk-sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.kk-st{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:8px 4px;min-height:84px}
+.kk-st b{font-size:26px;color:light-dark(#2457c5,#9cc0ff)}.kk-st span{font-size:16px}
+.kk-veil{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.kk-veil[hidden]{display:none}
+.kk-sheet{position:relative;background:var(--card);color:var(--ink);border-radius:24px;padding:18px 16px max(18px,env(safe-area-inset-bottom));width:100%;max-width:620px;max-height:85vh;overflow:auto}
+.kk-x{position:absolute;right:10px;top:10px;width:48px;height:48px;border-radius:50%;background:var(--bg);font-size:22px;font-weight:800}
+.kk-gobig{display:block;margin:18px auto 0;min-width:220px}
+.kk-flash{max-width:560px;margin:0 auto;text-align:center;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:22px 14px}
+.kk-fk{font-size:clamp(40px,10vw,64px)}.kk-fa{margin-top:8px}.kk-fa b{display:block;font-size:40px}.kk-fa small{color:var(--soft);font-size:17px}
+.kk-fb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.kk-q{max-width:760px;margin:0 auto}
+.kk-qtop{display:flex;align-items:center;gap:12px;margin-bottom:10px}.kk-qtop .bar{flex:1;height:12px;background:var(--line);border-radius:9px;overflow:hidden}.kk-qtop .bar i{display:block;height:100%;background:var(--ok);border-radius:9px}
+.kk-qtop span{display:flex;align-items:center;gap:4px;font-weight:800}
+.kk-ask{font-size:21px;font-weight:800;margin:6px 0 10px}
+.kk-word{font-size:clamp(40px,9vw,60px);text-align:center;letter-spacing:.04em;margin:6px 0}
+.kk-word .kk-ipa{font-size:inherit}
+.kk-bl{font-style:normal;color:var(--coral);display:inline-block;min-width:.6em;border-bottom:4px solid var(--coral);margin:0 .06em;line-height:1}
+.kk-ear{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.kk-hear{min-width:190px}
+.kk-syl{text-align:center;font-size:34px;font-weight:700;margin:6px 0}
+.kk-rev{min-height:34px;text-align:center;font-size:24px;margin:4px 0 8px}.kk-rev .kk-w{font-weight:800}.kk-rev small{color:var(--soft);font-size:16px}
+.kk-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0}
+.kk-opt{min-height:84px;border-radius:20px;background:var(--card);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-size:clamp(22px,5vw,32px);padding:6px}
+.kk-opt .kk-ipa{white-space:normal;word-break:break-all}
+.kk-opt:disabled{cursor:default}
+.kk-opt.ok{border-color:var(--ok);background:light-dark(#dff5e7,#16402a);box-shadow:0 5px 0 var(--ok)}
+.kk-opt.no{border-color:var(--bad);opacity:.6;box-shadow:none}
+.kk-next{display:block;margin:12px auto 0;min-width:220px}
+.kk-end{max-width:640px;margin:0 auto;text-align:center;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:22px 16px}
+.kk-es .star{width:54px;height:54px}.kk-end .kk-ws{justify-content:center}
+.kk-eb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.kkbar{width:100%;display:flex;align-items:center;gap:14px;text-align:left;margin-top:16px;min-height:72px;border-radius:22px;background:var(--vu);color:#fff;padding:10px 18px}
+.kkbar .kki{flex:none;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;font:800 22px/1 "Helvetica Neue",Arial,system-ui,sans-serif}
+.kkbar b{display:block;font-size:21px}.kkbar small{opacity:.92;font-size:15px}
+@media (max-width:560px){.kk-opts{gap:8px}.kk-opt{min-height:72px}.kk-list,.kk-cards{grid-template-columns:minmax(0,1fr)}.kk-hero .petbox{width:64px;height:64px}}
+.bkw .sy:nth-of-type(odd){color:light-dark(#c23a1f,#ff9b85)}.bkw .sy:nth-of-type(even){color:light-dark(#2457c5,#9cc0ff)}
+.bkw i.sd{color:var(--soft);font-size:.85em;margin:0 1px}
+.sy u{text-decoration:underline 2px;text-underline-offset:3px}
+.mw .wd .sy u{text-decoration-thickness:3px;text-underline-offset:5px}
+.sytip{margin:-4px 0 8px}
 </style>
 </head>
 <body>
@@ -825,6 +896,7 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
       <button class="htile" data-go="zh" data-say="國語寫作"><span class="tic" id="icZh"></span>國語寫作</button>
       <a class="htile" href="explorer.html" style="text-decoration:none;color:inherit" aria-label="小小探險家"><span class="tic" style="display:grid;place-items:center;font-size:58px;line-height:1">🧭</span>小小探險家</a>
     </div>
+    <button class="kkbar" data-go="kk" data-say="48 音和 KK 音標"><span class="kki">[ə]</span><span><b>48 音和 KK 音標</b><small>字母組合怎麼唸，再接到國中要用的 KK 音標</small></span></button>
     <button class="morebar" data-go="me" data-say="更多"><span id="icMore"></span>更多</button>
   </section>
 
@@ -866,6 +938,7 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
       </div>
     </div>
     <button class="famlink bklink" id="toBook"><span class="pair2" style="font-size:30px">&#x1F4D8;</span><span><b>課本單字樂園</b><small>何嘉仁、康軒 三到六年級：單字、句型、小對話、小短文</small></span></button>
+    <button class="famlink bklink" data-go="kk/p48" style="background:var(--vu)"><span class="pair2" style="font:800 24px/1 Andika,sans-serif">48</span><span><b>自然發音 48 音總表</b><small>26 個字母、Magic e、子音組合、母音組合、r 母音，還有每個音的 KK 音標</small></span></button>
     <button class="famlink" id="toFam"><span class="pair2" id="famAv"></span><span><b>家庭遊戲區</b><small>兄弟姊妹一起玩：角色扮演、雙人搶答、家庭排行榜</small></span></button>
     <h2 style="margin-top:28px">學習地圖</h2>
     <p class="lead">英文字母組合起來有規則。點一個泡泡，一關一關學會「看到字就會唸，聽到音就會拼」。</p>
@@ -964,6 +1037,9 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
 
   <!-- MATH -->
   <section id="v-math" hidden><div id="mBody"></div></section>
+
+  <!-- 發音和音標 -->
+  <section id="v-kk" hidden><div id="kkBody"></div></section>
 
   <!-- 國語寫作 -->
   <section id="v-zh" hidden><div class="zhcoach" id="zhCoach"></div><div id="zhBody"></div></section>
@@ -1245,7 +1321,7 @@ function logGame(st,stars){try{let l=($('#gname')&&$('#gname').textContent)||st.
 const logWrap=a=>{if(!a||typeof a.json!=='function')return a;const o=Object.create(a);o.json=function(){logAdd('ai');return a.json.apply(a,arguments)};return o};
 let logAct=0,logFlush=0;
 ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{logAct=Date.now()},{passive:true,capture:true}));
-const LOGSUB={math:'數',zh:'國',game:'英',book:'英',short:'英',home:'英',letters:'英',mission:'英',tutor:'英'};
+const LOGSUB={kk:'英',math:'數',zh:'國',game:'英',book:'英',short:'英',home:'英',letters:'英',mission:'英',tutor:'英'};
 setInterval(()=>{if(document.hidden)return;
   if(document.documentElement.classList.contains('rlx-open')){const d=logDay();if((d.rx|0)<3600)d.rx=(d.rx|0)+30}
   else{if(Date.now()-logAct>90000)return;logAdd('s',30);const sj=LOGSUB[LOGV];if(sj){const d=logDay();d.ss=d.ss||{};d.ss[sj]=(d.ss[sj]|0)+30}}
@@ -1365,19 +1441,20 @@ const KID_REST='老師今天休息了，明天再來找我練習喔！其他練�
 const NODES=[
  {id:'letters',area:'n1',c:'var(--coral)',t:'字母的音',s:'26 個字母各有自己的聲音，名字和聲音不一樣',ex:['b ball','m moon','s sun'],go:'letters'},
  {id:'short',area:'n2',c:'#e08a00',t:'短母音',s:'a e i o u 夾在子音中間，唸短短的音',ex:['cat','bed','pig','dog','sun'],go:'short'},
- {id:'magic',area:'n3',c:'var(--vo)',t:'Magic e 長母音',s:'字尾加一個不發音的 e，母音改唸自己的名字',ex:['cap → cape','kit → kite','hop → hope'],soon:true,
+ {id:'magic',area:'n3',c:'var(--vo)',t:'Magic e 長母音',s:'字尾加一個不發音的 e，母音改唸自己的名字',ex:['cap → cape','kit → kite','hop → hope'],go:'kk/p48/magic',
    rule:'單字最後的 e 不發音，但它有魔法：讓前面的母音唸「字母名字」。',words:['cap','cape','kit','kite','hop','hope','cub','cube']},
- {id:'digraph',area:'n4',c:'var(--vi)',t:'子音組合',s:'兩個子音黏在一起，只發一個新的音',ex:['ship','chip','thin','phone','whale'],soon:true,
+ {id:'digraph',area:'n4',c:'var(--vi)',t:'子音組合',s:'兩個子音黏在一起，只發一個新的音',ex:['ship','chip','thin','phone','whale'],go:'kk/p48/digraph',
    rule:'sh 像叫人安靜的「噓」，ch 像火車「去去」，th 舌頭放牙齒中間，ph 唸 f，wh 唸 w。',words:['ship','chip','thin','phone','whale','fish']},
- {id:'team',area:'n5',c:'var(--vu)',t:'母音組合',s:'兩個母音走在一起，常常第一個說話',ex:['see','eat','boat','rain'],soon:true,
+ {id:'team',area:'n5',c:'var(--vu)',t:'母音組合',s:'兩個母音走在一起，常常第一個說話',ex:['see','eat','boat','rain'],go:'kk/p48/team',
    rule:'ee、ea 唸長 e，oa 唸長 o，ai 唸長 a。第二個母音通常安靜。',words:['see','tree','eat','sea','boat','coat','rain','tail']},
- {id:'rctrl',area:'n6',c:'#0b5d6b',t:'r 控制母音',s:'母音後面跟著 r，聲音就被 r 改變',ex:['car','fork','her','bird','fur'],soon:true,
+ {id:'rctrl',area:'n6',c:'#0b5d6b',t:'r 控制母音',s:'母音後面跟著 r，聲音就被 r 改變',ex:['car','fork','her','bird','fur'],go:'kk/p48/rctrl',
    rule:'ar 像「啊兒」，or 像「歐兒」，er、ir、ur 三個都唸一樣的「兒」。',words:['car','star','fork','corn','her','bird','fur','turn']}
 ];
 function renderMap(){
   $('#nodes').innerHTML=NODES.map((n,i)=>{
     const st=n.soon?'soon':'open';
     let pill=n.soon?'即將推出':'開始';
+    if(n.go&&n.go.startsWith('kk/')){const s=prog.stars['kk:p:'+n.go.split('/')[2]]|0;pill=s?`${s} / 3 ★`:'開始'}
     if(n.id==='short'){const s=STAGES.reduce((a,x)=>a+(prog.stars[x.id]|0),0)+(prog.stars.boss|0)+(prog.stars.talk|0)+SENT_IDS.reduce((a,x)=>a+(prog.stars[x]|0),0);pill=s?`${s} / 27 ★`:'開始'}
     return `<button class="node ${st}" data-id="${n.id}" data-st="${st}" style="grid-area:${n.area};--c:${n.c}">
       <span class="no"><i>${i+1}</i><span class="pill">${pill}</span></span>
@@ -2925,8 +3002,8 @@ function renderBookUnit(id){
   const star=U.pub.star&&U.words.some(o=>o.star||o.bonus);
   $('#bkBody').innerHTML=`<div class="bkhead"><small>${U.pub.name}・${'一二三四五六'[U.g-1]}年級${U.s}・${U.n}</small><h2 class="en">${U.t}</h2><p>${U.zt}${U.ph?`　<span class="tip">這課的發音：<b class="en">${U.ph}</b></span>`:''}${U.exam?'　<b class="extag">期末考範圍</b>':''}</p></div>${U.parts?`<p class="tip">包含：${U.parts.map(p=>`<a href="#book/${p}">${unitOf(p).t}</a>`).join('、')}</p>`:''}
    <button class="stage talk top" id="bkTutor" data-say="跟老師練這課"><span class="n">${petSVG(myPet(),'happy')}</span><span><h4>跟 AI 老師練這課</h4><p>用這課的單字和句型跟老師聊天，寫錯了老師會教你</p></span></button>
-   <h3 class="sub">單字 <small>點一下聽</small></h3>
-   <div class="bkwords">${U.words.map((o,i)=>`<button class="bkw" data-i="${i}"><b class="en">${o.w}${star&&o.star?'<i>★</i>':''}${star&&o.bonus?'<i class="bon">✎</i>':''}</b><small>${o.zh}</small></button>`).join('')}</div>
+   <h3 class="sub">單字 <small>點一下聽</small></h3>${U.words.some(o=>String(o.w).split(/[^A-Za-z']+/).some(sylOf))?'<p class="tip sytip">長單字用 <b>·</b> 分成音節，一段一段唸；畫底線的是一起唸的字母組合。</p>':''}
+   <div class="bkwords">${U.words.map((o,i)=>`<button class="bkw" data-i="${i}"><b class="en">${sylHTML(o.w)}${star&&o.star?'<i>★</i>':''}${star&&o.bonus?'<i class="bon">✎</i>':''}</b><small>${o.zh}</small></button>`).join('')}</div>
    ${star?(U.src==='book'?'<p class="tip">★ 是課本 Words 的字，✎ 是你自己寫在課本上的字，其他是課本閱讀和故事裡的補充字。</p>':'<p class="tip">有 ★ 的是學校課程計畫上列出的字，其他是同主題常用的字，可能和課本不完全一樣。</p>'):''}
    ${bkPairsHTML(U)}${bkGramHTML(U)}
    ${U.pats.length?'<h3 class="sub">句型 <small>點一下聽</small></h3>':''}
@@ -3207,6 +3284,16 @@ function moeReviewQs(max,skipU){
 }
 const GRAPH=['tch','igh','ck','sh','ch','th','wh','ph','ng','qu','ee','ea','oa','oo','ai','ay','ou','ow','oi','oy','ar','er','ir','or','ur','aw','ew'];
 function graphemes(w){const out=[];let i=0;const l=w.toLowerCase();while(i<w.length){const g=GRAPH.find(x=>l.startsWith(x,i));const n=g?g.length:1;out.push(w.slice(i,i+n));i+=n}return out}
+/* ---------- 長單字的音節：先用 · 分音節，每段裡面一起唸的字母組合畫底線（短單字不變） ---------- */
+const SYL=(()=>{const S={};
+  const take=(M,wk,ck)=>{try{const F=M.fields,iw=F.indexOf(wk),ic=F.indexOf(ck);(M.words||[]).forEach(a=>{const w=String(a[iw]||''),c=a[ic];if(Array.isArray(c)&&c.length>=2&&c.join('')===w&&/^[A-Za-z']+$/.test(w))S[w.toLowerCase()]=c.map(x=>x.toLowerCase())})}catch(e){}};
+  take(window.MOE_WORDS_MIN||{},'w','chunks');take(window.QZ1000_MIN||{},'w','chunks');
+  "ac·tiv·i·ty al·oe al·pha·bet an·gel an·gled an·i·mals an·y ap·ples art·ist art·work aus·tra·lia bam·boo ba·na·nas ban·ners bar·be·cue ba·salt ba·sic bub·ble bus·y cac·tus camp·ing can·a·da cas·tle ceil·ing cel·er·y chi·a co·bi·a co·la col·ored cook·ing cos·tume crack·ers cray·on dai·ly dec·o·ra·tions de·part·ment de·sign di·a·mond din·ing dol·lars dol·phin drag·on dump·lings eat·ing ed·i·ble el·e·men·ta·ry e·nough feath·er fire·crack·ers fire·man fire·work fire·works foot·ball fore·cast ga·rage gi·ant gin·ger gi·raffe god·dess go·ing good·bye grad·u·ate grand·ma grand·pa gua·vas ham·ster hand·made help·er hik·ing hon·est house·work hy·phen in·di·a in·ter·net is·land ja·pan jun·ior kan·ga·roo ki·wi ko·a·la ko·re·a lan·tern lem·on·ade li·ons liv·ing lon·don mak·ing man·go mar·ried may·be meat·ball mon·keys nan·cy neph·ew noo·dles om·e·let or·an·ges or·phan oth·er out·fit oys·ter pan·cake pan·da pa·pa·yas par·is pea·nut pick·le pi·lot pine·ap·ple pine·ap·ples play·er play·ing pud·ding puz·zle qui·et rail·way read·ing rec·tan·gle rein·deer rou·tine run·ning run·ny sand·wich·es san·ta sched·ule sci·ence scis·sors sea·gull sea·weed sen·ior sev·enth shop·ping sing·ing sit·ting skel·e·ton sleep·ing sleep·y smart·phone sneak·ers so·cial spe·cial·ties stick·y stink·y stock·ings stud·ies sug·ar swim·ming syd·ney tab·let tai·wan·ese ti·gers to·fu to·ma·toes tri·an·gle vol·ley·ball wa·hoo week·ly whis·per whis·tle work·ing writ·ing ze·bras con·gee cou·plets gail·lar·di·a peng·hu peng·hu's pom·e·lo stom·ach·ache tooth·ache i·de·a po·ta·to".split(' ').forEach(x=>{S[x.replace(/·/g,'')]=x.split('·')});
+  return S})();
+const sylOf=w=>{const p=SYL[String(w).toLowerCase()];return p&&p.length>=2?p:null};
+function sylTeams(t){return graphemes(t).map(g=>g.length>1?`<u>${esc(g)}</u>`:esc(g)).join('')}
+function sylHTML(w){return String(w).split(/([^A-Za-z']+)/).map(t=>{if(!/[A-Za-z]/.test(t))return esc(t);const p=sylOf(t);if(!p)return esc(t);
+  let i=0;return p.map(x=>{const seg=t.slice(i,i+x.length);i+=x.length;return `<span class="sy">${sylTeams(seg)}</span>`}).join('<i class="sd">·</i><wbr>')}).join('')}
 function moePieces(o){const c=(o.m&&o.m.chunks)||[];return c.length>=2&&c.join('')===o.w?c:graphemes(o.w)}
 function moeMake(U,k){
   const gw=U.words.filter(o=>moeGameW(o.w)),one=gw.filter(o=>/^[A-Za-z'-]+$/.test(o.w));
@@ -3308,7 +3395,7 @@ function moeWordHTML(o,i){
   const parts=moePieces(o),show=parts.length>=2&&parts.join('')===o.w;
   const fam=m.family&&MOE.fam[m.family]?MOE.fam[m.family].filter(x=>x!==o.w).slice(0,6):[];
   return `<div class="mw" data-i="${i}"><div class="top"><button class="spk" data-hear="${i}" aria-label="聽 ${esc(o.w)}">${SPK}</button>
-    <span class="wd">${show?parts.map(x=>`<span>${esc(x)}</span>`).join('<i>·</i>'):esc(o.w)}</span>
+    <span class="wd">${sylOf(o.w)?sylHTML(o.w):show?parts.map(x=>`<span>${esc(x)}</span>`).join('<i>·</i>'):esc(o.w)}</span>
     ${m.no?`<span class="pos en">#${m.no}</span>`:''}<span class="box ${b>=MOE_OK?'ok':''}">${b?`第 ${b} 格`:'新字'}</span></div>
     <div class="zhl">${esc(m.zh)}<span class="pos en">${esc(m.pos||'')}</span>${m.forms&&m.forms.length?`<span class="pos en">${esc(m.forms.join(', '))}</span>`:''}</div>
     ${m.alt?`<div class="alt">也可以寫：${m.alt.split(' / ').map(x=>`<b>${esc(x)}</b>`).join('、')}${m.show&&m.show!==o.w?`（原表：<span class="en">${esc(m.show)}</span>）`:''}</div>`:''}
@@ -3849,7 +3936,7 @@ function renderMe(){
   $('#meCard').innerHTML=`<div class="petbox">${petSVG(myPet(),'happy')}</div><div><h2 class="kn"></h2><p>${total()} 顆星・${b} 個徽章${prog.msCount?`・完成 ${prog.msCount} 次任務`:''}</p></div><button class="ghost" id="meKids" data-say="換小孩">換小孩</button>`;
   $('#meCard .kn').textContent=k.name;
   $('#meKids').onclick=()=>go('kids');
-  const T=[['map','自然發音地圖',ICO.map],['short','短母音闖關',ICO.game],['letters','字母的音',ICO.abc],['family','家庭遊戲區',ICO.family],['badges','我的徽章',ICO.badge],['kids','換小孩',ICO.kids]];
+  const T=[['kk','48 音和 KK 音標','<svg viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="48" rx="12" fill="#8b4fd6"/><text x="32" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Helvetica Neue,Arial,sans-serif">[ə]</text></svg>'],['map','自然發音地圖',ICO.map],['short','短母音闖關',ICO.game],['letters','字母的音',ICO.abc],['family','家庭遊戲區',ICO.family],['badges','我的徽章',ICO.badge],['kids','換小孩',ICO.kids]];
   $('#meMore').innerHTML=T.map(([h,n,ic])=>`<button class="htile" data-go="${h}" data-say="${n}"><span class="tic">${ic}</span>${n}</button>`).join('');
   renderSetup($('#meSetup'));
   const V=$('#meVoice');const rv=()=>{V.innerHTML=`<h4>按鈕第一次點會唸出名字</h4><div class="seg"><button data-v="1" class="${prog.btnVoice===false?'':'on'}">開</button><button data-v="0" class="${prog.btnVoice===false?'on':''}">關</button></div>`;
@@ -7542,23 +7629,425 @@ function zhCar(e){const t=e.target;if(t&&t.closest&&t.closest('#v-zh')&&(t.tagNa
 
 $('#tbZh').innerHTML='<svg viewBox="0 0 48 48"><path d="M10 40 L12 30 L32 10 L38 16 L18 36Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M28 14l6 6M8 42h32" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';$('#icZh').innerHTML='<svg viewBox="0 0 64 64"><rect x="8" y="6" width="40" height="52" rx="6" fill="#fff" stroke="#1d2a30" stroke-width="3"/><path d="M16 18h24M16 28h24M16 38h14" stroke="#2f6fe4" stroke-width="3.5" stroke-linecap="round"/><path d="M36 54 L39 44 L56 27 L61 32 L44 49Z" fill="#ffc93c" stroke="#1d2a30" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 
+/* ---------- KK 音標小教室：資料（例字、音標、說明全部是自己寫的，美式發音） ---------- */
+const KKD={
+pig:['pɪg','豬'],happy:['ˋhæpɪ','快樂的'],cup:['kʌp','杯子'],bed:['bɛd','床'],rabbit:['ˋræbɪt','兔子'],bus:['bʌs','公車'],
+ten:['tɛn','十'],hat:['hæt','帽子'],jumped:['dʒʌmpt','跳了'],desk:['dɛsk','書桌'],red:['rɛd','紅色'],played:['pled','玩了'],
+cat:['kæt','貓'],kid:['kɪd','小孩'],duck:['dʌk','鴨子'],school:['skul','學校'],gum:['gʌm','口香糖'],egg:['ɛg','蛋'],bag:['bæg','袋子'],
+fan:['fæn','電扇'],phone:['fon','電話'],laugh:['læf','笑'],van:['væn','廂型車'],five:['faɪv','五'],
+sun:['sʌn','太陽'],city:['ˋsɪtɪ','城市'],rice:['raɪs','米飯'],kiss:['kɪs','親一下'],zoo:['zu','動物園'],nose:['noz','鼻子'],buzz:['bʌz','嗡嗡聲'],
+who:['hu','誰'],map:['mæp','地圖'],lamb:['læm','小羊'],net:['nɛt','網子'],knee:['ni','膝蓋'],nine:['naɪn','九'],
+leg:['lɛg','腿'],bell:['bɛl','鈴鐺'],write:['raɪt','寫'],run:['rʌn','跑'],web:['wɛb','蜘蛛網'],wet:['wɛt','濕的'],
+yes:['jɛs','是的'],yellow:['ˋjɛlo','黃色'],think:['θɪŋk','想'],three:['θri','三'],bath:['bæθ','洗澡'],mouth:['maʊθ','嘴巴'],
+this:['ðɪs','這個'],that:['ðæt','那個'],mother:['ˋmʌðɚ','媽媽'],father:['ˋfɑðɚ','爸爸'],
+ship:['ʃɪp','船'],fish:['fɪʃ','魚'],shop:['ʃɑp','商店'],nation:['ˋneʃən','國家'],
+television:['ˋtɛləˏvɪʒən','電視'],treasure:['ˋtrɛʒɚ','寶藏'],measure:['ˋmɛʒɚ','測量'],
+chair:['tʃɛr','椅子'],watch:['wɑtʃ','手錶'],picture:['ˋpɪktʃɚ','圖畫'],lunch:['lʌntʃ','午餐'],
+jam:['dʒæm','果醬'],jump:['dʒʌmp','跳'],giraffe:['dʒəˋræf','長頸鹿'],orange:['ˋɔrɪndʒ','柳橙'],bridge:['brɪdʒ','橋'],
+ring:['rɪŋ','戒指'],sing:['sɪŋ','唱歌'],king:['kɪŋ','國王'],pink:['pɪŋk','粉紅色'],
+box:['bɑks','盒子'],six:['sɪks','六'],queen:['kwin','皇后'],quiz:['kwɪz','小考'],
+cats:['kæts','很多隻貓'],pizza:['ˋpitsə','披薩'],beds:['bɛdz','很多張床'],birds:['bɝdz','很多隻鳥'],
+tree:['tri','樹'],train:['tren','火車'],dress:['drɛs','洋裝'],drink:['drɪŋk','喝'],white:['hwaɪt','白色'],what:['hwɑt','什麼'],
+see:['si','看見'],eat:['it','吃'],me:['mi','我'],these:['ðiz','這些'],sit:['sɪt','坐'],milk:['mɪlk','牛奶'],gym:['dʒɪm','體育館'],
+cake:['kek','蛋糕'],rain:['ren','雨'],day:['de','天'],eight:['et','八'],name:['nem','名字'],
+pen:['pɛn','筆'],head:['hɛd','頭'],hand:['hænd','手'],hot:['hɑt','熱的'],mop:['mɑp','拖把'],fox:['fɑks','狐狸'],
+saw:['sɔ','看到了'],sauce:['sɔs','醬汁'],ball:['bɔl','球'],draw:['drɔ','畫畫'],small:['smɔl','小的'],
+home:['hom','家'],boat:['bot','船'],snow:['sno','雪'],go:['go','去'],rope:['rop','繩子'],
+book:['bʊk','書'],put:['pʊt','放'],could:['kʊd','可以'],foot:['fʊt','腳'],cook:['kʊk','煮'],good:['gʊd','好的'],
+moon:['mun','月亮'],blue:['blu','藍色'],flute:['flut','長笛'],do:['du','做'],food:['fud','食物'],come:['kʌm','來'],
+banana:['bəˋnænə','香蕉'],about:['əˋbaʊt','關於'],lemon:['ˋlɛmən','檸檬'],seven:['ˋsɛvən','七'],sofa:['ˋsofə','沙發'],
+panda:['ˋpændə','貓熊'],zebra:['ˋzibrə','斑馬'],computer:['kəmˋpjutɚ','電腦'],potato:['pəˋteto','馬鈴薯'],tomato:['təˋmeto','番茄'],
+hamburger:['ˋhæmbɝgɚ','漢堡'],elephant:['ˋɛləfənt','大象'],
+bird:['bɝd','鳥'],nurse:['nɝs','護士'],her:['hɝ','她的'],word:['wɝd','字'],girl:['gɝl','女孩'],shirt:['ʃɝt','襯衫'],
+teacher:['ˋtitʃɚ','老師'],doctor:['ˋdɑktɚ','醫生'],dollar:['ˋdɑlɚ','一元'],sister:['ˋsɪstɚ','姊妹'],tiger:['ˋtaɪgɚ','老虎'],
+bike:['baɪk','腳踏車'],night:['naɪt','晚上'],my:['maɪ','我的'],pie:['paɪ','派'],house:['haʊs','房子'],cow:['kaʊ','母牛'],down:['daʊn','向下'],
+coin:['kɔɪn','硬幣'],boy:['bɔɪ','男孩'],toy:['tɔɪ','玩具'],oil:['ɔɪl','油'],cute:['kjut','可愛的'],music:['ˋmjuzɪk','音樂'],few:['fju','很少'],huge:['hjudʒ','巨大的'],
+car:['kɑr','汽車'],star:['stɑr','星星'],park:['pɑrk','公園'],arm:['ɑrm','手臂'],fork:['fɔrk','叉子'],horse:['hɔrs','馬'],corn:['kɔrn','玉米'],short:['ʃɔrt','短的'],
+ear:['ɪr','耳朵'],deer:['dɪr','鹿'],near:['nɪr','近的'],hair:['hɛr','頭髮'],care:['kɛr','關心'],bear:['bɛr','熊'],pear:['pɛr','西洋梨'],
+complete:['kəmˋplit','完成'],cube:['kjub','方塊'],cheese:['tʃiz','起司'],photo:['ˋfoto','照片'],clock:['klɑk','時鐘'],black:['blæk','黑色'],chin:['tʃɪn','下巴']
+};
+/* 每個音：h 提示，sp 拼法 [寫法, 例字（大寫＝畫線的字母）]，x 其他例字 */
+const KKS={
+p:{h:'跟ㄆ很像，只送一口氣，後面不要加「ㄜ」。',sp:[['p','Pig'],['pp','haPPy']],x:['cuP']},
+b:{h:'跟ㄅ很像，嘴唇閉起來再打開，喉嚨會震動。',sp:[['b','Bed'],['bb','raBBit']],x:['Bus']},
+t:{h:'像ㄊ，舌尖碰上排牙齒後面，不加「ㄜ」。',sp:[['t','Ten'],['ed（在 p、k 後面）','jumpED']],x:['haT']},
+d:{h:'像ㄉ，喉嚨會震動。',sp:[['d','Desk'],['ed（有的動詞）','playED']],x:['reD']},
+k:{h:'像ㄎ。c、k、ck 都常常唸 [k]。',sp:[['c','Cat'],['k','Kid'],['ck','duCK'],['ch','sCHool']],x:[]},
+g:{h:'像ㄍ，喉嚨會震動。',sp:[['g','Gum'],['gg','eGG']],x:['baG']},
+f:{h:'上排牙齒輕碰下嘴唇吹氣，像ㄈ。',sp:[['f','Fan'],['ph','PHone'],['gh','lauGH']],x:[]},
+v:{h:'跟 [f] 一樣咬下嘴唇，但是喉嚨要震動。',sp:[['v','Van'],['ve','fiVE']],x:[]},
+s:{h:'像ㄙ。c 在 e、i、y 前面常唸 [s]。',sp:[['s','Sun'],['c（e、i、y 前）','City'],['ce','riCE'],['ss','kiSS']],x:[]},
+z:{h:'像蜜蜂嗡嗡叫，喉嚨會震動。s 有時候唸 [z]。',sp:[['z','Zoo'],['s','noSe'],['zz','buZZ']],x:[]},
+h:{h:'像ㄏ，但是很輕，只是哈一口氣。',sp:[['h','Hat'],['wh（少數字）','WHo']],x:[]},
+m:{h:'像ㄇ，閉起嘴巴哼。',sp:[['m','Map'],['mb（b 不唸）','laMB']],x:[]},
+n:{h:'像ㄋ。',sp:[['n','Net'],['kn（k 不唸）','KNee']],x:['Nine']},
+l:{h:'像ㄌ。在字尾時，舌尖頂在上排牙齒後面。',sp:[['l','Leg'],['ll','beLL']],x:[]},
+r:{h:'嘴巴嘟起來，舌頭往後捲，不要碰到上面。',sp:[['r','Red'],['wr（w 不唸）','WRite']],x:['Run']},
+w:{h:'嘴巴先圓圓的，像ㄨ很快滑過去。',sp:[['w','Web']],x:['Wet']},
+j:{h:'要小心！[j] 是 y 的音，像ㄧ很快滑過去，不是 j 的音。',sp:[['y','Yes']],x:['Yellow']},
+θ:{h:'舌尖輕輕放在上下牙齒中間吹氣，喉嚨不震動。',sp:[['th','THink']],x:['THree','baTH','mouTH']},
+ð:{h:'舌頭一樣放在牙齒中間，但是喉嚨要震動。',sp:[['th','THis']],x:['THat','moTHer','faTHer']},
+ʃ:{h:'像叫人安靜的「噓」，嘴唇嘟出去，有點像ㄒ。',sp:[['sh','SHip'],['ti（-tion）','naTIon']],x:['fiSH','SHop']},
+ʒ:{h:'嘴形跟 [ʃ] 一樣，但是喉嚨要震動，有點像ㄖ。',sp:[['s（-sion、-sure）','televiSion']],x:['treaSure','meaSure']},
+tʃ:{h:'像ㄑ，嘴唇嘟出去。',sp:[['ch','CHair'],['tch','waTCH'],['t（-ture）','picTure']],x:['lunCH']},
+dʒ:{h:'像ㄐ，嘴唇嘟出去，喉嚨震動。',sp:[['j','Jam'],['g（e、i、y 前）','Giraffe'],['ge','oranGE'],['dge','briDGE']],x:['Jump']},
+ŋ:{h:'像ㄥ的尾巴，聲音從鼻子出來。',sp:[['ng','riNG'],['n（k 前面）','piNk']],x:['siNG','kiNG']},
+æ:{h:'嘴巴張很大，聲音在ㄝ和ㄚ中間。',sp:[['a','cAt']],x:['bAg','mAp','hAnd']},
+ɛ:{h:'像ㄝ。',sp:[['e','bEd'],['ea','hEAd']],x:['pEn','tEn']},
+ɪ:{h:'短短的ㄧ，嘴巴放鬆，有點偏ㄝ。',sp:[['i','pIg'],['y','gYm'],['y（字尾）','happY']],x:['sIt','mIlk']},
+ɑ:{h:'像ㄚ，嘴巴張大。',sp:[['o','hOt'],['a','fAther']],x:['mOp','fOx']},
+ʌ:{h:'短短的ㄚ，很快、很輕鬆。',sp:[['u','cUp'],['o','cOmE']],x:['bUs','sUn']},
+e:{h:'像ㄟ，就是字母 A 的名字。',sp:[['a_e','cAkE'],['ai','rAIn'],['ay','dAY'],['eigh','EIGHt']],x:['nAmE']},
+i:{h:'像ㄧ拉長，嘴角往兩邊拉，就是字母 E 的名字。',sp:[['ee','sEE'],['ea','EAt'],['e','mE'],['e_e','thEsE']],x:['trEE']},
+aɪ:{h:'像ㄞ，就是字母 I 的名字。',sp:[['i_e','bIkE'],['igh','nIGHt'],['y','mY'],['ie','pIE']],x:['fIvE']},
+o:{h:'像ㄡ，嘴巴圓圓的，就是字母 O 的名字。',sp:[['o_e','hOmE'],['oa','bOAt'],['ow','snOW'],['o','gO']],x:['rOpE']},
+ju:{h:'像「ㄧㄨ」連在一起，就是字母 U 的名字。',sp:[['u_e','cUtE'],['u','mUsic'],['ew','fEW']],x:['hUgE']},
+u:{h:'像ㄨ拉長，嘴巴嘟圓。',sp:[['oo','mOOn'],['ue','blUE'],['u_e','flUtE'],['o','dO']],x:['fOOd','zOO']},
+ʊ:{h:'短短的ㄨ，嘴巴放鬆一點。',sp:[['oo','bOOk'],['u','pUt'],['ou','cOUld']],x:['fOOt','cOOk','gOOd']},
+ɔ:{h:'像ㄛ，嘴巴張大一點、圓一點。',sp:[['aw','sAW'],['au','sAUce'],['a（all）','bAll']],x:['drAW','smAll']},
+aʊ:{h:'像ㄠ。',sp:[['ou','hOUse'],['ow','cOW']],x:['mOUth','dOWn']},
+ɔɪ:{h:'ㄛ很快滑到ㄧ。',sp:[['oi','cOIn'],['oy','bOY']],x:['tOY','OIl']},
+ə:{h:'最輕、最懶的音，像很輕的ㄜ，常常出現在不唸重的地方。',sp:[['a','bAnanA'],['a','About'],['o','lemOn'],['e','sevEn']],x:['sofA','pandA','zebrA','cOmputer','pOtato','tOmato']},
+ɝ:{h:'唸重的捲舌音，像拉長的「ㄦ」。',sp:[['ir','bIRd'],['ur','nURse'],['er','hER'],['or（w 後面）','wORd']],x:['gIRl','shIRt']},
+ɚ:{h:'唸輕的捲舌音，常常在字尾。',sp:[['er','teachER'],['or','doctOR'],['ar','dollAR']],x:['sistER','tigER']},
+ɑr:{h:'[ɑ] 後面再捲舌，像「ㄚㄦ」。',sp:[['ar','cAR']],x:['stAR','pARk','ARm']},
+ɔr:{h:'像「ㄛㄦ」。',sp:[['or','fORk']],x:['hORse','cORn','shORt']},
+ɪr:{h:'像「ㄧㄦ」。',sp:[['ear','EAR'],['eer','dEER']],x:['nEAR']},
+ɛr:{h:'像「ㄝㄦ」。',sp:[['air','hAIR'],['are','cARE'],['ear','bEAR']],x:['chAIR','pEAR']},
+ks:{h:'x 常常唸 [ks]，兩個音連在一起。',sp:[['x','boX']],x:['siX','foX']},
+kw:{h:'qu 唸 [kw]，q 後面幾乎都跟著 u。',sp:[['qu','QUeen']],x:['QUiz']},
+ts:{h:'像ㄘ，常在字尾。',sp:[['ts','caTS'],['zz（少數字）','piZZa']],x:[]},
+dz:{h:'像ㄗ，喉嚨震動，常在字尾。',sp:[['ds','beDS']],x:['birDS']},
+tr:{h:'t 和 r 連著唸，聽起來有點像「ㄑㄖ」。',sp:[['tr','TRee']],x:['TRain']},
+dr:{h:'d 和 r 連著唸，聽起來有點像「ㄐㄖ」。',sp:[['dr','DRess']],x:['DRink']},
+hw:{h:'wh 傳統的唸法。現在很多人直接唸 [w]，兩種都聽得到。',sp:[['wh','WHite']],x:['WHat']}
+};
+/* 重音：音節和唸大聲的那一段 */
+const KKST={banana:[['ba','na','na'],1],about:[['a','bout'],1],lemon:[['lem','on'],0],seven:[['sev','en'],0],sofa:[['so','fa'],0],panda:[['pan','da'],0],
+ zebra:[['ze','bra'],0],pizza:[['piz','za'],0],giraffe:[['gi','raffe'],1],computer:[['com','pu','ter'],1],potato:[['po','ta','to'],1],tomato:[['to','ma','to'],1],
+ hamburger:[['ham','bur','ger'],0],elephant:[['el','e','phant'],0],teacher:[['teach','er'],0],tiger:[['ti','ger'],0],doctor:[['doc','tor'],0]};
+const KKCONF={æ:['ɛ','ʌ','ɑ'],ɛ:['æ','ɪ','e'],ɪ:['i','ɛ','e'],ɑ:['ʌ','ɔ','æ'],ʌ:['ɑ','æ','ʊ'],e:['ɛ','i','aɪ'],i:['ɪ','e','aɪ'],aɪ:['e','ɪ','aʊ'],o:['ɔ','ɑ','u'],
+ ju:['u','ʌ','i'],u:['ʊ','ju','o'],ʊ:['u','ʌ','o'],ɔ:['o','ɑ','aʊ'],aʊ:['o','aɪ','ɔɪ'],ɔɪ:['aɪ','o','ɔ'],ə:['ʌ','æ','ɑ'],ɝ:['ɚ','ɑr','ɔr'],ɚ:['ɝ','ə','ɑr'],
+ ɑr:['ɔr','ɝ','ɛr'],ɔr:['ɑr','o','ɝ'],ɪr:['ɛr','ɝ','i'],ɛr:['ɪr','ɑr','e'],θ:['ð','s','f'],ð:['θ','d','z'],ʃ:['s','tʃ','ʒ'],ʒ:['ʃ','dʒ','z'],tʃ:['ʃ','dʒ','ts'],
+ dʒ:['tʃ','ʒ','g'],ŋ:['n','g','m'],k:['s','g','tʃ'],s:['z','k','ʃ'],z:['s','dʒ','ʒ'],j:['dʒ','w','i'],f:['v','p','h'],v:['f','b','w'],p:['b','f','t'],b:['p','v','d'],
+ t:['d','θ','k'],d:['t','ð','g'],g:['k','dʒ','d'],h:['f','w','k'],m:['n','b','ŋ'],n:['m','ŋ','l'],l:['r','n','w'],r:['l','w','n'],w:['v','hw','r'],
+ ks:['s','z','kw'],kw:['k','w','ks'],ts:['tʃ','dz','s'],dz:['dʒ','ts','z'],tr:['tʃ','dr','t'],dr:['dʒ','tr','d'],hw:['w','h','f']};
+/* 音標表的分組（41 個基本音標＋12 個組合） */
+const KKG=[
+ {t:'子音：跟字母長得一樣',d:'16 個。看到就會唸。',s:['p','b','t','d','k','g','f','v','s','z','h','m','n','l','r','w']},
+ {t:'子音：要特別記的',d:'8 個。長得跟字母不一樣，或是不是你想的那個音。',s:['j','θ','ð','ʃ','ʒ','tʃ','dʒ','ŋ']},
+ {t:'短母音',d:'5 個。自然發音的短母音 a e i o u。',s:['æ','ɛ','ɪ','ɑ','ʌ']},
+ {t:'長母音',d:'4 個。就是字母 A E I O 的名字。',s:['e','i','aɪ','o']},
+ {t:'其他母音',d:'8 個。oo、雙母音、輕聲和捲舌。',s:['u','ʊ','ɔ','aʊ','ɔɪ','ə','ɝ','ɚ']},
+ {t:'常見的組合音',d:'12 個。兩個音常常黏在一起出現，有的書把它們也算成一個音。',s:['ju','ɑr','ɔr','ɪr','ɛr','ks','kw','ts','dz','tr','dr','hw']}
+];
+const KKL=[
+ {id:'k1',t:'長得像字母的子音',d:'大部分子音的音標跟字母一樣，y 要小心',s:['p','b','t','d','k','g','f','v','s','z','h','m','n','l','r','w','j','ks','kw']},
+ {id:'k2',t:'特別的子音',d:'th、sh、ch、j、ng，還有黏在一起的音',s:['θ','ð','ʃ','ʒ','tʃ','dʒ','ŋ','ts','dz','tr','dr','hw']},
+ {id:'k3',t:'短母音',d:'cat、bed、pig、hot、cup 的母音',s:['æ','ɛ','ɪ','ɑ','ʌ']},
+ {id:'k4',t:'長母音',d:'a_e、ai、ee、igh、oa……唸字母的名字',s:['e','i','aɪ','o','ju']},
+ {id:'k5',t:'oo 和雙母音',d:'moon 和 book、saw、house、boy',s:['u','ʊ','ɔ','aʊ','ɔɪ']},
+ {id:'k6',t:'r 母音',d:'ar、or、ir、er、ear、air',s:['ɑr','ɔr','ɝ','ɚ','ɪr','ɛr']},
+ {id:'k7',t:'輕聲 [ə] 和重音',d:'哪一段唸大聲？哪一段輕輕帶過？',s:['ə'],st:true},
+ {id:'k8',t:'總複習',d:'全部混在一起，看音標、聽單字',s:null}
+];
+/* 自然發音 48 音：26 個字母＋5 個 Magic e＋7 個子音組合＋7 個母音組合＋3 個 r 控制母音（例字「:音標」表示這個字唸另一個音） */
+const P48G=[
+ {id:'abc',t:'26 個字母的音',d:'每個字母自己的聲音，母音是短母音'},
+ {id:'magic',t:'Magic e 長母音',d:'字尾的 e 不唸，前面的母音唸自己的名字'},
+ {id:'digraph',t:'子音組合',d:'兩個字母黏在一起，變出一個新的音'},
+ {id:'team',t:'母音組合',d:'兩個字母一起唸一個母音'},
+ {id:'rctrl',t:'r 控制母音',d:'母音後面有 r，聲音被 r 改變'}
+];
+const P48=[
+ {p:'a',g:'abc',s:['æ'],h:'短 a，嘴巴張很大。',ex:['cAt','bAg','mAp']},
+ {p:'b',g:'abc',s:['b'],h:'嘴唇閉起來再打開。',ex:['Bed','Bus','raBBit']},
+ {p:'c',g:'abc',s:['k'],h:'通常唸 [k]。在 e、i、y 前面常唸 [s]，像 city。',ex:['Cat','Cup','City:s']},
+ {p:'d',g:'abc',s:['d'],h:'舌尖碰上排牙齒後面，喉嚨震動。',ex:['Desk','Duck','reD']},
+ {p:'e',g:'abc',s:['ɛ'],h:'短 e，像ㄝ。',ex:['bEd','pEn','tEn']},
+ {p:'f',g:'abc',s:['f'],h:'上排牙齒碰下嘴唇吹氣。',ex:['Fan','Fish','Five']},
+ {p:'g',g:'abc',s:['g'],h:'通常唸 [g]。在 e、i、y 前面有時唸 [dʒ]，像 giraffe。',ex:['Gum','Go','Giraffe:dʒ']},
+ {p:'h',g:'abc',s:['h'],h:'輕輕哈一口氣。',ex:['Hat','Hot','Head']},
+ {p:'i',g:'abc',s:['ɪ'],h:'短 i，短短的ㄧ。',ex:['pIg','sIt','mIlk']},
+ {p:'j',g:'abc',s:['dʒ'],h:'像ㄐ，嘴唇嘟出去。',ex:['Jam','Jump']},
+ {p:'k',g:'abc',s:['k'],h:'跟 c 一樣唸 [k]。',ex:['Kid','King']},
+ {p:'l',g:'abc',s:['l'],h:'舌尖頂在上排牙齒後面。',ex:['Leg','Lemon','beLL']},
+ {p:'m',g:'abc',s:['m'],h:'閉起嘴巴哼。',ex:['Map','Milk','Moon']},
+ {p:'n',g:'abc',s:['n'],h:'舌尖頂上面，聲音從鼻子出來。',ex:['Net','Nine','Nose']},
+ {p:'o',g:'abc',s:['ɑ'],h:'短 o，像ㄚ，嘴巴張大。',ex:['hOt','bOx','mOp']},
+ {p:'p',g:'abc',s:['p'],h:'只送一口氣，不要加ㄜ。',ex:['Pig','Pen','Pink']},
+ {p:'q',g:'abc',s:['kw'],h:'q 幾乎都跟 u 一起出現，qu 唸 [kw]。',ex:['QUeen','QUiz']},
+ {p:'r',g:'abc',s:['r'],h:'嘴巴嘟起來，舌頭往後捲。',ex:['Red','Run','Rice']},
+ {p:'s',g:'abc',s:['s'],h:'通常唸 [s]，有時候唸 [z]，像 nose。',ex:['Sun','Six','noSe:z']},
+ {p:'t',g:'abc',s:['t'],h:'像ㄊ，不加ㄜ。',ex:['Ten','Toy','haT']},
+ {p:'u',g:'abc',s:['ʌ'],h:'短 u，短短的ㄚ。',ex:['cUp','bUs','sUn']},
+ {p:'v',g:'abc',s:['v'],h:'咬下嘴唇，喉嚨震動。',ex:['Van','fiVe','seVen']},
+ {p:'w',g:'abc',s:['w'],h:'嘴巴圓圓的，很快滑過去。',ex:['Web','Wet','Watch']},
+ {p:'x',g:'abc',s:['ks'],h:'x 常常唸 [ks]。',ex:['boX','siX','foX']},
+ {p:'y',g:'abc',s:['j'],h:'在字的前面唸 [j]。在字尾當母音：my 唸 [aɪ]，happy 唸 [ɪ]。',ex:['Yes','Yellow','mY:aɪ']},
+ {p:'z',g:'abc',s:['z'],h:'像蜜蜂嗡嗡叫。',ex:['Zoo','Zebra','buZZ']},
+ {p:'a_e',g:'magic',s:['e'],h:'a 唸自己的名字 A。',ex:['cAkE','nAmE']},
+ {p:'e_e',g:'magic',s:['i'],h:'e 唸自己的名字 E。這種字比較少。',ex:['thEsE','complEtE']},
+ {p:'i_e',g:'magic',s:['aɪ'],h:'i 唸自己的名字 I。',ex:['bIkE','fIvE','nInE']},
+ {p:'o_e',g:'magic',s:['o'],h:'o 唸自己的名字 O。',ex:['hOmE','rOpE','nOsE']},
+ {p:'u_e',g:'magic',s:['ju','u'],h:'u 唸自己的名字 U [ju]，有時候唸 [u]。',ex:['cUtE','cUbE','flUtE:u']},
+ {p:'sh',g:'digraph',s:['ʃ'],h:'像叫人安靜的「噓」。',ex:['SHip','fiSH','SHop']},
+ {p:'ch',g:'digraph',s:['tʃ'],h:'像ㄑ，嘴唇嘟出去。',ex:['CHair','CHeese','lunCH']},
+ {p:'th',g:'digraph',s:['θ','ð'],h:'舌尖放在牙齒中間。有的不震動 [θ]，有的震動 [ð]。',ex:['THink','THree','THis:ð','moTHer:ð']},
+ {p:'wh',g:'digraph',s:['hw','w'],h:'很多人唸 [w]，字典常寫 [hw]。',ex:['WHite','WHat']},
+ {p:'ph',g:'digraph',s:['f'],h:'ph 唸 [f]。',ex:['PHone','PHoto']},
+ {p:'ng',g:'digraph',s:['ŋ'],h:'像ㄥ的尾巴，聲音從鼻子出來。',ex:['riNG','kiNG','siNG']},
+ {p:'ck',g:'digraph',s:['k'],h:'ck 唸 [k]，常在短母音後面。',ex:['duCK','cloCK','blaCK']},
+ {p:'ai/ay',g:'team',s:['e'],h:'唸 A 的名字。ai 在字中間，ay 在字尾。',ex:['rAIn','trAIn','dAY']},
+ {p:'ee/ea',g:'team',s:['i'],h:'唸 E 的名字。ea 有時候唸 [ɛ]，像 head。',ex:['sEE','trEE','EAt','hEAd:ɛ']},
+ {p:'oa/ow',g:'team',s:['o'],h:'唸 O 的名字。',ex:['bOAt','snOW']},
+ {p:'oo',g:'team',s:['u','ʊ'],h:'長的 oo 像ㄨ拉長，短的 oo 是短短的ㄨ。',ex:['mOOn','fOOd','bOOk:ʊ','fOOt:ʊ']},
+ {p:'ou/ow',g:'team',s:['aʊ'],h:'像ㄠ，好像被打到「啊嗚」。',ex:['hOUse','mOUth','cOW','dOWn']},
+ {p:'oi/oy',g:'team',s:['ɔɪ'],h:'ㄛ很快滑到ㄧ。oi 在字中間，oy 在字尾。',ex:['cOIn','OIl','bOY','tOY']},
+ {p:'au/aw',g:'team',s:['ɔ'],h:'像ㄛ，嘴巴張大一點。',ex:['sAUce','sAW','drAW']},
+ {p:'ar',g:'rctrl',s:['ɑr'],h:'像「ㄚㄦ」。',ex:['cAR','stAR','pARk']},
+ {p:'or',g:'rctrl',s:['ɔr'],h:'像「ㄛㄦ」。',ex:['fORk','hORse','cORn']},
+ {p:'er/ir/ur',g:'rctrl',s:['ɝ','ɚ'],h:'三個都唸一樣的捲舌「ㄦ」。在字尾輕輕唸的 er 寫成 [ɚ]。',ex:['hER','bIRd','nURse','teachER:ɚ']}
+];
+
+/* ---------- 發音和音標：自然發音 48 音＋KK 音標小教室（先聽、點選作答、一回合 8 題） ---------- */
+const KK=(()=>{
+const NQ=8;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wOf=m=>String(m).split(':')[0].toLowerCase();
+const mOf=m=>String(m).split(':')[0];
+const symOf=(m,def)=>String(m).split(':')[1]||def;
+const kkOf=w=>(KKD[w]||['',''])[0], zhOf2=w=>(KKD[w]||['',''])[1];
+const hl=m=>[...mOf(m)].map(c=>c!==c.toLowerCase()?`<b class="kk-hl">${c.toLowerCase()}</b>`:esc(c)).join('');
+const blank=m=>[...mOf(m)].map(c=>c!==c.toLowerCase()?'<i class="kk-bl">_</i>':esc(c)).join('');
+function patOf(m){const s=mOf(m);let out='',gap=false,seen=false;for(const c of s){if(c!==c.toLowerCase()){if(gap&&seen)out+='_';out+=c.toLowerCase();seen=true;gap=false}else if(seen)gap=true}return out}
+function ipa(k,f,stress){let t=esc(k);if(f&&k.includes(f)){const i=k.indexOf(f);t=esc(k.slice(0,i))+`<b class="kk-hl">${esc(f)}</b>`+esc(k.slice(i+f.length))}
+  if(stress)t=t.replace('ˋ','<b class="kk-sm">ˋ</b>');return `<span class="kk-ipa">[${t}]</span>`}
+const sym=s=>`<span class="kk-ipa">[${esc(s)}]</span>`;
+const pick=(a,n)=>shuffle(a.slice()).slice(0,n);
+const exWord=s=>{const x=KKS[s];return x?wOf(x.sp[0][1]):''};
+function sayW(w,slow){hush();say(w,'en',slow?.7:1).catch(()=>{})}
+const STARS=(n,max=3)=>Array.from({length:max},(_,i)=>STAR(i<n)).join('');
+const st=k=>prog.stars['kk:'+k]|0;
+const lesson=id=>KKL.find(l=>l.id===id);
+const grp=id=>P48G.find(g=>g.id===id)||(id==='all'?{id:'all',t:'48 音大混合',d:'五組全部混在一起'}:null);
+const kkSyms=L=>L.s||[].concat(...KKL.filter(x=>x.s).map(x=>x.s));
+const masks=s=>{const x=KKS[s];return x?x.sp.map(a=>a[1]).concat(x.x):[]};
+const body=()=>document.getElementById('kkBody');
+let Q=null;
+const NOTE='<p class="tip kk-note">小提醒：平板的聲音只能唸完整的單字，沒辦法單獨唸出一個音標，所以每個音都用例字來聽。要聽清楚一個音，就注意聽例字裡<b class="kk-hl">畫線</b>的地方。</p>';
+
+/* ---------- 首頁 ---------- */
+function home(){
+  const pTot=P48G.reduce((a,g)=>a+st('p:'+g.id),0)+st('p:all'),kTot=KKL.reduce((a,l)=>a+st(l.id),0);
+  body().innerHTML=`<div class="kk-hero"><div class="petbox">${petSVG(myPet(),'happy')}</div><div><h2>先會唸，再會看音標</h2>
+    <p>自然發音教你「看到字母組合就會唸」。KK 音標是國中課本和字典用的「唸法記號」，寫在 [ ] 裡。兩個接起來，看到沒學過的字也能自己唸出來。</p></div></div>
+  <h3 class="sub">第一站：自然發音 48 音 <small class="kk-cnt">${pTot} / 18 ★</small></h3>
+  <button class="stage kk-chartbtn" data-go="kk/p48" data-say="48 音總表"><span class="n">48</span><span><h4>48 音總表</h4><p>26 個字母＋5 個 Magic e＋7 個子音組合＋7 個母音組合＋3 個 r 母音，點一下就聽例字</p></span></button>
+  <div class="kk-list">${P48G.concat([grp('all')]).map((g,i)=>`<button class="stage" data-go="kk/p48/${g.id}" data-say="${g.t}"><span class="n">${i<5?i+1:'★'}</span><span><h4>${g.t}</h4><p>${g.d}${i<5?`・${P48.filter(c=>c.g===g.id).length} 個`:''}</p></span><span class="st">${STARS(st('p:'+g.id))}</span></button>`).join('')}</div>
+  <h3 class="sub">第二站：KK 音標 <small class="kk-cnt">${kTot} / 24 ★</small></h3>
+  <button class="stage kk-chartbtn" data-go="kk/chart" data-say="KK 音標表"><span class="n kk-n2">[ ]</span><span><h4>KK 音標表</h4><p>41 個基本音標＋12 個常見組合，每個都有拼法和例字</p></span></button>
+  <div class="kk-list">${KKL.map((l,i)=>`<button class="stage" data-go="kk/${l.id}" data-say="${l.t}"><span class="n">${i<7?i+1:'★'}</span><span><h4>${l.t}</h4><p>${l.d}</p></span><span class="st">${STARS(st(l.id))}</span></button>`).join('')}</div>
+  ${NOTE}`;
+}
+
+/* ---------- 48 音 ---------- */
+function pCard(c,big){return `<button class="kk-pc" type="button" data-pc="${P48.indexOf(c)}"><b class="kk-pp en">${esc(c.p)}</b><span class="kk-ps">${c.s.map(sym).join(' ')}</span>${big?`<span class="kk-pw en">${hl(c.ex[0])}</span>`:''}</button>`}
+function p48Chart(){
+  body().innerHTML=`<p class="lead">英文大約有 44 到 48 個常用的發音組合，各本書算法不太一樣。這裡整理成 48 個：點一張卡片看說明、聽例字，旁邊的 [ ] 是它的 KK 音標。</p>
+   ${P48G.map(g=>`<h3 class="sub">${g.t} <small class="kk-cnt">${P48.filter(c=>c.g===g.id).length} 個</small></h3><div class="kk-pgrid">${P48.filter(c=>c.g===g.id).map(c=>pCard(c,true)).join('')}</div>`).join('')}${NOTE}`;
+  bindPC();logVisit('英','自然發音 48 音・總表');
+}
+function pGroup(id){
+  const g=grp(id);if(!g){go('kk/p48');return}
+  const cs=id==='all'?[]:P48.filter(c=>c.g===id);
+  body().innerHTML=`<p class="lead">${g.d}。${id==='all'?'48 個音全部混在一起練。':'先點卡片聽一聽，再去闖關。'}</p>
+   <button class="stage kk-go" data-go="kk/p48/${id}/q" data-say="闖關"><span class="n">▶</span><span><h4>闖關：${NQ} 題</h4><p>先聽再選，第一次就答對越多，星星越多</p></span><span class="st">${STARS(st('p:'+id))}</span></button>
+   ${cs.length?`<div class="kk-cards">${cs.map(pDetail).join('')}</div>`:''}${NOTE}`;
+  bindWords();if(cs.length)logVisit('英','自然發音 48 音・'+g.t);
+}
+function wBtn(m,s){const w=wOf(m),k=kkOf(w);return `<button class="kk-wb" type="button" data-w="${w}"><span class="en kk-w">${hl(m)}</span>${k?ipa(k,s):''}<small>${esc(zhOf2(w))}</small></button>`}
+function pDetail(c){return `<div class="kk-card"><div class="kk-ch"><b class="kk-big en">${esc(c.p)}</b><span>${c.s.map(s=>`<button class="kk-sl" type="button" data-sym="${esc(s)}">${sym(s)}</button>`).join(' ')}</span></div>
+  <p class="kk-h">${esc(c.h)}</p><div class="kk-ws">${c.ex.map(m=>wBtn(m,symOf(m,c.s[0]))).join('')}</div></div>`}
+function bindWords(root){(root||body()).querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{sayW(b.dataset.w);b.classList.add('kk-said');setTimeout(()=>b.classList.remove('kk-said'),600)});
+  (root||body()).querySelectorAll('[data-sym]').forEach(b=>b.onclick=()=>symSheet(b.dataset.sym))}
+function bindPC(){body().querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{const c=P48[+b.dataset.pc];pSheet(c);sayW(wOf(c.ex[0]))})}
+function sheet(html){let v=document.getElementById('kkSheet');if(!v){v=document.createElement('div');v.id='kkSheet';v.className='kk-veil';document.body.appendChild(v);
+    v.addEventListener('click',e=>{if(e.target===v||e.target.closest('.kk-x'))closeSheet2()})}
+  v.innerHTML=`<div class="kk-sheet" role="dialog" aria-modal="true"><button class="kk-x" type="button" aria-label="關閉">✕</button>${html}</div>`;v.hidden=false;bindWords(v);return v}
+function closeSheet2(){const v=document.getElementById('kkSheet');if(v)v.hidden=true}
+function pSheet(c){sheet(pDetail(c))}
+function symSheet(s){const x=KKS[s];if(!x)return;
+  sheet(`<div class="kk-card kk-flat"><div class="kk-ch"><b class="kk-big">${sym(s)}</b></div><p class="kk-h">${esc(x.h)}</p>
+   <h4 class="kk-sub2">常見的拼法</h4><div class="kk-sp">${x.sp.map(([p,m])=>`<div class="kk-spr"><b class="en">${esc(p)}</b>${wBtn(m,s)}</div>`).join('')}</div>
+   ${x.x.length?`<h4 class="kk-sub2">還有這些字</h4><div class="kk-ws">${x.x.map(m=>wBtn(m,s)).join('')}</div>`:''}</div>`);
+  sayW(exWord(s))}
+
+/* ---------- KK 音標表 ---------- */
+function kkChart(){
+  body().innerHTML=`<p class="lead">KK 音標的基本符號有 41 個（24 個子音、17 個母音），下面再加上 12 個常常黏在一起出現的組合。點一個音標看拼法、聽例字。</p>
+   ${KKG.map(g=>`<h3 class="sub">${g.t}</h3><p class="tip" style="margin:-6px 0 8px">${g.d}</p><div class="kk-sgrid">${g.s.map(s=>`<button class="kk-st" type="button" data-sym="${esc(s)}"><b>${sym(s)}</b><span class="en">${hl(KKS[s].sp[0][1])}</span></button>`).join('')}</div>`).join('')}
+   <h3 class="sub">重音符號</h3><div class="kk-card"><div class="kk-ch"><b class="kk-big kk-ipa">ˋ</b></div><p class="kk-h">放在要唸大聲的那一段前面。例如香蕉 ${ipa('bəˋnænə','',true)}：「na」唸大聲，前後的 [ə] 輕輕帶過。</p><div class="kk-ws">${wBtn('banana','')}${wBtn('teacher','')}</div></div>${NOTE}`;
+  bindWords();logVisit('英','KK 音標・音標表');
+}
+
+/* ---------- KK 課 ---------- */
+function lMenu(L){
+  const n=KKL.indexOf(L)+1;
+  body().innerHTML=`<p class="lead">${esc(L.d)}。${L.s?`這一課有 ${L.s.length} 個音標：${L.s.map(sym).join(' ')}`:'前面七課的音標全部混在一起。'}</p>
+   <div class="kk-list">${L.s?`<button class="stage" data-go="kk/${L.id}/l" data-say="認識音標"><span class="n">1</span><span><h4>認識音標</h4><p>看拼法對到哪個音標，點例字聽一聽</p></span></button>`:''}
+   <button class="stage" data-go="kk/${L.id}/f" data-say="唸唸看"><span class="n">${L.s?2:1}</span><span><h4>唸唸看</h4><p>看音標自己唸，再按喇叭對答案</p></span></button>
+   <button class="stage kk-go" data-go="kk/${L.id}/q" data-say="闖關"><span class="n">${L.s?3:2}</span><span><h4>闖關：${NQ} 題</h4><p>先聽再選，拿星星</p></span><span class="st">${STARS(st(L.id))}</span></button></div>
+   ${n<8?`<p class="tip">做完這一課，可以接著做「${esc(KKL[n].t)}」。</p>`:''}${NOTE}`;
+}
+function learn(L){
+  body().innerHTML=`<p class="lead">大字是 KK 音標，旁邊是常見的拼法。點例字聽一聽，注意畫線的地方。</p>
+   ${L.st?`<div class="kk-card"><div class="kk-ch"><b class="kk-big kk-ipa">ˋ</b><span>重音</span></div><p class="kk-h">KK 音標用 ˋ 標出唸大聲的那一段，放在那一段前面。不唸重的地方，母音常常變成輕輕的 [ə]。</p>
+     <div class="kk-ws">${['banana','computer','lemon','giraffe'].map(w=>`<button class="kk-wb" type="button" data-w="${w}"><span class="en kk-w">${KKST[w][0].map((y,i)=>i===KKST[w][1]?`<b class="kk-loud">${y}</b>`:y).join('·')}</span>${ipa(kkOf(w),'',true)}<small>${zhOf2(w)}</small></button>`).join('')}</div></div>`:''}
+   <div class="kk-cards">${L.s.map(s=>{const x=KKS[s];return `<div class="kk-card"><div class="kk-ch"><b class="kk-big">${sym(s)}</b><span class="kk-sps">${x.sp.map(a=>`<i class="en">${esc(a[0])}</i>`).join('')}</span></div>
+     <p class="kk-h">${esc(x.h)}</p><div class="kk-ws">${masks(s).map(m=>wBtn(m,s)).join('')}</div></div>`}).join('')}</div>
+   <button class="big kk-gobig" data-go="kk/${L.id}/q">去闖關 ▶</button>`;
+  bindWords();logVisit('英','KK 音標・'+L.t+'・認識');
+}
+function flash(L){
+  const pool=shuffle(kkSyms(L).flatMap(s=>masks(s).map(m=>[m,s])).filter((x,i,a)=>a.findIndex(y=>wOf(y[0])===wOf(x[0]))===i)).slice(0,12);let i=0;
+  const draw=()=>{const [m,s]=pool[i],w=wOf(m);
+    body().innerHTML=`<p class="lead">看音標，先自己小聲唸唸看，再按「聽答案」。</p>
+     <div class="kk-flash"><div class="kk-fk">${ipa(kkOf(w),s,true)}</div><div class="kk-fa" id="kkFa" hidden><b class="en">${hl(m)}</b><small>${esc(zhOf2(w))}</small></div>
+      <div class="kk-fb"><button class="big" id="kkFs" type="button">🔊 聽答案</button><button class="ghost" id="kkFn" type="button">${i<pool.length-1?'下一張 ▶':'完成'}</button></div><p class="tip">第 ${i+1} / ${pool.length} 張</p></div>`;
+    $('#kkFs').onclick=()=>{$('#kkFa').hidden=false;sayW(w)};
+    $('#kkFn').onclick=()=>{if(i<pool.length-1){i++;draw()}else go('kk/'+L.id)}};
+  draw();logVisit('英','KK 音標・'+L.t+'・唸唸看');
+}
+
+/* ---------- 出題 ---------- */
+function confSyms(s,within){const c=(KKCONF[s]||[]).filter(x=>x!==s&&KKS[x]);let out=c.slice(0,3);
+  if(out.length<2)out=out.concat(shuffle(within.filter(x=>x!==s&&!out.includes(x))));return pick(out.slice(0,3),2)}
+function kkQs(L){
+  const syms=kkSyms(L);let items=[];syms.forEach(s=>masks(s).forEach(m=>items.push({m,s,w:wOf(m)})));
+  items=items.filter(x=>kkOf(x.w)&&kkOf(x.w).includes(x.s));
+  const plan=L.st?['T','L','T','S','L','T','R','S']:L.s?['L','S','L','R','S','L','R','S']:['L','R','L','S','R','L','R','L'];
+  const used=new Set(),qs=[];
+  for(const t of plan){let pool=items.filter(x=>!used.has(x.w));if(t==='T')pool=Object.keys(KKST).filter(w=>!used.has(w)).map(w=>({w,m:w,s:'ə'}));
+    if(!pool.length)pool=items;const it=pool[Math.random()*pool.length|0];used.add(it.w);const k=kkOf(it.w);
+    if(t==='S'){const o=[it.s,...confSyms(it.s,syms)];qs.push({t,it,k,opts:shuffle(o),ans:it.s})}
+    else if(t==='L'){const d=[...new Set((KKCONF[it.s]||[]).concat(syms).filter(x=>x!==it.s).map(x=>k.replace(it.s,x)))].filter(x=>x!==k);const o=[k,...pick(d.slice(0,4),2)];qs.push({t,it,k,opts:shuffle(o),ans:k})}
+    else if(t==='R'){const d=shuffle(items.filter(x=>x.w!==it.w&&kkOf(x.w)!==k));const ws=[];for(const x of d){if(!ws.some(y=>y.w===x.w))ws.push(x);if(ws.length>=2)break}
+      qs.push({t,it,k,opts:shuffle([it,...ws].map(x=>x.w)),ans:it.w})}
+    else{const [sy,ix]=KKST[it.w];qs.push({t,it,k,opts:sy.map((_,i)=>i),ans:ix,sy})}}
+  return qs;
+}
+function pQs(id){
+  const cards=id==='all'?P48:P48.filter(c=>c.g===id);let items=[];
+  cards.forEach(c=>c.ex.forEach(m=>{const w=wOf(m);if(KKD[w])items.push({c,m,w,s:symOf(m,c.s[0]),pt:patOf(m)})}));
+  const plan=['P','W','P','K','W','P','K','W'],used=new Set(),qs=[];
+  const isV=p=>/^[aeiou]/.test(p);
+  for(const t of plan){let pool=items.filter(x=>!used.has(x.w)&&!used.has('c'+P48.indexOf(x.c)));if(pool.length<1)pool=items.filter(x=>!used.has(x.w));if(!pool.length)pool=items;
+    const it=pool[Math.random()*pool.length|0];used.add(it.w);used.add('c'+P48.indexOf(it.c));
+    if(t==='P'){const sameG=P48.filter(c=>c.g===it.c.g&&c!==it.c&&!c.s.includes(it.s));
+      let ds=shuffle(sameG.map(c=>{const ps=c.p.split('/').concat(c.ex.map(patOf));return ps.find(p=>p!==it.pt&&p.includes('_')===it.pt.includes('_')&&(it.c.g!=='abc'||isV(p)===isV(it.pt)))}).filter(Boolean));
+      ds=[...new Set(ds)].filter(p=>p!==it.pt).slice(0,2);if(ds.length<2)ds=ds.concat(pick(['a','e','i','o','u','ai','ee','oa','ar','sh'].filter(p=>p!==it.pt&&!ds.includes(p)),2-ds.length));
+      qs.push({t,it,opts:shuffle([it.pt,...ds]),ans:it.pt})}
+    else if(t==='W'){const d=shuffle(items.filter(x=>x.w!==it.w&&x.c!==it.c&&x.pt!==it.pt));const ws=[];for(const x of d){if(!ws.some(y=>y.w===x.w||y.c===x.c))ws.push(x);if(ws.length>=2)break}
+      qs.push({t,it,opts:shuffle([it,...ws].map(x=>x.w)),ans:it.w,mk:Object.fromEntries([it,...ws].map(x=>[x.w,x.m]))})}
+    else{const o=[it.s,...confSyms(it.s,[...new Set(P48.flatMap(c=>c.s))])];qs.push({t:'K',it,opts:shuffle(o),ans:it.s})}}
+  return qs;
+}
+
+/* ---------- 闖關畫面 ---------- */
+const ASK={L:'聽聽看，哪一個是它的音標？',S:'畫線的字母，音標是哪一個？',R:'這個音標是哪一個字？',T:'聽聽看，哪一段唸最大聲？',P:'聽聽看，空格要填哪個拼法？',W:'聽聽看，是哪一個字？',K:'畫線的拼法，音標是哪一個？'};
+function startQuiz(kind,id){
+  const L=kind==='kk'?lesson(id):null,g=kind==='p'?grp(id):null;
+  Q={kind,id,name:kind==='kk'?'KK 音標・'+L.t:'自然發音 48 音・'+g.t,qs:kind==='kk'?kkQs(L):pQs(id),i:0,first:0,miss:[],tries:0,ans:false};
+  drawQ();
+}
+function optLabel(q,o){if(q.t==='L')return ipa(o,'',false);if(q.t==='S'||q.t==='K')return sym(o);if(q.t==='R')return `<span class="en">${esc(o)}</span>`;
+  if(q.t==='W')return `<span class="en">${esc(o)}</span>`;if(q.t==='P')return `<span class="en">${esc(o)}</span>`;return `<span class="en">${esc(q.sy[o])}</span>`}
+function showPart(q){const it=q.it,w=it.w;
+  if(q.t==='L'||q.t==='T'||q.t==='W')return `<div class="kk-ear"><button class="big kk-hear" id="kkHear" type="button">🔊 再聽一次</button><button class="ghost" id="kkSlow" type="button">慢慢唸</button></div>${q.t==='T'?`<p class="kk-syl en">${q.sy.join(' · ')}</p>`:''}<div class="kk-rev" id="kkRev"></div>`;
+  if(q.t==='S'||q.t==='K')return `<div class="kk-word en">${hl(it.m)}</div><div class="kk-ear"><button class="ghost" id="kkHear" type="button">🔊 聽這個字</button></div><div class="kk-rev" id="kkRev"></div>`;
+  if(q.t==='P')return `<div class="kk-word en">${blank(it.m)}</div><div class="kk-ear"><button class="big kk-hear" id="kkHear" type="button">🔊 再聽一次</button><button class="ghost" id="kkSlow" type="button">慢慢唸</button></div><div class="kk-rev" id="kkRev"></div>`;
+  return `<div class="kk-word">${ipa(q.k,'',true)}</div><div class="kk-rev" id="kkRev"></div>`}
+function drawQ(){
+  const q=Q.qs[Q.i];Q.tries=0;Q.ans=false;
+  body().innerHTML=`<div class="kk-q"><div class="kk-qtop"><b>第 ${Q.i+1} / ${Q.qs.length} 題</b><div class="bar"><i style="width:${100*Q.i/Q.qs.length}%"></i></div><span>${STAR(true)} ${Q.first}</span></div>
+   <p class="kk-ask">${ASK[q.t]}</p>${showPart(q)}
+   <div class="kk-opts ${q.t==='T'?'kk-optsT':''}">${q.opts.map((o,i)=>`<button class="kk-opt" type="button" data-i="${i}">${optLabel(q,o)}</button>`).join('')}</div>
+   <div class="fb" id="kkFb" aria-live="polite"></div><button class="big kk-next" id="kkNext" type="button" hidden>${Q.i<Q.qs.length-1?'下一題 ▶':'看結果 ▶'}</button></div>`;
+  const h=$('#kkHear'),sl=$('#kkSlow');if(h)h.onclick=()=>sayW(q.it.w);if(sl)sl.onclick=()=>sayW(q.it.w,true);
+  body().querySelectorAll('.kk-opt').forEach(b=>b.onclick=()=>answer(b,q.opts[+b.dataset.i]));
+  $('#kkNext').onclick=()=>{Q.i++;if(Q.i<Q.qs.length)drawQ();else endQuiz()};
+  if(['L','T','W','P'].includes(q.t))setTimeout(()=>{if(Q&&Q.qs[Q.i]===q)sayW(q.it.w)},350);
+}
+function reveal(q){const it=q.it,r=$('#kkRev');if(!r)return;const s=q.t==='T'?'':it.s;
+  r.innerHTML=`<span class="en kk-w">${q.t==='T'?q.sy.map((y,i)=>i===q.ans?`<b class="kk-loud">${y}</b>`:y).join('·'):hl(it.m)}</span> ${ipa(kkOf(it.w),s,q.t==='T')} <small>${esc(zhOf2(it.w))}</small>`}
+function hint(q,o){
+  if(q.t==='S'||q.t==='K')return `${'['+o+']'} 是 ${exWord(o)} 裡的音。再想一想。`;
+  if(q.t==='R')return `[${kkOf(o)}] 是 ${o}，不是這個。`;
+  if(q.t==='W')return `${o} 不對喔，再聽一次。`;
+  if(q.t==='P'){const c=P48.find(c=>c.p.split('/').includes(o)||c.ex.some(m=>patOf(m)===o));return c?`${o} 唸 [${c.s[0]}]，像 ${wOf(c.ex[0])}。再聽一次。`:'再聽一次。'}
+  return q.t==='T'?'再聽一次，哪一段最大聲？':'再聽一次，注意畫線的音。'}
+function answer(b,o){
+  const q=Q.qs[Q.i];if(Q.ans||b.disabled)return;
+  const ok=o===q.ans,fb=$('#kkFb');
+  if(Q.tries===0){const d=logDay();d.q=(d.q|0)+1;if(ok)d.ok=(d.ok|0)+1;
+    logU('英',Q.name+'・闖關',ok,ok?'':`${q.it.w}（${zhOf2(q.it.w)}）[${kkOf(q.it.w)}]`)}
+  if(ok){Q.ans=true;if(Q.tries===0)Q.first++;else Q.miss.push(q.it.w);b.classList.add('ok');ding(true);
+    fb.className='fb good';fb.textContent=Q.tries===0?'答對了！':'對了！';reveal(q);sayW(q.it.w);
+    body().querySelectorAll('.kk-opt').forEach(x=>x.disabled=true);$('#kkNext').hidden=false;$('#kkNext').focus({preventScroll:true});return}
+  Q.tries++;b.classList.add('no');b.disabled=true;ding(false);
+  if(Q.tries>=2){Q.ans=true;Q.miss.push(q.it.w);const right=[...body().querySelectorAll('.kk-opt')].find(x=>q.opts[+x.dataset.i]===q.ans);if(right)right.classList.add('ok');
+    body().querySelectorAll('.kk-opt').forEach(x=>x.disabled=true);fb.className='fb bad';fb.textContent='沒關係，答案在這裡，聽一次記起來。';reveal(q);sayW(q.it.w);$('#kkNext').hidden=false;return}
+  fb.className='fb bad';fb.textContent=hint(q,o);
+  if(['L','T','W','P'].includes(q.t))setTimeout(()=>sayW(q.it.w),500);
+}
+function endQuiz(){
+  const n=Q.qs.length,f=Q.first,stars=f>=7?3:f>=5?2:1,key=Q.kind==='kk'?Q.id:'p:'+Q.id;
+  const old=prog.stars['kk:'+key]|0;if(stars>old)prog.stars['kk:'+key]=stars;
+  try{const d=logDay();d.g=d.g||[];d.g.push([Q.name.slice(0,40),n,stars]);if(d.g.length>12)d.g.splice(0,d.g.length-12);logRunU('英',Q.name+'・闖關',stars)}catch(e){}
+  save();refresh();confetti(stars===3?40:20);ding(true);
+  const miss=[...new Set(Q.miss)],back=Q.kind==='kk'?'kk/'+Q.id:'kk/p48/'+Q.id;
+  let next='';if(Q.kind==='kk'){const i=KKL.findIndex(l=>l.id===Q.id);if(i<KKL.length-1)next=`<button class="ghost" data-go="kk/${KKL[i+1].id}">下一課 ▶</button>`}
+  else{const i=P48G.findIndex(g=>g.id===Q.id);next=i>=0&&i<P48G.length-1?`<button class="ghost" data-go="kk/p48/${P48G[i+1].id}">下一組 ▶</button>`:Q.id!=='all'?'':`<button class="ghost" data-go="kk/k1">去 KK 音標 ▶</button>`}
+  body().innerHTML=`<div class="kk-end"><div class="kk-es">${STARS(stars)}</div><h2>${stars===3?'太厲害了！':stars===2?'很不錯！':'完成了！'}</h2><p>${n} 題裡，第一次就答對 ${f} 題。</p>
+   ${miss.length?`<h4 class="kk-sub2">再聽一次這些字</h4><div class="kk-ws">${miss.map(w=>`<button class="kk-wb" type="button" data-w="${w}"><span class="en kk-w">${esc(w)}</span>${ipa(kkOf(w),'',true)}<small>${esc(zhOf2(w))}</small></button>`).join('')}</div>`:'<p>全部一次就對！</p>'}
+   <div class="kk-eb"><button class="big" id="kkAgain" type="button">再玩一次</button><button class="ghost" data-go="${back}">回上一頁</button>${next}</div></div>`;
+  bindWords();$('#kkAgain').onclick=()=>startQuiz(Q.kind,Q.id);
+  sayMixed(stars===3?'太厲害了！':'完成了！');
+}
+
+/* ---------- 路由 ---------- */
+function title(h){const s=h.split('/');if(s[1]==='p48')return s[2]?(grp(s[2])||{}).t||'自然發音 48 音':'自然發音 48 音';if(s[1]==='chart')return 'KK 音標表';
+  const L=lesson(s[1]);if(L)return s[2]==='l'?'認識音標':s[2]==='f'?'唸唸看':s[2]==='q'?L.t+'・闖關':L.t;return '發音和音標'}
+function backTo(h){const s=h.split('/');if(s[1]==='p48')return s.length>3?s.slice(0,3).join('/'):'kk';return s.length>2?'kk/'+s[1]:'kk'}
+function route(h){closeSheet2();Q=null;const s=h.split('/');
+  if(s[1]==='p48'){if(!s[2])p48Chart();else if(s[3]==='q'&&grp(s[2]))startQuiz('p',s[2]);else pGroup(s[2])}
+  else if(s[1]==='chart')kkChart();
+  else if(lesson(s[1])){const L=lesson(s[1]);if(s[2]==='l'&&L.s)learn(L);else if(s[2]==='f')flash(L);else if(s[2]==='q')startQuiz('kk',L.id);else lMenu(L)}
+  else home();
+}
+return {route,title,backTo,_t:{kkQs,pQs,P48,KKL,KKS,KKD,patOf}};
+})();
+const kkIsH=h=>h==='kk'||h.startsWith('kk/');
+
 /* ---------- views ---------- */
-const TABOF={zh:'zh',math:'math',today:'today',mission:'today',book:'book',tutor:'tutor',me:'me',kids:'me',badges:'me',family:'me',home:'me',letters:'me',short:'me'};
+const TABOF={kk:'today',zh:'zh',math:'math',today:'today',mission:'today',book:'book',tutor:'tutor',me:'me',kids:'me',badges:'me',family:'me',home:'me',letters:'me',short:'me'};
 function show(v){
   LOGV=v;
-  ['today','mission','me','home','letters','short','game','badges','tutor','kids','family','book','math','zh'].forEach(x=>$('#v-'+x).hidden=x!==v);
+  ['today','mission','me','home','letters','short','game','badges','tutor','kids','family','book','math','zh','kk'].forEach(x=>$('#v-'+x).hidden=x!==v);
   const h=location.hash.slice(1);
   const root=v==='today'||v==='me'||(v==='book'&&!h.startsWith('book/'))||(v==='tutor'&&!BOOKCTX)||(v==='math'&&h==='math');
   $('#back').hidden=root;
   $('#ttl').textContent=v==='math'?MATH.title(h):{today:'自然發音大冒險',mission:'今天的任務',me:'我的',home:'自然發音地圖',letters:'字母的音',badges:'我的徽章',tutor:'AI 老師',kids:'選小孩',family:'家庭遊戲區',book:'課本單字樂園',game:'闖關中',short:'第 1 關 短母音'}[v]||'自然發音大冒險';
   const ms=G&&EXTRA[G.stage]&&EXTRA[G.stage].mission;
   $('#back').textContent=v==='math'?(h.split('/').length>2?'← 這一課':'← 數學'):v==='game'?(ms?'← 任務':G&&EXTRA[G.stage]&&EXTRA[G.stage].home?'← 單字表':G&&G.book?'← 這一課':'← 闖關路線'):v==='book'?'← 選課':v==='tutor'?(BOOKCTX&&BOOKCTX.mission?'← 任務':'← 這一課'):v==='mission'?'← 今天':(v==='short'||v==='letters')?'← 地圖':'← 我的';
+  if(v==='kk'){$('#ttl').textContent=KK.title(h);$('#back').hidden=h==='kk';$('#back').textContent=KK.backTo(h)==='kk'?'← 發音和音標':'← 上一頁'}
   $$('#tabbar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===TABOF[v]));
   document.body.classList.toggle('ingame',v==='game');
   scrollTo(0,0);
 }
 $('#toB').onclick=()=>{hush();G=null;location.hash='badges'};
-$('#back').onclick=()=>{hush();const h=location.hash.slice(1);if(zhIsH(h)){goBack(zhBackTo(h))}else if(h.startsWith('math/')){const p=h.split('/');goBack(p.length>2?'math/'+p[1]:'math')}else if(!$('#v-game').hidden){leaveGame(gameHome())}else if(h.startsWith('book/')){goBack('book')}else if(!$('#v-tutor').hidden&&BOOKCTX){goBack(BOOKCTX.mission?'mission':'book/'+BOOKCTX.id)}else{goBack(['short','letters'].includes(h)?'map':['map','kids','badges','family'].includes(h)?'me':'')}};
+$('#back').onclick=()=>{hush();const h=location.hash.slice(1);if(kkIsH(h)){goBack(KK.backTo(h))}else if(zhIsH(h)){goBack(zhBackTo(h))}else if(h.startsWith('math/')){const p=h.split('/');goBack(p.length>2?'math/'+p[1]:'math')}else if(!$('#v-game').hidden){leaveGame(gameHome())}else if(h.startsWith('book/')){goBack('book')}else if(!$('#v-tutor').hidden&&BOOKCTX){goBack(BOOKCTX.mission?'mission':'book/'+BOOKCTX.id)}else{goBack(['short','letters'].includes(h)?'map':['map','kids','badges','family'].includes(h)?'me':'')}};
 function refresh(){$('#total').textContent=total();kidChip();$('#famAv').innerHTML=ROOT.kids.slice(0,3).map(k=>avatar(k.id)).join('');renderBadges();renderMap();renderPath()}
 function route(){
   const h=location.hash.slice(1);
@@ -7576,6 +8065,7 @@ function route(){
   else if(h==='me'){show('me');renderMe()}
   else if(zhIsH(h)){show('zh');zhRoute(h)}
   else if(h==='math'||h.startsWith('math/')){show('math');MATH.route(h)}
+  else if(kkIsH(h)){show('kk');KK.route(h)}
   else if(h==='map'){show('home');IP.render();IP.upd();requestAnimationFrame(drawLines)}
   else{show('today');renderToday();todayCont()}
 }
