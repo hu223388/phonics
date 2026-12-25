@@ -388,6 +388,8 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .tabbar button.on{color:var(--ink);background:var(--bg)}
 .tabbar button.on .ic{color:var(--coral)}
 body.ingame{padding-bottom:0}body.ingame .tabbar{display:none}
+body.kbd .tabbar{display:none}
+.tabbar{will-change:transform}
 .mschg{align-self:center}
 .hello{display:flex;align-items:center;gap:14px;margin-bottom:14px}.hello .petbox{width:84px;height:84px}
 .hello h2{margin:0;font-size:clamp(26px,5vw,36px)}.hello p{margin:0;color:var(--soft);font-size:18px}
@@ -7834,6 +7836,38 @@ route();
   }
   const boot=()=>{ui();rlxUI()};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/* ---------- 下面那一排選單：iPad 鍵盤收起來後，有時候會停在畫面中間，這裡把它拉回最下面 ---------- */
+(()=>{
+  const bar=document.getElementById('tabbar');if(!bar)return;
+  const typing=el=>!!el&&(el.isContentEditable||el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&!/^(range|checkbox|radio|button|submit|color|file)$/i.test(el.type||'')&&el.getAttribute('inputmode')!=='none'));
+  let off=0,timers=[];
+  function fix(){
+    if(document.body.classList.contains('kbd')||bar.offsetParent===null&&getComputedStyle(bar).display==='none')return;
+    const vv=window.visualViewport;
+    if(vv&&vv.scale>1.05){if(off){off=0;bar.style.transform=''}return} // 孩子放大畫面時不要動
+    const want=vv?vv.offsetTop+vv.height:window.innerHeight;
+    const r=bar.getBoundingClientRect(),got=r.bottom-off;
+    const d=Math.round(want-got);
+    const n=Math.abs(d)>3&&Math.abs(d)<window.screen.height?d:0;
+    if(n!==off){off=n;bar.style.transform=n?`translateY(${n}px)`:''}
+  }
+  function nudge(){ // 讓 iOS 重新算一次固定位置
+    try{bar.style.display='none';void bar.offsetHeight;bar.style.display='';const y=window.scrollY;window.scrollTo(window.scrollX,y+1);window.scrollTo(window.scrollX,y)}catch(e){}
+  }
+  function soon(heal){timers.forEach(clearTimeout);timers=[0,120,350,700,1200].map(t=>setTimeout(()=>{if(heal&&t===120)nudge();fix()},t))}
+  const touch=()=>window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+  document.addEventListener('focusin',e=>{if(touch()&&typing(e.target))document.body.classList.add('kbd')},true);
+  document.addEventListener('focusout',()=>{setTimeout(()=>{if(!typing(document.activeElement)){document.body.classList.remove('kbd');soon(true)}},60)},true);
+  if(window.visualViewport){visualViewport.addEventListener('resize',()=>soon(false));visualViewport.addEventListener('scroll',()=>soon(false))}
+  addEventListener('resize',()=>soon(false));addEventListener('orientationchange',()=>soon(true));
+  addEventListener('pageshow',()=>soon(true));document.addEventListener('visibilitychange',()=>{if(!document.hidden)soon(true)});
+  let st=0;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(fix,150)},{passive:true});
+  new MutationObserver(()=>soon(true)).observe(document.body,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(()=>soon(true)).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  window.TabbarPin={fix,nudge,get off(){return off}};
+  soon(false);
 })();
 </script>
 </body>
