@@ -321,6 +321,15 @@ img.cp.ph{object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 
 .isl .ibud{position:absolute;left:50%;top:-58px;transform:translateX(-50%);animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translate(-50%,-8px)}}
 .calmbud{text-align:center}.calmbud:empty{display:none}
+.zonebtn.twbfly{background:#f0cadc}body.z-twbfly{--zone:#d97aa8;--bg:#fdf0f6}
+.zonebtn.worldbfly{background:#cac5ec}body.z-worldbfly{--zone:#7a6fd0;--bg:#f2f0fc}
+.zonebtn.mothnight{background:#bdbdd7}body.z-mothnight{--zone:#5a5a9a;--bg:#f0f0f8}
+.zonebtn.stagzone{background:#d0bdb0}body.z-stagzone{--zone:#8a5a3a;--bg:#f8f1eb}
+.zonebtn.twbug{background:#c3d7b0}body.z-twbug{--zone:#6a9a3a;--bg:#f2f8ea}
+.zonebtn.oddbug{background:#dfbfd0}body.z-oddbug{--zone:#b0608a;--bg:#faf0f5}
+.zonebtn.aquabug{background:#b0d0d9}body.z-aquabug{--zone:#3a8aa0;--bg:#ecf6f9}
+.zonebtn.spiders{background:#cac3bd}body.z-spiders{--zone:#7a6a5a;--bg:#f5f2ef}
+.zonebtn.crusty{background:#ecbfb0}body.z-crusty{--zone:#d0603a;--bg:#fdf0ea}
 </style>
 </head>
 <body class="z-forest">
@@ -1396,10 +1405,162 @@ Object.assign(RAW,{
   "darwinfinch":["達爾文雀", "Darwin's finches", "加拉巴哥群島", "大約 10 到 20 公分", "每個島上的達爾文雀嘴巴形狀都不一樣，因為吃的東西不同。", "誰在每個島上的嘴巴形狀都不一樣？"]
  }
 });
-const TYPE={twfish:'台灣的魚',turtles:'烏龜',raptor:'猛禽',parrot:'熱帶鳥',songbird:'小鳥',beetle:'甲蟲',worldbug:'昆蟲',worldarthro:'節肢動物',dogs:'狗狗',cats:'貓咪',plants:'水生植物',volcano:'火山島生物',bigfish:'鯊魚和大魚',nmmba:'海生館的生物',zoo:'動物園的動物',forest:'昆蟲',sky:'鳥類',land:'陸上動物',pond:'池塘小溪',aquarium:'海洋生物',bugs:'昆蟲',arthro:'節肢動物',fresh:'淡水生物',stream:'溪流生物',river:'河口濕地生物',reef:'珊瑚礁生物',deep:'深海生物',night:'台灣山林動物',desert:'沙漠動物',polar:'極地動物',homebird:'家附近的鳥',mtbird:'高山的鳥',endemic:'台灣特有種鳥',winter:'候鳥'};
+/* ---------- 第四批：昆蟲和節肢動物 ---------- */
+Object.assign(RAW,{
+ twbfly:{
+  "graphium":["青斑鳳蝶", "common bluebottle", "公園、樹林旁邊，常在樟樹附近", "翅膀張開大約 6 到 7 公分", "青斑鳳蝶的黑翅膀中間有一條藍綠色的帶子，牠的寶寶愛吃樟樹葉。", "誰的黑翅膀中間有一條藍綠色的帶子？"],
+  "limebfly":["無尾鳳蝶", "lime swallowtail", "柑橘園、公園", "翅膀張開大約 8 公分", "無尾鳳蝶的後翅沒有尾巴，牠的寶寶愛吃柑橘和檸檬的葉子。", "哪一種鳳蝶的後翅沒有尾巴？"],
+  "mormon":["玉帶鳳蝶", "common Mormon", "公園、柑橘園", "翅膀張開大約 9 公分", "公的玉帶鳳蝶黑翅膀上有一排白點，看起來像一條白色的帶子。", "誰的黑翅膀上有一排白點，像一條帶子？"],
+  "protenor":["黑鳳蝶", "spangle", "山區的樹林", "翅膀張開大約 10 到 12 公分", "黑鳳蝶幾乎全身都是黑色，飛起來又大又優雅。", "哪一種大鳳蝶幾乎全身都是黑色？"],
+  "magellanus":["珠光鳳蝶", "Magellan birdwing", "只住在蘭嶼", "翅膀張開大約 15 公分", "珠光鳳蝶的金黃色後翅，斜斜看會發出像珍珠一樣的光，牠是保育類動物。", "誰的金黃色後翅，斜斜看會發出珍珠般的光？"],
+  "grassyellow":["黃蝶", "common grass yellow", "草地、路邊", "翅膀張開大約 4 公分", "黃蝶小小的、黃黃的，常常一群停在溼溼的地上喝水。", "哪一種小小的蝴蝶全身黃黃的？"],
+  "orangetip":["端紅蝶", "great orange tip", "低海拔的山區", "翅膀張開大約 9 公分", "端紅蝶白色的前翅尖端有一塊橘紅色，好像沾到顏料。", "誰的白色翅膀尖端是橘紅色的？"],
+  "plaintiger":["樺斑蝶", "plain tiger", "草地、花園", "翅膀張開大約 7 公分", "樺斑蝶的寶寶吃有毒的植物，所以長大後鳥都不敢吃牠。", "哪一種橘色蝴蝶，鳥都不敢吃牠？"],
+  "treenymph":["大白斑蝶", "paper kite", "海邊的樹林", "翅膀張開大約 13 公分", "大白斑蝶飛得很慢，像紙片在空中飄，牠的蛹是金黃色的。", "哪一種大蝴蝶飛得很慢，蛹是金黃色的？"],
+  "bluetiger":["青斑蝶", "blue tiger", "草地、山區", "翅膀張開大約 9 公分", "青斑蝶的翅膀上有淡藍色的花紋，看起來像一片片玻璃。", "誰的翅膀上有像玻璃的淡藍色花紋？"],
+  "blueadmiral":["琉璃蛺蝶", "blue admiral", "山區的樹林", "翅膀張開大約 6 公分", "琉璃蛺蝶黑翅膀上有一條亮藍色的帶子，合起翅膀時像一塊樹皮。", "誰的黑翅膀上有一條亮藍色的帶子？"],
+  "leopardbf":["紅擬豹斑蝶", "common leopard", "公園、路邊", "翅膀張開大約 5 公分", "紅擬豹斑蝶的橘色翅膀上有很多黑點，像豹的花紋。", "誰的橘色翅膀上有很多像豹的黑點？"],
+  "mapwing":["石牆蝶", "common map", "山路、溪邊", "翅膀張開大約 5 公分", "石牆蝶的白翅膀上有細細的黑線，看起來像一張地圖。", "誰的白翅膀上有細線，像一張地圖？"],
+  "grassblue":["沖繩小灰蝶", "pale grass blue", "草地、路邊", "翅膀張開大約 2.5 公分", "沖繩小灰蝶是很小的藍灰色蝴蝶，寶寶吃路邊的酢漿草。", "哪一種很小的蝴蝶，寶寶吃酢漿草？"],
+  "bananaskip":["香蕉弄蝶", "banana skipper", "香蕉園", "翅膀張開大約 7 公分", "香蕉弄蝶的寶寶會把香蕉葉捲起來，躲在葉子捲裡面。", "誰的寶寶會把香蕉葉捲起來躲在裡面？"],
+  "windmill":["大紅紋鳳蝶", "common windmill", "山區的樹林", "翅膀張開大約 11 公分", "大紅紋鳳蝶的身體是紅色的，後翅有長尾巴和紅色斑點。", "哪一種鳳蝶的身體是紅色，後翅有紅點？"]
+ },
+ worldbfly:{
+  "machaon":["金鳳蝶", "Old World swallowtail", "歐洲和亞洲的草原", "翅膀張開大約 8 公分", "金鳳蝶黃色的翅膀有黑色花紋，寶寶愛吃茴香和紅蘿蔔葉。", "誰的黃色翅膀有黑花紋，寶寶愛吃紅蘿蔔葉？"],
+  "peacockbf":["孔雀蛺蝶", "European peacock", "歐洲和亞洲", "翅膀張開大約 6 公分", "孔雀蛺蝶的翅膀上有四個大眼睛花紋，可以嚇走想吃牠的鳥。", "誰的翅膀上有四個像孔雀羽毛的大眼睛？"],
+  "paintedlady":["小紅蛺蝶", "painted lady", "幾乎全世界", "翅膀張開大約 6 公分", "小紅蛺蝶很會飛，可以從非洲一路飛到歐洲。", "哪一種蝴蝶幾乎全世界都看得到，會飛很遠？"],
+  "apollo":["阿波羅絹蝶", "Apollo", "歐洲的高山", "翅膀張開大約 7 到 8 公分", "阿波羅絹蝶的白色翅膀上有紅色圓點，住在很冷的高山上。", "誰的白翅膀上有紅色圓點，住在高山上？"],
+  "owlbf":["貓頭鷹環蝶", "owl butterfly", "中美洲和南美洲的雨林", "翅膀張開大約 13 公分", "貓頭鷹環蝶的翅膀背面有大圓圈，看起來像貓頭鷹的眼睛。", "誰的翅膀上有像貓頭鷹眼睛的大圓圈？"],
+  "zebralong":["斑馬長翅蝶", "zebra longwing", "美國南部和中美洲", "翅膀張開大約 8 公分", "斑馬長翅蝶的黑翅膀有黃色條紋，晚上會一群一起睡覺。", "誰的黑翅膀有黃條紋，晚上一群一起睡？"],
+  "postman":["紅帶袖蝶", "postman butterfly", "中美洲和南美洲", "翅膀張開大約 7 公分", "紅帶袖蝶的黑翅膀上有紅色帶子，牠除了喝花蜜，還會吃花粉。", "誰的黑翅膀上有紅帶子，還會吃花粉？"],
+  "rajah":["紅頸鳥翼蝶", "Rajah Brooke's birdwing", "東南亞的雨林", "翅膀張開大約 16 公分", "紅頸鳥翼蝶的黑翅膀上有一排像鋸齒的綠色花紋，脖子紅紅的。", "誰的黑翅膀上有一排綠色的鋸齒花紋？"],
+  "emeraldsw":["翠綠鳳蝶", "emerald swallowtail", "東南亞", "翅膀張開大約 9 公分", "翠綠鳳蝶的綠色帶子閃閃發亮，是因為翅膀上的小鱗片會反光。", "誰的翅膀上有閃閃發亮的綠色帶子？"],
+  "redlacewing":["紅鋸蛺蝶", "red lacewing", "東南亞", "翅膀張開大約 8 公分", "紅鋸蛺蝶的翅膀邊緣有白色鋸齒花紋，像一圈蕾絲。", "誰的紅色翅膀邊緣像一圈蕾絲？"],
+  "brimstone":["鉤粉蝶", "common brimstone", "歐洲和亞洲", "翅膀張開大約 6 公分", "鉤粉蝶合起翅膀時，像一片黃綠色的葉子。", "哪一種黃綠色蝴蝶，合起翅膀像一片葉子？"],
+  "giantsw":["大燕尾鳳蝶", "giant swallowtail", "北美洲", "翅膀張開大約 10 到 16 公分", "大燕尾鳳蝶的寶寶長得像一坨鳥大便，這樣就不會被吃掉。", "誰的寶寶長得像一坨鳥大便？"]
+ },
+ mothnight:{
+  "silkmoth":["家蠶", "domestic silk moth", "人們養在家裡", "成蟲翅膀張開大約 4 公分", "蠶寶寶吃桑葉，長大後吐絲做成繭，蠶絲可以做成衣服。", "誰的寶寶吃桑葉，會吐絲做繭？"],
+  "deathhead":["鬼臉天蛾", "greater death's head hawkmoth", "亞洲，台灣也有", "翅膀張開大約 12 公分", "鬼臉天蛾的背上有一個像臉的花紋，被抓到會發出吱吱的叫聲。", "誰的背上有一個像臉的花紋？"],
+  "rosymaple":["玫瑰楓蛾", "rosy maple moth", "北美洲的樹林", "翅膀張開大約 4 到 5 公分", "玫瑰楓蛾是粉紅色和黃色的，毛茸茸的像一顆草莓牛奶糖。", "哪一種蛾是粉紅色和黃色的，毛茸茸的？"],
+  "cecropia":["惜古比天蠶蛾", "cecropia moth", "北美洲", "翅膀張開大約 15 公分", "惜古比天蠶蛾是北美洲最大的蛾，長大以後沒有嘴巴，不吃東西。", "哪一種大蛾長大以後沒有嘴巴？"],
+  "cometmoth":["彗星蛾", "comet moth", "馬達加斯加的雨林", "尾巴可以長到 15 公分", "彗星蛾的後翅有兩條超長的尾巴，飛起來像一顆彗星。", "誰的後翅有兩條超長的尾巴，像彗星？"],
+  "sunsetmoth":["馬達加斯加日落蛾", "Madagascan sunset moth", "馬達加斯加", "翅膀張開大約 9 公分", "日落蛾的翅膀有彩虹一樣的顏色，又在白天飛，常被當成蝴蝶。", "哪一種蛾有彩虹顏色，常被當成蝴蝶？"],
+  "tigermoth":["豹燈蛾", "garden tiger moth", "歐洲和亞洲", "翅膀張開大約 6 公分", "豹燈蛾的後翅是橘色有黑點，牠的寶寶全身是毛，叫做毛毛熊。", "誰的寶寶全身是毛，叫做毛毛熊？"],
+  "pepperedmoth":["樺尺蛾", "peppered moth", "歐洲和亞洲的樹林", "翅膀張開大約 5 公分", "樺尺蛾的寶寶叫尺蠖，走路一拱一拱的，好像在量尺。", "誰的寶寶走路一拱一拱，好像在量尺？"],
+  "lappetmoth":["枯葉蛾", "lappet moth", "歐洲和亞洲", "翅膀張開大約 8 公分", "枯葉蛾停著不動時，看起來就像一小堆枯葉。", "哪一種蛾停著時像一小堆枯葉？"],
+  "burnet":["六星斑蛾", "six-spot burnet", "歐洲的草地", "翅膀張開大約 3.5 公分", "六星斑蛾的黑翅膀上有六個紅點，白天會在花上飛來飛去。", "誰的黑翅膀上有六個紅點？"],
+  "ningpo":["長尾水青蛾", "Chinese moon moth", "台灣和亞洲的山區", "翅膀張開大約 12 公分", "長尾水青蛾是淡綠色的，後翅有兩條長長的尾巴，晚上會飛到燈旁邊。", "哪一種淡綠色的蛾，後翅有長尾巴？"],
+  "oleander":["夾竹桃天蛾", "oleander hawk-moth", "亞洲和非洲，台灣也有", "翅膀張開大約 10 公分", "夾竹桃天蛾身上有綠色的迷彩花紋，寶寶吃有毒的夾竹桃葉子。", "誰身上有綠色迷彩花紋，寶寶吃夾竹桃？"]
+ },
+ stagzone:{
+  "mtstag":["台灣深山鍬形蟲", "Lucanus stag beetle", "台灣中高海拔的山區", "公的大約 5 到 8 公分", "台灣深山鍬形蟲的頭後面有像耳朵的突起，大顎彎彎的。", "誰的頭後面有像耳朵的突起？"],
+  "twospot":["兩點鋸鍬形蟲", "two-spotted saw stag beetle", "低海拔的樹林", "大約 3 到 7 公分", "兩點鋸鍬形蟲的背上兩邊各有一個黑點，大顎內側像鋸子。", "誰的背上有兩個黑點，大顎像鋸子？"],
+  "siva":["鬼艷鍬形蟲", "Siva stag beetle", "台灣的山區", "大約 4 到 7 公分", "鬼艷鍬形蟲黑色的身體，翅膀兩邊有一圈橘黃色。", "哪一種鍬形蟲黑色的身體有一圈橘黃色？"],
+  "goldstag":["黃金鬼鍬形蟲", "golden stag beetle", "東南亞的山區", "大約 5 到 8 公分", "黃金鬼鍬形蟲全身是金黃色的，像一個黃金做的玩具。", "哪一種鍬形蟲全身是金黃色的？"],
+  "eustag":["歐洲深山鍬形蟲", "European stag beetle", "歐洲的橡樹林", "公的大約 8 公分", "歐洲深山鍬形蟲是歐洲最大的甲蟲之一，大顎像鹿角。", "哪一種歐洲的大甲蟲，大顎像鹿角？"],
+  "hopei":["日本大鍬形蟲", "Japanese stag beetle", "日本的樹林", "公的大約 3 到 7 公分", "日本大鍬形蟲很受歡迎，常被養當寵物，可以活兩三年。", "哪一種鍬形蟲常被養當寵物，可以活好幾年？"],
+  "goldaustag":["金鍬形蟲", "golden stag beetle (Australia)", "澳洲", "大約 2 到 3 公分", "金鍬形蟲全身是閃亮亮的金綠色。", "哪一種小鍬形蟲全身是閃亮的金綠色？"],
+  "rhinococo":["椰子犀角金龜", "coconut rhinoceros beetle", "熱帶的椰子園", "大約 4 到 5 公分", "椰子犀角金龜的頭上有一支角，會鑽進椰子樹裡。", "誰會鑽進椰子樹，頭上有一支角？"],
+  "actaeon":["戰神大兜蟲", "Actaeon beetle", "南美洲的雨林", "大約 5 到 12 公分", "戰神大兜蟲又大又厚，是世界上最重的甲蟲之一。", "誰是世界上最重的甲蟲之一？"],
+  "neptune":["海神大兜蟲", "Neptune beetle", "南美洲的山區", "大約 8 到 15 公分", "海神大兜蟲頭上有一支長角，兩邊還有兩支短角。", "哪一種兜蟲有一支長角和兩支短角？"],
+  "whitehercules":["東方白兜蟲", "eastern Hercules beetle", "美國的樹林", "大約 4 到 6 公分", "東方白兜蟲的背是灰白色帶黑點，淋到水會變黑。", "哪一種兜蟲的背是灰白色，淋到水會變黑？"],
+  "fivehorn":["五角大兜蟲", "five-horned rhinoceros beetle", "東南亞的山區", "大約 5 到 8 公分", "五角大兜蟲的頭和背上一共有五支角。", "誰的頭和背上一共有五支角？"],
+  "gideon":["雙叉犀金龜", "Siamese rhinoceros beetle", "東南亞", "大約 3 到 6 公分", "雙叉犀金龜頭上和背上的角像兩支叉子，公的會用角比力氣。", "誰的角像兩支叉子，會用角比力氣？"]
+ },
+ twbug:{
+  "lychee":["荔枝椿象", "lychee stink bug", "荔枝樹和龍眼樹上", "大約 2.5 到 3 公分", "荔枝椿象被打擾時會噴出臭臭的液體，碰到皮膚會痛，不要去抓。", "誰住在荔枝樹上，會噴出臭臭的液體？"],
+  "yellowbug":["黃斑椿象", "yellow-spotted stink bug", "樹上和公園", "大約 2 公分", "黃斑椿象的黑褐色身體上有很多黃色的小斑點。", "哪一種椿象身上有很多黃色小斑點？"],
+  "bearcicada":["台灣熊蟬", "bear cicada", "平地和山區的樹上", "大約 4 到 5 公分", "台灣熊蟬是台灣很大的蟬，夏天的叫聲又大又響。", "哪一種大蟬，夏天叫聲又大又響？"],
+  "kaempferi":["蟪蛄", "kaempfer cicada", "樹幹上", "大約 2 到 2.5 公分", "蟪蛄的翅膀有斑斑點點的花紋，停在樹幹上像一塊樹皮。", "哪一種小蟬停在樹幹上像一塊樹皮？"],
+  "broadmantis":["寬腹螳螂", "giant Asian mantis", "草叢、樹上", "大約 6 到 7 公分", "寬腹螳螂的肚子比較寬，有綠色的也有咖啡色的。", "哪一種螳螂的肚子比較寬？"],
+  "cranefly":["大蚊", "crane fly", "草地、水邊", "身體大約 1 到 3 公分，腳很長", "大蚊長得像超大的蚊子，但是牠不會叮人。", "誰長得像超大的蚊子，但是不會叮人？"],
+  "hoverfly":["食蚜蠅", "hoverfly", "花上", "大約 1 公分", "食蚜蠅長得像蜜蜂，但沒有針，還可以停在空中不動。", "誰長得像蜜蜂，可以停在空中不動？"],
+  "housefly":["家蠅", "housefly", "家裡、垃圾桶旁邊", "大約 0.7 公分", "家蠅的腳上有很多小毛，會沾到細菌，所以食物要蓋好。", "誰的腳上有小毛會沾細菌，所以食物要蓋好？"],
+  "scarletdf":["猩紅蜻蜓", "scarlet skimmer", "池塘、水田", "大約 4.5 公分", "公的猩紅蜻蜓全身紅通通的，很好認。", "哪一種蜻蜓全身紅通通的？"],
+  "wanderer":["薄翅蜻蜓", "wandering glider", "空曠的地方、田野", "大約 5 公分", "薄翅蜻蜓是飛得最遠的昆蟲之一，可以飛過大海。", "哪一種蜻蜓可以飛過大海？"],
+  "bluedamsel":["青紋細蟌", "tropical bluetail", "池塘、水溝", "大約 3 公分", "青紋細蟌是細細的豆娘，尾巴末端有一小節是藍色的。", "哪一種細細的豆娘，尾巴末端是藍色的？"],
+  "antlion":["蟻蛉", "antlion", "乾燥的沙地", "幼蟲大約 1 公分", "蟻蛉的寶寶叫蟻獅，會在沙地挖一個漏斗形的陷阱抓螞蟻。", "誰的寶寶會在沙地挖漏斗陷阱抓螞蟻？"],
+  "owlfly":["蝶角蛉", "owlfly", "草地", "大約 4 公分", "蝶角蛉的觸角像蝴蝶，身體和翅膀卻像蜻蜓。", "誰的觸角像蝴蝶，身體像蜻蜓？"],
+  "weaverant":["黃猄蟻", "weaver ant", "樹上", "大約 0.8 到 1 公分", "黃猄蟻會用寶寶吐的絲，把樹葉黏在一起做成巢。", "哪一種螞蟻會把樹葉黏起來做巢？"],
+  "fireant":["入侵紅火蟻", "red imported fire ant", "草地、公園", "大約 0.3 到 0.6 公分", "被紅火蟻咬到會又痛又癢，看到土堆上很多螞蟻要走開，告訴大人。", "哪一種螞蟻咬人又痛又癢，看到要走開？"],
+  "potterwasp":["泥壺蜂", "potter wasp", "花園、屋簷下", "大約 1 到 2 公分", "泥壺蜂會用泥巴做一個小小的壺，當作寶寶的家。", "誰會用泥巴做一個小壺當寶寶的家？"],
+  "easternbee":["東方蜜蜂", "Asian honey bee", "山區和養蜂場", "大約 1 公分", "東方蜜蜂會一起圍住來偷襲的虎頭蜂，振動身體讓牠熱到受不了。", "哪一種蜜蜂會一起圍住虎頭蜂？"],
+  "silverfish":["衣魚", "silverfish", "書櫃、衣櫃", "大約 1 公分", "衣魚的身體銀亮亮的，像一條小魚，愛吃紙和漿糊。", "誰的身體銀亮亮像小魚，愛吃紙？"],
+  "cockroach":["美洲蟑螂", "American cockroach", "家裡、下水道", "大約 3 到 4 公分", "蟑螂跑得很快，牠們的祖先在恐龍出現以前就有了。", "誰跑得很快，祖先比恐龍還早出現？"]
+ },
+ oddbug:{
+  "spinystick":["澳洲巨刺竹節蟲", "giant prickly stick insect", "澳洲", "大約 12 到 20 公分", "澳洲巨刺竹節蟲身上有很多刺，害怕時會把尾巴翹起來，像蠍子。", "哪一種竹節蟲害怕時會翹尾巴像蠍子？"],
+  "treelobster":["豪勳爵島竹節蟲", "Lord Howe Island stick insect", "澳洲的小島", "大約 15 公分", "大家曾經以為牠絕種了，後來在一塊海上的大石頭上又找到牠們。", "哪一種竹節蟲曾經被以為絕種了？"],
+  "devilmantis":["魔花螳螂", "devil's flower mantis", "非洲", "大約 13 公分", "魔花螳螂會張開彩色的前腳，看起來像一朵大花。", "誰會張開彩色前腳，像一朵大花？"],
+  "ghostmantis":["幽靈螳螂", "ghost mantis", "非洲", "大約 5 公分", "幽靈螳螂長得像一片皺皺的枯葉。", "哪一種小螳螂像一片皺皺的枯葉？"],
+  "stalkeye":["突眼蠅", "stalk-eyed fly", "亞洲和非洲的熱帶", "大約 1 公分", "突眼蠅的眼睛長在兩根長長的柄上，像戴了一副怪眼鏡。", "誰的眼睛長在兩根長長的柄上？"],
+  "rainbowhop":["彩虹蝗", "rainbow grasshopper", "北美洲的草原", "大約 3 公分", "彩虹蝗身上有紅、黃、藍的彩色花紋，是在告訴鳥：我不好吃！", "哪一種蝗蟲身上有紅黃藍彩色花紋？"],
+  "pinkkaty":["粉紅螽斯", "pink katydid", "北美洲", "大約 5 公分", "大部分螽斯是綠色的，但少數一出生就是粉紅色。", "哪一種螽斯一出生就是粉紅色的？"],
+  "jewelbug":["澳洲寶石椿象", "hibiscus harlequin bug", "澳洲", "大約 2 公分", "澳洲寶石椿象的背上有閃亮的彩虹色斑塊，像寶石一樣。", "哪一種椿象的背像彩虹寶石？"],
+  "violinbeetle":["琴步甲", "violin beetle", "東南亞的雨林", "大約 6 到 10 公分", "琴步甲的身體又扁又薄，形狀像一把小提琴。", "哪一種甲蟲的形狀像一把小提琴？"],
+  "trilobite":["三葉蟲紅螢", "trilobite beetle", "東南亞的雨林", "母的大約 5 公分", "三葉蟲紅螢的母蟲長大也不會長翅膀，看起來像三葉蟲化石。", "哪一種甲蟲長得像三葉蟲化石？"],
+  "velvetant":["絨蟻", "velvet ant", "沙地、草地", "大約 1 到 2 公分", "絨蟻毛茸茸的，看起來像螞蟻，其實是不會飛的母蜂。", "誰看起來像毛茸茸的螞蟻，其實是蜂？"],
+  "mantisfly":["螳蛉", "mantidfly", "草叢", "大約 2 公分", "螳蛉的前腳像螳螂，翅膀卻像透明的草蛉。", "誰的前腳像螳螂，翅膀像草蛉？"],
+  "hisser":["馬達加斯加發聲蟑螂", "Madagascar hissing cockroach", "馬達加斯加", "大約 5 到 7 公分", "這種大蟑螂會從身上的小洞擠出空氣，發出嘶嘶的聲音。", "哪一種大蟑螂會發出嘶嘶的聲音？"]
+ },
+ aquabug:{
+  "giantwbug":["田鱉", "giant water bug", "池塘、稻田", "大約 5 到 6.5 公分", "田鱉是很大的水生昆蟲，用像鐮刀的前腳抓小魚和蝌蚪。", "哪一種大水蟲用鐮刀前腳抓小魚？"],
+  "carrybug":["負子蟲", "toe-biter", "池塘、水田", "大約 2 公分", "負子蟲媽媽把卵產在爸爸的背上，爸爸會背著卵到寶寶孵出來。", "誰的爸爸會把卵背在背上？"],
+  "waterscorp":["紅娘華", "water scorpion", "池塘的淺水裡", "大約 3 到 4 公分", "紅娘華的尾巴有一根長管子，像吸管一樣伸出水面呼吸。", "誰的尾巴有一根像吸管的長管子？"],
+  "ranatra":["水螳螂", "water stick insect", "池塘", "大約 4 到 5 公分", "水螳螂的身體細長像竹節蟲，前腳像螳螂一樣會抓東西。", "誰住在水裡，身體細長，前腳像螳螂？"],
+  "backswim":["仰泳蝽", "backswimmer", "池塘", "大約 1 到 1.5 公分", "仰泳蝽肚子朝上，仰著游泳，長長的後腳像船槳。", "誰在水裡肚子朝上仰著游泳？"],
+  "boatman":["划蝽", "water boatman", "池塘、水田", "大約 0.5 到 1 公分", "划蝽用長長的後腳划水，像一艘小船。", "誰用後腳划水，像一艘小船？"],
+  "scavbeetle":["大牙蟲", "water scavenger beetle", "池塘、水田", "大約 3 到 4 公分", "大牙蟲是黑亮亮的大甲蟲，住在水裡，大多吃水草。", "哪一種黑亮亮的水中甲蟲大多吃水草？"],
+  "aquafirefly":["黃緣螢", "aquatic firefly", "水田、水溝", "大約 1 公分", "黃緣螢的寶寶住在水裡吃小螺，長大後晚上會發光。", "哪一種螢火蟲的寶寶住在水裡吃螺？"],
+  "mayfly":["蜉蝣", "mayfly", "乾淨的溪流", "大約 1 到 2 公分", "蜉蝣的寶寶在水裡住很久，長大變成會飛的蜉蝣後，只活一兩天。", "誰長大會飛以後，只活一兩天？"],
+  "dobson":["魚蛉", "dobsonfly", "乾淨的溪流", "成蟲大約 5 公分", "魚蛉的寶寶住在溪裡的石頭下，有牠在，表示溪水很乾淨。", "誰的寶寶住在溪裡，表示溪水很乾淨？"],
+  "midge":["搖蚊", "midge (bloodworm)", "水溝、池塘", "大約 0.5 公分", "搖蚊的寶寶是紅色的小蟲，叫做紅蟲，常被拿來餵魚。", "誰的寶寶是紅色小蟲，常被拿來餵魚？"],
+  "measurer":["尺蝽", "water measurer", "水面上", "大約 1 到 1.5 公分", "尺蝽的身體細得像一根針，在水面上慢慢走。", "誰的身體細得像針，在水面上慢慢走？"]
+ },
+ spiders:{
+  "huntsman":["白額高腳蛛", "huntsman spider", "家裡的牆上", "腳張開大約 10 公分", "白額高腳蛛不結網，會在家裡抓蟑螂，是家裡的好幫手。", "哪一種大蜘蛛不結網，會在家裡抓蟑螂？"],
+  "argiope":["悅目金蛛", "wasp spider relative", "草叢", "大約 1 到 1.5 公分", "悅目金蛛的網上常有白色的 X 形絲帶。", "誰的網上有白色的 X 形絲帶？"],
+  "cellarspider":["幽靈蛛", "cellar spider", "屋子的角落", "身體不到 1 公分，腳很長", "幽靈蛛被碰到時，會在網上快速搖晃，讓別人看不清楚。", "哪一種長腳蜘蛛被碰到會在網上搖晃？"],
+  "crabspider":["花蟹蛛", "flower crab spider", "花上", "大約 0.5 到 1 公分", "花蟹蛛的前腳張開像螃蟹，還可以變成白色或黃色，躲在花裡。", "哪一種蜘蛛像螃蟹，會變色躲在花裡？"],
+  "blackwidow":["黑寡婦蜘蛛", "black widow", "北美洲", "大約 1 到 1.5 公分", "黑寡婦蜘蛛的黑肚子上有紅色的沙漏花紋，有毒，看到不要碰。", "誰的黑肚子上有紅色沙漏花紋？"],
+  "spinyorb":["棘腹蛛", "spiny orb-weaver", "樹林", "大約 1 公分", "棘腹蛛的背硬硬的，上面有尖刺，像一顆小星星。", "哪一種蜘蛛的背上有尖刺，像小星星？"],
+  "antspider":["蟻蛛", "ant-mimicking spider", "樹葉上", "大約 0.5 公分", "蟻蛛長得像螞蟻，還會舉起前腳假裝是觸角。", "哪一種蜘蛛會假裝成螞蟻？"],
+  "funnelweb":["雪梨漏斗網蜘蛛", "Sydney funnel-web spider", "澳洲", "大約 2 到 5 公分", "這種蜘蛛很毒，在地上的洞口結一個漏斗形的網。", "哪一種很毒的蜘蛛，網子像漏斗？"],
+  "redknee":["墨西哥紅膝捕鳥蛛", "Mexican red-knee tarantula", "墨西哥", "腳張開大約 15 公分", "牠的腳上有橘紅色的「膝蓋」，個性溫和，常被養當寵物。", "哪一種大蜘蛛的膝蓋是橘紅色的？"],
+  "crossspider":["十字園蛛", "European garden spider", "歐洲的花園", "大約 1 到 2 公分", "十字園蛛的背上有白色的十字花紋，幾乎每天都會重新結網。", "誰的背上有白色的十字花紋？"],
+  "birddung":["鳥糞蛛", "bird-dung crab spider", "樹葉上", "大約 1 公分", "鳥糞蛛長得像一坨鳥大便，小蟲靠近就被牠抓住。", "哪一種蜘蛛長得像一坨鳥大便？"],
+  "tick":["壁蝨", "tick", "草叢、動物身上", "大約 0.3 公分，吸飽血會變大", "壁蝨會咬動物和人吸血，去草地玩以後要檢查身體。", "誰會咬人吸血，去草地後要檢查身體？"],
+  "velvetmite":["絨蟎", "red velvet mite", "土裡、落葉堆", "大約 0.3 公分", "絨蟎全身紅色、毛絨絨的，像一顆會走路的小紅豆。", "誰全身紅色毛絨絨，像一顆小紅豆？"],
+  "pseudoscorp":["擬蠍", "pseudoscorpion", "落葉堆、樹皮下", "大約 0.3 公分", "擬蠍長得像沒有尾巴的迷你蠍子，會抓更小的蟲吃。", "誰長得像沒有尾巴的迷你蠍子？"],
+  "giantcenti":["巨人蜈蚣", "Amazonian giant centipede", "南美洲", "大約 20 到 30 公分", "巨人蜈蚣是世界上最大的蜈蚣，可以抓老鼠和蝙蝠吃。", "誰是世界上最大的蜈蚣？"],
+  "pillmilli":["球馬陸", "pill millipede", "落葉堆", "大約 1 到 2 公分", "球馬陸被碰到時，會捲成一顆圓圓的球。", "哪一種馬陸被碰到會捲成一顆球？"],
+  "dragonmilli":["粉紅龍馬陸", "shocking pink dragon millipede", "泰國", "大約 3 公分", "粉紅龍馬陸全身亮粉紅色，有很多刺，會放出難聞的氣味保護自己。", "哪一種馬陸全身亮粉紅色，有很多刺？"]
+ },
+ crusty:{
+  "soldiercrab":["和尚蟹", "soldier crab", "河口的沙灘", "大約 1 到 2 公分", "和尚蟹的身體圓圓的，像和尚的頭，牠會向前走，不是橫著走。", "哪一種螃蟹會向前走，不是橫著走？"],
+  "landcrab":["凶狠圓軸蟹", "land crab", "海邊的樹林", "大約 7 到 10 公分", "牠是住在陸地上的陸蟹，媽媽要走到海邊把寶寶放進海裡。", "哪一種陸蟹的媽媽要走到海邊放寶寶？"],
+  "xmascrab":["聖誕島紅蟹", "Christmas Island red crab", "澳洲的聖誕島", "大約 10 公分", "每年有好幾千萬隻聖誕島紅蟹一起走到海邊生寶寶。", "哪一種紅色螃蟹每年幾千萬隻一起走到海邊？"],
+  "mittencrab":["毛蟹", "Chinese mitten crab", "河流和河口", "大約 6 到 8 公分", "毛蟹的大螯上有一團毛，像戴了一副毛手套。", "誰的大螯上有一團毛，像戴了毛手套？"],
+  "threespot":["三點蟹", "three-spot swimming crab", "淺海", "大約 10 到 15 公分", "三點蟹的背上有三個紅點，最後一對腳像船槳，可以游泳。", "誰的背上有三個紅點，會游泳？"],
+  "boxcrab":["饅頭蟹", "box crab", "沙底的淺海", "大約 8 到 10 公分", "饅頭蟹縮起來像一顆饅頭，大螯可以把貝殼剪開。", "哪一種螃蟹縮起來像一顆饅頭？"],
+  "decorator":["裝飾蟹", "decorator crab", "海底", "大約 3 到 8 公分", "裝飾蟹會把海藻和海綿黏在身上，把自己打扮起來躲敵人。", "哪一種螃蟹會把海藻黏在身上偽裝？"],
+  "ghostcrab":["沙蟹", "ghost crab", "沙灘", "大約 3 到 5 公分", "沙蟹的眼睛長在長長的柄上，跑得非常快。", "哪一種沙灘上的螃蟹跑得非常快？"],
+  "sakura":["櫻花蝦", "sakura shrimp", "台灣東港和宜蘭的外海", "大約 4 公分", "櫻花蝦的身體透明又帶粉紅色，曬乾後像一片片櫻花。", "哪一種小蝦曬乾像一片片櫻花？"],
+  "tigershrimp":["草蝦", "giant tiger prawn", "海裡和魚塭", "大約 25 到 30 公分", "草蝦身上有黑灰色的條紋，是很大的蝦子。", "哪一種大蝦身上有黑灰色條紋？"],
+  "slipper":["蟬蝦", "slipper lobster", "礁岩", "大約 15 到 30 公分", "蟬蝦的頭前面扁扁的像鏟子，長得有點像蟬。", "哪一種蝦子的頭扁扁的像鏟子？"],
+  "harlshrimp":["小丑蝦", "harlequin shrimp", "珊瑚礁", "大約 5 公分", "小丑蝦白色的身體有藍紫色大斑點，專門吃海星。", "哪一種漂亮的小蝦專門吃海星？"],
+  "redclaw":["紅螯螯蝦", "redclaw crayfish", "河流、養殖池", "大約 15 到 20 公分", "公的紅螯螯蝦，大螯外側有一塊紅色。", "哪一種螯蝦的大螯外側是紅色的？"],
+  "gooseneck":["鵝頸藤壺", "goose barnacle", "漂在海上的木頭", "大約 5 公分", "鵝頸藤壺有一根長長的柄，很久以前有人以為鳥是從它長出來的。", "哪一種藤壺有一根長長的柄？"],
+  "seaslater":["海蟑螂", "sea slater", "海邊的岩石", "大約 3 到 4 公分", "海蟑螂長得像蟑螂，其實是鼠婦的親戚，跑得很快。", "誰長得像蟑螂，其實是鼠婦的親戚？"],
+  "triops":["鱟蟲", "tadpole shrimp", "下雨後的水坑", "大約 2 到 5 公分", "鱟蟲的卵可以乾掉好多年，下雨後才孵出來，長得像小小的鱟。", "誰的卵可以乾好多年，下雨才孵出來？"]
+ }
+});
+const LATE2=new Set(["graphium", "limebfly", "mormon", "protenor", "magellanus", "grassyellow", "orangetip", "plaintiger", "treenymph", "bluetiger", "blueadmiral", "leopardbf", "mapwing", "grassblue", "bananaskip", "windmill", "machaon", "peacockbf", "paintedlady", "apollo", "owlbf", "zebralong", "postman", "rajah", "emeraldsw", "redlacewing", "brimstone", "giantsw", "silkmoth", "deathhead", "rosymaple", "cecropia", "cometmoth", "sunsetmoth", "tigermoth", "pepperedmoth", "lappetmoth", "burnet", "ningpo", "oleander", "mtstag", "twospot", "siva", "goldstag", "eustag", "hopei", "goldaustag", "rhinococo", "actaeon", "neptune", "whitehercules", "fivehorn", "gideon", "lychee", "yellowbug", "bearcicada", "kaempferi", "broadmantis", "cranefly", "hoverfly", "housefly", "scarletdf", "wanderer", "bluedamsel", "antlion", "owlfly", "weaverant", "fireant", "potterwasp", "easternbee", "silverfish", "cockroach", "spinystick", "treelobster", "devilmantis", "ghostmantis", "stalkeye", "rainbowhop", "pinkkaty", "jewelbug", "violinbeetle", "trilobite", "velvetant", "mantisfly", "hisser", "giantwbug", "carrybug", "waterscorp", "ranatra", "backswim", "boatman", "scavbeetle", "aquafirefly", "mayfly", "dobson", "midge", "measurer", "huntsman", "argiope", "cellarspider", "crabspider", "blackwidow", "spinyorb", "antspider", "funnelweb", "redknee", "crossspider", "birddung", "tick", "velvetmite", "pseudoscorp", "giantcenti", "pillmilli", "dragonmilli", "soldiercrab", "landcrab", "xmascrab", "mittencrab", "threespot", "boxcrab", "decorator", "ghostcrab", "sakura", "tigershrimp", "slipper", "harlshrimp", "redclaw", "gooseneck", "seaslater", "triops"]);
+const TYPE={twbfly:'蝴蝶',worldbfly:'蝴蝶',mothnight:'蛾',stagzone:'甲蟲',twbug:'昆蟲',oddbug:'昆蟲',aquabug:'水生昆蟲',spiders:'節肢動物',crusty:'甲殼動物',twfish:'台灣的魚',turtles:'烏龜',raptor:'猛禽',parrot:'熱帶鳥',songbird:'小鳥',beetle:'甲蟲',worldbug:'昆蟲',worldarthro:'節肢動物',dogs:'狗狗',cats:'貓咪',plants:'水生植物',volcano:'火山島生物',bigfish:'鯊魚和大魚',nmmba:'海生館的生物',zoo:'動物園的動物',forest:'昆蟲',sky:'鳥類',land:'陸上動物',pond:'池塘小溪',aquarium:'海洋生物',bugs:'昆蟲',arthro:'節肢動物',fresh:'淡水生物',stream:'溪流生物',river:'河口濕地生物',reef:'珊瑚礁生物',deep:'深海生物',night:'台灣山林動物',desert:'沙漠動物',polar:'極地動物',homebird:'家附近的鳥',mtbird:'高山的鳥',endemic:'台灣特有種鳥',winter:'候鳥'};
 const C={};let NO=0;const ORDER=[];
 const mkC=(z,id)=>{const r=RAW[z][id];NO++;ORDER.push(id);C[id]={zh:r[0],en:r[1],home:r[2],size:r[3],fact:r[4],q:r[5],zone:z,no:NO}};
-[0,1].forEach(pass=>Object.keys(RAW).forEach(z=>Object.keys(RAW[z]).forEach(id=>{if(LATE.has(id)===!!pass)mkC(z,id)})));
+[0,1,2].forEach(pass=>Object.keys(RAW).forEach(z=>Object.keys(RAW[z]).forEach(id=>{const q=(typeof LATE2!=='undefined'&&LATE2.has(id))?2:LATE.has(id)?1:0;if(q===pass)mkC(z,id)})));
 C.spider={zh:'蜘蛛',en:'spider',x:1};C.caterpillar={zh:'毛毛蟲',en:'caterpillar',x:1};
 /* 成長過程（像進化的樣子）：[名稱, 圖] */
 const LIFE={
@@ -1422,6 +1583,25 @@ const LIFE={
  stick:{k:'不完全變態',s:[['卵',()=>stEgg('#c4a274')],['若蟲',()=>svgIn('stick',.7)]]},
  frog:{k:'兩棲類的成長',s:[['卵',()=>stEgg('#3f4a3f')],['蝌蚪',()=>ART.tadpole],['長出腳的蝌蚪',()=>ART.tadlegs]]}
 };
+Object.assign(LIFE,{
+ graphium:{k:'完全變態',s:[['卵',()=>stEgg('#e8f5c8')],['幼蟲（毛毛蟲）',()=>stLarva('cater','#6fbf5a','#9ed67a')],['蛹',()=>stPupa('chrys','#9ed67a')]]},
+ limebfly:{k:'完全變態',s:[['卵',()=>stEgg('#fff1a8')],['幼蟲（毛毛蟲）',()=>stLarva('cater','#7fcf6a','#b9e77a')],['蛹',()=>stPupa('chrys','#b9d98a')]]},
+ treenymph:{k:'完全變態',s:[['卵',()=>stEgg('#fffaf0')],['幼蟲（毛毛蟲）',()=>stLarva('cater','#3a3a44','#f0f0f0')],['金色的蛹',()=>stPupa('chrys','#f0c850')]]},
+ grassyellow:{k:'完全變態',s:[['卵',()=>stEgg('#fffaf0')],['幼蟲（毛毛蟲）',()=>stLarva('cater','#8fd06a','#b9e77a')],['蛹',()=>stPupa('chrys','#b9e08a')]]},
+ machaon:{k:'完全變態',s:[['卵',()=>stEgg('#fff1a8')],['幼蟲（毛毛蟲）',()=>stLarva('cater','#9ed65a','#ff9e40')],['蛹',()=>stPupa('chrys','#c9d98a')]]},
+ paintedlady:{k:'完全變態',s:[['卵',()=>stEgg('#d9f2c8')],['幼蟲（毛毛蟲）',()=>stLarva('cater','#5a5866','#e8d6bb')],['蛹',()=>stPupa('chrys','#d9c3a5')]]},
+ silkmoth:{k:'完全變態',s:[['卵',()=>stEgg('#e8e0d0')],['幼蟲（蠶寶寶）',()=>stLarva('cater','#fbfbf6','#ecece0')],['繭和蛹',()=>stPupa('cocoon','#fffdf6')]]},
+ oleander:{k:'完全變態',s:[['卵',()=>stEgg('#e0f2c8')],['幼蟲',()=>stLarva('cater','#8fcf6a','#c9e7a0')],['蛹',()=>stPupa('soil','#c49a6c')]]},
+ mtstag:{k:'完全變態',s:[['卵',()=>stEgg('#fffaf0')],['幼蟲（住在朽木裡）',()=>stLarva('grub','#fff3dc','#f0b86a')],['蛹',()=>stPupa('soil','#d9a066')]]},
+ actaeon:{k:'完全變態',s:[['卵',()=>stEgg('#fffaf0')],['幼蟲',()=>stLarva('grub','#fff3dc','#e8a95a')],['蛹',()=>stPupa('soil','#c08a50')]]},
+ antlion:{k:'完全變態',s:[['卵',()=>stEgg('#f3e6c8')],['幼蟲（蟻獅）',()=>stLarva('grub','#c9a77a','#a0805a')],['繭和蛹',()=>stPupa('cocoon','#e8d6bb')]]},
+ lychee:{k:'不完全變態',s:[['卵',()=>stEgg('#e8f0c0')],['若蟲',()=>stNymph('#e07a4a','#f0a070')]]},
+ scarletdf:{k:'不完全變態',s:[['卵',()=>stEgg('#e0f2c8')],['稚蟲（水蠆，住在水裡）',()=>stNymph('#8a8a5a','#a3a370')]]},
+ giantwbug:{k:'不完全變態',s:[['卵',()=>stEgg('#f3e6c8')],['若蟲',()=>stNymph('#8a7a5a','#a39370')]]},
+ mayfly:{k:'不完全變態',s:[['卵',()=>stEgg('#f3e6c8')],['稚蟲（住在水裡）',()=>stNymph('#9a8a6a','#b3a380')]]},
+ aquafirefly:{k:'完全變態',s:[['卵',()=>stEgg('#fff59d')],['幼蟲（住在水裡）',()=>stLarva('long','#6d5a50','#fff59d')],['蛹',()=>stPupa('plain','#ffd180')]]},
+ midge:{k:'完全變態',s:[['卵',()=>stEgg('#e0d0b0')],['幼蟲（紅蟲）',()=>stLarva('wrig','#d0403a','#e06a5a')],['蛹',()=>stPupa('comma','#8d8d99')]]}
+});
 function svgIn(id,k){const o=60-60*k;return `<g transform="translate(${o},${o}) scale(${k})">${ART[id]}</g>`}
 const HIST={
  tamsui:{e:'🏰',zh:'紅毛城',fact:'紅毛城在淡水，已經有快四百年的歷史。',
@@ -1460,6 +1640,7 @@ const Z={
 {const _t=Z.time;delete Z.time;Object.assign(Z,{bugs:{name:'昆蟲王國',icon:'🪲',hello:'我們到昆蟲王國了！這裡有好多不同家族的昆蟲。',adv:1},arthro:{name:'節肢動物館',icon:'🦂',hello:'歡迎來到節肢動物館！看看誰的腳最多？',adv:1},fresh:{name:'淡水水族館',icon:'🐠',hello:'我們到淡水水族館了！河裡和湖裡也住著好多生物。',adv:1},stream:{name:'高山溪流',icon:'⛰️',hello:'我們到高山溪流了！溪水好清好冰。',adv:1},river:{name:'河口濕地',icon:'🛶',hello:'我們到河口濕地了！河水和海水在這裡碰面。',adv:1},reef:{name:'珊瑚礁',icon:'🪸',hello:'我們潛到珊瑚礁了！像一座熱鬧的海底城市。',adv:1},deep:{name:'深海探險',icon:'🔦',hello:'我們坐潛水艇往下沉，越來越黑，到深海了！',adv:1},night:{name:'台灣山林',icon:'🌙',hello:'我們到台灣的山林了！天快黑了，夜行性動物要出來了。',adv:1},desert:{name:'沙漠',icon:'🏜️',hello:'我們到沙漠了！好熱，到處都是沙子。',adv:1},polar:{name:'極地',icon:'🧊',hello:'我們到極地了！好冷，到處都是冰和雪。',adv:1},homebird:{name:'家附近的鳥',icon:'🏡',hello:'我們在家附近散步，聽聽看，是誰在唱歌？',adv:1},mtbird:{name:'高山的鳥',icon:'🏔️',hello:'我們爬到高山上了！這裡的鳥不怕冷。',adv:1},endemic:{name:'台灣特有種鳥',icon:'🇹🇼',hello:'這些鳥全世界只有台灣有喔！',adv:1},winter:{name:'冬天來的候鳥',icon:'🧳',hello:'冬天到了，候鳥從很冷的北方飛來台灣過冬！',adv:1}});Z.time=_t;}
 {const add={bigfish:{name:'大洋大魚',icon:'🦈',hello:'大海裡住著好多大魚，鯊魚和魟魚都在這裡！',adv:1},nmmba:{name:'海生館',icon:'🐋',hello:'我們到屏東海生館了！大洋池、珊瑚王國、世界水域，看看裡面住了誰。',adv:1},zoo:{name:'動物園',icon:'🦒',hello:'歡迎來到動物園！這裡有臺北動物園和屏科大保育中心照顧的動物。',adv:1}};const ins={deep:['bigfish','nmmba'],polar:['zoo']};const all={};Object.keys(Z).forEach(k=>{all[k]=Z[k];(ins[k]||[]).forEach(n=>all[n]=add[n])});Object.keys(Z).forEach(k=>delete Z[k]);Object.assign(Z,all);}
 Object.assign(Z,{twfish:{name:'台灣的魚',icon:'🐟',hello:'我們到台灣的河邊和漁港了！看看有哪些魚。',adv:1},turtles:{name:'烏龜家族',icon:'🐢',hello:'烏龜家族到齊了！有住海裡的、住陸地的，還有住河裡的。',adv:1},raptor:{name:'猛禽天空',icon:'🦅',hello:'抬頭看！老鷹和貓頭鷹這些猛禽，眼睛最厲害。',adv:1},parrot:{name:'鸚鵡和熱帶鳥',icon:'🦜',hello:'我們到熱帶雨林了！好多顏色鮮豔的鳥。',adv:1},songbird:{name:'小鳥歌唱家',icon:'🎶',hello:'聽，好多小鳥在唱歌！',adv:1},beetle:{name:'甲蟲世界',icon:'🪲',hello:'甲蟲世界到了！全世界的大甲蟲都來集合。',adv:1},worldbug:{name:'世界昆蟲',icon:'🦋',hello:'世界各地的特別昆蟲都在這裡！',adv:1},worldarthro:{name:'世界節肢動物',icon:'🕷️',hello:'腳很多的朋友來了！蜘蛛、蠍子、螃蟹都是節肢動物。',adv:1},dogs:{name:'狗狗品種',icon:'🐕',hello:'汪汪！好多不同品種的狗狗來玩了。',adv:1},cats:{name:'貓咪品種',icon:'🐈',hello:'喵～每一種貓咪都長得不一樣。',adv:1},plants:{name:'水生植物',icon:'🪷',hello:'水裡和水邊也有好多植物，是魚和蝦的家。',adv:1},volcano:{name:'火山島',icon:'🌋',hello:'我們到火山島了！地底下熱熱的，住著好特別的生物。',adv:1}});
+Object.assign(Z,{twbfly:{name:'台灣蝴蝶園',icon:'🦋',hello:'我們到台灣的蝴蝶園了！花叢裡飛來好多蝴蝶。',adv:1},worldbfly:{name:'世界蝴蝶',icon:'🌈',hello:'世界各地最漂亮的蝴蝶都飛來了！',adv:1},mothnight:{name:'夜晚的蛾',icon:'💡',hello:'天黑了，打開一盞燈，好多蛾飛過來了！',adv:1},stagzone:{name:'鍬形蟲兜蟲館',icon:'🪵',hello:'大力士來了！鍬形蟲和兜蟲比比看，誰的角最厲害？',adv:1},twbug:{name:'草叢小昆蟲',icon:'🍃',hello:'我們蹲下來看看草叢和樹葉，台灣的小昆蟲好多喔！',adv:1},oddbug:{name:'奇特昆蟲',icon:'🔍',hello:'這些昆蟲長得好奇怪！有的像花，有的像葉子，還有的像化石。',adv:1},aquabug:{name:'水生昆蟲',icon:'🫧',hello:'把網子伸進池塘撈一撈，看看水裡住著哪些昆蟲？',adv:1},spiders:{name:'蜘蛛和多腳朋友',icon:'🕸️',hello:'小心！到處都是蜘蛛網。看看是誰織的，還有誰的腳最多？',adv:1},crusty:{name:'螃蟹蝦子館',icon:'🦀',hello:'橫著走的螃蟹和彈來彈去的蝦子都在這裡！',adv:1}});
 Object.keys(RAW).forEach(z=>Z[z].cards=Object.keys(RAW[z]));
 const ALSO={"homebird": ["sparrow", "swallow", "pigeon", "crow", "nightheron"], "mtbird": ["mikado"], "endemic": ["bluemagpie", "mikado", "whlaughing", "bushrobin", "flamecrest"], "winter": ["spoonbill", "plover"]};Object.keys(ALSO).forEach(z=>{Z[z].cards=Z[z].cards.concat(ALSO[z].filter(k=>Z[z].cards.indexOf(k)<0))});
 const ALSO2={"bigfish": ["shark", "stingray", "manta", "whaleshark", "eagleray", "cownoseray", "nurseshark", "blacktipshark", "grouper", "yellowfin", "oarfish", "megamouth"], "nmmba": ["salmon", "starfish", "crab", "lionfish", "moray", "butterflyfish", "beluga", "seal", "adelie", "puffin", "nautilus", "horseshoecrab", "seahorse", "clownfish", "jellyfish", "tilapia"], "reef": ["clownfish", "seahorse"], "night": ["blackbear", "monkey", "leopardcat", "deer"], "zoo": ["blackbear", "leopardcat", "meerkat", "raccoon", "otter", "camel", "giraffe", "elephant", "flamingo", "koala", "panda", "redpanda", "pangolin", "zebra", "lion", "tiger"], "desert": ["sulcata"]};Object.keys(ALSO2).forEach(z=>{Z[z].cards=Z[z].cards.concat(ALSO2[z].filter(k=>Z[z].cards.indexOf(k)<0))});
@@ -2064,6 +2245,7 @@ function itQ(q){
   return it;
 }
 const DZ={bugs:["sky", "aquarium"],arthro:["sky", "land"],fresh:["sky", "land"],stream:["land", "forest"],river:["forest", "land"],reef:["land", "sky"],deep:["land", "forest"],night:["aquarium", "pond"],desert:["aquarium", "pond"],polar:["forest", "pond"],homebird:["aquarium", "forest"],mtbird:["aquarium", "land"],endemic:["aquarium", "forest"],winter:["forest", "land"],forest:['sky','land'],sky:['land','forest'],land:['sky','forest'],pond:['sky','forest'],aquarium:['land','sky']};
+Object.assign(DZ,{"twbfly": ["aquarium", "land"], "worldbfly": ["aquarium", "sky"], "mothnight": ["aquarium", "land"], "stagzone": ["sky", "aquarium"], "twbug": ["aquarium", "land"], "oddbug": ["aquarium", "sky"], "aquabug": ["sky", "land"], "spiders": ["sky", "aquarium"], "crusty": ["sky", "land"]});
 Object.assign(DZ,{"twfish": ["sky", "land"], "turtles": ["sky", "forest"], "raptor": ["aquarium", "forest"], "parrot": ["aquarium", "land"], "songbird": ["aquarium", "land"], "beetle": ["aquarium", "sky"], "worldbug": ["aquarium", "land"], "worldarthro": ["sky", "land"], "dogs": ["aquarium", "forest"], "cats": ["aquarium", "sky"], "plants": ["land", "sky"], "volcano": ["forest", "sky"]});
 Object.assign(DZ,{bigfish:['land','sky'],nmmba:['land','forest'],zoo:['aquarium','forest']});
 function itTrait(id){const z=C[id].zone;const pool=[].concat(...DZ[z].map(k=>Z[k].cards));const ids=shuf([id,...pickN(pool,2)]);return {say:[[C[id].q,'zh']],p:C[id].q,opts:optIds(ids,'both'),a:id,ok:[['對！是'+C[id].zh+'。'+C[id].fact,'zh']]}}
@@ -2169,7 +2351,7 @@ function startTrip(zone,strong){
   let list;
   if(Z[zone].hist)list=['hist','hist'];
   else if(strong)list=['know'];
-  else if(Z[zone].adv)list=STORY[zone]?['story','know','deep']:['know','deep'];
+  else if(Z[zone].adv)list=STORY[zone]?['story','know','deep']:Z[zone].cards.some(k=>LIFE[k])?['know',v%2?'life':'deep']:['know','deep'];
   else{const m1=zone==='forest'?['life','story','know','sci']:zone==='pond'?['story','life','know','sci']:['story','know','sci'];const m2=DUAN[zone]?['zh','write','word','duan']:['zh','write','word'];list=[m1[v%m1.length],m2[v%m2.length],'en']}
   trip={zone,list,mi:0,collected:[],strong};logAdd('z',zone);
   setZone(zone);preview(true);
@@ -2896,7 +3078,7 @@ BADGE_SP.push({id:'solid',e:'🔷',n:'立體小偵探',h:'數完一個立體形�
 /* ---------- 各區 3D 小場景 ---------- */
 const SKIND={forest:'forest',bugs:'forest',beetle:'forest',worldbug:'jungle',arthro:'forest',worldarthro:'forest',night:'night',sky:'mountain',raptor:'mountain',mtbird:'mountain',endemic:'mountain',
  land:'meadow',zoo:'meadow',dogs:'home',cats:'home',homebird:'home',songbird:'meadow',pond:'pond',fresh:'pond',twfish:'pond',turtles:'pond',plants:'pond',stream:'stream',river:'wetland',winter:'wetland',
- aquarium:'sea',reef:'reef',bigfish:'sea',nmmba:'sea',deep:'deep',desert:'desert',polar:'polar',volcano:'volcano',parrot:'jungle'};
+ aquarium:'sea',reef:'reef',bigfish:'sea',nmmba:'sea',deep:'deep',desert:'desert',polar:'polar',volcano:'volcano',parrot:'jungle'};Object.assign(SKIND,{"twbfly": "meadow", "worldbfly": "jungle", "mothnight": "night", "stagzone": "forest", "twbug": "meadow", "oddbug": "jungle", "aquabug": "pond", "spiders": "forest", "crusty": "wetland"});
 const SKY={night:'#2b3460',deep:'#0e1f3d',sea:'#bfe3f5',reef:'#c6ecf5',polar:'#e6f3fb',desert:'#fde9c4',volcano:'#f6d2c4'};
 function sRand(seed){let s=seed;return ()=>{s=(s*9301+49297)%233280;return s/233280}}
 function sceneFaces(kind){
@@ -2952,7 +3134,8 @@ const ISL={forest:[200,190],bugs:[360,120],beetle:[520,170],arthro:[250,350],wor
  aquarium:[1030,690],reef:[1210,640],bigfish:[1360,520],nmmba:[1120,830],deep:[1350,820],
  polar:[1380,120],desert:[420,880],volcano:[780,850],time:[160,960]};
 const ROUTE=['forest','bugs','beetle','worldbug','sky','mtbird','endemic','polar','parrot','songbird','raptor','stream','arthro','worldarthro','night','land','zoo','homebird','pond','fresh','plants','river','winter','bigfish','reef','aquarium','nmmba','deep','volcano','turtles','twfish','desert','cats','dogs','time'];
-const KX=1.32,KY=1.38;Object.keys(ISL).forEach(k=>{ISL[k]=[Math.round(ISL[k][0]*KX),Math.round(ISL[k][1]*KY)]});const MW=Math.round(1500*KX),MH=Math.round(1060*KY);
+Object.assign(ISL,{"twbfly": [150, 1100], "worldbfly": [300, 1190], "mothnight": [450, 1100], "stagzone": [600, 1190], "twbug": [750, 1100], "oddbug": [900, 1190], "aquabug": [1050, 1100], "spiders": [1200, 1190], "crusty": [1350, 1100]});ROUTE.push('twbfly','worldbfly','mothnight','stagzone','twbug','oddbug','aquabug','spiders','crusty');
+const KX=1.32,KY=1.38;Object.keys(ISL).forEach(k=>{ISL[k]=[Math.round(ISL[k][0]*KX),Math.round(ISL[k][1]*KY)]});const MW=Math.round(1500*KX),MH=Math.round(1290*KY);
 let MZ=null;
 function mapPage(strong){
   const zs=Object.keys(Z).filter(k=>!(strong&&Z[k].hist)&&ISL[k]);
