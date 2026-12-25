@@ -1557,10 +1557,268 @@ Object.assign(RAW,{
  }
 });
 const LATE2=new Set(["graphium", "limebfly", "mormon", "protenor", "magellanus", "grassyellow", "orangetip", "plaintiger", "treenymph", "bluetiger", "blueadmiral", "leopardbf", "mapwing", "grassblue", "bananaskip", "windmill", "machaon", "peacockbf", "paintedlady", "apollo", "owlbf", "zebralong", "postman", "rajah", "emeraldsw", "redlacewing", "brimstone", "giantsw", "silkmoth", "deathhead", "rosymaple", "cecropia", "cometmoth", "sunsetmoth", "tigermoth", "pepperedmoth", "lappetmoth", "burnet", "ningpo", "oleander", "mtstag", "twospot", "siva", "goldstag", "eustag", "hopei", "goldaustag", "rhinococo", "actaeon", "neptune", "whitehercules", "fivehorn", "gideon", "lychee", "yellowbug", "bearcicada", "kaempferi", "broadmantis", "cranefly", "hoverfly", "housefly", "scarletdf", "wanderer", "bluedamsel", "antlion", "owlfly", "weaverant", "fireant", "potterwasp", "easternbee", "silverfish", "cockroach", "spinystick", "treelobster", "devilmantis", "ghostmantis", "stalkeye", "rainbowhop", "pinkkaty", "jewelbug", "violinbeetle", "trilobite", "velvetant", "mantisfly", "hisser", "giantwbug", "carrybug", "waterscorp", "ranatra", "backswim", "boatman", "scavbeetle", "aquafirefly", "mayfly", "dobson", "midge", "measurer", "huntsman", "argiope", "cellarspider", "crabspider", "blackwidow", "spinyorb", "antspider", "funnelweb", "redknee", "crossspider", "birddung", "tick", "velvetmite", "pseudoscorp", "giantcenti", "pillmilli", "dragonmilli", "soldiercrab", "landcrab", "xmascrab", "mittencrab", "threespot", "boxcrab", "decorator", "ghostcrab", "sakura", "tigershrimp", "slipper", "harlshrimp", "redclaw", "gooseneck", "seaslater", "triops"]);
+/* ---------- 第五批：每一區再加新物種 ---------- */
+Object.assign(RAW.sky,{
+  "swan":["疣鼻天鵝", "mute swan", "湖泊、河流", "大約 1.5 公尺", "疣鼻天鵝全身雪白，橘色的嘴巴上面有一塊黑色突起。", "誰全身雪白，嘴巴上有一塊黑色突起？"],
+  "gull":["黑尾鷗", "black-tailed gull", "海邊、港口", "大約 45 公分", "黑尾鷗的尾巴有一條黑色的帶子，叫聲像小貓喵喵叫。", "哪一種海鷗叫聲像小貓？"],
+  "crane":["丹頂鶴", "red-crowned crane", "溼地", "大約 1.5 公尺高", "丹頂鶴的頭頂有一塊紅色，跳起舞來很優雅。", "誰的頭頂有一塊紅色，跳舞很優雅？"],
+  "albatross":["信天翁", "albatross", "大海上和小島", "翅膀張開可以超過 3 公尺", "信天翁的翅膀非常長，可以在海上滑翔好久都不用拍翅膀。", "哪一種鳥的翅膀超長，可以在海上滑翔好久？"],
+  "goose":["鵝", "domestic goose", "農場", "大約 80 公分", "鵝很會看家，看到陌生人會大聲叫，還會追過去。", "哪一種農場的鳥很會看家？"],
+  "shoebill":["鯨頭鸛", "shoebill", "非洲的沼澤", "大約 1.2 公尺高", "鯨頭鸛的嘴巴又大又寬，像一隻大木鞋，可以站著不動很久。", "誰的嘴巴大大的，像一隻大木鞋？"]
+});
+Object.assign(RAW.land,{
+  "rhino":["白犀牛", "white rhinoceros", "非洲的草原", "大約 1.8 公尺高", "白犀牛的鼻子上有兩支角，牠只吃草。", "誰的鼻子上有兩支角？"],
+  "cheetah":["獵豹", "cheetah", "非洲的草原", "身體大約 1.2 公尺", "獵豹是跑得最快的陸地動物，眼睛下面有兩條像眼淚的黑線。", "誰是跑得最快的陸地動物？"],
+  "leopard":["花豹", "leopard", "非洲和亞洲的森林、草原", "身體大約 1.5 公尺", "花豹身上有像梅花的斑點，很會爬樹，會把食物拖到樹上吃。", "誰很會爬樹，會把食物拖到樹上吃？"],
+  "gorilla":["大猩猩", "gorilla", "非洲的森林", "站起來大約 1.7 公尺", "大猩猩是最大的猿，一家人住在一起，爸爸的背是銀色的。", "哪一種大猿的爸爸背是銀色的？"],
+  "goat":["山羊", "goat", "農場、山上", "大約 50 到 100 公分高", "山羊很會爬陡峭的地方，下巴常有一撮鬍子。", "誰很會爬陡峭的山，下巴有鬍子？"],
+  "donkey":["驢子", "donkey", "農場", "大約 1 到 1.5 公尺高", "驢子的耳朵很長，可以背很重的東西，叫聲是咿呀咿呀。", "誰的耳朵長長的，可以背重東西？"]
+});
+Object.assign(RAW.pond,{
+  "ricefrog":["澤蛙", "rice frog", "稻田、水溝", "大約 4 到 5 公分", "澤蛙是稻田裡最常見的青蛙，晚上會呱呱呱一起叫。", "誰是稻田裡最常見的青蛙？"],
+  "emeraldfrog":["翡翠樹蛙", "emerald tree frog", "台灣北部的山邊水池", "大約 5 到 8 公分", "翡翠樹蛙是台灣特有的綠色樹蛙，眼睛旁邊有金色的線。", "哪一種綠色樹蛙的眼睛旁邊有金色的線？"],
+  "moorhen":["紅冠水雞", "common moorhen", "池塘、水田", "大約 30 公分", "紅冠水雞有紅色的額頭，走路時尾巴一翹一翹的。", "誰的額頭是紅色的，尾巴一翹一翹？"],
+  "mandarin":["鴛鴦", "mandarin duck", "湖泊、溪流", "大約 45 公分", "公的鴛鴦羽毛五顏六色，背上有兩片像帆的橘色羽毛。", "哪一種鴨子的公鴨羽毛五顏六色？"],
+  "mysterysnail":["田螺", "Chinese mystery snail", "水田、池塘", "大約 4 到 6 公分", "田螺媽媽直接生出小田螺，以前是常見的食物。", "誰會直接生出小螺寶寶？"],
+  "leech":["水蛭", "leech", "池塘、水田", "大約 2 到 10 公分", "水蛭的頭和尾巴都有吸盤，會吸附在別的動物身上。", "誰的頭和尾巴都有吸盤？"]
+});
+Object.assign(RAW.aquarium,{
+  "sealion":["海獅", "California sea lion", "美國西岸的海邊", "大約 2 公尺", "海獅有小小的耳朵，可以用前鰭撐起身體走路。", "誰有小耳朵，可以用前鰭撐起來走路？"],
+  "dugong":["儒艮", "dugong", "溫暖的淺海", "大約 3 公尺", "儒艮只吃海草，個性溫和，又叫做海牛。", "誰只吃海草，又叫海牛？"],
+  "flounder":["比目魚", "olive flounder", "沙底的海裡", "大約 40 到 80 公分", "比目魚的兩隻眼睛長在同一邊，平平地躺在沙上。", "誰的兩隻眼睛長在同一邊？"],
+  "humpback":["座頭鯨", "humpback whale", "全世界的大海", "大約 14 公尺", "座頭鯨會唱很長的歌，還會整個跳出水面。", "哪一種鯨魚會唱歌、跳出水面？"],
+  "spermwhale":["抹香鯨", "sperm whale", "深海", "大約 15 公尺", "抹香鯨的頭又大又方，可以潛到很深的海裡抓大魷魚。", "哪一種鯨魚頭又大又方，會抓大魷魚？"],
+  "seasnake":["黃唇青斑海蛇", "banded sea krait", "珊瑚礁和海邊岩石", "大約 1 公尺", "黃唇青斑海蛇有黑白條紋，很毒，看到要遠離。", "哪一種黑白條紋的海蛇很毒，看到要遠離？"]
+});
+Object.assign(RAW.fresh,{
+  "discus":["七彩神仙魚", "discus", "亞馬遜河", "大約 15 到 20 公分", "七彩神仙魚圓圓扁扁的像一個盤子，爸爸媽媽會分泌黏液餵寶寶。", "誰圓圓扁扁像盤子，會用黏液餵寶寶？"],
+  "neontetra":["霓虹燈魚", "neon tetra", "亞馬遜河", "大約 3 公分", "霓虹燈魚身上有一條亮藍色的線，喜歡一大群一起游。", "哪一種小魚身上有亮藍色的線？"],
+  "archerfish":["射水魚", "archerfish", "亞洲的河口和紅樹林", "大約 20 公分", "射水魚會從嘴巴噴出水柱，把樹葉上的小蟲打下來吃。", "誰會噴水把小蟲打下來吃？"],
+  "arapaima":["巨骨舌魚", "arapaima", "亞馬遜河", "可以長到 2 到 3 公尺", "巨骨舌魚是世界上最大的淡水魚之一，要浮到水面吸空氣。", "哪一種超大的淡水魚要到水面吸空氣？"],
+  "riverdolphin":["亞馬遜河豚", "Amazon river dolphin", "亞馬遜河", "大約 2 公尺", "亞馬遜河豚是粉紅色的海豚，住在河裡，不是海裡。", "哪一種粉紅色的海豚住在河裡？"],
+  "elephantnose":["象鼻魚", "elephantnose fish", "非洲的河流", "大約 20 公分", "象鼻魚的下巴長長的像象鼻，還會發出很弱的電來找食物。", "誰的下巴像象鼻，會用電找食物？"],
+  "pleco":["琵琶鼠魚", "sailfin pleco", "河流、水溝", "大約 30 到 50 公分", "琵琶鼠魚的嘴巴像吸盤，會吸在石頭上吃藻類。", "誰的嘴巴像吸盤，會吸在石頭上？"]
+});
+Object.assign(RAW.stream,{
+  "brownfrog":["褐樹蛙", "brown tree frog", "山區的溪流", "大約 4 到 7 公分", "褐樹蛙是台灣特有種，常常趴在溪邊的石頭上。", "哪一種台灣特有的樹蛙常趴在溪邊石頭上？"],
+  "swinhoefrog":["斯文豪氏赤蛙", "Swinhoe's frog", "山區的溪流", "大約 5 到 10 公分", "斯文豪氏赤蛙的叫聲很像小鳥「啾」的一聲。", "哪一種青蛙的叫聲像小鳥？"],
+  "ingkoloach":["台灣纓口鰍", "Formosania loach", "乾淨的溪流", "大約 10 公分", "台灣纓口鰍的肚子平平的，可以貼在急流的石頭上。", "哪一種小魚可以貼在急流的石頭上？"],
+  "greywagtail":["灰鶺鴒", "grey wagtail", "溪邊", "大約 18 公分", "灰鶺鴒的肚子是黃色的，尾巴一直上下搖。", "哪一種溪邊的鳥肚子黃黃的，尾巴一直搖？"],
+  "rivershrimp":["日本沼蝦", "oriental river prawn", "河流、湖泊", "大約 5 到 9 公分", "日本沼蝦的公蝦有兩隻很長的大鉗子。", "哪一種河蝦的公蝦有兩隻長長的大鉗子？"],
+  "planarian":["渦蟲", "planarian", "乾淨溪流的石頭下", "大約 1 到 2 公分", "渦蟲被切成兩半，每一半都能長成一隻新的渦蟲。", "誰被切成兩半，會長成兩隻？"]
+});
+Object.assign(RAW.river,{
+  "curlew":["大杓鷸", "Eurasian curlew", "河口的泥灘", "大約 55 公分", "大杓鷸的嘴巴又長又彎，可以伸進泥巴裡抓螃蟹。", "誰的嘴巴又長又彎，可以伸進泥巴？"],
+  "avocet":["反嘴鴴", "pied avocet", "河口、魚塭", "大約 45 公分", "反嘴鴴的嘴巴是往上翹的，會左右掃水找食物。", "哪一種鳥的嘴巴往上翹？"],
+  "littletern":["小燕鷗", "little tern", "沙灘、河口", "大約 23 公分", "小燕鷗會在空中停住，再一頭衝進水裡抓魚。", "誰會在空中停住，再衝進水裡抓魚？"],
+  "greyheron":["蒼鷺", "grey heron", "河口、池塘", "大約 90 公分", "蒼鷺是很大的灰色鷺鷥，可以站著不動等魚游過來。", "哪一種大鷺鷥是灰色的，站著不動等魚？"],
+  "dunlin":["黑腹濱鷸", "dunlin", "河口的泥灘", "大約 18 公分", "黑腹濱鷸冬天一大群一起飛，像一片會變形的雲。", "哪一種小水鳥一大群飛，像會變形的雲？"],
+  "hardclam":["文蛤", "hard clam", "河口的沙灘", "大約 5 到 8 公分", "文蛤的殼光滑有花紋，會躲在沙裡用水管吸水吃東西。", "誰躲在沙裡，殼光滑有花紋？"]
+});
+Object.assign(RAW.reef,{
+  "napoleon":["蘇眉魚", "humphead wrasse", "珊瑚礁", "可以長到 2 公尺", "蘇眉魚的額頭會長出一個大包，眼睛後面有兩條像眉毛的線。", "哪一種大魚額頭有一個大包？"],
+  "stonefish":["石頭魚", "stonefish", "珊瑚礁的海底", "大約 30 公分", "石頭魚長得像一塊石頭，背上的刺很毒，下海不要亂踩。", "誰長得像石頭，背上的刺很毒？"],
+  "picasso":["畢卡索砲彈魚", "Picasso triggerfish", "珊瑚礁", "大約 25 公分", "畢卡索砲彈魚身上的花紋像一幅畫，背上有一根可以豎起來的刺。", "誰身上的花紋像一幅畫？"],
+  "porcupine":["刺河豚", "porcupinefish", "珊瑚礁", "大約 30 到 50 公分", "刺河豚生氣時會把身體吹大，全身的刺都豎起來。", "誰生氣時會吹大，全身刺都豎起來？"],
+  "mimicocto":["擬態章魚", "mimic octopus", "沙底的淺海", "大約 60 公分", "擬態章魚會假裝成海蛇、獅子魚或比目魚來嚇跑敵人。", "哪一種章魚會假裝成別的動物？"],
+  "blueringocto":["藍環章魚", "blue-ringed octopus", "珊瑚礁和潮池", "大約 12 到 20 公分", "藍環章魚身上有亮藍色的圓圈，非常毒，絕對不能碰。", "哪一種小章魚有亮藍色圓圈，非常毒？"],
+  "chromis":["藍綠光鰓雀鯛", "blue-green chromis", "珊瑚礁", "大約 8 公分", "這種小魚是藍綠色的，一大群在珊瑚上游來游去，危險時躲進珊瑚裡。", "哪一種藍綠色小魚危險時會躲進珊瑚？"]
+});
+Object.assign(RAW.deep,{
+  "barreleye":["管眼魚", "barreleye", "深海", "大約 15 公分", "管眼魚的頭是透明的，可以看到裡面綠色的眼睛。", "誰的頭是透明的，看得到裡面的眼睛？"],
+  "gulper":["寬咽魚", "gulper eel", "深海", "大約 75 公分", "寬咽魚的嘴巴超級大，可以像網子一樣把食物吞進去。", "誰的嘴巴超大，像一張網？"],
+  "viperfish":["蝰魚", "viperfish", "深海", "大約 30 公分", "蝰魚有長長的尖牙，嘴巴都闔不起來，身上還會發光。", "誰的尖牙長到嘴巴闔不起來？"],
+  "yeticrab":["雪人蟹", "yeti crab", "深海的熱泉附近", "大約 15 公分", "雪人蟹的腳上長滿白色的毛，像雪人一樣。", "哪一種深海螃蟹腳上長滿白毛？"],
+  "goblinshark":["歐氏尖吻鮫", "goblin shark", "深海", "大約 3 公尺", "這種鯊魚是粉紅色的，鼻子長長的，嘴巴可以彈出來咬東西。", "哪一種粉紅色的鯊魚，嘴巴可以彈出來？"],
+  "lanternfish":["燈籠魚", "lanternfish", "深海，晚上會游上來", "大約 2 到 15 公分", "燈籠魚身上有一顆顆會發光的小點，像掛著小燈籠。", "誰身上有會發光的小點，像小燈籠？"],
+  "swallower":["黑叉齒魚", "black swallower", "深海", "大約 25 公分", "黑叉齒魚的肚子可以撐很大，能吞下比自己還大的魚。", "誰能吞下比自己還大的魚？"]
+});
+Object.assign(RAW.night,{
+  "crabmongoose":["食蟹獴", "crab-eating mongoose", "台灣山區的溪邊", "大約 50 公分", "食蟹獴會在溪裡抓螃蟹和青蛙吃，脖子旁邊有一條白線。", "哪一種台灣山裡的動物會在溪邊抓螃蟹？"],
+  "redsquirrel":["赤腹松鼠", "Pallas's squirrel", "公園、山區", "身體大約 20 公分", "赤腹松鼠的肚子是紅褐色的，在公園裡常常看到。", "哪一種松鼠的肚子是紅褐色的？"],
+  "flyingfox":["台灣狐蝠", "Formosan flying fox", "綠島、龜山島的樹林", "翅膀張開大約 1 公尺", "台灣狐蝠是很大的蝙蝠，臉像狐狸，愛吃水果。", "哪一種大蝙蝠臉像狐狸，愛吃水果？"],
+  "swinhoelizard":["斯文豪氏攀蜥", "Swinhoe's japalura", "樹林、公園的樹幹上", "大約 20 公分", "斯文豪氏攀蜥是台灣特有種，會趴在樹幹上點頭。", "哪一種台灣的蜥蜴會在樹幹上點頭？"],
+  "pitviper":["龜殼花", "brown spotted pit viper", "山區、農田", "大約 1 公尺", "龜殼花身上的花紋像烏龜的殼，有毒，看到要慢慢走開。", "哪一種毒蛇的花紋像烏龜殼？"],
+  "nightjar":["南亞夜鷹", "savanna nightjar", "空地、屋頂", "大約 22 公分", "南亞夜鷹晚上會在屋頂上「追、追、追」大聲叫。", "哪一種鳥晚上會在屋頂上大聲叫？"]
+});
+Object.assign(RAW.desert,{
+  "rattlesnake":["響尾蛇", "western diamondback rattlesnake", "北美洲的沙漠", "大約 1.2 公尺", "響尾蛇的尾巴有一節節的響環，搖起來會沙沙響，是在說「別過來」。", "誰的尾巴搖起來會沙沙響？"],
+  "gila":["吉拉毒蜥", "Gila monster", "北美洲的沙漠", "大約 50 公分", "吉拉毒蜥身上有粉紅和黑色的花紋，會把脂肪存在尾巴裡。", "哪一種蜥蜴會把脂肪存在尾巴裡？"],
+  "hornedlizard":["角蜥", "Texas horned lizard", "北美洲的沙漠", "大約 10 公分", "角蜥的頭上有很多角，遇到危險會把身體鼓起來。", "誰的頭上有很多角，危險時會鼓起來？"],
+  "jackrabbit":["長耳大野兔", "black-tailed jackrabbit", "北美洲的沙漠", "大約 50 公分", "長耳大野兔的耳朵非常大，可以幫身體散熱。", "誰的大耳朵可以幫身體散熱？"],
+  "bactrian":["雙峰駱駝", "Bactrian camel", "亞洲的沙漠", "大約 2 公尺高", "雙峰駱駝背上有兩個駝峰，冬天會長出厚厚的毛。", "誰的背上有兩個駝峰？"],
+  "burrowowl":["穴鴞", "burrowing owl", "北美洲和南美洲的草原、沙漠", "大約 20 公分", "穴鴞住在地洞裡，腳長長的，白天也會出來。", "哪一種貓頭鷹住在地洞裡？"]
+});
+Object.assign(RAW.polar,{
+  "emperorpg":["皇帝企鵝", "emperor penguin", "南極", "大約 1.1 公尺", "皇帝企鵝是最大的企鵝，爸爸會把蛋放在腳上孵。", "哪一種企鵝爸爸會把蛋放在腳上孵？"],
+  "elephantseal":["南象海豹", "southern elephant seal", "南極附近的海邊", "公的大約 5 公尺", "公的南象海豹鼻子大大的，像短短的象鼻。", "誰的鼻子大大的，像短短的象鼻？"],
+  "arctichare":["北極兔", "Arctic hare", "北極", "大約 60 公分", "北極兔冬天全身雪白，耳朵比一般兔子短，比較不怕冷。", "哪一種兔子冬天全身雪白？"],
+  "muskox":["麝牛", "muskox", "北極", "大約 1.5 公尺高", "麝牛的毛很長很厚，遇到狼會圍成一圈保護寶寶。", "誰遇到狼會圍成一圈保護寶寶？"],
+  "lemming":["旅鼠", "Norway lemming", "北極的草原", "大約 10 到 15 公分", "旅鼠圓滾滾的，冬天在雪下面挖隧道生活。", "誰冬天在雪下面挖隧道生活？"],
+  "arctictern":["北極燕鷗", "Arctic tern", "北極和南極", "大約 35 公分", "北極燕鷗每年從北極飛到南極再飛回來，是飛得最遠的鳥之一。", "哪一種鳥每年從北極飛到南極？"],
+  "bowhead":["弓頭鯨", "bowhead whale", "北極的海", "大約 15 公尺", "弓頭鯨的頭很大很硬，可以頂破冰塊呼吸，可以活兩百年。", "哪一種鯨魚可以頂破冰塊，活兩百年？"]
+});
+Object.assign(RAW.homebird,{
+  "ybprinia":["灰頭鷦鶯", "yellow-bellied prinia", "草叢、河邊", "大約 13 公分", "灰頭鷦鶯的尾巴長長的，叫聲像小貓在叫。", "哪一種小鳥尾巴長長的，叫聲像小貓？"],
+  "orturtledove":["金背鳩", "oriental turtle dove", "公園、樹林", "大約 33 公分", "金背鳩的背上有金褐色的鱗片花紋，脖子旁有黑白條紋。", "哪一種鳩的背上有金褐色鱗片花紋？"],
+  "wrmunia":["白腰文鳥", "white-rumped munia", "草叢、農田", "大約 11 公分", "白腰文鳥的屁股是白色的，常一群停在草上吃種子。", "哪一種小鳥的屁股是白色的？"],
+  "skylark":["小雲雀", "oriental skylark", "空曠的草地", "大約 16 公分", "小雲雀會一邊往天上飛，一邊唱很長的歌。", "誰會一邊往天上飛，一邊唱歌？"],
+  "shrike":["棕背伯勞", "long-tailed shrike", "農田、公園", "大約 25 公分", "棕背伯勞戴著像眼罩的黑線，會把抓到的蟲插在樹枝上。", "誰會把抓到的蟲插在樹枝上？"],
+  "cattleegret":["黃頭鷺", "cattle egret", "農田、草地", "大約 50 公分", "黃頭鷺常跟在牛或耕田機旁邊，等著吃被趕出來的蟲。", "哪一種鷺鷥常跟在牛旁邊吃蟲？"]
+});
+Object.assign(RAW.mtbird,{
+  "sibia":["白耳畫眉", "white-eared sibia", "台灣中高海拔的山區", "大約 22 公分", "白耳畫眉是台灣特有種，眼睛後面有一條白線，叫聲很響亮。", "哪一種台灣特有的鳥眼睛後面有一條白線？"],
+  "barwing":["紋翼畫眉", "Taiwan barwing", "台灣中高海拔的山區", "大約 18 公分", "紋翼畫眉是台灣特有種，翅膀上有一條條黑色細紋。", "哪一種台灣特有的鳥翅膀上有細細的黑紋？"],
+  "bullfinch":["灰鷽", "grey-headed bullfinch", "台灣高山的樹林", "大約 15 公分", "灰鷽的嘴巴又短又厚，公的胸前是橘紅色。", "哪一種高山小鳥的嘴巴短短厚厚的？"],
+  "greentit":["青背山雀", "green-backed tit", "台灣中高海拔的山區", "大約 13 公分", "青背山雀的背是綠色的，胸前有一條黑色的領帶。", "哪一種山雀胸前有一條黑色領帶？"],
+  "niltava":["黃腹琉璃", "vivid niltava", "台灣中高海拔的山區", "大約 18 公分", "公的黃腹琉璃背是亮藍色，肚子是橘黃色。", "哪一種鳥背是亮藍色，肚子是橘黃色？"],
+  "shortwing":["小翼鶇", "Taiwan shortwing", "台灣中高海拔的森林底層", "大約 13 公分", "小翼鶇的翅膀和尾巴都很短，常在森林地上跳來跳去。", "哪一種小鳥翅膀短短的，常在地上跳？"]
+});
+Object.assign(RAW.endemic,{
+  "partridge":["台灣山鷓鴣", "Taiwan partridge", "台灣中低海拔的森林", "大約 28 公分", "台灣山鷓鴣圓圓胖胖的，很少飛，常在落葉堆裡找食物。", "哪一種台灣特有的鳥圓胖胖，很少飛？"],
+  "styansbulbul":["烏頭翁", "Styan's bulbul", "台灣東部和南部", "大約 18 公分", "烏頭翁的頭頂是黑色的，只住在台灣的東部和南部。", "哪一種鳥頭頂黑黑的，只住在台灣東部和南部？"],
+  "smallscim":["小彎嘴", "Taiwan scimitar babbler", "台灣低海拔的樹林", "大約 21 公分", "小彎嘴的嘴巴彎彎的，眼睛上有一條白色眉毛。", "哪一種鳥的嘴巴彎彎的，有白眉毛？"],
+  "bigscim":["大彎嘴", "black-necklaced scimitar babbler", "台灣中低海拔的樹林", "大約 26 公分", "大彎嘴比小彎嘴大，嘴巴更長更彎。", "哪一種彎嘴鳥比較大，嘴巴更長更彎？"],
+  "wrenbabbler":["台灣鷦眉", "Taiwan wren-babbler", "台灣中高海拔的森林底層", "大約 8 到 10 公分", "台灣鷦眉小小的，幾乎沒有尾巴，叫聲很高很細。", "哪一種小鳥幾乎沒有尾巴？"],
+  "bushwarbler":["台灣叢樹鶯", "Taiwan bush warbler", "台灣高山的草叢", "大約 13 公分", "台灣叢樹鶯很害羞，常躲在草叢裡唱歌，叫聲像機器的聲音。", "哪一種害羞的小鳥躲在高山草叢裡唱歌？"]
+});
+Object.assign(RAW.winter,{
+  "whitestork":["東方白鸛", "Oriental stork", "溼地、魚塭", "大約 1.2 公尺高", "東方白鸛白身體、黑翅膀，嘴巴又長又粗，是很稀有的大鳥。", "哪一種白色大鳥有黑翅膀和長長的嘴？"],
+  "tundraswan":["小天鵝", "tundra swan", "湖泊、溼地", "大約 1.2 公尺", "小天鵝從很冷的北方飛來，黃色的嘴巴前面是黑色。", "哪一種天鵝從很冷的北方飛來？"],
+  "tufteduck":["鳳頭潛鴨", "tufted duck", "湖泊、池塘", "大約 43 公分", "鳳頭潛鴨的頭後面有一撮小辮子，很會潛到水裡。", "哪一種鴨子頭後面有一撮小辮子？"],
+  "godwit":["斑尾鷸", "bar-tailed godwit", "河口的泥灘", "大約 40 公分", "斑尾鷸可以不停地飛一萬多公里，中間都不休息。", "哪一種鳥可以不休息飛一萬多公里？"],
+  "wigeon":["赤頸鴨", "Eurasian wigeon", "湖泊、溼地", "大約 48 公分", "公的赤頸鴨頭是紅褐色的，額頭有一條黃色。", "哪一種鴨子頭是紅褐色，額頭黃黃的？"],
+  "whiskertern":["黑腹燕鷗", "whiskered tern", "溼地、魚塭", "大約 25 公分", "黑腹燕鷗會在水面上飛來飛去，低頭撿小魚和小蟲。", "哪一種燕鷗會在水面上撿小魚吃？"]
+});
+Object.assign(RAW.bigfish,{
+  "tigershark":["虎鯊", "tiger shark", "溫暖的大海", "大約 3 到 5 公尺", "虎鯊小時候身上有像老虎的條紋，什麼都吃。", "哪一種鯊魚身上有像老虎的條紋？"],
+  "mako":["灰鯖鯊", "shortfin mako shark", "大海", "大約 3 公尺", "灰鯖鯊是游得最快的鯊魚，還會跳出水面。", "哪一種鯊魚游得最快？"],
+  "thresher":["長尾鯊", "thresher shark", "大海", "大約 5 公尺，一半是尾巴", "長尾鯊的尾巴超長，會甩尾巴把魚群打暈。", "誰會用超長的尾巴打魚？"],
+  "swordfish":["劍旗魚", "swordfish", "大海", "大約 3 公尺", "劍旗魚的嘴巴像一把扁扁的長劍。", "誰的嘴巴像一把長劍？"],
+  "blueshark":["大青鯊", "blue shark", "大海", "大約 3 公尺", "大青鯊的背是漂亮的藍色，身體細長，會游很遠。", "哪一種鯊魚的背是漂亮的藍色？"],
+  "basking":["象鮫", "basking shark", "涼涼的大海", "大約 8 公尺", "象鮫是第二大的魚，張大嘴巴慢慢游，吃很小的浮游生物。", "哪一種大鯊魚張大嘴巴吃很小的浮游生物？"],
+  "bluefin":["黑鮪魚", "Pacific bluefin tuna", "大海，春天會游到台灣東部", "大約 2 到 3 公尺", "黑鮪魚游得又快又遠，春天會經過台灣東港附近的海。", "哪一種大魚春天會經過台灣東港附近？"]
+});
+Object.assign(RAW.nmmba,{
+  "moonjelly":["海月水母", "moon jellyfish", "海裡", "大約 25 公分", "海月水母像一把透明的傘，上面有四個像花瓣的圈圈。", "哪一種透明水母上面有四個像花瓣的圈？"],
+  "seanettle":["太平洋黃金水母", "Pacific sea nettle", "北太平洋的海", "傘大約 30 公分，觸手很長", "太平洋黃金水母是金黃色的，長長的觸手像飄帶，碰到會刺痛。", "哪一種金黃色水母有長長的觸手？"],
+  "bluespotray":["藍點魟", "bluespotted ribbontail ray", "珊瑚礁的沙地", "大約 30 公分", "藍點魟的身上有亮藍色的點點，尾巴有兩條藍線。", "哪一種魟魚身上有亮藍色的點點？"],
+  "cowfish":["角箱魨", "longhorn cowfish", "珊瑚礁", "大約 30 公分", "角箱魨的頭上有兩支像牛角的角，身體方方的像一個盒子。", "哪一種魚頭上有兩支像牛角的角？"],
+  "zebrashark":["豹紋鯊", "zebra shark", "珊瑚礁", "大約 2.5 公尺", "豹紋鯊小時候有斑馬條紋，長大變成豹紋斑點。", "哪一種鯊魚小時候有條紋，長大變斑點？"],
+  "trevally":["浪人鰺", "giant trevally", "珊瑚礁和大海", "大約 1 公尺", "浪人鰺是很厲害的獵人，會跳出水面抓小鳥。", "哪一種大魚會跳出水面抓小鳥？"]
+});
+Object.assign(RAW.zoo,{
+  "chimp":["黑猩猩", "chimpanzee", "非洲的森林", "站起來大約 1.2 公尺", "黑猩猩很聰明，會用樹枝釣白蟻來吃。", "誰會用樹枝釣白蟻來吃？"],
+  "sloth":["二趾樹懶", "Linnaeus's two-toed sloth", "南美洲的雨林", "大約 60 公分", "樹懶動作非常慢，倒掛在樹上睡覺，一個禮拜才下樹一次。", "誰動作很慢，倒掛在樹上睡覺？"],
+  "anteater":["大食蟻獸", "giant anteater", "中美洲和南美洲", "身體大約 1.2 公尺，尾巴很大", "大食蟻獸的舌頭又細又長，一天可以吃好幾萬隻螞蟻。", "誰的舌頭又細又長，一天吃好幾萬隻螞蟻？"],
+  "lemur":["環尾狐猴", "ring-tailed lemur", "馬達加斯加", "身體大約 45 公分", "環尾狐猴的長尾巴有黑白條紋，早上會坐著曬太陽。", "誰的長尾巴有黑白條紋，早上會曬太陽？"],
+  "pygmyhippo":["侏儒河馬", "pygmy hippopotamus", "非洲的森林和溪流", "大約 80 公分高", "侏儒河馬是很小的河馬，大多住在森林裡。", "哪一種小小的河馬住在森林裡？"],
+  "okapi":["霍加狓", "okapi", "非洲的雨林", "大約 1.5 公尺高", "霍加狓是長頸鹿的親戚，屁股和腳上有斑馬一樣的條紋。", "誰是長頸鹿的親戚，腳上有斑馬條紋？"],
+  "asianele":["亞洲象", "Asian elephant", "亞洲的森林", "大約 2.5 到 3 公尺高", "亞洲象的耳朵比非洲象小，台北動物園的林旺爺爺就是亞洲象。", "台北動物園的林旺爺爺是哪一種大象？"]
+});
+Object.assign(RAW.twfish,{
+  "redbream":["嘉鱲魚", "red seabream", "台灣附近的海", "大約 40 公分", "嘉鱲魚是紅色的魚，常在慶祝的時候被做成料理。", "哪一種紅色的魚常出現在慶祝的料理？"],
+  "kingmackerel":["土魠魚", "narrow-barred Spanish mackerel", "台灣附近的海", "大約 1 公尺", "土魠魚身上有直直的條紋，台南的土魠魚羹很有名。", "哪一種魚可以做成有名的魚羹？"],
+  "amberjack":["青甘", "yellowtail amberjack", "大海", "大約 1 公尺", "青甘身上有一條黃色的線，游得很快。", "哪一種魚身上有一條黃色的線？"],
+  "filefish":["剝皮魚", "thread-sail filefish", "台灣附近的海", "大約 20 公分", "剝皮魚的皮很粗很硬，要剝掉才能吃，所以叫剝皮魚。", "哪一種魚的皮要剝掉才能吃？"],
+  "bigeye":["紅目鰱", "bigeye", "台灣附近的海", "大約 25 公分", "紅目鰱全身紅紅的，眼睛又大又圓。", "哪一種紅色的魚眼睛又大又圓？"],
+  "threadbream":["金線魚", "golden threadfin bream", "台灣附近的海", "大約 30 公分", "金線魚粉紅色的身體上有一條條金黃色的線。", "誰的粉紅色身體上有金黃色的線？"]
+});
+Object.assign(RAW.turtles,{
+  "pancake":["餅乾龜", "pancake tortoise", "非洲的岩石山坡", "大約 15 公分", "餅乾龜的殼又扁又軟，可以鑽進石頭縫裡躲起來。", "哪一種烏龜的殼扁扁的，可以鑽進石頭縫？"],
+  "aldabra":["亞達伯拉象龜", "Aldabra giant tortoise", "印度洋的小島", "大約 1.2 公尺", "亞達伯拉象龜是很大的陸龜，可以活超過一百年。", "哪一種大陸龜住在印度洋的小島？"],
+  "spotturtle":["星點水龜", "spotted turtle", "北美洲的溼地", "大約 10 公分", "星點水龜黑黑的殼上有黃色的小點，像夜空的星星。", "哪一種小烏龜的殼上有黃色小點？"],
+  "terrapin":["鑽紋龜", "diamondback terrapin", "北美洲的河口", "大約 15 到 20 公分", "鑽紋龜的殼上有像鑽石的花紋，住在海水和淡水交界的地方。", "誰的殼上有像鑽石的花紋？"],
+  "bigheaded":["大頭龜", "big-headed turtle", "亞洲山區的溪流", "大約 15 公分", "大頭龜的頭大到縮不進殼裡，還很會爬樹和石頭。", "哪一種烏龜的頭大到縮不進殼裡？"],
+  "kemps":["肯氏龜", "Kemp's ridley sea turtle", "墨西哥灣", "大約 65 公分", "肯氏龜是最小、也最稀有的海龜之一，會一大群一起上岸生蛋。", "哪一種小海龜會一大群一起上岸生蛋？"]
+});
+Object.assign(RAW.raptor,{
+  "honeybuzzard":["東方蜂鷹", "crested honey buzzard", "樹林", "大約 60 公分", "東方蜂鷹愛吃蜜蜂的幼蟲，臉上的羽毛很密，不怕被叮。", "哪一種老鷹愛吃蜜蜂的幼蟲？"],
+  "sparrowhawk":["赤腹鷹", "Chinese sparrowhawk", "樹林，秋天成群經過台灣", "大約 30 公分", "赤腹鷹秋天會一大群經過台灣南部，飛去南方過冬。", "哪一種小老鷹秋天會一大群經過台灣？"],
+  "harrier":["東方澤鵟", "eastern marsh harrier", "溼地、草原", "大約 50 公分", "東方澤鵟喜歡低低地飛過草地和溼地找食物。", "哪一種老鷹喜歡低低地飛過溼地？"],
+  "shortowl":["短耳鴞", "short-eared owl", "草原", "大約 38 公分", "短耳鴞白天也會出來，眼睛黃黃的，頭上有兩小撮羽毛。", "哪一種貓頭鷹白天也會出來，眼睛黃黃的？"],
+  "phileagle":["菲律賓鷹", "Philippine eagle", "菲律賓的雨林", "大約 1 公尺", "菲律賓鷹是很大的老鷹，頭上的羽毛蓬蓬的像獅子的鬃毛。", "哪一種大老鷹頭上的羽毛像獅子鬃毛？"],
+  "greatgreyowl":["烏林鴞", "great grey owl", "北方的森林", "大約 70 公分", "烏林鴞的臉又大又圓，可以聽到雪下面的老鼠。", "哪一種貓頭鷹可以聽到雪下面的老鼠？"]
+});
+Object.assign(RAW.parrot,{
+  "sunconure":["太陽鸚鵡", "sun conure", "南美洲", "大約 30 公分", "太陽鸚鵡全身是黃色和橘色，像一顆小太陽。", "哪一種鸚鵡全身黃橘色，像小太陽？"],
+  "eclectus":["折衷鸚鵡", "eclectus parrot", "新幾內亞和附近的島", "大約 40 公分", "折衷鸚鵡的公鳥是綠色的，母鳥是紅色和藍色的。", "哪一種鸚鵡的公鳥綠色、母鳥紅色？"],
+  "monkpara":["和尚鸚鵡", "monk parakeet", "南美洲", "大約 30 公分", "和尚鸚鵡會用樹枝蓋一個很大的公寓巢，很多家一起住。", "哪一種鸚鵡會蓋很大的公寓巢？"],
+  "scarletibis":["美洲紅鹮", "scarlet ibis", "南美洲的溼地", "大約 60 公分", "美洲紅鹮全身是鮮紅色，因為吃了紅色的蝦和螃蟹。", "哪一種鳥全身鮮紅色，因為吃紅色的蝦？"],
+  "hoatzin":["麝雉", "hoatzin", "南美洲的河邊樹林", "大約 65 公分", "麝雉的寶寶翅膀上有小爪子，可以抓著樹枝爬。", "誰的寶寶翅膀上有小爪子？"],
+  "roller":["紫胸佛法僧", "lilac-breasted roller", "非洲的草原", "大約 37 公分", "紫胸佛法僧的胸口是淡紫色，翅膀是亮藍色，飛的時候會翻滾。", "哪一種鳥胸口淡紫色，飛的時候會翻滾？"]
+});
+Object.assign(RAW.songbird,{
+  "nightingale":["夜鶯", "common nightingale", "歐洲的樹林", "大約 16 公分", "夜鶯長得很普通，但是晚上會唱很好聽的歌。", "哪一種鳥晚上會唱很好聽的歌？"],
+  "oriole":["黃鸝", "black-naped oriole", "樹林、公園", "大約 26 公分", "黃鸝全身金黃色，有一條黑色眼罩，叫聲像吹口哨。", "哪一種金黃色的鳥叫聲像吹口哨？"],
+  "amrobin":["美洲知更鳥", "American robin", "北美洲的公園和草地", "大約 25 公分", "美洲知更鳥的胸口是橘紅色，蛋是漂亮的天藍色。", "誰的蛋是漂亮的天藍色？"],
+  "mockingbird":["小嘲鶇", "northern mockingbird", "北美洲", "大約 25 公分", "小嘲鶇會模仿別的鳥、青蛙，甚至車子的聲音。", "哪一種鳥會模仿車子的聲音？"],
+  "lyrebird":["華麗琴鳥", "superb lyrebird", "澳洲的森林", "大約 1 公尺（含尾巴）", "華麗琴鳥的尾巴像豎琴，還會模仿相機和電鋸的聲音。", "誰的尾巴像豎琴，還會模仿相機聲？"],
+  "blackbird":["烏鶇", "common blackbird", "歐洲和亞洲的公園", "大約 26 公分", "公的烏鶇全身黑色，嘴巴和眼圈是黃色的。", "哪一種黑色的鳥嘴巴是黃色的？"]
+});
+Object.assign(RAW.beetle,{
+  "rosalia":["高山天牛", "Rosalia longicorn", "歐洲山區的山毛櫸樹林", "大約 3 公分", "高山天牛是淡藍色的，身上有黑色斑點，觸角上有一團團黑毛。", "哪一種天牛是淡藍色有黑點？"],
+  "tortoisebeetle":["金龜金花蟲", "golden tortoise beetle", "北美洲的牽牛花葉子上", "不到 1 公分", "金龜金花蟲像一顆小金珠，被打擾時會變成紅色。", "誰像一顆小金珠，被打擾會變紅？"],
+  "bessbeetle":["黑豔蟲", "bess beetle", "朽木裡", "大約 3 到 5 公分", "黑豔蟲爸媽會陪著寶寶住在朽木裡，還會吱吱叫互相溝通。", "哪一種甲蟲會發出吱吱聲，陪寶寶住在朽木裡？"],
+  "darkling":["擬步行蟲", "darkling beetle", "穀倉、落葉堆", "大約 1.5 公分", "擬步行蟲的寶寶就是常被拿來餵鳥和蜥蜴的麵包蟲。", "誰的寶寶是麵包蟲？"],
+  "rove":["隱翅蟲", "rove beetle", "草叢、燈光附近", "大約 0.7 公分", "隱翅蟲的翅膀很短，停在皮膚上不要拍死，輕輕吹走就好。", "哪一種小甲蟲停在皮膚上不能拍死？"],
+  "lilybeetle":["百合負泥蟲", "scarlet lily beetle", "百合花的葉子上", "大約 0.8 公分", "百合負泥蟲是鮮紅色的，被抓到會吱吱叫。", "哪一種鮮紅色的小甲蟲住在百合花上？"]
+});
+Object.assign(RAW.worldbug,{
+  "tarantulahawk":["蛛蜂", "tarantula hawk", "美洲的沙漠和草原", "大約 5 公分", "蛛蜂是很大的蜂，會抓捕鳥蛛給寶寶當食物。", "哪一種大蜂會抓捕鳥蛛？"],
+  "glowworm":["紐西蘭光蕈蚊", "New Zealand glowworm", "紐西蘭的山洞", "幼蟲大約 3 公分", "牠的寶寶在山洞頂上發出藍光，垂下黏黏的絲抓小蟲，像滿天星星。", "誰的寶寶在山洞頂發藍光，像滿天星星？"],
+  "assassin":["獵椿", "assassin bug", "草叢、樹上", "大約 1 到 3 公分", "獵椿有一根尖尖的嘴，會刺進別的蟲身體裡吃掉牠。", "哪一種蟲有尖尖的嘴，會刺別的蟲？"],
+  "emperordf":["帝王偉蜓", "emperor dragonfly", "歐洲的池塘", "大約 8 公分", "帝王偉蜓是很大的藍綠色蜻蜓，邊飛邊在空中吃蟲。", "哪一種大蜻蜓是藍綠色的？"],
+  "helicopterdamsel":["直升機豆娘", "giant helicopter damselfly", "中美洲和南美洲的雨林", "翅膀張開大約 19 公分", "直升機豆娘是最大的豆娘，翅膀尖端有藍色和白色，飛起來像直升機。", "哪一種最大的豆娘飛起來像直升機？"],
+  "snakefly":["蛇蛉", "snakefly", "樹林", "大約 2 公分", "蛇蛉的脖子長長的，可以抬頭像一條小蛇。", "誰的脖子長長的，抬頭像小蛇？"]
+});
+Object.assign(RAW.worldarthro,{
+  "seaspider":["海蜘蛛", "sea spider", "全世界的海底", "大多 1 公分，深海的可以到 70 公分", "海蜘蛛的身體很小，腳很長，肚子小到要把內臟放在腳裡。", "誰的身體小到要把內臟放在腳裡？"],
+  "trapdoor":["活板門蛛", "trapdoor spider", "地上的洞", "大約 2 到 3 公分", "活板門蛛會在洞口做一個有蓋子的門，躲在裡面等蟲經過。", "哪一種蜘蛛會在洞口做一個門？"],
+  "goliathspider":["歌利亞巨人食鳥蛛", "Goliath birdeater", "南美洲的雨林", "腳張開大約 28 公分", "歌利亞巨人食鳥蛛是最重的蜘蛛，遇到危險會搓腳甩出癢癢的毛。", "哪一種最重的蜘蛛會甩出癢癢的毛？"],
+  "ogrefaced":["鬼面蛛", "ogre-faced spider", "熱帶的樹林", "大約 2 公分", "鬼面蛛有兩隻超大的眼睛，會用前腳拿著網子撒向小蟲。", "哪一種蜘蛛會用前腳拿網子抓蟲？"],
+  "barkscorp":["亞利桑那樹皮蠍", "Arizona bark scorpion", "北美洲的沙漠", "大約 7 公分", "蠍子在紫外線燈下會發出藍綠色的光，這種蠍子很毒。", "哪一種蠍子在紫外線燈下會發光？"],
+  "darwinspider":["達爾文樹皮蛛", "Darwin's bark spider", "馬達加斯加的河邊", "大約 2 公分", "達爾文樹皮蛛的網可以橫跨整條河，絲超級堅韌。", "誰的網可以橫跨整條河？"]
+});
+Object.assign(RAW.dogs,{
+  "sheltie":["喜樂蒂牧羊犬", "Shetland sheepdog", "人們的家裡", "大約 35 公分高", "喜樂蒂長得像小一號的長毛牧羊犬，很聰明，很會學。", "哪一種小牧羊犬很聰明很會學？"],
+  "bernese":["伯恩山犬", "Bernese mountain dog", "人們的家裡", "大約 65 公分高", "伯恩山犬有黑、白、咖啡三種顏色，以前在瑞士山上拉牛奶車。", "哪一種三色大狗以前在瑞士拉牛奶車？"],
+  "yorkie":["約克夏", "Yorkshire terrier", "人們的家裡", "大約 20 公分高", "約克夏是小小的狗，毛又長又直，像絲一樣。", "哪一種小狗的毛又長又直像絲？"],
+  "bulldog":["英國鬥牛犬", "bulldog", "人們的家裡", "大約 35 公分高", "英國鬥牛犬的臉皺皺的，腿短短的，個性很溫和。", "哪一種狗臉皺皺的，腿短短的？"],
+  "greyhound":["格雷伊獵犬", "greyhound", "人們的家裡", "大約 70 公分高", "格雷伊獵犬是跑最快的狗，身體細長，在家卻很愛睡覺。", "哪一種狗跑最快，在家很愛睡覺？"],
+  "greatdane":["大丹狗", "Great Dane", "人們的家裡", "大約 80 公分高", "大丹狗是最高的狗之一，站起來比大人還高。", "哪一種狗站起來比大人還高？"],
+  "papillon":["蝴蝶犬", "papillon", "人們的家裡", "大約 25 公分高", "蝴蝶犬的大耳朵有長長的毛，張開像蝴蝶的翅膀。", "哪一種小狗的耳朵像蝴蝶翅膀？"]
+});
+Object.assign(RAW.cats,{
+  "bobtail":["日本短尾貓", "Japanese bobtail", "人們的家裡", "大約 25 公分高", "日本短尾貓的尾巴短短的像一顆小球，招財貓就是牠的樣子。", "招財貓是哪一種貓的樣子？"],
+  "siberian":["西伯利亞貓", "Siberian cat", "人們的家裡", "大約 30 公分高", "西伯利亞貓有很厚的毛，原本住在很冷的俄羅斯森林。", "哪一種貓有很厚的毛，原本住在很冷的地方？"],
+  "devonrex":["德文捲毛貓", "Devon Rex", "人們的家裡", "大約 25 公分高", "德文捲毛貓的毛捲捲的，耳朵又大又尖，像小精靈。", "哪一種貓的毛捲捲的，耳朵像小精靈？"],
+  "bombay":["孟買貓", "Bombay cat", "人們的家裡", "大約 25 公分高", "孟買貓全身黑亮亮的，眼睛是金黃色，像一隻小黑豹。", "哪一種貓全身黑亮，像小黑豹？"],
+  "turkishvan":["土耳其梵貓", "Turkish Van", "人們的家裡", "大約 30 公分高", "土耳其梵貓身體白白的，頭和尾巴有顏色，很喜歡玩水。", "哪一種貓很喜歡玩水？"],
+  "mau":["埃及貓", "Egyptian Mau", "人們的家裡", "大約 28 公分高", "埃及貓身上天生就有斑點，跑得很快。", "哪一種貓身上天生就有斑點，跑很快？"]
+});
+Object.assign(RAW.plants,{
+  "arrowhead":["慈姑", "arrowhead", "水田、池塘", "大約 30 到 80 公分高", "慈姑的葉子像一個箭頭，地下有圓圓的球莖可以吃。", "誰的葉子像一個箭頭？"],
+  "egeria":["水蘊草", "Brazilian waterweed", "池塘、水族箱", "在水裡長得很長", "水蘊草長在水裡，會冒出小氣泡，常被放在魚缸裡。", "哪一種水草常被放在魚缸裡，會冒氣泡？"],
+  "ginger":["野薑花", "white ginger lily", "溪邊、溼地", "大約 1 到 2 公尺高", "野薑花的白花像一隻隻白蝴蝶，聞起來很香。", "哪一種溪邊的白花像白蝴蝶，很香？"],
+  "pitcher":["豬籠草", "pitcher plant", "潮溼的熱帶山區", "瓶子大約 10 到 30 公分", "豬籠草的葉子尖端長出一個小瓶子，蟲掉進去就出不來了。", "誰的葉子長出小瓶子抓蟲？"],
+  "flytrap":["捕蠅草", "Venus flytrap", "北美洲的溼地", "葉子大約 3 公分", "捕蠅草的葉子像會合起來的嘴巴，蟲碰到裡面的毛就被夾住。", "誰的葉子像嘴巴，會夾住蟲？"],
+  "sundew":["茅膏菜", "sundew", "溼地", "大約 2 到 10 公分", "茅膏菜的葉子上有亮晶晶的黏液，小蟲黏上去就跑不掉。", "誰的葉子上有亮晶晶的黏液抓蟲？"],
+  "foxnut":["芡", "prickly water lily", "池塘", "葉子可以超過 1 公尺", "芡的大葉子浮在水上，上面長滿刺，種子叫芡實。", "哪一種浮在水上的大葉子長滿了刺？"]
+});
+Object.assign(RAW.volcano,{
+  "komodo":["科摩多巨蜥", "Komodo dragon", "印尼的科摩多島", "大約 2 到 3 公尺", "科摩多巨蜥是世界上最大的蜥蜴，用分岔的舌頭聞味道。", "誰是世界上最大的蜥蜴？"],
+  "galsealion":["加拉巴哥海獅", "Galápagos sea lion", "加拉巴哥群島", "大約 1.5 到 2.5 公尺", "加拉巴哥海獅很愛玩，常常躺在沙灘和長椅上睡覺。", "哪一種海獅常常躺在長椅上睡覺？"],
+  "flcormorant":["弱翅鸕鷀", "flightless cormorant", "加拉巴哥群島", "大約 90 公分", "弱翅鸕鷀的翅膀很小，不會飛，但是很會游泳抓魚。", "哪一種鸕鷀不會飛，但很會游泳？"],
+  "monkseal":["夏威夷僧海豹", "Hawaiian monk seal", "夏威夷群島", "大約 2 公尺", "夏威夷僧海豹很稀有，喜歡在溫暖的沙灘上睡覺。", "哪一種稀有的海豹住在夏威夷？"],
+  "sallycrab":["紅石蟹", "Sally Lightfoot crab", "加拉巴哥群島的黑色岩石", "大約 8 公分", "紅石蟹是紅橘色的，在黑色的火山岩上跑得很快。", "哪一種紅色螃蟹在黑色火山岩上跑？"],
+  "frigatebird":["華麗軍艦鳥", "magnificent frigatebird", "熱帶的小島", "翅膀張開大約 2.3 公尺", "公的軍艦鳥會把喉嚨鼓成一顆紅色大氣球來吸引母鳥。", "誰會把喉嚨鼓成紅色大氣球？"]
+});
+const LATE3=new Set(["swan", "gull", "crane", "albatross", "goose", "shoebill", "rhino", "cheetah", "leopard", "gorilla", "goat", "donkey", "ricefrog", "emeraldfrog", "moorhen", "mandarin", "mysterysnail", "leech", "sealion", "dugong", "flounder", "humpback", "spermwhale", "seasnake", "discus", "neontetra", "archerfish", "arapaima", "riverdolphin", "elephantnose", "pleco", "brownfrog", "swinhoefrog", "ingkoloach", "greywagtail", "rivershrimp", "planarian", "curlew", "avocet", "littletern", "greyheron", "dunlin", "hardclam", "napoleon", "stonefish", "picasso", "porcupine", "mimicocto", "blueringocto", "chromis", "barreleye", "gulper", "viperfish", "yeticrab", "goblinshark", "lanternfish", "swallower", "crabmongoose", "redsquirrel", "flyingfox", "swinhoelizard", "pitviper", "nightjar", "rattlesnake", "gila", "hornedlizard", "jackrabbit", "bactrian", "burrowowl", "emperorpg", "elephantseal", "arctichare", "muskox", "lemming", "arctictern", "bowhead", "ybprinia", "orturtledove", "wrmunia", "skylark", "shrike", "cattleegret", "sibia", "barwing", "bullfinch", "greentit", "niltava", "shortwing", "partridge", "styansbulbul", "smallscim", "bigscim", "wrenbabbler", "bushwarbler", "whitestork", "tundraswan", "tufteduck", "godwit", "wigeon", "whiskertern", "tigershark", "mako", "thresher", "swordfish", "blueshark", "basking", "bluefin", "moonjelly", "seanettle", "bluespotray", "cowfish", "zebrashark", "trevally", "chimp", "sloth", "anteater", "lemur", "pygmyhippo", "okapi", "asianele", "redbream", "kingmackerel", "amberjack", "filefish", "bigeye", "threadbream", "pancake", "aldabra", "spotturtle", "terrapin", "bigheaded", "kemps", "honeybuzzard", "sparrowhawk", "harrier", "shortowl", "phileagle", "greatgreyowl", "sunconure", "eclectus", "monkpara", "scarletibis", "hoatzin", "roller", "nightingale", "oriole", "amrobin", "mockingbird", "lyrebird", "blackbird", "rosalia", "tortoisebeetle", "bessbeetle", "darkling", "rove", "lilybeetle", "tarantulahawk", "glowworm", "assassin", "emperordf", "helicopterdamsel", "snakefly", "seaspider", "trapdoor", "goliathspider", "ogrefaced", "barkscorp", "darwinspider", "sheltie", "bernese", "yorkie", "bulldog", "greyhound", "greatdane", "papillon", "bobtail", "siberian", "devonrex", "bombay", "turkishvan", "mau", "arrowhead", "egeria", "ginger", "pitcher", "flytrap", "sundew", "foxnut", "komodo", "galsealion", "flcormorant", "monkseal", "sallycrab", "frigatebird"]);
 const TYPE={twbfly:'蝴蝶',worldbfly:'蝴蝶',mothnight:'蛾',stagzone:'甲蟲',twbug:'昆蟲',oddbug:'昆蟲',aquabug:'水生昆蟲',spiders:'節肢動物',crusty:'甲殼動物',twfish:'台灣的魚',turtles:'烏龜',raptor:'猛禽',parrot:'熱帶鳥',songbird:'小鳥',beetle:'甲蟲',worldbug:'昆蟲',worldarthro:'節肢動物',dogs:'狗狗',cats:'貓咪',plants:'水生植物',volcano:'火山島生物',bigfish:'鯊魚和大魚',nmmba:'海生館的生物',zoo:'動物園的動物',forest:'昆蟲',sky:'鳥類',land:'陸上動物',pond:'池塘小溪',aquarium:'海洋生物',bugs:'昆蟲',arthro:'節肢動物',fresh:'淡水生物',stream:'溪流生物',river:'河口濕地生物',reef:'珊瑚礁生物',deep:'深海生物',night:'台灣山林動物',desert:'沙漠動物',polar:'極地動物',homebird:'家附近的鳥',mtbird:'高山的鳥',endemic:'台灣特有種鳥',winter:'候鳥'};
 const C={};let NO=0;const ORDER=[];
 const mkC=(z,id)=>{const r=RAW[z][id];NO++;ORDER.push(id);C[id]={zh:r[0],en:r[1],home:r[2],size:r[3],fact:r[4],q:r[5],zone:z,no:NO}};
-[0,1,2].forEach(pass=>Object.keys(RAW).forEach(z=>Object.keys(RAW[z]).forEach(id=>{const q=(typeof LATE2!=='undefined'&&LATE2.has(id))?2:LATE.has(id)?1:0;if(q===pass)mkC(z,id)})));
+[0,1,2,3].forEach(pass=>Object.keys(RAW).forEach(z=>Object.keys(RAW[z]).forEach(id=>{const q=(typeof LATE3!=='undefined'&&LATE3.has(id))?3:(typeof LATE2!=='undefined'&&LATE2.has(id))?2:LATE.has(id)?1:0;if(q===pass)mkC(z,id)})));
 C.spider={zh:'蜘蛛',en:'spider',x:1};C.caterpillar={zh:'毛毛蟲',en:'caterpillar',x:1};
 /* 成長過程（像進化的樣子）：[名稱, 圖] */
 const LIFE={
