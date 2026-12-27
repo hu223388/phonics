@@ -873,6 +873,125 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
 .sy u{text-decoration:underline 2px;text-underline-offset:3px}
 .mw .wd .sy u{text-decoration-thickness:3px;text-underline-offset:5px}
 .sytip{margin:-4px 0 8px}
+/* 積木拼字工坊 */
+:root{--ezg1:light-dark(#cfe8b8,#26492f);--ezg2:light-dark(#bfe0a4,#20402a);--ezg3:light-dark(#a9cf8d,#315a3a)}
+.ezbar{width:100%;display:flex;align-items:center;gap:14px;text-align:left;margin-top:16px;min-height:76px;border-radius:22px;background:linear-gradient(90deg,#2f6fe4,#1f9d57);color:#fff;padding:10px 18px}
+.ezbar .ezbi{flex:none;width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center}.ezbar .ezbi svg{width:46px;height:46px}
+.ezbar b{display:block;font-size:21px}.ezbar small{opacity:.94;font-size:15px}
+.ezcoin{width:24px;height:24px;vertical-align:-5px}
+.ezcoins{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:6px 14px;font-size:20px}
+.ez-hero{display:flex;align-items:center;gap:14px;margin-bottom:12px}.ez-hero h2{margin:0 0 4px;font-size:24px}.ez-hero p{margin:0;color:var(--soft)}
+.ez-rw{display:flex;align-items:center;gap:12px;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 14px;margin:6px 0 14px}
+.ez-rw>span:first-child .ezcoin{width:40px;height:40px}.ez-rw b{display:block}.ez-rw small{color:var(--soft)}
+.ez-rw.ready{border-color:#d4a017;background:light-dark(#fff6d6,#3a3214)}.ez-rw .big{margin-left:auto}
+.ez-bar{display:block;height:12px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden;min-width:160px}.ez-bar i{display:block;height:100%;background:#d4a017;border-radius:99px}
+.ez-par{margin:4px 0 12px}
+.ez-start{width:100%;display:flex;align-items:center;gap:16px;text-align:left;min-height:92px;border-radius:24px;background:var(--coral);color:#fff;padding:12px 20px;box-shadow:0 6px 0 #c4472c}
+.ez-start .ez-si{flex:none;width:60px;height:60px;border-radius:50%;background:#fff;color:var(--coral);display:grid;place-items:center;font-size:28px}
+.ez-start b{display:block;font-size:22px}.ez-start small{font-size:16px;opacity:.95}
+.ez-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:16px 0}
+.ez-tile{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px 8px;min-height:150px}
+.ez-tile b{font-size:17px}.ez-tile small{color:var(--soft);font-size:14px;line-height:1.3}
+.ez-ti{height:64px;display:grid;place-items:center;max-width:100%;overflow:hidden}.ez-ti svg{max-height:64px;max-width:120px}.ez-ti img{height:60px;border-radius:8px}.ez-ti.ez-pen,.ez-ti.ez-emo2{font-size:46px}
+.ez-ti .petbox,.ez-tile .ez-ti>svg{width:64px;height:64px}
+.ez-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ez-n{background:#2f6fe4!important}.ez-pg{margin-left:auto;flex:none;font-weight:800;color:var(--soft)}
+.ez-ex{display:block;margin-top:6px}
+.ez-parent{margin-top:20px}
+/* 積木 */
+.ezw{display:inline-flex;align-items:flex-end;gap:2px;flex-wrap:wrap}.ezsy{display:inline-flex;gap:3px}
+.ezdot{font-weight:800;color:var(--soft);align-self:center;margin:0 2px}
+.ezb{--bc:#2f6fe4;display:inline-grid;place-items:center;min-width:46px;height:50px;padding:0 8px;border-radius:8px;background:var(--bc);color:#fff;
+  box-shadow:inset 0 5px 0 rgba(255,255,255,.28),inset 0 -6px 0 rgba(0,0,0,.22);font:800 26px/1 var(--en);position:relative}
+.ezb i{font-style:normal}
+.ezk-c{--bc:#2f6fe4}.ezk-v{--bc:#e5482d}.ezk-d{--bc:#8b4fd6}.ezk-t{--bc:#e8821c}.ezk-r{--bc:#1f9d57}.ezk-m{--bc:#d4a017;color:#4a3500}
+.ezk-m::after{content:'✨';position:absolute;top:-10px;right:-8px;font-size:15px}
+.ezb.long i{text-decoration:overline;text-decoration-thickness:3px}
+.ezw.sm .ezb{min-width:30px;height:34px;font-size:18px;padding:0 5px;border-radius:6px;box-shadow:inset 0 3px 0 rgba(255,255,255,.28),inset 0 -4px 0 rgba(0,0,0,.22)}
+.ezw.sm .ezk-m::after{font-size:11px;top:-7px;right:-6px}
+/* 說明書 */
+.ez-key{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px}.ez-key>span{display:flex;flex-direction:column;align-items:center;gap:4px}.ez-key small{font-size:13px;color:var(--soft)}
+.ez-rule{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px 16px;margin:0 0 12px}.ez-rule h4{margin:0 0 4px;font-size:19px}.ez-rule p{margin:0 0 10px;color:var(--soft)}
+.ez-merge{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.ez-mg{display:flex;align-items:center;gap:8px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 10px}
+.ez-arr{font-weight:800;color:var(--soft)}
+.ez-rex{display:flex;flex-wrap:wrap;gap:10px}
+.ez-wbtn{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 10px}.ez-wbtn small{color:var(--soft)}
+/* 選藍圖 */
+.ez-bps{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.ez-bp{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px}
+.ez-bp svg{width:100%;height:90px}.ez-bp b{font-size:18px}.ez-bp small{color:var(--soft)}
+/* 遊戲 */
+.ez-play{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
+.ez-side{background:light-dark(#dff1ff,#14354a);border-radius:20px;padding:10px;text-align:center;position:sticky;top:76px}
+.ez-side small{color:var(--soft)}.ez-scene svg{width:100%;height:190px}
+.ez-dots{display:flex;justify-content:center;gap:6px;margin-bottom:4px}.ez-dots i{width:14px;height:14px;border-radius:4px;background:var(--line)}.ez-dots i.ok{background:var(--ok)}.ez-dots i.now{background:var(--coral)}
+.eziso{overflow:visible}.eziso.big{width:100%;max-height:320px}
+.ezc.ezn{animation:ezdrop .45s ease-out both}
+@keyframes ezdrop{from{transform:translateY(-28px);opacity:0}to{transform:none;opacity:1}}
+.eziso.paint .ezc{cursor:pointer}.eziso.paint .ezc:hover{filter:brightness(1.12)}
+.ez-q{display:flex;align-items:center;gap:14px;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 14px}
+.ez-emo{font-size:52px;line-height:1}.ez-zh{display:block;font-size:26px}.ez-lvl{color:var(--soft)}.ez-q .ez-hear{margin-left:auto}
+.ez-hear{display:inline-flex;align-items:center;gap:6px}
+.ez-plate{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:4px;min-height:84px;margin:16px 0 6px;padding:12px;border-radius:18px;background:light-dark(#efe6cf,#10313a);
+  background-image:radial-gradient(circle,light-dark(#e2d5b4,#1d4450) 5px,transparent 6px);background-size:22px 22px}
+.ez-plate.done{box-shadow:0 0 0 4px var(--ok)}
+.ez-slot{display:inline-grid;place-items:center;min-width:54px;height:58px;border-radius:10px;border:3px dashed var(--sc,#2f6fe4);background:color-mix(in srgb,var(--sc,#2f6fe4) 14%,transparent)}
+.ez-slot .ezb{border:0}.ez-slot:has(.ezb){border-color:transparent;background:none}
+.ez-slot.now{animation:ezpulse 1.2s ease-in-out infinite}
+@keyframes ezpulse{50%{transform:translateY(-4px)}}
+.ezs-c{--sc:#2f6fe4}.ezs-v{--sc:#e5482d}.ezs-d{--sc:#8b4fd6}.ezs-t{--sc:#e8821c}.ezs-r{--sc:#1f9d57}.ezs-m{--sc:#d4a017}
+.ez-slot.zap .ezb{animation:ezzap .8s ease-out}@keyframes ezzap{30%{transform:scale(1.25);filter:drop-shadow(0 0 10px #f5c518)}}
+.ez-msg{text-align:center;min-height:28px;margin:6px 0;font-size:18px;color:var(--soft)}.ez-msg.good{color:var(--ok);font-weight:700}
+.ez-tray{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:10px 0}
+.ez-tb{border-radius:10px;padding:2px}.ez-tb .ezb{min-width:58px;height:62px;font-size:30px}
+.ez-tb.used{visibility:hidden}
+.ez-tb.shake{animation:ezshake .4s}@keyframes ezshake{25%{transform:translateX(-8px) rotate(-4deg)}75%{transform:translateX(8px) rotate(4deg)}}
+.ez-tb.glow{box-shadow:0 0 0 4px #f5c518;animation:ezpulse 1s infinite}
+.ez-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.ez-tools .ghost.on{background:var(--coral);color:#fff;border-color:var(--coral)}
+.ez-sent{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0}
+.ez-sl{display:inline-flex;align-items:center;gap:8px;font-size:22px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 14px}.ez-sl.zh{font-size:18px;color:var(--soft)}
+.ez-sl b{color:var(--coral)}
+.ez-say{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0}.ez-say small{color:var(--soft)}.ezheard{color:var(--soft);min-height:20px}
+.ez-mic{display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 22px;border-radius:999px;background:var(--sea2,#1f8a99);color:#fff;font-size:19px;font-weight:700}
+.ez-mic.on{background:var(--bad,#d33);animation:ezpulse 1s infinite}.ez-mic.ok{background:var(--ok)}
+.ez-mic.sm{min-height:52px;padding:0 14px}
+.ez-next{display:block;margin:14px auto 0;min-width:240px}
+.ez-end{max-width:680px;margin:0 auto;text-align:center;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:18px 14px}.ez-end .ez-rex{justify-content:center}
+.ez-frame{border-radius:20px;padding:12px;margin:10px 0;display:grid;place-items:center}.ez-frame .eziso{width:100%;max-height:340px}
+/* 上色、自由建造 */
+.ez-pal{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ez-col{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:6px 6px;border-radius:14px;border:3px solid var(--line);background:var(--card)}
+.ez-col i{width:30px;height:30px;border-radius:8px;background:var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}.ez-col small{font-size:12px;color:var(--soft)}.ez-col span{font-size:15px;font-weight:700}
+.ez-col.on{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral)}
+.ez-pal.sm{gap:6px}.ez-pal.sm .ez-col{min-width:46px;padding:4px}.ez-pal.sm .ez-col i{width:24px;height:24px}.ez-pal.sm .ez-col span{font-size:12px}
+.ez-bgs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.ez-bgs .on{background:var(--coral);color:#fff;border-color:var(--coral)}
+.ez-free{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+.ez-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:var(--ezg2);padding:8px;border-radius:16px}
+.ez-cell{aspect-ratio:1;border-radius:8px;background:var(--ezg1);border:2px solid var(--ezg3);font-weight:800;color:#fff;text-shadow:0 1px 2px #000;font-size:18px}
+.ez-fsay{flex-direction:row;flex-wrap:wrap;justify-content:center}
+/* 畫畫 */
+.ez-dq{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:center;font-size:18px;margin-bottom:6px}.ez-dq b{font-size:22px}
+.ez-cv{display:block;width:min(100%,520px);aspect-ratio:1;margin:8px auto;border-radius:18px;border:3px solid var(--line);background:#fff;touch-action:none}
+.ez-dimg{width:min(100%,320px);border-radius:16px;border:3px solid var(--line);background:#fff}
+/* 作品 */
+.ez-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ez-gi{display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:18px;border:3px solid var(--line);padding:10px;min-height:150px}
+.ez-gi svg{width:100%;height:110px}.ez-gi img{width:100%;max-width:130px;border-radius:10px}.ez-gi small{color:#1d2a30;background:rgba(255,255,255,.75);border-radius:8px;padding:2px 8px}
+/* 聊天 */
+.ez-chat{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow:auto;padding:4px}
+.ez-cm{display:flex;gap:8px;align-items:flex-start}.ez-cm>span:last-child{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px;font-size:18px;max-width:80%}
+.ez-cm.me{justify-content:flex-end}.ez-cm.me>span{background:light-dark(#dff1ff,#14354a)}
+.ez-cm .petbox.sm{width:44px;height:44px}.ez-cm.wait span{color:var(--soft)}
+.ez-cs{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:17px;color:var(--sea2,#1f8a99);font-weight:700;text-align:left}
+.ez-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ez-chips small{color:var(--soft)}
+.ez-cf{display:flex;gap:8px;align-items:center}
+.ez-in{flex:1;min-width:0;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:18px;padding:0 12px}
+.ez-lb{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-weight:700}
+@media (max-width:760px){.ez-play{grid-template-columns:minmax(0,1fr)}.ez-side{position:static;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px}.ez-side .ez-dots{grid-column:1/-1}.ez-scene svg{height:120px}
+  .ez-free{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.ez-list{grid-template-columns:minmax(0,1fr)}.ezb{min-width:40px;height:46px;font-size:23px}.ez-tb .ezb{min-width:50px;height:56px;font-size:26px}.ez-slot{min-width:46px;height:52px}.ez-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ez-rw{flex-wrap:wrap}.ez-hero .petbox{width:60px;height:60px}.ezcoins{font-size:17px;padding:4px 10px}}
 </style>
 </head>
 <body>
@@ -896,6 +1015,7 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
       <button class="htile" data-go="zh" data-say="國語寫作"><span class="tic" id="icZh"></span>國語寫作</button>
       <a class="htile" href="explorer.html" style="text-decoration:none;color:inherit" aria-label="小小探險家"><span class="tic" style="display:grid;place-items:center;font-size:58px;line-height:1">🧭</span>小小探險家</a>
     </div>
+    <button class="ezbar" data-go="ez" data-say="積木拼字工坊"><span class="ezbi"><svg viewBox="0 0 48 48"><rect x="4" y="22" width="18" height="18" rx="3" fill="#2f6fe4"/><rect x="24" y="22" width="18" height="18" rx="3" fill="#e5482d"/><rect x="14" y="4" width="18" height="18" rx="3" fill="#f5c518"/><rect x="7" y="25" width="6" height="5" fill="#fff" opacity=".35"/><rect x="27" y="25" width="6" height="5" fill="#fff" opacity=".35"/><rect x="17" y="7" width="6" height="5" fill="#fff" opacity=".45"/></svg></span><span><b>積木拼字工坊</b><small>單字像積木，一塊一塊蓋；蓋好的作品可以上色、收藏</small></span></button>
     <button class="kkbar" data-go="kk" data-say="48 音和 KK 音標"><span class="kki">[ə]</span><span><b>48 音和 KK 音標</b><small>字母組合怎麼唸，再接到國中要用的 KK 音標</small></span></button>
     <button class="morebar" data-go="me" data-say="更多"><span id="icMore"></span>更多</button>
   </section>
@@ -1037,6 +1157,9 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
 
   <!-- MATH -->
   <section id="v-math" hidden><div id="mBody"></div></section>
+
+  <!-- 積木拼字工坊 -->
+  <section id="v-ez" hidden><div id="ezBody"></div></section>
 
   <!-- 發音和音標 -->
   <section id="v-kk" hidden><div id="kkBody"></div></section>
@@ -1321,7 +1444,7 @@ function logGame(st,stars){try{let l=($('#gname')&&$('#gname').textContent)||st.
 const logWrap=a=>{if(!a||typeof a.json!=='function')return a;const o=Object.create(a);o.json=function(){logAdd('ai');return a.json.apply(a,arguments)};return o};
 let logAct=0,logFlush=0;
 ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{logAct=Date.now()},{passive:true,capture:true}));
-const LOGSUB={kk:'英',math:'數',zh:'國',game:'英',book:'英',short:'英',home:'英',letters:'英',mission:'英',tutor:'英'};
+const LOGSUB={ez:'英',kk:'英',math:'數',zh:'國',game:'英',book:'英',short:'英',home:'英',letters:'英',mission:'英',tutor:'英'};
 setInterval(()=>{if(document.hidden)return;
   if(document.documentElement.classList.contains('rlx-open')){const d=logDay();if((d.rx|0)<3600)d.rx=(d.rx|0)+30}
   else{if(Date.now()-logAct>90000)return;logAdd('s',30);const sj=LOGSUB[LOGV];if(sj){const d=logDay();d.ss=d.ss||{};d.ss[sj]=(d.ss[sj]|0)+30}}
@@ -3936,7 +4059,7 @@ function renderMe(){
   $('#meCard').innerHTML=`<div class="petbox">${petSVG(myPet(),'happy')}</div><div><h2 class="kn"></h2><p>${total()} 顆星・${b} 個徽章${prog.msCount?`・完成 ${prog.msCount} 次任務`:''}</p></div><button class="ghost" id="meKids" data-say="換小孩">換小孩</button>`;
   $('#meCard .kn').textContent=k.name;
   $('#meKids').onclick=()=>go('kids');
-  const T=[['kk','48 音和 KK 音標','<svg viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="48" rx="12" fill="#8b4fd6"/><text x="32" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Helvetica Neue,Arial,sans-serif">[ə]</text></svg>'],['map','自然發音地圖',ICO.map],['short','短母音闖關',ICO.game],['letters','字母的音',ICO.abc],['family','家庭遊戲區',ICO.family],['badges','我的徽章',ICO.badge],['kids','換小孩',ICO.kids]];
+  const T=[['ez','積木拼字工坊','<svg viewBox="0 0 48 48"><rect x="4" y="22" width="18" height="18" rx="3" fill="#2f6fe4"/><rect x="24" y="22" width="18" height="18" rx="3" fill="#e5482d"/><rect x="14" y="4" width="18" height="18" rx="3" fill="#f5c518"/><rect x="7" y="25" width="6" height="5" fill="#fff" opacity=".35"/><rect x="27" y="25" width="6" height="5" fill="#fff" opacity=".35"/><rect x="17" y="7" width="6" height="5" fill="#fff" opacity=".45"/></svg>'],['kk','48 音和 KK 音標','<svg viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="48" rx="12" fill="#8b4fd6"/><text x="32" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Helvetica Neue,Arial,sans-serif">[ə]</text></svg>'],['map','自然發音地圖',ICO.map],['short','短母音闖關',ICO.game],['letters','字母的音',ICO.abc],['family','家庭遊戲區',ICO.family],['badges','我的徽章',ICO.badge],['kids','換小孩',ICO.kids]];
   $('#meMore').innerHTML=T.map(([h,n,ic])=>`<button class="htile" data-go="${h}" data-say="${n}"><span class="tic">${ic}</span>${n}</button>`).join('');
   renderSetup($('#meSetup'));
   const V=$('#meVoice');const rv=()=>{V.innerHTML=`<h4>按鈕第一次點會唸出名字</h4><div class="seg"><button data-v="1" class="${prog.btnVoice===false?'':'on'}">開</button><button data-v="0" class="${prog.btnVoice===false?'on':''}">關</button></div>`;
@@ -8030,24 +8153,553 @@ return {route,title,backTo,_t:{kkQs,pQs,P48,KKL,KKS,KKD,patOf}};
 })();
 const kkIsH=h=>h==='kk'||h.startsWith('kk/');
 
+/* ---------- 積木拼字工坊：資料（單字、例句、藍圖都是自己寫的） ---------- */
+/* 拼法寫法：用 . 分開每一塊積木，| 分開音節，+e 是 Magic e 金磚 */
+const EZS=[
+ {id:'s1',t:'第 1 關：子音＋母音',d:'紅色母音磚夾在中間，唸短短的音',rule:'cvc',w:[
+  ['pig','p.i.g','豬','🐷','A pig can dig.','豬會挖土。'],
+  ['bed','b.e.d','床','🛏️','I go to bed.','我去睡覺。'],
+  ['sun','s.u.n','太陽','☀️','The sun is up.','太陽出來了。'],
+  ['box','b.o.x','箱子','📦','Put it in the box.','把它放進箱子。'],
+  ['dig','d.i.g','挖','⛏️','I dig a big hole.','我挖了一個大洞。'],
+  ['map','m.a.p','地圖','🗺️','Look at the map.','看地圖。'],
+  ['log','l.o.g','木頭','🪵','I cut a log.','我砍了一根木頭。'],
+  ['red','r.e.d','紅色','🟥','I like red blocks.','我喜歡紅色的方塊。'],
+  ['hut','h.u.t','小屋','🛖','We build a hut.','我們蓋一間小屋。'],
+  ['bat','b.a.t','蝙蝠','🦇','A bat is in the cave.','洞穴裡有一隻蝙蝠。'],
+  ['web','w.e.b','蜘蛛網','🕸️','I see a web.','我看到一個蜘蛛網。'],
+  ['cup','c.u.p','杯子','🥤','My cup is red.','我的杯子是紅色的。']]},
+ {id:'s2',t:'第 2 關：組合磚',d:'兩個字母黏成一塊，只發一個音：sh ch th ck',rule:'dig',w:[
+  ['fish','f.i.sh','魚','🐟','I catch a fish.','我抓到一條魚。'],
+  ['ship','sh.i.p','船','🚢','The ship is big.','這艘船很大。'],
+  ['duck','d.u.ck','鴨子','🦆','The duck can swim.','鴨子會游泳。'],
+  ['rock','r.o.ck','岩石','🪨','I hit the rock.','我敲那塊岩石。'],
+  ['chest','ch.e.s.t','寶箱','🧰','The chest has gold.','寶箱裡有金子。'],
+  ['block','b.l.o.ck','方塊','🧊','I put a block on top.','我把一個方塊放在上面。'],
+  ['path','p.a.th','小路','🛤️','I make a path.','我做了一條小路。'],
+  ['chick','ch.i.ck','小雞','🐤','The chick is yellow.','小雞是黃色的。'],
+  ['shop','sh.o.p','商店','🏪','I go to the shop.','我去商店。'],
+  ['brick','b.r.i.ck','磚塊','🧱','A red brick wall.','一面紅磚牆。'],
+  ['sand','s.a.n.d','沙子','🏖️','I build with sand.','我用沙子蓋東西。'],
+  ['bath','b.a.th','洗澡','🛁','I take a bath.','我去洗澡。']]},
+ {id:'s3',t:'第 3 關：Magic e 金磚',d:'金磚放最後，自己不出聲，讓紅磚唸字母的名字',rule:'mag',w:[
+  ['cave','c.a.v.+e','洞穴','🕳️','I find a dark cave.','我找到一個黑黑的洞穴。'],
+  ['stone','s.t.o.n.+e','石頭','🪨','The wall is stone.','這面牆是石頭做的。'],
+  ['cube','c.u.b.+e','正方體','🎲','A cube has six sides.','正方體有六個面。'],
+  ['cake','c.a.k.+e','蛋糕','🎂','I make a cake.','我做了一個蛋糕。'],
+  ['bone','b.o.n.+e','骨頭','🦴','The dog has a bone.','狗有一根骨頭。'],
+  ['kite','k.i.t.+e','風箏','🪁','My kite is up high.','我的風箏飛得好高。'],
+  ['home','h.o.m.+e','家','🏠','I go home.','我回家。'],
+  ['game','g.a.m.+e','遊戲','🎮','This game is fun.','這個遊戲很好玩。'],
+  ['lake','l.a.k.+e','湖','🏞️','The lake is blue.','湖是藍色的。'],
+  ['slide','s.l.i.d.+e','溜滑梯','🛝','I go down the slide.','我溜下溜滑梯。'],
+  ['rope','r.o.p.+e','繩子','🪢','I climb the rope.','我爬繩子。'],
+  ['bike','b.i.k.+e','腳踏車','🚲','I ride my bike.','我騎我的腳踏車。']]},
+ {id:'s4',t:'第 4 關：母音隊',d:'兩個母音手牽手，前面那個唸自己的名字',rule:'team',w:[
+  ['tree','t.r.ee','樹','🌳','I plant a tree.','我種一棵樹。'],
+  ['sheep','sh.ee.p','綿羊','🐑','The sheep is white.','綿羊是白色的。'],
+  ['boat','b.oa.t','小船','⛵','I row a boat.','我划一艘小船。'],
+  ['rain','r.ai.n','雨','🌧️','I hear the rain.','我聽到下雨的聲音。'],
+  ['seed','s.ee.d','種子','🌱','I plant a seed.','我種下一顆種子。'],
+  ['road','r.oa.d','馬路','🛣️','The road is long.','這條路很長。'],
+  ['train','t.r.ai.n','火車','🚆','The train is fast.','火車很快。'],
+  ['green','g.r.ee.n','綠色','🟩','The grass is green.','草是綠色的。'],
+  ['leaf','l.ea.f','葉子','🍃','A leaf fell down.','一片葉子掉下來了。'],
+  ['coat','c.oa.t','外套','🧥','Put on your coat.','穿上你的外套。'],
+  ['team','t.ea.m','隊伍','🤝','We are a team.','我們是一隊。'],
+  ['snail','s.n.ai.l','蝸牛','🐌','The snail is slow.','蝸牛很慢。']]},
+ {id:'s5',t:'第 5 關：r 磚',d:'母音後面接 r，黏成一塊，變成新的音：ar or',rule:'rr',w:[
+  ['farm','f.ar.m','農場','🚜','I have a farm.','我有一座農場。'],
+  ['torch','t.or.ch','火把','🔥','The torch is bright.','火把很亮。'],
+  ['star','s.t.ar','星星','⭐','I see a star.','我看到一顆星星。'],
+  ['dark','d.ar.k','黑暗的','🌑','The cave is dark.','洞穴裡很黑。'],
+  ['corn','c.or.n','玉米','🌽','I grow corn.','我種玉米。'],
+  ['shark','sh.ar.k','鯊魚','🦈','A shark can swim fast.','鯊魚游得很快。'],
+  ['park','p.ar.k','公園','🌳','I play in the park.','我在公園玩。'],
+  ['fork','f.or.k','叉子','🍴','I eat with a fork.','我用叉子吃東西。'],
+  ['storm','s.t.or.m','暴風雨','⛈️','A storm is coming.','暴風雨要來了。'],
+  ['card','c.ar.d','卡片','🃏','I make a card.','我做一張卡片。'],
+  ['horn','h.or.n','號角','📯','I blow the horn.','我吹號角。'],
+  ['yard','y.ar.d','院子','🏡','We play in the yard.','我們在院子玩。']]},
+ {id:'s6',t:'第 6 關：長單字',d:'長單字拆成兩節，一節一節蓋起來',rule:'syl',w:[
+  ['rabbit','r.a.b|b.i.t','兔子','🐰','The rabbit can hop.','兔子會跳。'],
+  ['basket','b.a.s|k.e.t','籃子','🧺','Put the eggs in the basket.','把蛋放進籃子裡。'],
+  ['garden','g.ar|d.e.n','花園','🌷','I make a garden.','我做了一座花園。'],
+  ['rocket','r.o.ck|e.t','火箭','🚀','The rocket goes up.','火箭飛上去了。'],
+  ['monster','m.o.n|s.t.er','怪獸','👾','The monster is green.','怪獸是綠色的。'],
+  ['picnic','p.i.c|n.i.c','野餐','🧺','We have a picnic.','我們去野餐。'],
+  ['sunset','s.u.n|s.e.t','夕陽','🌇','The sunset is pink.','夕陽是粉紅色的。'],
+  ['pumpkin','p.u.m.p|k.i.n','南瓜','🎃','I grow a pumpkin.','我種一顆南瓜。'],
+  ['cobweb','c.o.b|w.e.b','蜘蛛網','🕸️','A cobweb is in the corner.','角落有一個蜘蛛網。'],
+  ['sandbox','s.a.n.d|b.o.x','沙坑','🏖️','I dig in the sandbox.','我在沙坑裡挖沙。'],
+  ['hilltop','h.i.ll|t.o.p','山頂','⛰️','I stand on the hilltop.','我站在山頂上。'],
+  ['chicken','ch.i.ck|e.n','雞','🐔','The chicken is on the farm.','雞在農場裡。']]}
+];
+/* 積木的種類和顏色 */
+const EZK={c:{n:'子音磚',zh:'藍色',col:'#2f6fe4'},v:{n:'母音磚',zh:'紅色',col:'#e5482d'},d:{n:'組合磚',zh:'紫色',col:'#8b4fd6'},
+  t:{n:'母音隊',zh:'橘色',col:'#e8821c'},r:{n:'r 磚',zh:'綠色',col:'#1f9d57'},m:{n:'Magic e 金磚',zh:'金色',col:'#d4a017'}};
+/* 顏色（自由建造和上色用） */
+const EZC=[['red','紅色','#e5482d'],['orange','橘色','#f08a24'],['yellow','黃色','#f5c518'],['green','綠色','#3fa34d'],['blue','藍色','#2f6fe4'],
+  ['purple','紫色','#8b4fd6'],['pink','粉紅色','#ef7fb0'],['brown','咖啡色','#8a5a2b'],['white','白色','#f1ede4'],['gray','灰色','#9aa0a6'],['black','黑色','#33363a']];
+/* 藍圖：每個是 [x,y,z,顏色] 的方塊清單 */
+const EZB=(()=>{
+  const W='#c8955a',R='#c94a3a',D='#6b4226',G='#9ad3f0',S='#a4a9ad',S2='#7f868b',L='#3fa34d',L2='#2f8a3e',T='#8a5a2b',Y='#f5c518',WH='#f1ede4',BL='#2f6fe4',GR='#6cbf4a';
+  const B={};
+  {const a=[];for(let z=0;z<2;z++)for(let x=0;x<4;x++)for(let y=0;y<3;y++){if(x>0&&x<3&&y>0&&y<2)continue;let c=W;if(x===1&&y===2)c=D;if(x===2&&y===2&&z===1)c=G;if(x===3&&y===1&&z===1)c=G;if(x===1&&y===2&&z===1)c=W;a.push([x,y,z,c])}
+    for(let x=0;x<4;x++)for(let y=0;y<3;y++)a.push([x,y,2,R]);for(let x=0;x<4;x++)a.push([x,1,3,R]);
+    B.house={t:'小屋',en:'house',b:a,x:[[0,3,0],[3,3,0],[4,0,0],[4,2,0],[-1,1,0]]}}
+  {const a=[];for(let z=0;z<6;z++)for(let x=0;x<2;x++)for(let y=0;y<2;y++)a.push([x,y,z,(x===1&&y===1&&z===3)?G:((x+y+z)%3?S:S2)]);
+    [[0,0],[1,0],[0,1],[1,1]].forEach(([x,y])=>a.push([x,y,6,S2]));a.push([1,1,7,R]);
+    B.tower={t:'高塔',en:'tower',b:a,x:[[2,2,0],[-1,0,0],[2,-1,0],[-1,2,0],[0,-1,0]]}}
+  {const a=[];for(let x=0;x<3;x++)for(let y=0;y<3;y++)a.push([x,y,0,GR]);for(let z=1;z<4;z++)a.push([1,1,z,T]);
+    for(let x=0;x<3;x++)for(let y=0;y<3;y++)a.push([x,y,4,(x+y)%2?L:L2]);[[1,0],[0,1],[1,1],[2,1],[1,2]].forEach(([x,y])=>a.push([x,y,5,L]));a.push([1,1,6,L2]);
+    B.tree={t:'大樹',en:'tree',b:a,x:[[3,1,0],[1,3,0],[3,3,0],[-1,1,0],[1,-1,0]]}}
+  {const a=[];for(let x=1;x<4;x++)a.push([x,1,0,T]);for(let x=0;x<5;x++)for(let y=0;y<3;y++){if(x>0&&x<4&&y===1)continue;a.push([x,y,1,W])}
+    for(let z=2;z<6;z++)a.push([2,1,z,T]);[[2,0,3],[2,0,4],[2,2,3],[2,2,4],[2,0,5],[2,2,5]].forEach(p=>a.push(p.concat(WH)));
+    B.boat={t:'小船',en:'boat',b:a,x:[[5,1,0],[-1,1,0],[5,3,0],[-1,-1,0],[2,4,0]]}}
+  {const a=[];for(let z=0;z<2;z++)for(const x of [0,4])for(let y=0;y<2;y++)a.push([x,y,z,S2]);for(let x=0;x<5;x++)for(let y=0;y<2;y++)a.push([x,y,2,(x===0||x===4)?S2:W]);
+    for(let x=0;x<5;x++)a.push([x,0,3,T]);for(let x=1;x<4;x++)a.push([x,0,0,BL],[x,1,0,BL]);
+    B.bridge={t:'石橋',en:'bridge',b:a,x:[[0,1,3],[4,1,3],[2,1,3],[-1,0,0],[5,1,0]]}}
+  return B})();
+const EZBK=['house','tower','tree','boat','bridge'];
+
+/* ---------- 積木拼字工坊：單字像積木一樣，看顏色一塊一塊蓋起來；蓋好的作品、畫的圖都收在「我的作品」 ---------- */
+const EZ=(()=>{
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const body=()=>document.getElementById('ezBody');
+const NW=5;
+const sv=()=>{try{save()}catch(e){}};
+const visit=l=>{try{logVisit('英',l)}catch(e){}sv()};
+const STARS=(n,max=3)=>Array.from({length:max},(_,i)=>STAR(i<n)).join('');
+/* ---------- 存檔：每個孩子一份，存在這台平板 ---------- */
+let CK='',CD=null;
+const KEY=()=>'ezv1:'+ROOT.cur;
+function S(){if(CD&&CK===KEY())return CD;CK=KEY();let d=null;try{d=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
+  d=d&&typeof d==='object'?d:{};d.lv=d.lv||{};d.coins=d.coins|0;d.spent=d.spent|0;d.g=Array.isArray(d.g)?d.g:[];d.red=Array.isArray(d.red)?d.red:[];d.day=d.day||{};CD=d;return d}
+function put(){try{localStorage.setItem(KEY(),JSON.stringify(S()));return true}catch(e){return false}}
+const today=()=>{try{return logToday()}catch(e){return new Date().toISOString().slice(0,10)}};
+function dayN(k){const d=S();if(d.day.d!==today())d.day={d:today()};return d.day[k]|0}
+function dayAdd(k){dayN(k);S().day[k]=(S().day[k]|0)+1}
+function coin(n){if(n<=0)return;S().coins+=n;put();paintCoins()}
+const left=()=>S().coins-S().spent;
+const COIN='<svg class="ezcoin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#d4a017"/><rect x="6" y="6" width="12" height="12" rx="2" fill="#f5c518"/><rect x="8" y="8" width="4" height="4" fill="#fff6c8"/></svg>';
+function paintCoins(){document.querySelectorAll('.ezcoins').forEach(el=>el.innerHTML=`${COIN}<b>${left()}</b>`)}
+/* ---------- 單字和積木 ---------- */
+const W={};EZS.forEach(st=>st.w.forEach(a=>{W[a[0]]={w:a[0],spec:a[1],zh:a[2],emo:a[3],en:a[4],zs:a[5],st:st.id}}));
+const TEAMS=['tch','igh','sh','ch','th','ck','ng','wh','ph','qu','ll','ss','ee','ea','oa','ai','ay','oo','ou','ow','oi','oy','au','aw','ew','ue','ie','ar','or','er','ir','ur'];
+function kind(t){if(t==='+e')return 'm';if(/^[aeiou]$/.test(t))return 'v';if(/^[aeiou]r$/.test(t))return 'r';if(t.length>1)return /[aeiouy]/.test(t)?'t':'d';return 'c'}
+function parse(spec){return spec.split('|').map(s=>s.split('.').map(t=>({t:t==='+e'?'e':t,k:kind(t)})))}
+function auto(w){
+  const sy=(typeof sylOf==='function'&&sylOf(w))||[w];
+  const out=sy.map(s=>{const a=[];let i=0;s=String(s).toLowerCase();
+    while(i<s.length){const t=TEAMS.find(x=>s.startsWith(x,i)&&!(x==='ow'&&false));if(t){a.push({t,k:kind(t)});i+=t.length}else{a.push({t:s[i],k:kind(s[i])});i++}}
+    return a});
+  const L=out[out.length-1],n=L.length;
+  if(n>=3&&L[n-1].t==='e'&&L[n-2].k==='c'&&L[n-3].k==='v'&&!(n>=4&&L[n-4].k==='v'))L[n-1].k='m';
+  out.forEach((s,j)=>s.forEach((b,i)=>{if(b.t==='y'){b.k=(i===0)?'c':'v'}}));
+  return out}
+function info(w){return W[w]||XW[w]||null}
+const XW={};
+const flat=b=>[].concat(...b);
+function brickH(b,cls=''){const lab=b.k==='m'?'e':b.t;return `<span class="ezb ezk-${b.k} ${cls}"><i>${esc(lab)}</i></span>`}
+function wordBricks(w,o={}){const I=info(w);const B=I?I.b||(I.b=I.spec?parse(I.spec):auto(w)):auto(w);
+  return `<span class="ezw${o.small?' sm':''}">${B.map(s=>`<span class="ezsy">${s.map(b=>brickH(b,(b.k==='v'&&s.some(x=>x.k==='m'))?'long':'')).join('')}</span>`).join('<span class="ezdot">·</span>')}</span>`}
+const bricksOf=w=>{const I=info(w);return I?(I.b||(I.b=I.spec?parse(I.spec):auto(w))):auto(w)};
+const ALT={v:['a','e','i','o','u'],c:'bcdfghjklmnprstvwz'.split(''),d:['sh','ch','th','ck'],t:['ee','oa','ai','ea'],r:['ar','or','er'],m:['e']};
+const LV=w=>S().lv[w]|0;
+/* ---------- 方塊畫面（等角視圖，自己畫的） ---------- */
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;
+  const m=f>0?255:0,a=Math.abs(f);r=Math.round(r+(m-r)*a);g=Math.round(g+(m-g)*a);b=Math.round(b+(m-b)*a);return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}
+function iso(bl,o={}){
+  const s=o.s||16,w=s*.866,h=s*.5,P=(X,Y,Z)=>[(X-Y)*w,(X+Y)*h-Z*s];
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const pts=[];
+  const poly=(a,fill,extra='')=>{a.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});pts.push(`<polygon points="${a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${fill}" ${extra}/>`)};
+  const gr=o.ground;let parts=[];
+  if(gr){for(let x=gr[0];x<=gr[1];x++)for(let y=gr[2];y<=gr[3];y++){poly([P(x,y,0),P(x+1,y,0),P(x+1,y+1,0),P(x,y+1,0)],(x+y)%2?'var(--ezg1)':'var(--ezg2)','stroke="var(--ezg3)" stroke-width=".6"')}parts.push(pts.splice(0).join(''))}
+  const idx=bl.map((b,i)=>i).sort((a,b)=>(bl[a][0]+bl[a][1])-(bl[b][0]+bl[b][1])||bl[a][2]-bl[b][2]||bl[a][0]-bl[b][0]);
+  idx.forEach(i=>{const [x,y,z,c]=bl[i];const fresh=o.fresh&&o.fresh.has(i);
+    poly([P(x,y,z+1),P(x+1,y,z+1),P(x+1,y+1,z+1),P(x,y+1,z+1)],shade(c,.18));
+    poly([P(x+1,y,z+1),P(x+1,y+1,z+1),P(x+1,y+1,z),P(x+1,y,z)],shade(c,-.18));
+    poly([P(x,y+1,z+1),P(x+1,y+1,z+1),P(x+1,y+1,z),P(x,y+1,z)],shade(c,-.36));
+    const cx=(x+.5),cy=(y+.5),q=.22;poly([P(cx-q,cy-q,z+1),P(cx+q,cy-q,z+1),P(cx+q,cy+q,z+1),P(cx-q,cy+q,z+1)],shade(c,.34));
+    parts.push(`<g class="ezc${fresh?' ezn':''}"${o.click?` data-i="${i}"`:''}${fresh?` style="animation-delay:${(o.fresh.order.indexOf(i)*70)|0}ms"`:''}>${pts.splice(0).join('')}</g>`)});
+  if(x0>x1){x0=-20;x1=20;y0=-20;y1=20}
+  const pad=6,vb=`${(x0-pad).toFixed(1)} ${(y0-pad-(o.top||0)).toFixed(1)} ${(x1-x0+pad*2).toFixed(1)} ${(y1-y0+pad*2+(o.top||0)).toFixed(1)}`;
+  return `<svg class="eziso${o.cls?' '+o.cls:''}" viewBox="${vb}" role="img" aria-label="${esc(o.label||'方塊作品')}">${parts.join('')}</svg>`}
+const sortB=bp=>bp.b.map(b=>b.slice()).sort((a,b)=>a[2]-b[2]||(a[0]+a[1])-(b[0]+b[1]));
+const footprint=bp=>{const xs=bp.b.map(b=>b[0]),ys=bp.b.map(b=>b[1]);return [Math.min(...xs)-1,Math.max(...xs)+1,Math.min(...ys)-1,Math.max(...ys)+1]};
+const BG={sky:['天空','light-dark(#dff1ff,#14354a)'],night:['夜晚','light-dark(#2b3566,#0c1230)'],grass:['草地','light-dark(#e3f6d6,#18361f)'],sea:['海邊','light-dark(#d6f3f2,#11383d)'],sun:['夕陽','light-dark(#ffe3c7,#3d2418)']};
+/* ---------- 聽孩子說一次 ---------- */
+function listen(btn,onText){
+  if(!canHear())return false;let fin=false;const end=t=>{if(fin)return;fin=true;talkH=null;btn.classList.remove('on');onText(t||'')};
+  if(btn.classList.contains('on')){try{dict.stop().catch(()=>{})}catch(e){}return true}
+  hush();let got='';
+  talkH=(k,a,b)=>{if(k==='partial'){got=a;const h=btn.parentNode.querySelector('.ezheard');if(h)h.textContent='我聽到：'+a}
+    if(k==='final'){got=a;end(a)}
+    if(k==='state'){btn.classList.toggle('on',a==='listening');if(a!=='listening')setTimeout(()=>end(got),400)}};
+  quiet(600).then(()=>{let p;try{p=dict.start({long:false,max:10})}catch(e){p=Promise.reject(e)}
+    Promise.resolve(p).catch(e=>{if(e&&e.code==='dismissed'){fin=true;talkH=null;btn.classList.remove('on');return}dictOK=false;end('\u0000')})});
+  return true}
+const sayW=(w,r)=>{hush();say(w,'en',r||.9).catch(()=>{})};
+function bindSay(root){(root||body()).querySelectorAll('[data-sw]').forEach(b=>b.onclick=e=>{e.stopPropagation();sayW(b.dataset.sw,+b.dataset.r||.9)});
+  (root||body()).querySelectorAll('[data-sz]').forEach(b=>b.onclick=e=>{e.stopPropagation();hush();sayMixed(b.dataset.sz)})}
+const SPK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const MIC='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const stageOf=id=>EZS.find(s=>s.id===id);
+const doneN=st=>st.w.filter(a=>LV(a[0])>=1).length;
+function nextStage(){return EZS.find(s=>doneN(s)<8)||EZS.reduce((a,s)=>s.w.reduce((x,y)=>x+LV(y[0]),0)<a.w.reduce((x,y)=>x+LV(y[0]),0)?s:a,EZS[0])}
+/* ---------- 首頁 ---------- */
+function rewardBar(){const d=S(),st=d.set;
+  if(!st)return `<p class="tip ez-par">給爸媽：可以設定「存到幾個方塊幣換一個小獎勵」，在最下面設定。</p>`;
+  const n=left();if(n>=st.goal)return `<div class="ez-rw ready"><span>${COIN}</span><span><b>方塊幣夠了！可以找爸媽換：${esc(st.reward)}</b><small>請爸媽來按「確認換獎勵」</small></span><button class="big ez-redeem" type="button">確認換獎勵</button></div>`;
+  return `<div class="ez-rw"><span>${COIN}</span><span><b>再 ${st.goal-n} 個方塊幣，可以換：${esc(st.reward)}</b><span class="ez-bar"><i style="width:${Math.round(n/st.goal*100)}%"></i></span></span></div>`}
+function home(){
+  const nx=nextStage(),g=S().g,pn=PETS[myPet()]||'夥伴';
+  body().innerHTML=`<div class="ez-hero"><div class="petbox">${petSVG(myPet(),'happy')}</div><div><h2>單字就像積木</h2>
+    <p>每一塊積木是一個音。看顏色，一塊一塊蓋，蓋好一個字，你的作品就多幾塊方塊。</p></div><div class="ezcoins" title="方塊幣"></div></div>
+   ${rewardBar()}
+   <button class="ez-start" data-go="ez/play/${nx.id}" data-say="開始蓋"><span class="ez-si">▶</span><span><b>開始蓋：${esc(nx.t)}</b><small>${NW} 個字，大約 2 分鐘，蓋好就有一個作品</small></span></button>
+   <div class="ez-mini">
+    <button class="ez-tile" data-go="ez/rules" data-say="積木說明書"><span class="ez-ti">${wordBricks('cave',{small:1})}</span><b>積木說明書</b><small>看圖就懂的拼字規則</small></button>
+    <button class="ez-tile" data-go="ez/free" data-say="說顏色蓋方塊"><span class="ez-ti">${iso([[0,0,0,'#e5482d'],[1,0,0,'#2f6fe4'],[0,1,0,'#f5c518'],[0,0,1,'#3fa34d']],{s:12})}</span><b>說顏色蓋方塊</b><small>說出英文顏色，自由蓋</small></button>
+    <button class="ez-tile" data-go="ez/draw" data-say="畫單字"><span class="ez-ti ez-pen">✏️</span><b>畫單字</b><small>把學會的字畫出來</small></button>
+    <button class="ez-tile" data-go="ez/chat" data-say="聊建造"><span class="ez-ti">${petSVG(myPet(),'happy')}</span><b>跟${esc(pn)}聊建造</b><small>用英文聊你想蓋什麼</small></button>
+    <button class="ez-tile" data-go="ez/gallery" data-say="我的作品"><span class="ez-ti${g.length?'':' ez-emo2'}">${g.length?thumb(g[g.length-1]):'🖼️'}</span><b>我的作品</b><small>${g.length?`已經有 ${g.length} 件`:'蓋好、畫好的都在這裡'}</small></button>
+   </div>
+   <h3 class="sub">闖關路線：從最簡單的開始</h3>
+   <div class="ez-list">${EZS.map((st,i)=>{const n=doneN(st);return `<button class="stage" data-go="ez/play/${st.id}" data-say="${esc(st.t)}"><span class="n ez-n">${i+1}</span><span><h4>${esc(st.t.replace(/^第 \d 關：/,''))}</h4><p>${esc(st.d)}</p><span class="ez-ex">${wordBricks(st.w[0][0],{small:1})}</span></span><span class="ez-pg">${n} / ${st.w.length}</span></button>`}).join('')}
+    <button class="stage" data-go="ez/book" data-say="課本單字"><span class="n ez-n" style="background:var(--sea)">課</span><span><h4>課本單字也能蓋</h4><p>何嘉仁五年級每一課的單字，自動拆成積木</p></span></button></div>
+   <button class="famlink ez-parent" type="button" id="ezPar"><span>👪</span><span><b>給爸媽：方塊幣和獎勵</b><small>設定存到幾個換什麼（例如 10 元或小零食）</small></span></button>`;
+  paintCoins();bindRw();$('#ezPar').onclick=parentSheet;
+}
+function bindRw(){const b=document.querySelector('.ez-redeem');if(b)b.onclick=()=>pinAsk('請爸媽輸入 4 位數密碼，確認換獎勵',()=>{const d=S();d.spent+=d.set.goal;d.red.push(today());put();confetti(30);ding(true);route(location.hash.slice(1))})}
+/* ---------- 給爸媽 ---------- */
+const hp=p=>{let h=7;for(const c of 'ez|'+p)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
+function sheet(html){$('#sheet').innerHTML=html;$('#veil').hidden=false}
+function pinAsk(msg,ok){const d=S();if(!d.set){ok();return}
+  sheet(`<h3>${esc(msg)}</h3><input id="ezPin" class="ez-in" inputmode="numeric" maxlength="4" autocomplete="off" type="password" aria-label="4 位數密碼"><p class="tip" id="ezPinM"></p>
+   <div class="listen"><button class="big" id="ezPinOk" type="button">確認</button><button class="ghost" id="ezPinNo" type="button">取消</button></div>`);
+  $('#ezPinNo').onclick=closeSheet;$('#ezPin').focus();
+  $('#ezPinOk').onclick=()=>{if(hp($('#ezPin').value.trim())===d.set.pin){closeSheet();ok()}else $('#ezPinM').textContent='密碼不對，再試一次。'}}
+function parentSheet(){const d=S();
+  const form=()=>{const st=d.set||{goal:30,reward:'10 元或一包小零食'};
+    sheet(`<h3>方塊幣和獎勵</h3>
+     <p class="tip">方塊幣怎麼拿：每拼好一個字 1 個、拼好後說出來再 1 個、蓋好一個作品 3 個、畫好一張單字圖 2 個（每天最多 3 張）、說顏色自由建造存檔 1 個（每天最多 2 次）。</p>
+     <label class="ez-lb">存到幾個方塊幣可以換<input id="ezG" class="ez-in" inputmode="numeric" value="${st.goal}"></label>
+     <label class="ez-lb">可以換什麼<input id="ezR" class="ez-in" maxlength="30" value="${esc(st.reward)}"></label>
+     <label class="ez-lb">${d.set?'新的 4 位數密碼（不改就留空）':'設定 4 位數密碼（孩子換獎勵時要爸媽輸入）'}<input id="ezP" class="ez-in" inputmode="numeric" maxlength="4" type="password" autocomplete="off"></label>
+     <p class="tip" id="ezM">這台平板上：總共拿到 ${d.coins} 個，已經換掉 ${d.spent} 個${d.red.length?`，換過 ${d.red.length} 次（最近 ${esc(d.red[d.red.length-1])}）`:''}。</p>
+     <div class="listen" style="flex-wrap:wrap"><button class="big" id="ezSave" type="button">存好</button>${d.set?'<button class="ghost" id="ezOff" type="button">關掉獎勵</button>':''}<button class="ghost" id="ezNo" type="button">取消</button></div>`);
+    $('#ezNo').onclick=closeSheet;
+    if($('#ezOff'))$('#ezOff').onclick=()=>{d.set=null;put();closeSheet();route(location.hash.slice(1))};
+    $('#ezSave').onclick=()=>{const g=parseInt($('#ezG').value,10),r=$('#ezR').value.trim(),p=$('#ezP').value.trim();
+      if(!(g>=1&&g<=999)){$('#ezM').textContent='請填 1 到 999 之間的數字。';return}if(!r){$('#ezM').textContent='請寫要換什麼。';return}
+      if(p&&!/^\d{4}$/.test(p)){$('#ezM').textContent='密碼請用 4 個數字。';return}if(!p&&!d.set){$('#ezM').textContent='第一次請設定 4 位數密碼。';return}
+      d.set={goal:g,reward:r.slice(0,30),pin:p?hp(p):d.set.pin};put();closeSheet();route(location.hash.slice(1))}};
+  if(d.set)pinAsk('請輸入爸媽的 4 位數密碼',form);else form()}
+/* ---------- 說明書 ---------- */
+const RULES=[
+ {id:'cvc',t:'子音＋母音＋子音',p:'藍色子音夾住一塊紅色母音，母音唸短短的音。',ex:['pig','sun','map']},
+ {id:'dig',t:'組合磚：兩個字母黏成一塊',p:'s 加 h 黏起來不是「s 加 h」，是一個新的音 sh。',ex:['fish','chest','duck'],merge:[['s','h','sh'],['c','h','ch'],['c','k','ck']]},
+ {id:'mag',t:'Magic e 金磚',p:'金磚放在最後面，自己不出聲；它讓前面的紅磚改唸字母的名字。',ex:['cave','kite','cube'],pairs:[['cap','cape'],['kit','kite'],['cub','cube']]},
+ {id:'team',t:'母音隊：兩個母音手牽手',p:'兩塊母音黏成一塊橘磚，通常唸前面那個字母的名字。',ex:['tree','boat','rain']},
+ {id:'rr',t:'r 磚',p:'母音後面接 r，黏成一塊綠磚，唸新的音。',ex:['farm','torch','star']},
+ {id:'syl',t:'長單字：一節一節蓋',p:'長單字先拆成兩節，每一節都照上面的規則蓋，再接起來。',ex:['rabbit','garden','rocket']}];
+function ruleCard(r){
+  let x='';
+  if(r.merge)x=`<div class="ez-merge">${r.merge.map(([a,b,c])=>`<button class="ez-mg" type="button" data-sw="${c==='sh'?'ship':c==='ch'?'chick':'duck'}"><span class="ezw sm"><span class="ezsy">${brickH({t:a,k:'c'})}${brickH({t:b,k:'c'})}</span></span><span class="ez-arr">→</span><span class="ezw sm"><span class="ezsy">${brickH({t:c,k:'d'})}</span></span></button>`).join('')}</div>`;
+  if(r.pairs)x=`<div class="ez-merge">${r.pairs.map(([a,b])=>`<button class="ez-mg ez-mag" type="button" data-a="${a}" data-b="${b}">${wordBricks(a,{small:1})}<span class="ez-arr">＋金磚 →</span>${wordBricks(b,{small:1})}</button>`).join('')}</div>`;
+  return `<div class="ez-rule" data-rule="${r.id}"><h4>${esc(r.t)}</h4><p>${esc(r.p)}</p>${x}<div class="ez-rex">${r.ex.map(w=>`<button class="ez-wbtn" type="button" data-sw="${w}">${wordBricks(w,{small:1})}<small>${esc((info(w)||{}).zh||'')}</small></button>`).join('')}</div></div>`}
+function bindRule(root){bindSay(root);(root||body()).querySelectorAll('.ez-mag').forEach(b=>b.onclick=async()=>{hush();await say(b.dataset.a,'en',.8).catch(()=>{});await wait(250);say(b.dataset.b,'en',.8).catch(()=>{})})}
+function rules(){
+  body().innerHTML=`<p class="lead">英文拼字有規則，就像積木說明書。先看積木的顏色，就知道這一塊要放什麼音。點單字可以聽。</p>
+   <div class="ez-key">${Object.entries(EZK).map(([k,o])=>`<span>${brickH({t:k==='m'?'e':k==='v'?'a':k==='c'?'b':k==='d'?'sh':k==='t'?'ee':'ar',k})}<small>${esc(o.n)}</small></span>`).join('')}</div>
+   ${RULES.map(ruleCard).join('')}`;
+  bindRule();visit('積木拼字・說明書')}
+/* ---------- 一回合 ---------- */
+let R=null;
+function roundWords(stId){
+  if(stId.startsWith('bk:')){const U=unitOf(stId.slice(3));if(!U)return [];
+    const ws=bkWords(U);
+    ws.forEach(o=>{if(!W[o.w]&&!XW[o.w])XW[o.w]={w:o.w,zh:o.zh||zhOf(o.w)||'',emo:'',en:'',zs:''}});
+    const u=[...new Map(ws.map(o=>[o.w,o])).keys()];return u.sort((a,b)=>LV(a)-LV(b)||u.indexOf(a)-u.indexOf(b)).slice(0,NW)}
+  const st=stageOf(stId);if(!st)return [];
+  const ws=st.w.map(a=>a[0]),pick=ws.slice().sort((a,b)=>LV(a)-LV(b)||ws.indexOf(a)-ws.indexOf(b)).slice(0,NW-1);
+  const i=EZS.indexOf(st),prev=i>0?EZS[i-1].w.map(a=>a[0]).filter(w=>LV(w)>=1):[];
+  const rest=ws.filter(w=>!pick.includes(w)).sort((a,b)=>LV(a)-LV(b));
+  pick.push(prev.length?shuffle(prev)[0]:rest[0]);return shuffle(pick.slice(0,NW-1)).concat(pick.slice(NW-1)).filter(Boolean)}
+const STOP=new Set(['the','and','get','what','time','next','going']);
+function bkWords(U){const a=[];U.words.forEach(o=>{const parts=String(o.w).toLowerCase().split(/\s+/);const one=parts.length===1;
+  parts.forEach(t=>{if(/^[a-z]{3,9}$/.test(t)&&!STOP.has(t))a.push({w:t,zh:one?o.zh:(zhOf(t)||o.zh)})})});return a}
+function stTitle(id){if(id.startsWith('bk:')){const U=unitOf(id.slice(3));return U?'課本 '+(U.n||'')+' '+U.t:'課本單字'}return (stageOf(id)||{}).t||'積木拼字'}
+function pickBp(stId){
+  const st=stageOf(stId),rule=st&&RULES.find(r=>r.id===st.rule);
+  body().innerHTML=`<p class="lead">今天要蓋什麼？每拼好一個字，作品就多幾塊方塊。</p>
+   <div class="ez-bps">${EZBK.map(k=>`<button class="ez-bp" type="button" data-bp="${k}">${iso(EZB[k].b,{s:9,label:EZB[k].t})}<b>${EZB[k].t}</b><small class="en">${EZB[k].en}</small></button>`).join('')}</div>
+   ${rule?`<h3 class="sub">這一關的說明書</h3>${ruleCard(rule)}`:'<p class="tip">課本的字也會拆成彩色積木：藍色子音、紅色母音、紫色組合磚、橘色母音隊、綠色 r 磚、金色 Magic e。</p>'}`;
+  bindRule();body().querySelectorAll('[data-bp]').forEach(b=>b.onclick=()=>{hush();say(EZB[b.dataset.bp].en,'en',.9).catch(()=>{});start(stId,b.dataset.bp)})}
+function start(stId,bpk){
+  const ws=roundWords(stId);if(!ws.length){go('ez');return}
+  const bp=EZB[bpk],all=sortB(bp);
+  R={st:stId,bpk,ws,i:0,all,shown:0,bonus:[],hints:0,wrong:0,coins:0,said:{}};
+  word()}
+function sceneHTML(fresh,big){const bl=R.all.slice(0,R.shown).concat(R.bonus);const f=new Set(fresh||[]);f.order=fresh||[];
+  return iso(bl,{s:big?20:13,ground:footprint(EZB[R.bpk]),fresh:f,cls:big?'big':'',top:big?10:4,label:EZB[R.bpk].t})}
+function word(){
+  const w=R.ws[R.i],I=info(w),B=bricksOf(w),fl=flat(B),lv=LV(w),L=lv>=2?3:lv>=1?2:1;
+  const slots=fl.map(b=>({b,f:null}));
+  let tray=[];
+  if(L===2){let cand=fl.map((b,i)=>i).filter(i=>'vtrd'.includes(fl[i].k));if(!cand.length)cand=fl.map((b,i)=>i).filter(i=>fl[i].k!=='m');
+    const miss=cand[Math.random()*cand.length|0];slots.forEach((s,i)=>{if(i!==miss)s.f=s.b});
+    const b=fl[miss],alts=shuffle(ALT[b.k].filter(t=>t!==b.t)).slice(0,2).map(t=>({t,k:b.k}));tray=shuffle([b].concat(alts))}
+  else{tray=fl.slice();if(L===3){const ks=shuffle(fl.filter(b=>b.k!=='m')).slice(0,2);ks.forEach(b=>{const t=shuffle(ALT[b.k].filter(x=>x!==b.t&&!fl.some(y=>y.t===x)))[0];if(t)tray.push({t,k:b.k})})}tray=shuffle(tray)}
+  const Wd={w,L,slots,tray:tray.map((b,i)=>({b,i,used:false})),wrongHere:0,hint:0,wrong:0,done:false};R.cur=Wd;
+  const lvT={1:'照顏色蓋',2:'補上一塊',3:'自己蓋'}[L];
+  let si=0;
+  body().innerHTML=`<div class="ez-play">
+   <div class="ez-side"><div class="ez-dots">${R.ws.map((x,i)=>`<i class="${i<R.i?'ok':i===R.i?'now':''}"></i>`).join('')}</div><div class="ez-scene" id="ezScene">${sceneHTML()}</div><small>${EZB[R.bpk].t}：${R.shown} / ${R.all.length} 塊</small></div>
+   <div class="ez-main">
+    <div class="ez-q"><span class="ez-emo">${I&&I.emo?I.emo:'🔤'}</span><span><b class="ez-zh">${esc(I&&I.zh||'')}</b><small class="ez-lvl">${lvT}</small></span><button class="ghost ez-hear" type="button" data-sw="${w}" data-r=".8" aria-label="聽單字">${SPK}<span>聽</span></button></div>
+    <div class="ez-plate" id="ezPlate">${B.map((s,j)=>`<span class="ezsy">${s.map(b=>{const k=si++;return `<span class="ez-slot ezs-${b.k}" data-s="${k}"></span>`}).join('')}</span>`).join('<span class="ezdot">·</span>')}</div>
+    <p class="ez-msg" id="ezMsg">${L===1?'看格子的顏色，點下面同顏色的積木，從左邊開始放。':L===2?'少了一塊！聽聽看，選對的那一塊。':'聽單字，自己把積木蓋起來。'}</p>
+    <div class="ez-tray" id="ezTray">${Wd.tray.map(x=>`<button class="ez-tb" type="button" data-t="${x.i}">${brickH(x.b)}</button>`).join('')}</div>
+    <div class="ez-tools"><button class="ghost" type="button" id="ezHint">💡 給我一塊</button></div>
+    <div id="ezAfter"></div>
+   </div></div>`;
+  paintSlots();bindSay();
+  $('#ezTray').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tap(+b.dataset.t));
+  $('#ezHint').onclick=hint;
+  setTimeout(()=>{if(R&&R.cur===Wd)sayW(w,.85)},350)}
+function nextSlot(){return R.cur.slots.findIndex(s=>!s.f)}
+function paintSlots(){const Wd=R.cur;const ns=nextSlot();
+  document.querySelectorAll('#ezPlate .ez-slot').forEach((el,i)=>{const s=Wd.slots[i];el.classList.toggle('now',i===ns&&!Wd.done);
+    el.innerHTML=s.f?brickH(s.f,(s.f.k==='v'&&Wd.done&&Wd.slots.some(x=>x.b.k==='m'))?'long':''):''})}
+function msg(t,cls=''){const m=$('#ezMsg');if(m){m.textContent=t;m.className='ez-msg '+cls}}
+function tap(ti){const Wd=R.cur;if(!Wd||Wd.done)return;const x=Wd.tray.find(y=>y.i===ti);if(!x||x.used)return;
+  const ns=nextSlot();if(ns<0)return;const need=Wd.slots[ns].b,el=document.querySelector(`#ezTray [data-t="${ti}"]`);
+  if(x.b.t===need.t){x.used=true;el.classList.add('used');Wd.slots[ns].f=need;Wd.wrongHere=0;ding(true);
+    document.querySelectorAll('#ezTray .ez-tb').forEach(b=>b.classList.remove('glow'));
+    if(need.k==='m'){msg('✨ 金磚放上去了！前面的紅磚改唸字母的名字。','good');Wd.slots.forEach((s,i)=>{if(s.b.k==='v'){const e=document.querySelectorAll('#ezPlate .ez-slot')[i];if(e)e.classList.add('zap')}})}
+    else msg(need.k==='d'?'組合磚！兩個字母一個音。':need.k==='t'?'母音隊放好了！':need.k==='r'?'r 磚放好了！':'放對了！','good');
+    paintSlots();if(nextSlot()<0)finishWord()}
+  else{Wd.wrong++;R.wrong++;Wd.wrongHere++;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
+    if(x.b.k!==need.k)msg(`這一格要放${EZK[need.k].zh}的${EZK[need.k].n}，找同顏色的。`);
+    else{msg('顏色對了！再聽一次，是哪一個音？');sayW(Wd.w,.7)}
+    if(Wd.wrongHere>=2){const c=Wd.tray.find(y=>!y.used&&y.b.t===need.t);if(c){const e=document.querySelector(`#ezTray [data-t="${c.i}"]`);e&&e.classList.add('glow')}}}}
+function hint(){const Wd=R.cur;if(!Wd||Wd.done)return;const ns=nextSlot();if(ns<0)return;const need=Wd.slots[ns].b;const c=Wd.tray.find(y=>!y.used&&y.b.t===need.t);
+  Wd.hint++;R.hints++;if(c){tap(c.i)}else{Wd.slots[ns].f=need;paintSlots();if(nextSlot()<0)finishWord()}}
+function finishWord(){
+  const Wd=R.cur,w=Wd.w,I=info(w)||{};Wd.done=true;paintSlots();
+  const clean=!Wd.hint&&!Wd.wrong;const d=S();if(clean||Wd.L===1)d.lv[w]=Math.min(3,(d.lv[w]|0)+(clean?1:Wd.hint?0:1));
+  coin(1);R.coins++;
+  try{logU('英','積木拼字・'+stTitle(R.st),!Wd.hint,w)}catch(e){}sv();
+  const before=R.shown,per=Math.ceil(R.all.length/R.ws.length);R.shown=R.i===R.ws.length-1?R.all.length:Math.min(R.all.length,R.shown+per);
+  const fresh=[];for(let i=before;i<R.shown;i++)fresh.push(i);
+  $('#ezScene').innerHTML=sceneHTML(fresh);document.querySelector('.ez-side small').textContent=`${EZB[R.bpk].t}：${R.shown} / ${R.all.length} 塊`;
+  const dt=document.querySelectorAll('.ez-dots i')[R.i];if(dt){dt.className='ok'}
+  $('#ezPlate').classList.add('done');$('#ezTray').hidden=true;$('#ezHint').hidden=true;
+  msg(clean?'太厲害了，一次就蓋好！':'蓋好了！','good');confetti(12);
+  const sent=I.en?I.en.replace(new RegExp(`\\b(${w})\\b`,'i'),'<b>$1</b>'):'';
+  $('#ezAfter').innerHTML=`<div class="ez-sent">${sent?`<button class="ez-sl" type="button" data-sw="${esc(I.en)}" data-r=".85">${SPK}<span class="en">${sent}</span></button><button class="ez-sl zh" type="button" data-sz="${esc(I.zs)}">${esc(I.zs)}</button>`:`<button class="ez-sl" type="button" data-sw="${w}">${SPK}<span class="en"><b>${w}</b></span></button><span class="ez-sl zh">${esc(I.zh||'')}</span>`}</div>
+   <div class="ez-say"><button class="ez-mic" type="button" id="ezMic">${MIC}<span>${canHear()?'換你說：':'大聲唸：'}<b class="en">${w}</b></span></button><span class="ezheard"></span><small>說出來，作品會多一盞金色燈＋1 個方塊幣</small></div>
+   <button class="big ez-next" type="button" id="ezNext">${R.i<R.ws.length-1?'下一個字 →':'看我的作品 →'}</button>`;
+  bindSay($('#ezAfter'));
+  setTimeout(()=>{if(R&&R.cur===Wd){hush();say(w,'en',.85).then(()=>I.en?wait(300).then(()=>R&&R.cur===Wd&&say(I.en,'en',.85)):0).catch(()=>{})}},250);
+  const mic=$('#ezMic');
+  const reward=()=>{if(R.said[w])return;R.said[w]=1;const bx=EZB[R.bpk].x[R.bonus.length%5];R.bonus.push([bx[0],bx[1],bx[2],'#f5c518']);coin(1);R.coins++;
+    $('#ezScene').innerHTML=sceneHTML([R.all.slice(0,R.shown).length+R.bonus.length-1]);
+    mic.classList.add('ok');mic.querySelector('span').innerHTML='說得好！金色燈亮了 ✨';ding(true)};
+  mic.onclick=()=>{if(R.said[w])return;
+    const ok=listen(mic,t=>{if(t==='\u0000'){mic.querySelector('span').innerHTML=`大聲唸：<b class="en">${w}</b>，唸完再按一次`;return}
+      if(t&&heardOK(t,w))reward();else{const h=mic.parentNode.querySelector('.ezheard');if(h)h.textContent=t?`我聽到：${t}。很接近了，再說一次！`:'我沒聽清楚，靠近一點再說一次。';sayW(w,.8)}});
+    if(!ok){if(mic.dataset.self){reward()}else{mic.dataset.self=1;sayW(w,.8);mic.querySelector('span').innerHTML=`跟著唸：<b class="en">${w}</b>，唸完按這裡`}}};
+  $('#ezNext').onclick=()=>{hush();talkH=null;if(R.i<R.ws.length-1){R.i++;word()}else finishRound()}}
+function finishRound(){
+  const stars=R.hints===0&&R.wrong<=2?3:R.hints<=2?2:1;
+  const item={id:Date.now(),type:'b',bp:R.bpk,blocks:R.all.concat(R.bonus),words:R.ws.slice(),date:today(),bg:'sky'};
+  const d=S();d.g.push(item);if(d.g.length>60)d.g.splice(0,d.g.length-60);coin(3);R.coins+=3;put();
+  try{logRunU('英','積木拼字・'+stTitle(R.st),stars)}catch(e){}sv();
+  const st=R.st;R=null;
+  body().innerHTML=`<div class="ez-end"><h2>你蓋好了一座${EZB[item.bp].t}！</h2>
+   <div class="ez-frame" style="background:${BG.sky[1]}">${iso(item.blocks,{s:22,top:10,label:EZB[item.bp].t})}</div>
+   <p>這次拿到 ${COIN} <b>${countCoins(item)}</b> 個方塊幣　${STARS(stars)}</p>
+   <p class="tip">用了這些字（點一下聽）：</p><div class="ez-rex">${item.words.map(w=>`<button class="ez-wbtn" type="button" data-sw="${w}">${wordBricks(w,{small:1})}<small>${esc((info(w)||{}).zh||'')}</small></button>`).join('')}</div>
+   <div class="kk-eb"><button class="big" data-go="ez/paint/${item.id}" type="button">🎨 幫它上色</button><button class="ghost" data-go="ez/draw" type="button">✏️ 畫一個字</button><button class="ghost" type="button" id="ezAgain">再蓋一個</button><button class="ghost" data-go="ez" type="button">回工坊</button></div></div>`;
+  bindSay();confetti(36);$('#ezAgain').onclick=()=>pickBp(st);
+  hush();sayMixed(`你蓋好了一座${EZB[item.bp].t}！`).catch(()=>{})}
+function countCoins(item){return item.words.length+3+item.blocks.filter(b=>b[3]==='#f5c518'&&!EZB[item.bp].b.some(x=>x[0]===b[0]&&x[1]===b[1]&&x[2]===b[2])).length}
+/* ---------- 上色 ---------- */
+function findG(id){return S().g.find(x=>String(x.id)===String(id))}
+function paint(id){const it=findG(id);if(!it||it.type==='d'){go('ez/gallery');return}
+  let col=EZC[0];
+  const draw=()=>{const f=document.getElementById('ezPF');f.style.background=(BG[it.bg]||BG.sky)[1];f.innerHTML=iso(it.blocks,{s:24,top:10,click:1,cls:'paint'});
+    f.querySelectorAll('[data-i]').forEach(g=>g.onclick=()=>{it.blocks[+g.dataset.i][3]=col[2];put();draw()})};
+  body().innerHTML=`<p class="lead">先選一個顏色，再點作品上的方塊。點顏色會聽到英文。</p>
+   <div class="ez-pal">${EZC.map((c,i)=>`<button class="ez-col${i?'':' on'}" type="button" data-c="${i}" style="--c:${c[2]}"><i></i><span class="en">${c[0]}</span><small>${c[1]}</small></button>`).join('')}</div>
+   <div class="ez-frame" id="ezPF"></div>
+   <div class="ez-bgs"><span>背景：</span>${Object.entries(BG).map(([k,v])=>`<button class="ghost${it.bg===k?' on':''}" type="button" data-bg="${k}">${v[0]}</button>`).join('')}</div>
+   <div class="kk-eb"><button class="big" type="button" data-go="ez/gallery">好了，放進我的作品</button></div>`;
+  draw();body().querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{col=EZC[+b.dataset.c];body().querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));sayW(col[0],.9)});
+  body().querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{it.bg=b.dataset.bg;put();body().querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+  visit('積木拼字・上色')}
+/* ---------- 說顏色蓋方塊 ---------- */
+let FB=null;
+function free(){
+  if(!FB)FB={c:{},col:EZC[0],rm:false};
+  const N=5,H=6;
+  const blocks=()=>{const a=[];for(const k in FB.c){const [x,y]=k.split(',').map(Number);FB.c[k].forEach((c,z)=>a.push([x,y,z,c]))}return a};
+  const paintAll=()=>{$('#ezFV').innerHTML=iso(blocks(),{s:20,ground:[0,N-1,0,N-1],top:30});
+    $('#ezGrid').innerHTML=Array.from({length:N*N},(_,i)=>{const x=i%N,y=i/N|0,st=FB.c[x+','+y]||[];return `<button type="button" class="ez-cell" data-x="${x}" data-y="${y}" style="${st.length?`background:${st[st.length-1]}`:''}">${st.length?st.length:''}</button>`}).join('');
+    $('#ezGrid').querySelectorAll('.ez-cell').forEach(b=>b.onclick=()=>{const k=b.dataset.x+','+b.dataset.y,st=FB.c[k]||(FB.c[k]=[]);
+      if(FB.rm){st.pop();if(!st.length)delete FB.c[k]}else if(st.length<H){st.push(FB.col[2]);ding(true)}paintAll()})};
+  const pick=i=>{FB.col=EZC[i];FB.rm=false;body().querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',+x.dataset.c===i));$('#ezRm').classList.remove('on');$('#ezNow').innerHTML=`現在的顏色：<b class="en">${EZC[i][0]}</b> ${EZC[i][1]}`};
+  body().innerHTML=`<p class="lead">按麥克風，用英文說一個顏色（例如 <b class="en">blue</b>），再點下面的格子蓋方塊。說不出來就點顏色，會先唸給你聽。</p>
+   <div class="ez-say ez-fsay"><button class="ez-mic" type="button" id="ezFMic">${MIC}<span>${canHear()?'說一個顏色':'點顏色聽英文'}</span></button><span class="ezheard"></span><span id="ezNow"></span></div>
+   <div class="ez-pal">${EZC.map((c,i)=>`<button class="ez-col" type="button" data-c="${i}" style="--c:${c[2]}"><i></i><span class="en">${c[0]}</span><small>${c[1]}</small></button>`).join('')}</div>
+   <div class="ez-free"><div class="ez-frame" id="ezFV" style="background:${BG.sky[1]}"></div><div><div class="ez-grid" id="ezGrid"></div>
+    <div class="ez-tools"><button class="ghost" type="button" id="ezRm">拿掉最上面</button><button class="ghost" type="button" id="ezClr">全部清掉</button></div></div></div>
+   <div class="kk-eb"><button class="big" type="button" id="ezFSave">存到我的作品</button></div><p class="tip" id="ezFM"></p>`;
+  paintAll();pick(EZC.indexOf(FB.col)<0?0:EZC.indexOf(FB.col));
+  body().querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{pick(+b.dataset.c);sayW(EZC[+b.dataset.c][0],.9)});
+  $('#ezRm').onclick=()=>{FB.rm=!FB.rm;$('#ezRm').classList.toggle('on',FB.rm)};
+  $('#ezClr').onclick=()=>{if(confirmTwice($('#ezClr'),'再按一次就清掉')){FB.c={};paintAll()}};
+  const mic=$('#ezFMic');
+  mic.onclick=()=>{const ok=listen(mic,t=>{const tx=String(t).toLowerCase();if(t==='\u0000'){mic.querySelector('span').textContent='麥克風沒辦法用，點顏色吧';return}
+      const i=EZC.findIndex(c=>new RegExp('\\b'+c[0]+'\\b').test(tx)||(c[0]==='gray'&&/\bgrey\b/.test(tx)));
+      if(i>=0){pick(i);ding(true);hush();say(EZC[i][0],'en',.9).catch(()=>{})}else{const h=mic.parentNode.querySelector('.ezheard');if(h)h.textContent=t?`我聽到：${t}。再說一個顏色，例如 red。`:'我沒聽清楚，再說一次。'}});
+    if(!ok){mic.querySelector('span').textContent='點下面的顏色聽英文'}};
+  $('#ezFSave').onclick=()=>{const bl=blocks();if(!bl.length){$('#ezFM').textContent='先蓋幾塊再存喔！';return}
+    const d=S();d.g.push({id:Date.now(),type:'f',blocks:bl,words:[...new Set(bl.map(b=>(EZC.find(c=>c[2]===b[3])||[''])[0]).filter(Boolean))],date:today(),bg:'sky'});
+    if(dayN('f')<2){dayAdd('f');coin(1)}put();FB=null;confetti(20);try{logRunU('英','積木拼字・說顏色蓋方塊',3)}catch(e){}sv();go('ez/gallery')};
+  visit('積木拼字・說顏色蓋方塊')}
+function confirmTwice(btn,t){if(btn.dataset.sure){delete btn.dataset.sure;return true}const o=btn.textContent;btn.dataset.sure=1;btn.textContent=t;setTimeout(()=>{if(btn.dataset.sure){delete btn.dataset.sure;btn.textContent=o}},3000);return false}
+/* ---------- 畫單字 ---------- */
+function drawWords(){const learned=Object.keys(S().lv).filter(w=>LV(w)>=1&&W[w]);return learned.length>=3?learned:EZS[0].w.map(a=>a[0]).concat(learned)}
+function draw(wq){
+  const pool=drawWords();let w=wq&&W[wq]?wq:pool[Math.random()*pool.length|0];const I=W[w];
+  body().innerHTML=`<div class="ez-dq"><span>畫出這個字：</span>${wordBricks(w)}<b>${esc(I.zh)}</b><button class="ghost ez-hear" type="button" data-sw="${w}">${SPK}<span>聽</span></button><button class="ghost" type="button" id="ezDNew">換一個字</button></div>
+   <div class="ez-pal sm">${EZC.map((c,i)=>`<button class="ez-col${i===10?' on':''}" type="button" data-c="${i}" style="--c:${c[2]}" aria-label="${c[1]}"><i></i><span class="en">${c[0]}</span></button>`).join('')}</div>
+   <div class="ez-tools"><span>筆：</span><button class="ghost" data-szb="4" type="button">細</button><button class="ghost on" data-szb="9" type="button">中</button><button class="ghost" data-szb="18" type="button">粗</button><button class="ghost" id="ezEr" type="button">橡皮擦</button><button class="ghost" id="ezUn" type="button">↶ 上一步</button><button class="ghost" id="ezDC" type="button">清掉</button></div>
+   <canvas id="ezCv" class="ez-cv" width="600" height="600" aria-label="畫畫的地方"></canvas>
+   <div class="kk-eb"><button class="big" type="button" id="ezDS">畫好了，存起來</button></div><p class="tip" id="ezDM"></p>`;
+  bindSay();
+  const cv=$('#ezCv'),cx=cv.getContext('2d');let col=EZC[10][2],sz=9,er=false,strokes=[],cur=null;
+  const redraw=()=>{cx.fillStyle='#fff';cx.fillRect(0,0,600,600);cx.lineCap='round';cx.lineJoin='round';
+    strokes.forEach(s=>{cx.strokeStyle=s.c;cx.lineWidth=s.z;cx.beginPath();s.p.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));if(s.p.length===1)cx.lineTo(s.p[0][0]+.1,s.p[0][1]);cx.stroke()})};
+  redraw();
+  const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height]};
+  cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);cur={c:er?'#fff':col,z:er?sz*2.2:sz,p:[pos(e)]};strokes.push(cur);redraw()};
+  cv.onpointermove=e=>{if(!cur)return;e.preventDefault();cur.p.push(pos(e));redraw()};
+  cv.onpointerup=cv.onpointercancel=()=>{cur=null};
+  body().querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{col=EZC[+b.dataset.c][2];er=false;$('#ezEr').classList.remove('on');body().querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));sayW(EZC[+b.dataset.c][0],.9)});
+  body().querySelectorAll('[data-szb]').forEach(b=>b.onclick=()=>{sz=+b.dataset.szb;body().querySelectorAll('[data-szb]').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#ezEr').onclick=()=>{er=!er;$('#ezEr').classList.toggle('on',er)};
+  $('#ezUn').onclick=()=>{strokes.pop();redraw()};
+  $('#ezDC').onclick=()=>{if(confirmTwice($('#ezDC'),'再按一次就清掉')){strokes=[];redraw()}};
+  $('#ezDNew').onclick=()=>{hush();draw(pool.filter(x=>x!==w)[Math.random()*(pool.length-1)|0])};
+  $('#ezDS').onclick=()=>{if(!strokes.length){$('#ezDM').textContent='先畫一點東西再存喔！';return}
+    const t=document.createElement('canvas');t.width=t.height=280;const tx=t.getContext('2d');tx.drawImage(cv,0,0,280,280);
+    let img='';try{img=t.toDataURL('image/jpeg',.72)}catch(e){}
+    const d=S();d.g.push({id:Date.now(),type:'d',img,w,date:today()});let drawn=d.g.filter(x=>x.type==='d');if(drawn.length>40){d.g.splice(d.g.indexOf(drawn[0]),1)}
+    if(!put()){d.g.pop();$('#ezDM').textContent='平板的空間不夠了，請爸媽到「我的作品」刪掉幾張舊的圖。';return}
+    if(dayN('d')<3){dayAdd('d');coin(2)}
+    try{logU('英','積木拼字・畫單字',true,w)}catch(e){}sv();
+    confetti(24);
+    body().innerHTML=`<div class="ez-end"><h2>好棒的圖！</h2><img class="ez-dimg" src="${img}" alt="${esc(I.zh)}">
+     <div class="ez-sent"><button class="ez-sl" type="button" data-sw="This is my ${w}." data-r=".85">${SPK}<span class="en">This is my <b>${w}</b>.</span></button><button class="ez-sl zh" type="button" data-sz="這是我畫的${esc(I.zh)}。">這是我畫的${esc(I.zh)}。</button></div>
+     <div class="ez-say"><button class="ez-mic" type="button" id="ezDMic">${MIC}<span>${canHear()?'換你說：':'大聲唸：'}<b class="en">This is my ${w}.</b></span></button><span class="ezheard"></span></div>
+     <div class="kk-eb"><button class="big" type="button" id="ezDAgain">再畫一張</button><button class="ghost" type="button" data-go="ez/gallery">看我的作品</button><button class="ghost" type="button" data-go="ez">回工坊</button></div></div>`;
+    bindSay();$('#ezDAgain').onclick=()=>draw();
+    const mic=$('#ezDMic');let got=false;
+    mic.onclick=()=>{if(got)return;const ok=listen(mic,tt=>{if(tt&&tt!=='\u0000'&&heardOK(tt,w)){got=true;coin(1);ding(true);mic.classList.add('ok');mic.querySelector('span').textContent='說得好！＋1 個方塊幣'}else{const h=mic.parentNode.querySelector('.ezheard');if(h)h.textContent=tt&&tt!=='\u0000'?`我聽到：${tt}。再說一次！`:'大聲說一次就好！'}});
+      if(!ok){sayW('This is my '+w+'.',.85)}};
+    hush();say('This is my '+w+'.','en',.85).catch(()=>{})};
+  setTimeout(()=>sayW(w,.85),300);visit('積木拼字・畫單字')}
+/* ---------- 我的作品 ---------- */
+function thumb(it){if(it.type==='d')return it.img?`<img src="${it.img}" alt="">`:'🖼️';return iso(it.blocks,{s:8})}
+function gallery(){
+  const g=S().g.slice().reverse();
+  body().innerHTML=g.length?`<p class="lead">你蓋的、畫的都在這裡，可以拿給爸媽看。點一下看大張的。</p><div class="ez-gal">${g.map(it=>`<button class="ez-gi" type="button" data-id="${it.id}" style="background:${it.type==='d'?'#fff':(BG[it.bg]||BG.sky)[1]}">${thumb(it)}<small>${it.type==='d'?esc(it.w):it.type==='f'?'自由建造':esc((EZB[it.bp]||{}).t||'')}・${esc(String(it.date).slice(5))}</small></button>`).join('')}</div>`
+   :`<div class="ez-end"><h2>還沒有作品</h2><p>拼好 5 個字，就會有第一個作品！</p><div class="kk-eb"><button class="big" data-go="ez" type="button">去蓋</button></div></div>`;
+  body().querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>open(b.dataset.id));visit('積木拼字・我的作品')}
+function open(id){const it=findG(id);if(!it)return;
+  const ws=it.type==='d'?[it.w]:(it.words||[]);
+  sheet(`<h3>${it.type==='d'?'我畫的 '+esc(it.w):it.type==='f'?'自由建造':'我蓋的'+esc((EZB[it.bp]||{}).t||'')}</h3><p class="tip">${esc(it.date)}</p>
+   <div class="ez-frame" style="background:${it.type==='d'?'#fff':(BG[it.bg]||BG.sky)[1]}">${it.type==='d'?`<img class="ez-dimg" src="${it.img}" alt="">`:iso(it.blocks,{s:22,top:10})}</div>
+   <div class="ez-rex">${ws.map(w=>`<button class="ez-wbtn" type="button" data-sw="${esc(w)}">${W[w]||XW[w]?wordBricks(w,{small:1}):`<span class="en">${esc(w)}</span>`}<small>${esc((info(w)||{}).zh||(EZC.find(c=>c[0]===w)||['',''])[1])}</small></button>`).join('')}</div>
+   <div class="listen" style="flex-wrap:wrap">${it.type!=='d'?`<button class="big" type="button" id="ezGP">🎨 上色</button>`:''}<button class="ghost" type="button" id="ezGD">刪掉</button><button class="ghost" type="button" id="ezGC">關閉</button></div>`);
+  bindSay($('#sheet'));$('#ezGC').onclick=closeSheet;
+  if($('#ezGP'))$('#ezGP').onclick=()=>{closeSheet();go('ez/paint/'+it.id)};
+  $('#ezGD').onclick=()=>{if(confirmTwice($('#ezGD'),'再按一次就刪掉')){const d=S();d.g=d.g.filter(x=>x!==it);put();closeSheet();gallery()}}}
+/* ---------- 跟夥伴聊建造（AI 老師） ---------- */
+let CH=null;
+const STARTERS=[['I want to build a house.','我想蓋一間房子。'],['I like caves.','我喜歡洞穴。'],['I have a big farm.','我有一座大農場。'],['I build with stone.','我用石頭蓋東西。']];
+function chat(){
+  const pn=PETS[myPet()]||'夥伴';
+  const first=`Let's build! What do you want to build today?`;
+  if(!CH)CH={h:[{who:'pet',text:first+' 我們來蓋東西吧！你今天想蓋什麼？'}],n:0};
+  body().innerHTML=`<div class="ez-chat" id="ezCL"></div>
+   <div class="ez-chips" id="ezCS"></div>
+   <form class="ez-cf" id="ezCF"><input id="ezCI" class="ez-in" maxlength="120" placeholder="用英文寫一句，或按麥克風說" autocomplete="off" lang="en"><button class="ez-mic sm" type="button" id="ezCM" aria-label="用說的">${MIC}</button><button class="big" type="submit">送出</button></form>
+   <p class="tip">不會說也沒關係，點上面的句子，${esc(pn)}會唸給你聽，再換你說一次。AI 老師每天的次數有限，用完明天再聊。</p>`;
+  const L=$('#ezCL');
+  const paint=()=>{L.innerHTML=CH.h.map(m=>m.who==='me'?`<div class="ez-cm me"><span>${esc(m.text)}</span></div>`:`<div class="ez-cm"><span class="petbox sm">${petSVG(myPet(),'happy')}</span><span>${esc(m.text)}${m.say?`<button class="ez-cs" type="button" data-sw="${esc(m.say)}">${SPK}<span class="en">${esc(m.say)}</span></button>`:''}</span></div>`).join('');bindSay(L);L.scrollTop=L.scrollHeight};
+  const chips=list=>{$('#ezCS').innerHTML=list.map(([en,zh])=>`<button class="ghost" type="button" data-en="${esc(en)}"><span class="en">${esc(en)}</span> <small>${esc(zh)}</small></button>`).join('');
+    $('#ezCS').querySelectorAll('[data-en]').forEach(b=>b.onclick=()=>{$('#ezCI').value=b.dataset.en;hush();say(b.dataset.en,'en',.85).catch(()=>{})})};
+  paint();chips(CH.chips||STARTERS);
+  if(CH.h.length===1)setTimeout(()=>{hush();sayMixed(CH.h[0].text).catch(()=>{})},300);
+  const send=async txt=>{txt=String(txt||'').trim().slice(0,120);if(!txt)return;
+    if(!ask){CH.h.push({who:'pet',text:'AI 老師現在連不上，等一下再試試看。你也可以先去蓋方塊！'});paint();return}
+    CH.h.push({who:'me',text:txt});$('#ezCI').value='';paint();
+    L.insertAdjacentHTML('beforeend','<div class="ez-cm wait"><span>……</span></div>');L.scrollTop=L.scrollHeight;
+    try{const r=await ask.call('chat',{pet:myPet(),text:txt,history:CH.h.slice(0,-1).slice(-8).map(m=>({who:m.who,text:m.text}))});
+      if(location.hash.slice(1)!=='ez/chat')return;
+      CH.h.push({who:'pet',text:String(r.reply||'說得好！再說一句吧！'),say:r.say||''});CH.n++;
+      const ho=r.hint&&r.hint.frame&&r.hint.opts&&r.hint.opts.length?r.hint.opts.map(o=>[r.hint.frame.replace('___',o.en),o.zh]):null;CH.chips=ho||STARTERS;
+      paint();chips(CH.chips);hush();sayMixed(String(r.reply||'')).then(()=>r.say?say(r.say,'en',.85):0).catch(()=>{});
+      try{logU('英','積木拼字・跟'+pn+'聊建造',!!r.ok,txt)}catch(e){}sv();
+      if(CH.n===3&&dayN('c')<1){dayAdd('c');coin(2)}}
+    catch(e){CH.h.push({who:'pet',text:e&&e.code==='kid_limit'?'今天跟 AI 老師聊的次數用完了，明天再聊！先去蓋方塊吧！':'我沒有收到，等一下再送一次。'});paint()}};
+  $('#ezCF').addEventListener('submit',e=>{e.preventDefault();send($('#ezCI').value)});
+  const mic=$('#ezCM');if(!canHear())mic.hidden=true;
+  mic.onclick=()=>{listen(mic,t=>{if(t&&t!=='\u0000'){$('#ezCI').value=t.slice(0,120)}else if(t==='\u0000')mic.hidden=true})};
+  visit('積木拼字・跟'+pn+'聊建造')}
+/* ---------- 課本單字 ---------- */
+const BKU=['h5a1','h5a2','h5ap1','h5a3','h5a4','h5ap2','h5b1','h5b2','h5b3','h5b4'];
+function book(){
+  const us=BKU.map(id=>{try{return unitOf(id)}catch(e){return null}}).filter(Boolean);
+  body().innerHTML=`<p class="lead">課本裡的單字也能蓋成積木。選一課，${NW} 個字一回合。</p><div class="ez-list">${us.map(U=>{const n=new Set(bkWords(U).map(o=>o.w)).size;
+    return `<button class="stage" data-go="ez/play/bk:${U.id}" data-say="${esc(U.t)}"><span class="n ez-n" style="background:var(--sea)">${esc(String(U.n||'').slice(0,4))}</span><span><h4>五${esc(U.s||'')} ${esc(U.t)}</h4><p>${esc(U.zt||'')}・${n} 個字</p></span></button>`}).join('')}</div>`}
+/* ---------- 路由 ---------- */
+function route(h){const p=h.split('/');hush();talkH=null;
+  if(p[1]!=='play')R=null;
+  if(!p[1])home();else if(p[1]==='rules')rules();else if(p[1]==='play'){if(R&&R.st===p[2]&&!body().querySelector('.ez-bps'))return;R=null;pickBp(p[2]||'s1')}
+  else if(p[1]==='paint')paint(p[2]);else if(p[1]==='free')free();else if(p[1]==='draw')draw();else if(p[1]==='chat')chat();else if(p[1]==='gallery')gallery();else if(p[1]==='book')book();else home()}
+function title(h){const p=h.split('/');return {rules:'積木說明書',play:p[2]?(p[2].startsWith('bk:')?'課本單字':stTitle(p[2]).replace(/^第 (\d) 關：/,'$1 ')):'積木拼字',paint:'幫作品上色',free:'說顏色蓋方塊',draw:'畫單字',chat:'聊建造',gallery:'我的作品',book:'課本單字也能蓋'}[p[1]]||'積木拼字工坊'}
+function backTo(h){const p=h.split('/');if(p[1]==='paint')return 'ez/gallery';if(p[1]==='play'&&p[2]&&p[2].startsWith('bk:'))return 'ez/book';return 'ez'}
+return {route,title,backTo,iso,parse,auto,bricksOf,_S:S}})();
+window.EZ=EZ;
+const ezIsH=h=>h==='ez'||h.startsWith('ez/');
+
 /* ---------- views ---------- */
-const TABOF={kk:'today',zh:'zh',math:'math',today:'today',mission:'today',book:'book',tutor:'tutor',me:'me',kids:'me',badges:'me',family:'me',home:'me',letters:'me',short:'me'};
+const TABOF={ez:'today',kk:'today',zh:'zh',math:'math',today:'today',mission:'today',book:'book',tutor:'tutor',me:'me',kids:'me',badges:'me',family:'me',home:'me',letters:'me',short:'me'};
 function show(v){
   LOGV=v;
-  ['today','mission','me','home','letters','short','game','badges','tutor','kids','family','book','math','zh','kk'].forEach(x=>$('#v-'+x).hidden=x!==v);
+  ['today','mission','me','home','letters','short','game','badges','tutor','kids','family','book','math','zh','kk','ez'].forEach(x=>$('#v-'+x).hidden=x!==v);
   const h=location.hash.slice(1);
   const root=v==='today'||v==='me'||(v==='book'&&!h.startsWith('book/'))||(v==='tutor'&&!BOOKCTX)||(v==='math'&&h==='math');
   $('#back').hidden=root;
   $('#ttl').textContent=v==='math'?MATH.title(h):{today:'自然發音大冒險',mission:'今天的任務',me:'我的',home:'自然發音地圖',letters:'字母的音',badges:'我的徽章',tutor:'AI 老師',kids:'選小孩',family:'家庭遊戲區',book:'課本單字樂園',game:'闖關中',short:'第 1 關 短母音'}[v]||'自然發音大冒險';
   const ms=G&&EXTRA[G.stage]&&EXTRA[G.stage].mission;
   $('#back').textContent=v==='math'?(h.split('/').length>2?'← 這一課':'← 數學'):v==='game'?(ms?'← 任務':G&&EXTRA[G.stage]&&EXTRA[G.stage].home?'← 單字表':G&&G.book?'← 這一課':'← 闖關路線'):v==='book'?'← 選課':v==='tutor'?(BOOKCTX&&BOOKCTX.mission?'← 任務':'← 這一課'):v==='mission'?'← 今天':(v==='short'||v==='letters')?'← 地圖':'← 我的';
+  if(v==='ez'){$('#ttl').textContent=EZ.title(h);$('#back').hidden=h==='ez';$('#back').textContent=EZ.backTo(h)==='ez'?'← 積木工坊':'← 上一頁'}
   if(v==='kk'){$('#ttl').textContent=KK.title(h);$('#back').hidden=h==='kk';$('#back').textContent=KK.backTo(h)==='kk'?'← 發音和音標':'← 上一頁'}
   $$('#tabbar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===TABOF[v]));
   document.body.classList.toggle('ingame',v==='game');
   scrollTo(0,0);
 }
 $('#toB').onclick=()=>{hush();G=null;location.hash='badges'};
-$('#back').onclick=()=>{hush();const h=location.hash.slice(1);if(kkIsH(h)){goBack(KK.backTo(h))}else if(zhIsH(h)){goBack(zhBackTo(h))}else if(h.startsWith('math/')){const p=h.split('/');goBack(p.length>2?'math/'+p[1]:'math')}else if(!$('#v-game').hidden){leaveGame(gameHome())}else if(h.startsWith('book/')){goBack('book')}else if(!$('#v-tutor').hidden&&BOOKCTX){goBack(BOOKCTX.mission?'mission':'book/'+BOOKCTX.id)}else{goBack(['short','letters'].includes(h)?'map':['map','kids','badges','family'].includes(h)?'me':'')}};
+$('#back').onclick=()=>{hush();const h=location.hash.slice(1);if(ezIsH(h)){goBack(EZ.backTo(h))}else if(kkIsH(h)){goBack(KK.backTo(h))}else if(zhIsH(h)){goBack(zhBackTo(h))}else if(h.startsWith('math/')){const p=h.split('/');goBack(p.length>2?'math/'+p[1]:'math')}else if(!$('#v-game').hidden){leaveGame(gameHome())}else if(h.startsWith('book/')){goBack('book')}else if(!$('#v-tutor').hidden&&BOOKCTX){goBack(BOOKCTX.mission?'mission':'book/'+BOOKCTX.id)}else{goBack(['short','letters'].includes(h)?'map':['map','kids','badges','family'].includes(h)?'me':'')}};
 function refresh(){$('#total').textContent=total();kidChip();$('#famAv').innerHTML=ROOT.kids.slice(0,3).map(k=>avatar(k.id)).join('');renderBadges();renderMap();renderPath()}
 function route(){
   const h=location.hash.slice(1);
@@ -8065,6 +8717,7 @@ function route(){
   else if(h==='me'){show('me');renderMe()}
   else if(zhIsH(h)){show('zh');zhRoute(h)}
   else if(h==='math'||h.startsWith('math/')){show('math');MATH.route(h)}
+  else if(ezIsH(h)){show('ez');EZ.route(h)}
   else if(kkIsH(h)){show('kk');KK.route(h)}
   else if(h==='map'){show('home');IP.render();IP.upd();requestAnimationFrame(drawLines)}
   else{show('today');renderToday();todayCont()}
