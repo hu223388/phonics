@@ -1996,7 +1996,7 @@ function micFlow(q,check,okMsg,onResult){
     $('#rate').innerHTML=['很像！','有點像','再試一次'].map((t,i)=>`<button class="ghost rate" data-r="${i}">${t}</button>`).join('');
     $$('#rate .rate').forEach(b=>b.onclick=()=>{if(G.busy)return;const r=+b.dataset.r;
       if(r===2){$('#rate').innerHTML='';setBub('好，再聽一次，然後大聲唸！');hush();say(q.w,'en',.75);return}
-      done(r===0,r===0?'很像！你敢大聲說，好勇敢！':'願意開口就很棒！多唸幾次會更像！')});
+      done(r<2,r===0?'很像！你敢大聲說，好勇敢！':'願意開口就很棒！多唸幾次會更像！')});
   };
   if(!canHear()){mic.onclick=()=>{if(G.busy)return;selfRate()};return}
   let listening=false,got='',stopT=null,judged=false,cdT=null;
@@ -2012,6 +2012,8 @@ function micFlow(q,check,okMsg,onResult){
     const r=check(got);onResult&&onResult(r);
     if(r.ok)return done(true,okMsg);
     if(r.empty){setBub(r.msg,'bad');setPet('sad');return}
+    /* SAYEASY：台灣口音機器不一定聽得懂，開口唸了就算過關 */
+    if(String(got).trim())return done(true,'你開口唸了，就算過關！想唸得更像，按喇叭再聽一次。');
     G.tries++;
     if(G.tries>=3)return done(false,'你很努力了！這個先記下來，下次再挑戰。我們繼續！');
     const att=G.tries;
@@ -2041,7 +2043,10 @@ function micFlow(q,check,okMsg,onResult){
     if(G.busy||opening)return;
     if(listening){stopNow();return}
     hush();got='';judged=false;$('#heard').textContent='';
-    opening=true;$('#micT').textContent='準備中……';
+    opening=true;$('#micT').textContent='先聽老師唸……';
+    try{await say(q.w,'en',.8)}catch(e){}
+    if(!G||G.qs[G.i]!==q||G.busy){opening=false;return}
+    $('#micT').textContent='換你說……';
     await quiet(800);
     if(!G||G.qs[G.i]!==q||G.busy){opening=false;return}
     let p;try{p=dict.start({long:true,max:LISTEN})}catch(e){p=Promise.reject(e)}
@@ -8502,7 +8507,7 @@ function finishWord(){
   msg(clean?'太厲害了，一次就蓋好！':'蓋好了！','good');confetti(12);
   const sent=I.en?I.en.replace(new RegExp(`\\b(${w})\\b`,'i'),'<b>$1</b>'):'';
   $('#ezAfter').innerHTML=`<div class="ez-sent">${sent?`<button class="ez-sl" type="button" data-sw="${esc(I.en)}" data-r=".85">${SPK}<span class="en">${sent}</span></button><button class="ez-sl zh" type="button" data-sz="${esc(I.zs)}">${esc(I.zs)}</button>`:`<button class="ez-sl" type="button" data-sw="${w}">${SPK}<span class="en"><b>${w}</b></span></button><span class="ez-sl zh">${esc(I.zh||'')}</span>`}</div>
-   <div class="ez-say"><button class="ez-mic" type="button" id="ezMic">${MIC}<span>${canHear()?'換你說：':'大聲唸：'}<b class="en">${w}</b></span></button><span class="ezheard"></span><small>說出來，作品會多一盞金色燈＋1 個方塊幣</small></div>
+   <div class="ez-say"><button class="ez-mic" type="button" id="ezMic">${MIC}<span>先聽，再跟著說：<b class="en">${w}</b></span></button><span class="ezheard"></span><small>開口跟著唸就算數，作品會多一盞金色燈＋1 個方塊幣</small></div>
    <button class="big ez-next" type="button" id="ezNext">${R.i<R.ws.length-1?'下一個字 →':'看我的作品 →'}</button>`;
   bindSay($('#ezAfter'));
   setTimeout(()=>{if(R&&R.cur===Wd){hush();say(w,'en',.85).then(()=>I.en?wait(300).then(()=>R&&R.cur===Wd&&say(I.en,'en',.85)):0).catch(()=>{})}},250);
@@ -8510,10 +8515,17 @@ function finishWord(){
   const reward=()=>{if(R.said[w])return;R.said[w]=1;const bx=EZB[R.bpk].x[R.bonus.length%5];R.bonus.push([bx[0],bx[1],bx[2],'#f5c518']);coin(1);R.coins++;
     $('#ezScene').innerHTML=sceneHTML([R.all.slice(0,R.shown).length+R.bonus.length-1]);
     mic.classList.add('ok');mic.querySelector('span').innerHTML='說得好！金色燈亮了 ✨';ding(true)};
-  mic.onclick=()=>{if(R.said[w])return;
-    const ok=listen(mic,t=>{if(t==='\u0000'){mic.querySelector('span').innerHTML=`大聲唸：<b class="en">${w}</b>，唸完再按一次`;return}
-      if(t&&heardOK(t,w))reward();else{const h=mic.parentNode.querySelector('.ezheard');if(h)h.textContent=t?`我聽到：${t}。很接近了，再說一次！`:'我沒聽清楚，靠近一點再說一次。';sayW(w,.8)}});
-    if(!ok){if(mic.dataset.self){reward()}else{mic.dataset.self=1;sayW(w,.8);mic.querySelector('span').innerHTML=`跟著唸：<b class="en">${w}</b>，唸完按這裡`}}};
+  let busy=false;
+  mic.onclick=async()=>{if(R.said[w]||busy)return;const Wd0=R.cur;
+    if(!canHear()||mic.dataset.self){if(mic.dataset.self){reward();return}mic.dataset.self=1;sayW(w,.75);mic.querySelector('span').innerHTML=`跟著唸：<b class="en">${w}</b>，唸完按這裡`;return}
+    if(mic.classList.contains('on')){listen(mic,()=>{});return}
+    busy=true;mic.querySelector('span').innerHTML=`先聽：<b class="en">${w}</b>`;hush();try{await say(w,'en',.75)}catch(e){}busy=false;
+    if(R.cur!==Wd0||R.said[w])return;mic.querySelector('span').innerHTML=`換你說：<b class="en">${w}</b>`;
+    const ok=listen(mic,t=>{const h=mic.parentNode.querySelector('.ezheard');
+      if(t==='\u0000'){mic.dataset.self=1;mic.querySelector('span').innerHTML=`跟著唸：<b class="en">${w}</b>，唸完按這裡`;return}
+      if(String(t).trim()){reward();if(h)h.textContent=heardOK(t,w)?'唸得很像！':'你開口唸了，就算數！'}
+      else{mic.querySelector('span').innerHTML=`先聽，再跟著說：<b class="en">${w}</b>`;if(h)h.textContent='我沒聽到聲音，靠近一點，再按一次。'}});
+    if(!ok){mic.dataset.self=1;mic.querySelector('span').innerHTML=`跟著唸：<b class="en">${w}</b>，唸完按這裡`}};
   $('#ezNext').onclick=()=>{hush();talkH=null;if(R.i<R.ws.length-1){R.i++;word()}else finishRound()}}
 function finishRound(){
   const stars=R.hints===0&&R.wrong<=2?3:R.hints<=2?2:1;
@@ -8608,12 +8620,19 @@ function draw(wq){
     confetti(24);
     body().innerHTML=`<div class="ez-end"><h2>好棒的圖！</h2><img class="ez-dimg" src="${img}" alt="${esc(I.zh)}">
      <div class="ez-sent"><button class="ez-sl" type="button" data-sw="This is my ${w}." data-r=".85">${SPK}<span class="en">This is my <b>${w}</b>.</span></button><button class="ez-sl zh" type="button" data-sz="這是我畫的${esc(I.zh)}。">這是我畫的${esc(I.zh)}。</button></div>
-     <div class="ez-say"><button class="ez-mic" type="button" id="ezDMic">${MIC}<span>${canHear()?'換你說：':'大聲唸：'}<b class="en">This is my ${w}.</b></span></button><span class="ezheard"></span></div>
+     <div class="ez-say"><button class="ez-mic" type="button" id="ezDMic">${MIC}<span>先聽，再跟著說：<b class="en">This is my ${w}.</b></span></button><span class="ezheard"></span></div>
      <div class="kk-eb"><button class="big" type="button" id="ezDAgain">再畫一張</button><button class="ghost" type="button" data-go="ez/gallery">看我的作品</button><button class="ghost" type="button" data-go="ez">回工坊</button></div></div>`;
     bindSay();$('#ezDAgain').onclick=()=>draw();
     const mic=$('#ezDMic');let got=false;
-    mic.onclick=()=>{if(got)return;const ok=listen(mic,tt=>{if(tt&&tt!=='\u0000'&&heardOK(tt,w)){got=true;coin(1);ding(true);mic.classList.add('ok');mic.querySelector('span').textContent='說得好！＋1 個方塊幣'}else{const h=mic.parentNode.querySelector('.ezheard');if(h)h.textContent=tt&&tt!=='\u0000'?`我聽到：${tt}。再說一次！`:'大聲說一次就好！'}});
-      if(!ok){sayW('This is my '+w+'.',.85)}};
+    let dbusy=false;const ph='This is my '+w+'.';
+    const win1=()=>{got=true;coin(1);ding(true);mic.classList.add('ok');mic.querySelector('span').textContent='說得好！＋1 個方塊幣'};
+    mic.onclick=async()=>{if(got||dbusy)return;
+      if(!canHear()||mic.dataset.self){if(mic.dataset.self){win1();return}mic.dataset.self=1;sayW(ph,.8);mic.querySelector('span').textContent='跟著唸，唸完按這裡';return}
+      if(mic.classList.contains('on')){listen(mic,()=>{});return}
+      dbusy=true;hush();try{await say(ph,'en',.8)}catch(e){}dbusy=false;
+      const ok=listen(mic,tt=>{if(tt==='\u0000'){mic.dataset.self=1;mic.querySelector('span').textContent='跟著唸，唸完按這裡';return}
+        if(String(tt).trim())win1();else{const h=mic.parentNode.querySelector('.ezheard');if(h)h.textContent='我沒聽到聲音，靠近一點，再按一次。'}});
+      if(!ok){mic.dataset.self=1;mic.querySelector('span').textContent='跟著唸，唸完按這裡'}};
     hush();say('This is my '+w+'.','en',.85).catch(()=>{})};
   setTimeout(()=>sayW(w,.85),300);visit('積木拼字・畫單字')}
 /* ---------- 我的作品 ---------- */
