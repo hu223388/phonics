@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>臺灣 16 族小旅行</title>
+<meta name="claude:search" content="給小學生的臺灣原住民族 16 族認識頁。每族有一篇原創小故事和服飾、飲食、房子、祭典等主題，孩子點卡片聽故事、蓋章收集，也能把 16 族的同一個主題比一比，或玩聽線索猜族群的小遊戲。深藍和暖金色的手繪插畫風格，像一本可以點的繪本。">
+<meta name="theme-color" content="#0f2140">
+<style>
+:root{color-scheme:dark;--bg:#0f2140;--bg2:#162c52;--card:#1b3562;--ink:#fbf3de;--soft:#c8cfdf;--gold:#e8b85a;--gold2:#f6d58e;--coral:#ff8a5c;--ok:#5fd18b;--line:#2d4a7a;
+--zh:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--zh);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:4px solid var(--gold2);outline-offset:3px}
+a{color:var(--gold2)}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}
+.ph{display:grid;place-items:center;text-align:center;border:3px dashed var(--gold);border-radius:18px;color:var(--gold2);background:rgba(232,184,90,.08);font-size:14px;line-height:1.4;padding:10px}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px max(4vw,14px);border-bottom:2px solid var(--line)}
+header a.back{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;background:var(--bg2);color:var(--ink);text-decoration:none;font-weight:800}
+header .music{min-height:48px;padding:0 14px;border-radius:999px;background:var(--bg2);font-weight:800;margin-left:auto;white-space:nowrap}
+header .music+.got{margin-left:0}
+header .got{text-decoration:none;margin-left:auto;background:var(--gold);color:#2b1d00;border-radius:999px;padding:6px 16px;font-weight:800;white-space:nowrap}
+nav.jump{display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,14px);background:var(--bg)}
+nav.jump a{flex:none;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:2px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700}
+
+.hero{position:relative;min-height:min(62vh,560px);display:flex;align-items:flex-end;overflow:hidden}
+.hero .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .ph{position:absolute;inset:12px;border-radius:24px}
+.hero .txt{position:relative;width:100%;padding:28px max(4vw,16px) 26px;background:linear-gradient(transparent,rgba(10,22,44,.92) 45%)}
+.hero h1{margin:0;font-size:clamp(34px,7vw,56px);line-height:1.05;color:var(--gold2)}
+.hero p{margin:8px 0 0;max-width:34em;font-size:19px}
+main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+section{padding-top:34px}
+h2{margin:0 0 6px;font-size:clamp(28px,4.4vw,40px);line-height:1.1;color:var(--gold2)}
+.lead{margin:0 0 16px;color:var(--soft)}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+@media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+.map{position:relative;aspect-ratio:2/3;max-width:560px;width:100%;margin:0 auto;overflow:hidden;border-radius:22px;background:var(--bg2)}
+.stage{position:absolute;inset:0;transform-origin:0 0;transition:transform .45s ease;--s:1}
+.stage>img,.stage>.ph{position:absolute;inset:0;width:100%;height:100%}
+.map .rg{position:absolute;transform:translate(-50%,-50%);min-height:56px;padding:0 20px;border-radius:999px;background:var(--gold);color:#2b1d00;font-weight:800;font-size:19px;box-shadow:0 4px 0 #a8792a;z-index:2}
+.map .whole{position:absolute;left:10px;top:10px;z-index:3;min-height:48px;padding:0 16px;border-radius:999px;background:rgba(10,22,44,.9);border:2px solid var(--gold);font-weight:800}
+.map .mk{position:absolute;transform:translate(-50%,-50%) scale(calc(1 / var(--s)));display:flex;flex-direction:column;align-items:center;gap:2px;width:72px;z-index:1}
+.map .mk .ring{position:relative;width:clamp(42px,9vw,58px);aspect-ratio:1;border-radius:50%;border:3px solid var(--gold);background:var(--bg2);overflow:hidden;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.map .mk .ring img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.map .mk .ring img.obj{object-fit:contain;padding:3px}
+.map .mk b{font-size:13px;line-height:1.2;background:rgba(10,22,44,.88);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.map .mk.on .ring{border-color:var(--coral);transform:scale(1.12)}
+.map .mk.seen .ring::after{content:"✓";position:absolute;right:0;bottom:0;width:18px;height:18px;border-radius:50%;background:var(--ok);color:#06240f;font-size:12px;font-weight:800;display:grid;place-items:center}
+.regions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.regions button{min-height:48px;padding:0 18px;border-radius:999px;background:var(--bg2);border:2px solid var(--line);font-weight:800}
+.regions button.on{background:var(--gold);color:#2b1d00;border-color:var(--gold)}
+.rlist{display:flex;flex-wrap:wrap;gap:8px}
+.rlist button{min-height:52px;padding:0 18px;border-radius:16px;background:var(--card);font-weight:800;font-size:19px}
+.note{color:var(--soft);font-size:14px;margin:10px 0 0}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{position:relative;background:var(--card);border-radius:22px;overflow:hidden;text-align:left;display:flex;flex-direction:column;box-shadow:0 6px 0 #0a1730}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 #0a1730}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 20%}
+.card b{display:block;padding:8px 12px 2px;font-size:21px}
+.card small{display:block;padding:0 12px 12px;color:var(--soft);font-size:14px}
+.card .no{position:absolute;left:8px;top:8px;background:rgba(10,22,44,.8);border-radius:999px;padding:2px 10px;font-weight:800;font-size:14px}
+.card .stamp{position:absolute;right:8px;top:8px;width:54px;height:54px;border-radius:50%;border:3px solid var(--gold2);color:var(--gold2);background:rgba(10,22,44,.75);display:grid;place-items:center;font-weight:800;font-size:15px;transform:rotate(-12deg)}
+.prog{height:14px;border-radius:999px;background:var(--bg2);overflow:hidden;margin:0 0 16px}.prog i{display:block;height:100%;background:var(--gold);transition:width .4s}
+
+/* sheet */
+.veil{position:fixed;inset:0;z-index:9;background:rgba(5,12,26,.7);display:grid;place-items:center;padding:12px}
+.sheet{background:var(--bg2);border-radius:26px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+.sheet .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+@media(max-width:520px){.sheet .top{grid-template-columns:minmax(0,1fr)}}
+.sheet .pair2p{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sheet .pair2p .ph{aspect-ratio:1;font-size:12px}
+.sheet .pic{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 20%;border-radius:18px}
+.sheet h3{margin:0;font-size:32px;color:var(--gold2);line-height:1.1}
+.sheet .alias{color:var(--soft);font-size:15px}
+.sheet .where{margin:8px 0 0;font-size:18px}
+.sheet ol{margin:14px 0;padding-left:1.4em;font-size:19px;display:grid;gap:8px}
+.sheet .obj{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:10px}
+.sheet .obj img,.sheet .obj .ph{width:96px;height:96px;flex:none;border-radius:14px;font-size:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.btn{min-height:56px;padding:0 22px;border-radius:999px;background:var(--gold);color:#2b1d00;font-weight:800;font-size:19px;box-shadow:0 5px 0 #a8792a}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a8792a}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 5px 0 #0a1730}
+.src{font-size:14px;color:var(--soft);margin:14px 0 0}
+
+/* quiz */
+.quiz{background:var(--bg2);border-radius:26px;padding:clamp(14px,3vw,24px);display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.quiz .q{font-size:clamp(20px,3vw,24px);font-weight:700;max-width:30em}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:640px}
+.opt{background:var(--card);border-radius:20px;overflow:hidden;border:4px solid transparent;font-weight:800;font-size:19px;padding-bottom:8px}
+.opt img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 20%;margin-bottom:6px}
+.opt.right{border-color:var(--ok)}.opt.wrong{opacity:.45;animation:shake .4s}
+.score{font-weight:800;color:var(--gold2);font-size:20px}
+.fb{min-height:30px;font-weight:800;font-size:20px}
+
+/* animals */
+.animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.ani{background:var(--card);border-radius:22px;overflow:hidden;text-align:left}
+.ani .scene{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0b1a34}
+.ani .scene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ani .path{position:absolute;inset:0;pointer-events:none}
+.ani .sprite{position:absolute;width:42%;height:auto;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.ani .sparks{position:absolute;inset:0;pointer-events:none}
+.ani .sparks i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3c4;box-shadow:0 0 8px 3px rgba(246,213,142,.75);opacity:0;transform:scale(var(--z));animation:twinkle 3s ease-in-out infinite}
+.ani .scene:not(.run) *{animation-play-state:paused!important}
+/* until the cut-outs exist: the picture drifts slowly */
+.ani .scene.fallback .bg{animation:drift 14s ease-in-out infinite alternate}
+.ani .scene.fallback.fly .bg{animation:floaty 5s ease-in-out infinite alternate}
+.ani .scene.fallback.leap .bg{animation:bob 2.6s ease-in-out infinite}
+/* with cut-outs: walk across, fly a wave, leap an arc */
+.ani .scene.live.walk .sprite{bottom:6%;left:0;animation:walk 14s linear infinite,step .64s ease-in-out infinite}
+.ani .scene.live.walk.slow .sprite{animation-duration:20s,.8s}
+.ani .scene.live.fly .sprite{top:8%;left:0;width:38%;animation:flyx 11s linear infinite,flyy 3s ease-in-out infinite alternate}
+.ani .tag.tr{background:var(--bg2);color:var(--gold2)}
+.ani .scene .ph.bg{position:absolute;inset:0;border-radius:0}
+.ani .scene.live.glide .sprite{top:5%;left:0;width:36%;animation:glide 7s ease-in-out infinite}
+.ani .scene.live.slither .sprite{bottom:4%;left:0;width:50%;animation:walk 18s linear infinite,wiggle 1.2s ease-in-out infinite}
+.ani .scene.live.swim .sprite{top:40%;left:0;width:50%;animation:walk 13s linear infinite,wiggle 1.6s ease-in-out infinite}
+@keyframes glide{0%{transform:translate(-40%,0) rotate(8deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(230%,120%) rotate(14deg);opacity:0}}
+@keyframes wiggle{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.ani .scene.live.leap .sprite{bottom:4%;left:20%;width:40%;animation:leap 4.5s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes drift{from{transform:scale(1.04) translate(-1.5%,0)}to{transform:scale(1.1) translate(1.5%,-1%)}}
+@keyframes floaty{from{transform:scale(1.06) translateY(1.5%)}to{transform:scale(1.06) translateY(-1.5%)}}
+@keyframes bob{0%,100%{transform:scale(1.05) translateY(0)}50%{transform:scale(1.05) translateY(-2%)}}
+@keyframes walk{from{transform:translateX(-45%)}to{transform:translateX(245%)}}
+@keyframes step{0%,100%{margin-bottom:0}50%{margin-bottom:1.2%}}
+@keyframes flyx{from{transform:translateX(-45%)}to{transform:translateX(270%)}}
+@keyframes flyy{from{margin-top:0}to{margin-top:9%}}
+@keyframes leap{0%{transform:translate(0,40%) rotate(10deg);opacity:0}12%{opacity:1}50%{transform:translate(60%,-55%) rotate(-12deg)}88%{opacity:1}100%{transform:translate(120%,40%) rotate(25deg);opacity:0}}
+.ani div{padding:10px 14px 14px}.ani b{font-size:22px}.ani p{margin:4px 0 8px;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--coral);color:#fff;margin-left:6px;vertical-align:3px}
+.ani .btn{min-height:48px;font-size:17px}
+
+/* topics */
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:14px 0 10px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:84px;padding:6px 4px;border-radius:16px;background:var(--card);font-weight:800;font-size:15px;border:3px solid transparent;text-align:center}
+.tab.on{border-color:var(--gold);background:#24447a}
+.tab img,.tab .ph{width:44px;height:44px;padding:0;border-width:2px;border-radius:10px;font-size:0}
+.panel{background:var(--card);border-radius:18px;padding:14px 16px}
+.panel h4{margin:0 0 6px;font-size:22px;color:var(--gold2)}
+.panel p{margin:0 0 8px;font-size:19px}
+.panel .miss{color:var(--soft);font-size:17px}
+.panel .hint{color:var(--soft);font-size:14px}
+.panel .extra{width:100%;max-width:360px;aspect-ratio:1;border-radius:14px;margin:6px 0 10px;object-fit:cover}
+.panel .ph.extra{font-size:14px}
+.panel .extra.story{max-width:100%;aspect-ratio:4/3}
+.cmp{display:flex;flex-direction:column;gap:10px}
+.crow{display:grid;grid-template-columns:clamp(110px,28vw,180px) minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:10px 12px;text-align:left}
+.crow .cpic{width:100%;aspect-ratio:1;border-radius:14px;object-fit:cover;font-size:13px;padding:6px}
+.crow .cpic small{font-size:11px;opacity:.8;overflow-wrap:anywhere}
+.panel .ph small{font-size:12px;opacity:.8}
+.crow b{font-size:19px}.crow p{margin:2px 0 0;font-size:17px}.crow .miss{color:var(--soft);font-size:15px}
+.crow .say{min-height:48px;min-width:48px;border-radius:50%;background:var(--bg2);font-size:20px}
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ctabs button{min-height:48px;padding:0 16px;border-radius:999px;background:var(--bg2);border:2px solid var(--line);font-weight:800}
+.ctabs button.on{background:var(--gold);color:#2b1d00;border-color:var(--gold)}
+.lang{display:flex;flex-direction:column;gap:8px}
+.lang a{display:flex;align-items:center;min-height:52px;padding:6px 16px;border-radius:14px;background:var(--bg2);text-decoration:none;font-weight:800;color:var(--ink)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 12px}
+.word{background:var(--bg2);border-radius:14px;padding:8px 12px}.word b{display:block;font-size:24px;color:var(--gold2)}.word small{color:var(--soft)}
+.lang a small{display:block;font-weight:400;color:var(--soft)}
+
+footer{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 50px;color:var(--soft);font-size:14px}
+
+/* passport */
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px;margin-bottom:12px}
+.stamp2{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:14px;color:var(--soft);text-align:center}
+.stamp2 .sc{width:72px;height:72px;border-radius:50%;border:3px dashed var(--line);display:grid;place-items:center;overflow:hidden;background:var(--bg2)}
+.stamp2 .sc img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1);opacity:.25}
+.stamp2.on{color:var(--gold2)}.stamp2.on .sc{border:3px solid var(--gold);transform:rotate(-8deg)}.stamp2.on .sc img{filter:none;opacity:1}
+.certbox{max-width:560px}
+.cert{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:linear-gradient(#1b3562,#0f2140);border:4px solid var(--gold)}
+.cert .certbg,.cert .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;border:0}
+.certin{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
+.certin h3{color:var(--gold2);font-size:clamp(24px,5vw,32px);margin:0 0 8px;line-height:1.2}.certin p{margin:4px 0;font-size:18px}
+.certin input{font:800 24px/1.2 var(--zh);text-align:center;background:transparent;border:0;border-bottom:3px solid var(--gold);color:var(--ink);width:min(80%,300px);padding:4px;min-height:44px}
+.certdate{color:var(--soft);font-size:15px!important}
+/* calm wander */
+.calmbtn{flex:none;min-height:44px;padding:0 16px;border-radius:999px;background:var(--gold);color:#2b1d00;font-weight:800}
+.calm{position:fixed;inset:0;z-index:12;background:#050d1e;color:var(--ink)}
+.cstage{position:absolute;inset:0;overflow:hidden}
+.cslide{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease}
+.cslide.on{opacity:1}
+.cslide>img,.cslide>.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
+.cslide.on>img{animation:kb 22s ease-in-out forwards}
+.cslide .scene{position:absolute;inset:0;aspect-ratio:auto}
+.cstage .sparks{position:absolute;inset:0;pointer-events:none}
+.cstage .sparks i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3c4;box-shadow:0 0 10px 4px rgba(246,213,142,.7);opacity:0;animation:twinkle 3s ease-in-out infinite}
+.ccap{position:absolute;left:0;right:0;bottom:96px;padding:16px max(4vw,16px);background:linear-gradient(transparent,rgba(5,13,30,.85));display:flex;flex-direction:column;gap:4px}
+.ccap b{font-size:clamp(26px,5vw,40px);color:var(--gold2)}.ccap span{font-size:18px;max-width:40em}
+.cbar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:rgba(5,13,30,.92)}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:rotate(-12deg);opacity:1}}
+.card .stamp{animation:pop .35s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">← 回首頁</a>
+  <button class="music" id="music" aria-pressed="false" title="原創配樂，不是族歌">🎵 音樂：關</button>
+  <a class="got" id="got" href="#cards" title="打開族群卡片或在聽聽猜猜答對，都會多認識一族">已認識 0 / 16 族</a>
+</header>
+
+<div class="hero">
+  <img class="art" data-art="tribes_hero.jpg" alt="兩個孩子站在山上，看著臺灣的山和海（插畫）">
+  <div class="txt">
+    <h1>臺灣 16 族小旅行</h1>
+    <p>臺灣有 16 個政府認定的原住民族。點一點、聽一聽，一族一族認識他們住在哪裡、有什麼特別的生活智慧。</p>
+  </div>
+</div>
+<nav class="jump" aria-label="跳到">
+  <button class="calmbtn" id="calmGo">🌙 慢慢逛</button><a href="#map">🗺 住在哪裡</a><a href="#cards">🃏 16 族卡片</a><a href="#passport">📘 探險護照</a><a href="#compare">🔍 16 族比一比</a><a href="#quiz">🎧 聽聽猜猜</a><a href="#animals">🦌 動物朋友</a>
+</nav>
+
+<main>
+<section id="map">
+  <h2>他們住在哪裡？</h2>
+  <p class="lead">先點一個地區，地圖會放大，再點那一族的小圖。小圖只是大概的位置，很多族的族人住得很廣，現在也有很多人住在城市。</p>
+  <div class="mapwrap">
+    <div class="map" id="mapbox">
+      <div class="stage" id="stage"><img data-art="taiwan_map.png" alt="臺灣地圖（插畫）"></div>
+      <button class="whole" id="whole" hidden>← 回到全臺灣</button>
+    </div>
+    <div>
+      <div class="regions" id="regions"></div>
+      <div class="rlist" id="rlist"></div>
+    </div>
+  </div>
+</section>
+
+<section id="cards">
+  <h2>16 族卡片</h2>
+  <p class="lead">每一族都有一個小故事。打開卡片先聽故事，再點下面的主題看服飾、房子、祭典……打開一張就蓋一個章，看看你能不能集滿 16 個。</p>
+  <div class="prog"><i id="progbar" style="width:0"></i></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="passport">
+  <h2>探險護照</h2>
+  <p class="lead">看完一族的卡片，或在聽聽猜猜答對，就會蓋上那一族的章。集滿 16 個章，就能拿到完成證書。</p>
+  <div class="stamps" id="stamps"></div>
+  <div class="row"><button class="btn" id="certBtn" hidden>🏅 看我的完成證書</button></div>
+</section>
+
+<section id="compare">
+  <h2>16 族比一比</h2>
+  <p class="lead">選一個主題，看看 16 族有什麼一樣、什麼不一樣。</p>
+  <div class="ctabs" id="ctabs"></div>
+  <p class="note" id="cnote"></p>
+  <div class="cmp" id="cmp"></div>
+</section>
+
+<section id="quiz">
+  <h2>聽聽猜猜</h2>
+  <p class="lead">一輪 10 題，每題都是不同的族，線索從服飾、房子、祭典、動物等主題隨機抽，每次玩都不一樣。想挑戰全部，就按「16 族全破」。答對的族群也會算進右上角的「已認識」。</p>
+  <div class="quiz" id="quizbox">
+    <div class="score" id="qscore">準備好了嗎？</div>
+    <div class="q" id="qtext">選一種玩法，我會念一句線索給你聽。</div>
+    <div class="row" style="justify-content:center">
+      <span class="row" id="qmodes" style="margin:0;justify-content:center"><button class="btn" id="qstart">開始 10 題</button><button class="btn ghost" id="qall">16 族全破</button></span>
+      <button class="btn ghost" id="qagain" hidden>🔊 再聽一次</button>
+    </div>
+    <div class="opts" id="qopts"></div>
+    <div class="fb" id="qfb"></div>
+    <button class="btn" id="qnext" hidden>下一題</button>
+  </div>
+</section>
+
+<section id="animals">
+  <h2>旅行的動物朋友</h2>
+  <p class="lead">前四位是故事裡陪伴小探險家的動物角色。後面八位是各族生活或傳說裡重要的動物，卡片上寫著是哪一族。</p>
+  <div class="animals" id="anis"></div>
+</section>
+</main>
+
+<footer>
+  <p>各族資料整理自<a href="https://www.cip.gov.tw/zh-tw/menu/data-list/6726E5B80C8822F9-info.html">原住民族委員會「臺灣原住民族簡介」</a>各族頁面（2026 年 12 月查閱），用孩子讀得懂的話重寫。每張卡片下面都有那一族的原民會頁面。</p>
+  <p>背景音樂是用程式做的原創配樂，模仿木鼓、竹子敲擊和口簧琴般的聲音，不是任何一族的族歌。想聽真正的族歌，請到<a href="https://web.klokah.tw/">族語E樂園</a>。</p>
+  <p>每族的小故事是為這個網站寫的原創故事，不是部落流傳的傳說；故事裡如果提到真正的傳說，會另外標明並寫出處。</p>
+  <p>頁面上的人物、動物和小物件都是插畫，只是示意，不是真實的文物照片，也不代表那一族的傳統服飾細節。</p>
+</footer>
+
+<div class="calm" id="calm" hidden>
+  <div class="cstage" id="cstage"></div>
+  <div class="ccap"><b id="ctitle"></b><span id="csub"></span></div>
+  <div class="cbar"><button class="btn ghost" id="cPause">⏸ 停下來</button><button class="btn" id="cNext">下一個地方 →</button><button class="btn ghost" id="cSay">🔊 聽故事</button><button class="btn ghost" id="cExit">離開</button></div>
+</div>
+
+<div class="veil" id="cert" hidden>
+  <div class="sheet certbox" role="dialog" aria-modal="true" aria-labelledby="certT">
+    <div class="cert" id="certCard"><img data-art="cert_bg.jpg" class="certbg" alt=""><div class="certin">
+      <h3 id="certT">臺灣 16 族小旅行<br>完成證書</h3>
+      <p>恭喜探險家</p><input id="certName" maxlength="12" placeholder="寫上你的名字" aria-label="名字"><p>認識了臺灣 16 個原住民族！</p><p class="certdate" id="certDate"></p></div></div>
+    <p class="hint">可以截圖存下來，送給家人看。</p>
+    <div class="row"><button class="btn ghost" id="certClose">關閉</button></div>
+  </div>
+</div>
+
+<div class="veil" id="veil" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sname" id="sheet"></div>
+</div>
+
+<script>
+{
+const CIP='https://www.cip.gov.tw/zh-tw/tribe/grid-list/';
+const Q='/info.html?cumid=8F19BF08AE220D65';
+const BOYS=['amis','atayal','bunun','paiwan','rukai','saisiyat','thao','tsou']; /* the cut pictures: these 8 are boys, the other 8 girls */
+const other=t=>`${t.id}_${BOYS.includes(t.id)?'girl':'boy'}.jpg`;
+const TAT=['atayal','truku','seediq'];
+const TATTXT={atayal:'以前泰雅族用紋面代表長大成人：女生要先學會織布，男生要證明自己的能力，才可以在臉上刺上紋路。',
+ truku:'以前太魯閣族人成年後才能紋面，女生的織布技巧要先得到長老肯定。紋面代表已經是能獨立的大人。',
+ seediq:'以前賽德克族男生多在下巴刺直條紋，女生多在臉頰刺斜線紋。男生要通過狩獵考驗、女生要織布和耕作得到長老肯定，才可以紋面。'};
+const MISS='原民會的介紹頁沒有寫到這一項，我們先不亂猜。';
+/* 每族資料：整理自原民會各族介紹頁（2026 年 12 月查閱），用孩子讀得懂的話重寫。null = 頁面沒寫 */
+const T=[
+ {id:'amis',keep:"打獵得到的山豬肉，會醃成醃肉 siraw，可以放比較久。",hunt:"介紹頁說傳統產業以農業和漁業為主。打獵得到的山豬肉，會醃成有名的 siraw。",millet:"以前豐年祭在小米收成以後舉行，後來種稻的人多了，改在稻米收割以後。",make:"用紙條上下交錯編一個小魚簍，就像藤編一樣。",now:"現在每年 7 月起，各部落會輪流舉辦豐年祭，在外地工作、讀書的族人都會回家團聚。",taboo:"以前漁撈祭捕到的魚，要先送給長輩品嚐，表示尊敬長輩，大家也互相幫忙、一起分享。",tstory:"我第一次跟著去漁撈祭，網子裡跳著亮晶晶的魚。我好想馬上咬一口烤魚，叔叔卻先把最大的那條送到老人家面前。「先請長輩吃，」叔叔說，「是他們教會我們捕魚的。」老人家笑著把魚分給大家，我覺得那天的魚特別好吃。",n:'阿美族',r:'東部',x:64,y:57,src:'DBADF0287998968BD0636733C6861689',where:'花蓮、臺東海邊的平原和丘陵，屏東也有族人。',
+  f:['豐年祭是感謝豐收的大節日，也是全部落團聚的時候。','男孩長大一點會進入「年齡階級」，大家按年紀分工，一起照顧部落。','會用藤編魚簍，用月桃葉編草蓆。'],obj:'藤編魚簍',
+  c:['我們的豐年祭，是感謝豐收的大節日。','男孩會進入年齡階級，按年紀分工照顧部落。'],
+  story:'今天爸爸帶我到海邊，把藤編的魚簍放進水裡，等小魚自己游進去。回家的路上，我聞到好香的味道，原來奶奶在煮石頭火鍋。奶奶說，再過不久就是豐年祭了，到時候在外地工作的族人都會回家，大家一起唱歌跳舞，感謝這一年的收成。我好想快點長大，跟哥哥們一起站進跳舞的隊伍裡。',
+  wear:'花蓮和臺東的傳統服裝不太一樣，從頭巾、上衣和裙子就看得出來。顏色喜歡用紅、黑、白、藍、綠。',
+  food:'主食是稻米，糯米在婚禮和重要的日子很重要。常吃各種野菜，還有石頭火鍋和醃肉（siraw）。',
+  house:'以前用茅草蓋長方形的房子，只有一個房間，屋裡用三塊石頭堆成爐灶。',
+  harvest:'豐年祭：稻米收成後舉行，各部落從 7 月開始輪流辦。祭典感謝神靈，也是年齡階級往上升一級的時候。',
+  ancestor:'介紹頁沒有寫專門的祖靈祭。每年 5、6 月有漁撈祭，祈求出海平安、捕到很多魚。',
+  boy:'男生十三、四歲左右進入集會所接受訓練，負責部落的各種事務。',girl:'以前是母系社會，家裡的財產和家族由媽媽傳給女兒，女性很重要。',
+  animal:'山豬：打獵得到的山豬肉，會做成有名的醃肉。',pattern:null,
+  jewel:'檳榔袋（又叫情人袋）是常背的小袋子。帽子上的裝飾，可以看出是領袖還是哪個年齡階級。',
+  song:'唱歌和跳舞常常一起，有人領唱、大家答唱。樂器有木鼓和木拍板。'},
+ {id:'atayal',keep:"有名的食物裡有醃肉，把肉醃起來保存。",hunt:"男生組成狩獵團體，到部落外的獵區打獵，常常要好幾天。以前規定不能越界到別人的獵區。",millet:"小米是主食之一，小米酒也很有名。祖靈祭在小米收割以後舉行。",make:"用紅色和白色的紙條交錯編一小塊「布」，試著排出菱形。",taboo:"以前播種祭時，家裡生起的火不能熄滅，也不向別家借火、不把火借出去，還要避免碰麻、針和砍植物。族人相信遵守祖訓 gaga，身體會健康、農作會豐收。",tstory:"播種祭那天，家裡的火一直燒著。隔壁阿姨來借火，媽媽笑著搖頭：「今天的火要自己照顧，不能借出去，也不能借別人的。」我問為什麼，媽媽說這是祖先留下的 gaga，大家用心遵守，小米就會長得好。我坐在火旁邊，認真地幫忙看著火。",n:'泰雅族',r:'北部',x:60,y:20,src:'8C87B4AF56B788EED0636733C6861689',where:'臺灣北部，中央山脈兩邊的山區。',
+  f:['很重視織布，女生從小就學織布。','從前用紋面代表長大成人。','部落入口有高高的望樓，可以看守，也可以聚會。'],obj:'木梭和手織布',
+  c:['我們部落的入口，有高高的望樓。','女生從小學織布，從前還用紋面代表長大成人。'],
+  story:'早上的山裡有霧，我揹著竹簍跟爺爺去看小米田。小米穗彎彎的，好像在跟我們鞠躬。爺爺說，等小米收割完，就要舉行祖靈祭，請祖先一起來分享。回到家，我看見姑姑坐在屋前織布，布上的菱形一個接著一個。姑姑笑著說：「傳說這些菱形是祖靈的眼睛，會一直看著你、保護你。」',
+  wear:'男生有額帶、胸兜和無袖長上衣；女生穿長袖短上衣和片裙。用白色貝珠縫成的貝珠衣，是結婚時很重要的聘禮。',
+  food:'主食有小米、黍、稻米和地瓜。有名的食物有小米酒、醃肉、馬告雞湯和山豬肉香腸。',
+  house:'有半穴木屋和平地竹屋兩種。屋裡有兩個火爐，一個煮飯、一個取暖。穀倉架得高高的，可以防潮、防老鼠。',
+  harvest:'有播種祭和收穫祭，由族長領袖主持。',
+  ancestor:'祖靈祭（maho）：小米收割後舉行，由領袖呼請祖先來享用祭品，祈求耕作和打獵都豐收。',
+  boy:'男生組成狩獵團體，到部落外的獵區打獵，常常要去好幾天。',girl:'女生從小學織布，織布的好壞代表一個人的能力。',
+  animal:null,pattern:'衣服正面常有菱形紋，傳說代表祖靈的眼睛，保佑族人。從前也用紋面代表成年。',
+  jewel:'貝珠衣：把白色的貝珠縫在背心上，平常珍藏，重要的時候才穿。',song:null},
+ {id:'paiwan',hunt:"以前主要種小米和芋頭，肉類多半靠打獵得到。",millet:"小米收穫祭是最重要的祭儀，收成後會拿一部分小米獻給祖靈。聚會喝酒前，大人會先彈一點酒敬祖先。",make:"用彩色黏土捏幾顆「琉璃珠」，請大人幫忙串成一條。",taboo:"以前聚會喝酒前，要先用右手食指沾一點酒，彈向地上獻給祖先。小米收成後，也要拿一部分到祖靈屋獻給祖靈。",tstory:"晚上大家聚在一起，爺爺拿起杯子，先用右手食指沾一點酒，輕輕彈向地上。我問：「爺爺，你在做什麼？」爺爺說：「先請祖先喝，祖先一直在看顧我們。」我也學著用手指沾一點水彈向地上，在心裡說：謝謝祖先。",n:'排灣族',r:'南部',x:36,y:80,src:'67E3CC5AE2F10A8BD0636733C6861689',where:'屏東和臺東，中央山脈南段的兩邊。',
+  f:['有名的「三寶」是古陶壺、琉璃珠和青銅刀。','有些部落用石板蓋房子。','五年祭時，大家相信祖靈每五年會回來看看子孫。'],obj:'一串琉璃珠',
+  c:['我們的三寶是古陶壺、琉璃珠和青銅刀。','五年祭的時候，相信祖靈每五年回來看大家。'],
+  story:'媽媽的木盒子裡收著一串琉璃珠，每一顆的顏色都不一樣，在太陽下閃閃發亮。我問媽媽：「為什麼要好好收著它？」媽媽說，琉璃珠是排灣族很珍貴的寶物，還有很多跟它有關的故事。晚上，我坐在石板屋前看星星，石板摸起來涼涼的。我在心裡想：等我長大，也要把今天聽到的故事說給別人聽。',
+  wear:'男生穿長袖短上衣配短裙，外面披長方形披肩；女生穿長衣配單片長裙。',
+  food:'主要種小米、旱稻、地瓜和芋頭，打獵得到肉類。',
+  house:'很多是石板屋，蓋在像樓梯一樣的平臺上。',
+  harvest:'小米收穫祭（masalut）：農事做完後舉行，是一年裡最重要的祭儀，也會選出明年要種的種子。',
+  ancestor:'五年祭：相信祖靈每五年會回到部落探望子孫。部落裡也有祭拜祖先的祖靈屋。',
+  boy:'男生擅長木雕和石雕。',girl:'女生負責織布。',
+  animal:'百步蛇：有些族人相信百步蛇是傳統領袖的祖先。琉璃珠的傳說也和蜻蜓有關。',
+  pattern:'常見百步蛇紋和雙頭蛇紋，刻在木雕和器物上。有些圖紋只有傳統領袖和貴族能用。',
+  jewel:'琉璃珠最珍貴，以前只有貴族能擁有。青銅刀代表權威和力量。',
+  song:'五年祭時，族人用歌舞讓祖靈開心。'},
+ {id:'bunun',hunt:"射耳祭就是祈求打獵和農作豐收的祭典，祭典前男生會上山打獵。同一個氏族一起擁有獵場。",millet:"冬天小米播種祭時，男生合唱〈祈禱小米豐收歌〉。家裡的小米倉是最神聖的地方，祭典前女生負責釀酒。",make:"和家人試試合唱：一個人唱低低的「嗚」，一個人唱高高的「啊」，聽聽聲音疊在一起。",now:"現在很多石板屋已經換成鋼筋水泥的房子，但〈祈禱小米豐收歌〉還是很有名，常在各地演唱。",taboo:"以前家裡的小米倉是最神聖的地方，外人不能進去；家裡右邊爐灶的火也不能熄滅，族人相信這樣出門打獵的家人才會平安。報戰功時也不可以說謊。",tstory:"我抱著球跑進屋裡，差點衝進小米倉，奶奶趕快拉住我：「小米倉是家裡最神聖的地方，不能讓外人進去，也不能亂跑。」奶奶指著右邊的爐灶，火正暖暖地燒著：「這個火也不能熄，它守護著出門打獵的家人。」我點點頭，幫奶奶添了一根小柴。",n:'布農族',r:'中部',x:49,y:54,src:'F39C8394699DD2D6D0636733C6861689',where:'中央山脈兩邊的高山，南投、高雄和花東都有。',
+  f:['〈祈禱小米豐收歌〉是有名的「八部合音」，很多人一起唱出好幾層聲音。','射耳祭是一年裡最大的祭典。','傳統家屋是用板岩蓋的石板屋。'],obj:'一束小米',
+  c:['我們唱的祈禱小米豐收歌，叫做八部合音。','一年裡最大的祭典是射耳祭。'],
+  story:'冬天到了，正是小米播種的時候。部落的男生們圍成一個圓圈，準備唱〈祈禱小米豐收歌〉。一開始聲音很小，接著一層一層疊上去，像山谷裡吹過的風。我站在旁邊，連呼吸都放輕了，覺得整座山都在聽。爸爸說，這首歌是在祈禱小米長得好。我偷偷跟著哼，也在心裡許願：明年的小米，要又高又飽滿。',
+  wear:'男生的衣服常用獸皮，有皮帽、皮袖套和無袖長上衣；女生穿苧麻做的窄袖長衣和長裙。',
+  food:'以前種小米、玉米和地瓜，現在多吃稻米和地瓜。樹豆是很重要的配菜。',
+  house:'用板岩蓋的石板屋最有特色，房子低低的、窗戶很少。',
+  harvest:'射耳祭：4、5 月間舉行，是全年最大的祭典，祈求打獵和農作都豐收。',
+  ancestor:null,
+  boy:'祭典前，男生上山打獵做準備。',girl:'祭典前，女生負責釀酒。',
+  animal:'起源的傳說裡有一隻 Naihai 蟲，會把糞便滾成一顆球。',
+  pattern:'男生長背心背面的「百步蛇背脊寬邊菱形紋」最醒目。',
+  jewel:'男生的服裝裡有掛在胸前的飾袋。',
+  song:'〈祈禱小米豐收歌〉以八部合音聞名，每年 11 到 12 月小米播種祭時，由家裡的男生合唱。'},
+ {id:'puyuma',hunt:"男生在會所練習打獵，大獵祭和男生長大成人有關。",millet:"小米收穫祭以家族為單位舉行 3 到 7 天，慶典時會吃月桃小米。",make:"用花草或色紙編一個花環，送給你想謝謝的人。",taboo:"以前耕作、收割和打獵之前，都要先告訴神靈，表示尊重；跳舞時也要照自己的年紀和身分跳該跳的舞步。",tstory:"叔叔要上山打獵前，先在門口安靜地站了一下。我問他在想什麼，叔叔說：「我在告訴神靈我要出門了，這是尊重。」種田、收割之前，大人也會這樣做。後來我要去朋友家玩，也先跟媽媽說一聲，媽媽說我學得真快。",n:'卑南族',r:'東部',x:53,y:72,src:'913F9B9D35D49AC3D0636733C6861689',where:'臺東平原，靠近山邊的地方。',
+  f:['年祭在舊年尾、新年頭舉行，是最盛大的活動。','男孩會在少年會所接受訓練，學習勇敢。','祭典時會編花環，送給族人和客人。'],obj:'祭典花環',
+  c:['祭典時我們會編花環，送給族人和客人。','男孩在少年會所訓練膽量，年祭在舊年尾新年頭。'],
+  story:'我和姊姊一大早就去採花，黃色、橘色的小花配上綠葉，編成一個圓圓的花環。姊姊說，卑南族在祭典的時候，會把花環送給族人和客人，收到的花環越多，代表朋友越多。我把第一個花環戴在奶奶頭上，奶奶笑得眼睛都瞇成一條線。我又趕快去採花，因為我想送給每一個我喜歡的人。',
+  wear:'用麻做衣服，用紅、黃、綠配上黑、白，織出菱形的花紋。青年的衣服最華麗。',
+  food:'主食是小米、旱稻、地瓜和芋頭。慶典時會吃月桃小米和糯米粿粽。',
+  house:'住屋是茅草屋頂、竹片牆壁的長方形房子。男子會所是架得高高的房子。',
+  harvest:'小米收穫祭：以家族為單位舉行 3 到 7 天。最盛大的是年祭，在舊年尾、新年頭舉行。',
+  ancestor:'每年 4 月，祭司和女巫師帶族人到祖先登陸的地方祭祖。',
+  boy:'男生在會所練習打獵和賽跑，大獵祭也和成年有關。',girl:'婦女組成除草團，3 月完工後辦慶祝活動，還有自己的工作歌。',
+  animal:'猴子：少年的猴祭和猴子有關，現在改用草紮的猴子。',
+  pattern:'織品上有菱形紋，還有十字繡的花形紋。',
+  jewel:'花環最重要，收到越多代表朋友越多。盛裝時男生可以戴琉璃珠或銀飾。',
+  song:'歌謠好聽又會說故事。舞蹈有猴祭舞步和盾牌舞步，婦女除草慶典會敲銅罄。'},
+ {id:'rukai',keep:"把芋頭曬成芋頭乾，冬天再加菜、加肉煮成粥。",hunt:"打獵是男生的工作，以前獵到野生動物才算成年；獵到五、六頭公山豬，才可以戴象徵勇士的百合花。",millet:"小米收穫祭是最重要的祭典。喜慶時會做小米糕。",make:"畫一朵白色的百合花，跟家人說說你覺得什麼是「好品德」。",now:"現在的豐年祭多辦一到三天，重點是部落團圓和分享文化。",taboo:"以前百合花不能隨便戴：男生要打獵有好表現，女生要經過配花儀式，大家同意了才可以戴。熊鷹羽毛頭飾只有大傳統領袖能戴。",tstory:"哥哥頭上戴著一朵白色百合花，大家都為他鼓掌。我也好想戴，媽媽輕輕說：「百合花不能隨便戴，哥哥是靠努力和好品德，大家才同意他戴的。」我看著哥哥的笑臉，決定也要當一個勇敢又善良的人。",n:'魯凱族',r:'南部',x:37,y:71,src:'409F703B4E592A82D0636733C6861689',where:'中央山脈南段兩邊的山地。',
+  f:['百合花代表品德好、純潔，能不能配戴有很多講究。','石板屋冬天暖、夏天涼。','小米收穫祭是感謝豐收最重要的祭典。'],obj:'百合花',
+  c:['百合花對我們很重要，代表品德好、純潔。','我們的石板屋冬暖夏涼。'],
+  story:'我捧著一籃芋頭走過石板路，奶奶要把芋頭曬成芋頭乾，冬天加菜煮成熱熱的粥。路邊開著一朵白色的百合花，我伸手想摘，奶奶輕輕搖頭：「在我們魯凱族，百合花代表品德好、心很乾淨，能戴上它是很光榮的事。」我把手收回來，決定先當一個認真幫忙的人，也許有一天，我也能得到屬於自己的百合花。',
+  wear:'衣服用棉麻做，底色多是黑色，再用紅、黃、綠刺繡。圖案依照身分有不同限制。',
+  food:'傳統主食是地瓜和芋頭，芋頭乾常加菜和肉煮成粥。喜慶時會做小米糕。',
+  house:'很多部落用石板蓋石板屋，冬暖夏涼；東魯凱群用木頭和竹子蓋房子。',
+  harvest:'小米收穫祭最重要，在小米收成後舉行。也有豐年祭，現在多辦一到三天。',
+  ancestor:'萬山部落的祖靈祭（molapangolai）每四年舉辦一次，祈求族人平安健康。',
+  boy:'男生負責打獵，以前要獵到野生動物才算成年。',girl:'女生在工作小屋裡織布。',
+  animal:'百步蛇：和祖靈的傳說有關。山豬是打獵的主要對象。',
+  pattern:'百步蛇是常見的圖騰。太陽、人頭、陶壺等圖案屬於傳統領袖。',
+  jewel:'百合花代表品德好、純潔。熊鷹羽毛頭飾屬於大傳統領袖。',song:null},
+ {id:'tsou',hunt:"男生在會所庫巴接受打獵訓練。山豬、水鹿和山羊是重要的肉類，同一個氏族一起擁有獵場。",millet:"小米收穫祭（homeyaya）感謝小米神。禁忌之屋裡的聖粟倉，是小米女神暫住的地方。",make:"請大人拿一段竹子給你看，數數看有幾節。竹筒飯就是放在一節裡烤的。",taboo:"以前禁忌之屋裡的聖粟倉，是小米女神暫住的地方，不能在那裡煮魚。同一個氏族的人也不能結婚。",tstory:"我拿著剛抓到的小魚，想拿去禁忌之屋烤。爸爸趕快叫住我：「那裡是小米女神住的地方，不可以煮魚喔。」我嚇了一跳，趕快把魚拿到外面的火塘。爸爸摸摸我的頭說：「知道規矩，就是尊重。」",n:'鄒族',r:'中部',x:38,y:51,src:'AE6EE12F5F284D59D0636733C6861689',where:'嘉義阿里山鄉，還有南投信義鄉。',
+  f:['男子會所叫「庫巴」，是男生學習文化、練習打獵的地方。','竹筒飯：把泡過水的糯米放進桂竹裡烤熟。','重要祭典有小米收穫祭和凱旋祭（mayasvi）。'],obj:'竹筒飯',
+  c:['我們的男子會所叫庫巴。','把糯米放進桂竹裡烤，就是我們的竹筒飯。'],
+  story:'阿里山的雲海像一床白白的棉被。今天，叔叔第一次帶我走到庫巴，那是男生學習的地方，房子高高地架在柱子上。叔叔教我認山上的路，還教我分辨動物的腳印。中午我們吃竹筒飯，把竹子剖開的時候，糯米的香味一下子跑出來。我一口接一口，覺得自己今天又長大了一點點。',
+  wear:'男生穿皮衣，戴插著老鷹、帝雉羽毛的獸皮帽，代表勇敢；女生有黑色頭巾、胸兜和長裙。',
+  food:'種小米、旱稻、地瓜和芋頭，肉類多來自打獵。竹筒飯很有名。',
+  house:'家屋用竹子和茅草蓋，中間有火塘。男子會所「庫巴」是架高的房子。',
+  harvest:'小米收穫祭（homeyaya）：小米收割後舉行，感謝小米神，也讓家族更團結。',
+  ancestor:'介紹頁沒有寫祖靈祭。另一個重要祭典是凱旋祭（mayasvi），祭拜天神和軍神，紀念過去的歷史。',
+  boy:'男生在庫巴學習文化，接受打獵的訓練。',girl:null,
+  animal:'山豬、水鹿和山羊是重要的肉類來源。捕到山豬的人可以戴山豬牙做的臂飾。',pattern:null,
+  jewel:'有銅手環和山豬牙臂飾，帽子會用珠子和貝殼片裝飾。',
+  song:'凱旋祭時，大家圍成一個圓圈唱迎神曲。'},
+ {id:'saisiyat',keep:"代表食物裡有生醃肉，把肉醃起來保存。",millet:"小米是主食之一，代表的食物還有米糕和糯米酒。",make:"用紙條編一個小揹籃，數一數用了幾條紙條。",taboo:"以前出遠門、在山上過夜之前，要先用酒和肉祭祀祖靈，族人相信祖靈會保護大家。同一個氏族的人不能結婚。",tstory:"爺爺要去山上過夜，出發前先擺了酒和肉，安靜地說了一些話。我問爺爺在跟誰說話，爺爺說：「跟祖先說我要出門了，請他們保護我。」第二天爺爺平安回來，還帶回一籃竹筍。我想，祖先一定有聽到。",n:'賽夏族',r:'北部',x:49,y:21,src:'8DF9561F4FCC6AF4D0636733C6861689',where:'新竹縣和苗栗縣交界的山區和平地。',
+  f:['最有名的祭典是巴斯達隘（矮靈祭），每兩年小祭、每十年大祭。','祭典會用到臀鈴和舞帽。','擅長竹藤編，代表的器物是雙肩揹籃。'],obj:'雙肩揹籃',
+  c:['我們的巴斯達隘，每兩年小祭，每十年大祭。','我們住在新竹和苗栗交界的地方。'],
+  story:'爺爺坐在門口編揹籃，竹片在他手裡轉呀轉，一下子就有了籃子的形狀。我也想試試看，可是我的竹片老是跑掉。爺爺笑著說：「慢慢來，手會越來越懂竹子。」爺爺告訴我，賽夏族最有名的祭典是巴斯達隘，每兩年有小祭，每十年有大祭，跳舞的時候，臀鈴會跟著腳步叮叮作響。我扳著手指頭數，下一次一定要好好看。',
+  wear:'衣服用麻布做，常用白、紅、黑三色，白色當底、紅色畫圖案。',
+  food:'主食有稻米、小米、地瓜和芋頭。代表的食物有米糕和糯米酒。',
+  house:'用竹子蓋房子，屋頂鋪竹片或茅草，火塘在進門的正中間。',
+  harvest:'介紹頁只提到豐收慶典，沒有細說。最有名的是巴斯達隘（矮靈祭），每兩年小祭、每十年大祭。',
+  ancestor:'祖靈祭一年兩次，在春天和秋天，由長老向東方獻祭。',
+  boy:'男生傳承竹、藤編的技術。',girl:'女生負責織布，用紅、黑、白三色交織。',
+  animal:'巴斯達隘的主角是傳說中的「達隘」（矮人），不是動物。',
+  pattern:'織布上是幾何紋，常見菱形紋和線條紋。舞帽的布旗上有星星、月亮和花草。',
+  jewel:'傳統飾品用貝殼、骨頭和竹子做，現在也加上鈕扣和亮片。',
+  song:'巴斯達隘時族人唱歌跳舞，臀鈴會隨著舞步發出聲音。'},
+ {id:'tao',keep:"把飛魚曬成飛魚乾，在飛魚季以後慢慢吃；終食祭那天是最後一次吃飛魚乾。",hunt:"達悟族主要是捕魚，不是打獵。男生負責捕飛魚，要照曆法和規矩來捕。",millet:"小米收成、飛魚季結束時舉行收穫祭，大家一起搗小米，平均分享收穫。",make:"用紙摺一艘小船，在船頭和船尾畫上圓圓的「船之眼」。",taboo:"以前飛魚不能和其他魚、貝類或螃蟹一起煮。傳說祖先曾經這樣煮來吃，身上長了瘡，後來黑翅膀飛魚教族人要敬重飛魚、照曆法捕魚。",tstory:"媽媽把飛魚和螃蟹分開放，我問為什麼不一起煮。媽媽說了一個傳說：很久以前，祖先把飛魚和貝類、螃蟹一起煮，吃了身上長出瘡；後來黑翅膀飛魚出現，教族人要敬重飛魚、分開煮。我看著鍋裡的飛魚，小聲地說：謝謝你們。",tlegend:"故事裡「黑翅膀飛魚教族人敬重飛魚」是達悟族的傳說，原民會的雅美族介紹頁有記載；其他部分是原創。",n:'達悟族',a:'官方名稱是雅美族',r:'蘭嶼',x:78,y:91,src:'5839F78F6C869EE4D0636733C6861689',where:'臺東外海的小島：蘭嶼。',
+  f:['「達悟」的意思是「人」。','大船用很多塊木板拼成，船頭船尾畫著同心圓的「船之眼」。','飛魚來的季節，有一連串跟飛魚有關的祭典。'],obj:'拼板舟',
+  c:['我們的大船上畫著船之眼。','飛魚來的季節，有很多跟飛魚有關的祭典。'],
+  story:'爸爸的船停在海邊，船頭和船尾高高翹起，兩邊畫著圓圓的「船之眼」。爸爸說，船之眼會幫船看路，也會保護出海的人。飛魚的季節到了，男生們出海捕飛魚，媽媽和我到田裡照顧水芋頭。傍晚，我捧著剛挖出來的芋頭跑到海邊，正好看見爸爸的船回來了，船上閃著一片銀色的飛魚。',
+  wear:'用麻和香蕉葉等植物纖維做衣服，平常是單色。重要儀式時，男生戴銀盔或藤盔，女生戴八角禮帽。',
+  food:'主食是芋頭和地瓜，配魚、蟹、螺和海藻。魚分成「好魚」和「壞魚」，男生和女生吃的不一樣。',
+  house:'主屋蓋在地底下，只露出屋頂。涼臺架得高高的，用來休息、做漁網。',
+  harvest:'收穫祭：小米收成、飛魚季結束時舉行，會搗小米。飛魚季也有好幾個和飛魚有關的祭典。',
+  ancestor:'介紹頁沒有寫祖靈祭。祈年祭時，主祭會向「天上的祖父」獻上供品，祈求豐收和健康。',
+  boy:'男生負責捕飛魚和造船。',girl:'女生負責種水芋頭、地瓜和小米，農事經驗由女性一代一代傳下去。',
+  animal:'飛魚：傳說黑翅膀的飛魚，曾經教族人怎麼吃飛魚。',
+  pattern:'船身刻著同心圓的「船之眼」、人形紋和波浪紋。',
+  jewel:'男生有金色胸飾、銀盔和銀手環；女生有銀手環、耳環和胸飾。',
+  song:'有禮歌對唱，大家可以唱一整個晚上。介紹頁也列出了甩髮舞。'},
+ {id:'thao',keep:"捕到的魚和蝦，會醃起來保存。",hunt:"男生打獵和捕魚。農曆 7 月有狩獵祭，祈求獵物豐收。",make:"用兩根筷子輕輕敲桌子，跟著「咚、咚、咚」敲出杵音的節奏。",now:"以前用來舂米的杵音，現在變成了大家都能欣賞的表演。",taboo:"以前祖靈祭的歌很神聖，平常不能隨便唱。狩獵祭吃完的雞骨頭要丟進水溝讓水流走，族人相信獵狗吃了會變懶惰，追不到獵物。",tstory:"狩獵祭吃完雞肉，女祭司把骨頭丟進水溝，讓水把骨頭帶走。我問：「為什麼不給小狗吃？」她笑著說：「族人相信，獵狗吃了會變懶，追不到獵物。」我抱著家裡的小狗說：「那你要當一隻勤勞的好狗狗喔！」",n:'邵族',r:'中部',x:44,y:42,src:'3343FD21497CA007D0636733C6861689',where:'南投縣日月潭一帶。',
+  f:['2001 年成為政府認定的第 10 個原住民族。','杵音：用木杵敲出的聲音，原本是舂米去殼的工具。','從前用整棵樹挖空做成獨木舟。'],obj:'木杵',
+  c:['我們住在日月潭邊，杵音是我們的聲音。','2001 年，我們成為第 10 個原住民族。'],
+  story:'日月潭的早上亮晶晶的。遠遠傳來「咚、咚、咚」的聲音，那是杵音！大人用木杵敲出好聽的節奏，以前木杵是用來舂米的。爸爸跟我說了一個邵族的傳說：很久以前，祖先追著一隻白鹿，一路追到了日月潭，看見這裡又美、又有好多魚，就住了下來。我看著湖面，好像也看見一隻白鹿輕輕跑過去。',
+  legend:'故事裡「祖先追白鹿來到日月潭」是邵族的傳說，原民會的邵族介紹頁有記載；其他部分是原創。',
+  wear:'男生有皮帽、胸掛、腰裙、長套褲和皮鞋；女生有頭巾、有袖上衣、胸衣和腰裙。',
+  food:'主食是旱稻和水稻，還有地瓜、芋頭、花生和玉米。捕到的魚蝦會醃起來保存。',
+  house:'傳統家屋是長方形，屋頂蓋蓁草，外牆用剖開的竹子編成兩層。',
+  harvest:'介紹頁沒有寫豐年祭。農曆 7 月有狩獵祭，祈求獵物豐收。',
+  ancestor:'祖靈祭：農曆 8 月舉行，是一年裡最熱鬧莊嚴的祭典，會搭起祖靈屋。',
+  boy:'男生打獵和捕魚，以前用整根樹幹挖空做成獨木舟。',girl:'女祭司負責祭拜祖靈籃、主持祭典。舂石音的儀式裡，婦女會敲打木杵。',
+  animal:'白鹿：傳說祖先追著白鹿來到日月潭。白鰻也很重要，祭典會做鰻魚形狀的麻糬。',
+  pattern:'「達戈紋」布是用麻線加上狗毛織成的，很早就很有名。衣服上多是幾何花紋。',
+  jewel:'女生戴用花草做的頭冠；男生有頭飾和胸掛。',
+  song:'杵音是有名的表演。祖靈祭的晚上，族人在祖靈屋前唱歌跳舞。'},
+ {id:'kavalan',hunt:"男生在每年 10 月到隔年 3 月打獵，出發前先祭祀，請山神保佑。",make:"請大人幫忙剝開一小段香蕉皮，看看裡面一條一條的纖維。",now:"現在族人還保留著用香蕉絲編織的技術。",taboo:"介紹頁沒有寫明確的禁忌。以前的規矩是：出發打獵前要先祭祀，祈求山神保佑豐收。",tstory:"叔叔們要上山打獵了，出發前大家先祭祀，請山神保佑。我在旁邊安靜地看，叔叔說：「山給我們食物，我們要先謝謝山。」我想起每天吃飯前，阿嬤也會說謝謝。原來，說謝謝是一件很重要的事。",n:'噶瑪蘭族',r:'東部',x:68,y:47,src:'7088C08FB51F3383D0636733C6861689',where:'原本住在宜蘭的蘭陽平原，後來很多族人搬到花蓮、臺東。',
+  f:['會用香蕉絲編織布料，這門技術到現在還保留著。','從前住在高架的房子，可以隔開蛇和老鼠。','2002 年成為政府認定的原住民族。'],obj:'香蕉絲線團',
+  c:['我們會用香蕉絲來織布。','我們原本住在宜蘭的蘭陽平原。'],
+  story:'你知道香蕉樹除了香蕉，還能做什麼嗎？阿嬤把香蕉樹的莖剖開，抽出細細的絲，曬乾以後就能織成布。我學著把香蕉絲搓成線，搓了好久，手都酸了。阿嬤說，這是噶瑪蘭族很特別的手藝，做成的衣服夏天穿起來很涼快。我摸著剛織好的一小塊布，覺得它好像帶著海風的味道。',
+  wear:'用香蕉絲織的方布很有特色，夏天穿很涼快。新娘結婚時穿織花長衣、綴珠垂鈴腰裙，戴頭飾。',
+  food:'種地瓜、芋頭、水稻和陸稻，也會到海邊採海菜和貝類。',
+  house:'早期住在架高的干欄式房子，可以隔開蛇和老鼠。部落外圍種竹林擋風。',
+  harvest:'豐年祭（gataban）：感謝上天、神靈和祖靈保佑豐收，大家盛裝圍著長老唱歌跳舞。',
+  ancestor:'新年前夕有祭祖儀式（palilin），祈求來年順利；海祭時在海邊祭祀祖靈。',
+  boy:'男生在 10 月到隔年 3 月打獵；海祭時，青年帶著漁具捕魚蝦。',girl:null,
+  animal:'每年 4 到 9 月刺桐花開的時候捕飛魚。打獵的獵物有果子狸、水鹿和山豬。',
+  pattern:'以前的結婚服飾上，用紅、藍、黃色織出菱形、米字和花葉的紋路。',
+  jewel:'有綴珠垂鈴腰裙、頭飾、背袋和檳榔袋。',
+  song:'歌謠分成儀式、工作休閒和社會歌謠，常常邊唱邊跳。'},
+ {id:'truku',hunt:"以前男生要會打獵，獵到山豬被看成是祖靈給的祝福。",millet:"小米是主食。祖靈祭在小米收割後，用酒和小米糕供奉祖靈。",make:"把橡皮筋套在空盒子上撥一撥，聽聽看，像不像口簧琴的聲音？",now:"現在辦婚禮或重要的喜事時，族人還是會殺豬一起吃、供祭祖靈。",taboo:"以前要遵守祖訓 gaya，族人相信違反會讓祖先降下災禍。祖靈祭結束後，吃不完的供品不帶回家，離開時跨過火堆、不回頭。",tstory:"祖靈祭結束了，大家把沒吃完的供品留在原地，跨過火堆往回走。我想回頭看一眼，姑姑輕輕拉住我的手：「不要回頭，這表示我們和祖靈好好道別了。」我抬頭看著滿天星星，在心裡跟祖先說：明年見。",n:'太魯閣族',r:'東部',x:68,y:33,src:'F0736660B8023670D0636733C6861689',where:'花蓮縣，和平溪到太平溪之間的山腳下。',
+  f:['2004 年成為政府認定的原住民族。','女生的織布技藝叫 tminun。','有特別的傳統樂器：木琴和口簧琴。'],obj:'口簧琴',
+  c:['我們有木琴和口簧琴這兩種樂器。','2004 年，我們成為政府認定的原住民族。'],
+  story:'峽谷裡的河水嘩啦啦地唱著歌。我抱著地瓜走回家，聽見屋子裡傳來「咚咚、叩叩」的木琴聲，原來是叔叔在叫大家來吃飯。吃完飯，姑姑拿出口簧琴，輕輕一拉，聲音像小蟲在說悄悄話。姑姑說，以前的人會用口簧琴，說出心裡不好意思說的話。我也想學，把心裡的話彈給媽媽聽。',
+  wear:'衣服以白色為主，有很多變化的菱形花紋。貝珠衣是領袖、族長或勇士的貴重禮服。',
+  food:'主食是小米、玉米和地瓜，配上打獵和捕魚得到的肉和魚。',
+  house:'南投老家是半穴居的木屋，用石板蓋屋頂；搬到花蓮後住竹屋。',
+  harvest:'介紹頁沒有寫收穫祭的名稱。祖靈祭在小米收割後舉行。',
+  ancestor:'祖靈祭（mgay bari）：小米收割後，用酒、小米糕和農作物供奉祖靈，由長老呼請祖靈享用。',
+  boy:'男生要會打獵，也會捕魚。',girl:'女生織布（tminun），以前要學會織布才能紋面、結婚。',
+  animal:'山豬：獵到山豬被看成是祖靈給的祝福。',
+  pattern:'菱形花紋代表祖靈的眼睛，有保護族人的意思。',
+  jewel:'貝珠衣和貝珠裙，用圓柱形的白色貝珠縫在衣服上。',
+  song:'木琴可以召喚親友來吃飯，也能伴奏跳舞；口簧琴用來表達心意。'},
+ {id:'sakizaya',hunt:"花蓮平原有候鳥停留，族人以前有捕鳥的習俗，也會捕撈魚和貝類。",millet:"豐年祭（kailisinan）在小米收成以後舉行，感謝創造之神。",make:"找出暗紅色和土金色的色紙，拼貼出一件你設計的衣服。",now:"2007 年成為政府認定的原住民族後，族人努力把文化找回來，現在的傳統服飾就是那時重新設計的。",taboo:"以前豐年祭特別的舞步，只在祭典時跳，因為比平常的舞更莊嚴。唱歌時，年輕人要跟著長輩答唱，表示尊敬長輩。",tstory:"豐年祭的時候，大家跳著好看的舞步。我在家也想跳給弟弟看，奶奶說：「這些舞步只在祭典時跳，因為它很莊嚴。」奶奶改教我一首歌，她唱一句，我答一句。奶奶說，年輕人跟著長輩答唱，就是表示尊敬。",n:'撒奇萊雅族',r:'東部',x:71,y:41,src:'588FAD20D4E16D65D0636733C6861689',where:'奇萊平原，差不多是現在的花蓮市一帶。',
+  f:['2007 年成為政府認定的原住民族。','火神祭是紀念祖先歷史的祭典，也讓族人更團結。','服飾以暗紅色和土金色為主，每種顏色都有意思。'],obj:'茅草家屋',
+  c:['我們的服飾是暗紅色和土金色。','我們住在奇萊平原，就是現在的花蓮市一帶。'],
+  story:'花蓮的平原上開滿了花，我提著籃子、背著小小的檳榔袋去採花。媽媽說，撒奇萊雅族的衣服是暗紅色和土金色，每一種顏色都有它的意思。今天大家在為豐年祭做準備，有人整理場地，有人準備小米。我把採來的花放進籃子，想像自己穿上暗紅色衣服、站在大家中間的樣子，心裡怦怦跳。',
+  wear:'有帽飾、上衣、背心、綁腿和檳榔袋，以暗紅色和土金色為主。現在的服飾是族人在復振文化時重新創作的。',
+  food:'主要吃小米和水稻，也有採來的野菜、打獵的獸肉和魚貝。',
+  house:'用竹木和茅草蓋主屋，旁邊另外搭副屋，用來煮飯和放東西。',
+  harvest:'豐年祭（kailisinan）：小米收成後舉行，感謝創造之神保佑收成。',
+  ancestor:'火神祭：紀念 1878 年犧牲的祖先和領袖夫婦，會招喚祖靈並獻上供品。',
+  boy:'男生負責蓋房子；年齡階級的成員要分擔防衛和勞動。',girl:null,
+  animal:'花蓮平原有候鳥停留，族人以前有捕鳥的習俗。',pattern:null,jewel:null,
+  song:'祭典歌謠常常由一個人領唱、大家答唱，輪流交替。'},
+ {id:'seediq',keep:"打獵得到的肉，用煙燻烤過，可以保存很久。",hunt:"打獵多是男生的工作，在農閒時上山。打到的肉會燻烤，可以保存很久。",millet:"小米是主要的作物之一，祖靈祭在小米收割以後舉行。",make:"用白色和紅色的毛線編一條小手環。",now:"現在辦婚禮、喪事或慶祝時，族人還是會殺豬一起吃（masuw）、供祭祖靈。",taboo:"以前要遵守祖訓 gaya，族人相信一個人違反規則，會影響整個團體，所以大家都小心遵守。祖靈祭結束後跨過火堆、不回頭，表示和祖靈分開。",tstory:"奶奶說，祖先留下的 gaya，就像一條看不見的線，把大家連在一起。一個人做錯事，會影響整個團體，所以大家都會小心遵守。我想起上次弄壞同學的鉛筆，後來去跟他道歉。奶奶點點頭說：「這就是 gaya 想教我們的事。」",n:'賽德克族',r:'中部',x:54,y:38,src:'F35F3EBC7CE2E1BCD0636733C6861689',where:'臺灣中部和東部，發源地在南投仁愛鄉。',
+  f:['2008 年成為政府認定的原住民族。','女生用白苧麻織布，男生編揹籃、網袋和漁網。','生活要遵守祖訓，叫做 gaya。'],obj:'苧麻線團',
+  c:['我們的祖訓叫做 gaya。','女生用苧麻織布，男生編揹籃和漁網。'],
+  story:'奶奶坐在屋子裡織布，白白的苧麻線在她手裡，慢慢變成一條一條紅色的花紋。奶奶說，以前賽德克族的女生都要學會織布。我問：「那男生呢？」奶奶指指窗外，叔叔正在編揹籃和網袋。晚上，奶奶跟我說起 gaya，那是祖先留下來的規範，告訴大家要怎麼好好生活。我把這個詞悄悄記在心裡。',
+  wear:'用苧麻做衣服，紅色是最大的特色。男生穿帶紅條紋的白色長衣；女生穿紅色條紋上衣配單片長裙。',
+  food:'種地瓜、芋頭、小米和黍。打獵得到的肉會燻烤，可以放很久。',
+  house:'有一半蓋在地下的半穴式木屋（南投較多），也有竹屋（東部較多）。屋裡有兩個火爐。',
+  harvest:'介紹頁沒有寫收穫祭。農事和打獵的祭儀，都會感謝祖靈。',
+  ancestor:'祖靈祭：小米收割後舉行。結束時跨過火堆、不回頭，表示和祖靈分開。',
+  boy:'男生做比較粗重的工作和打獵，也編揹籃、網袋和漁網。',girl:'女生用白苧麻織布，做成衣服、衣飾和被單。',
+  animal:'飛鼠、山豬和水鹿是打獵的動物。介紹頁沒有寫傳說中的動物。',
+  pattern:'紋面是成年的標誌：男生在下巴、女生在臉頰。日本時代被禁止，現在已經沒有了。',
+  jewel:'長袖上衣的下擺會縫上小銅鈴。',song:null},
+ {id:'hlaalua',hunt:"男生擅長打獵，還會把獸皮揉軟，做成皮衣和皮帽。",millet:"小米的祭儀有收穫前祭、嚐新祭和收藏祭。小米也可以做年糕。",make:"做一個紙陀螺：在圓形厚紙片中間插一根牙籤，轉轉看能轉多久。",taboo:"以前聖貝祭當天，家裡養的動物要關好、綁好，小孩不能闖進祭儀場，參加的人衣服要穿整齊、綁緊。",tstory:"聖貝祭要開始了，大人忙著把豬和雞關好、綁好。爸爸說：「祭典當天，動物和小孩都不能闖進祭場。」我把衣服的帶子綁得緊緊的，乖乖站在場外遠遠地看。我想，長大以後，我也要好好參加聖貝祭。",n:'拉阿魯哇族',r:'南部',x:40,y:62,src:'DE7E75BDD1F53F90D0636733C6861689',where:'高雄市桃源區和那瑪夏區。',
+  f:['最大的祭典是聖貝祭，每兩、三年舉行一次。','擅長揉皮，會做皮衣、皮帽和皮褲。','有口簧琴、弓琴，還有陀螺這些童玩。'],obj:'木頭陀螺',
+  c:['我們最大的祭典是聖貝祭。','我們很會揉皮，做皮衣和皮帽。'],
+  story:'我揹著小米走回家，路上爺爺說了一個傳說：很久以前，族人要和太陽談一件很重要的事，是一隻公雞去幫忙，最後竟然談成功了！所以族人很感謝公雞。回到家，我看見家裡的公雞抬頭「喔喔喔」地叫，好像在說：「那是我的祖先喔！」我忍不住笑出來，拿了一把小米給牠吃。',
+  legend:'故事裡「公雞幫族人和太陽談判成功」是拉阿魯哇族的傳說，原民會的拉阿魯哇族介紹頁有記載；其他部分是原創。',
+  wear:'男生穿山羊或山羌皮做的皮衣、皮帽和皮褲；女生用頭巾纏頭髮，穿黑裙和藍色或白色長袖上衣。',
+  food:'主要種旱稻和小米。介紹頁沒有寫更多食物。',
+  house:'長方形的單間茅草屋，左邊的門給男生走、右邊的門給女生走，還有通往穀倉的門。',
+  harvest:'小米的祭儀有收穫前祭、嚐新祭和收藏祭，也有祈求旱稻豐收的祭儀。',
+  ancestor:'聖貝祭：每兩到三年一次，宴請太祖之靈，是最大的祭儀。',
+  boy:'男生擅長打獵和揉皮，做皮衣和皮帽。',girl:'女生在衣服胸前繡十字繡。',
+  animal:'公雞：傳說公雞幫族人和太陽談判成功。',
+  pattern:'貝神（takiarʉ）是主要的圖騰。現在的紅色上衣背後有五條三色線，代表族人團結。',
+  jewel:'男生的皮帽前面鑲著貝殼、頂上有五根羽毛；女生用公雞羽毛當髮飾。',
+  song:'聖貝祭時族人唱歌跳舞。樂器有口簧琴和弓琴。'},
+ {id:'kanakanavu',hunt:"打獵以男生為主。男生的獵具平時掛在高處，以前女生和小孩不能碰。鹿和山羊的皮會做成揹袋。",millet:"米貢祭和種小米有關，是所有祭儀的中心。小米收割後，族人會依照傳說中和小矮人的約定，請小矮人來試吃新米。",make:"和家人玩「出門前不能打噴嚏」的遊戲，誰先笑出來就輸了！",now:"米貢祭和河祭都已經恢復舉辦，現在河祭是族人每年一定會辦的祭儀。",taboo:"以前出門或做重要工作之前，忌打噴嚏和放響屁！如果不小心犯了，長輩會說「kuarʉsu!」，然後假裝忘了，先聊別的事。長老也教年輕人不說謊、不偷竊、要珍惜食物。",tstory:"爸爸要出門工作前，我不小心「哈啾」一聲打了噴嚏！爺爺馬上說：「kuarʉsu!」然後大家假裝什麼都沒發生，先聊起今天的天氣。爺爺說，以前出門前打噴嚏是禁忌。我捂著嘴巴笑了，以後出門前，我要先把鼻子擦乾淨！",n:'卡那卡那富族',r:'南部',x:34,y:58,src:'91A2A514F76BAEACD0636733C6861689',where:'高雄市那瑪夏區，楠梓仙溪的兩岸。',
+  f:['2014 年成為臺灣第 16 個原住民族。','米貢祭和種小米有關，是所有祭儀的中心。','每年都會舉辦河祭。'],obj:'藤竹編穀籮筐',
+  c:['2014 年，我們成為第 16 個原住民族。','我們的米貢祭和種小米有關。'],
+  story:'楠梓仙溪的水清清的，我抱著剛採的竹筍，坐在大石頭上休息。爸爸說了一個傳說：很久以前族人搬家的時候，有一隻母狗帶著小狗，在兩個地方之間來來回回，好像在幫大家帶路。我摸摸家裡小狗的頭說：「你也會幫我帶路嗎？」小狗搖搖尾巴，一溜煙往回家的路跑去。',
+  legend:'故事裡「母狗帶小狗來回帶路」是卡那卡那富族遷徙的傳說，原民會的卡那卡那富族介紹頁有記載；其他部分是原創。',
+  wear:'男生戴獸皮帽，插上老鷹或藍腹鷴的長羽毛；女生有頭巾和花環，穿上衣、腰裙和膝褲。',
+  food:'種小米、旱稻、糯稻、地瓜、芋頭和玉米，也打獵捕魚。',
+  house:'家屋多蓋在山坡上，用木柱、竹牆和茅草屋頂。最有代表性的是聚會所 Cakʉrʉ。',
+  harvest:'米貢祭（mikongu）：和種小米有關，是所有祭儀的中心。',
+  ancestor:'介紹頁沒有寫祭祖的祭典。另外有每年都辦的河祭（pasiakarai），還有嬰兒祭。',
+  boy:'男生負責打獵，粗重危險的工作也由男生做。',girl:'女生做家務和製作衣服。',
+  animal:'狗：遷徙傳說裡，一隻母狗帶著小狗來回帶路。',pattern:null,
+  jewel:'男生有額帶、耳墜、頭飾和腕飾；女生有耳飾、頸飾、腕飾和胸前的鍊珠。',song:null}
+];
+const TOP=[
+ {k:'story',n:'小故事'},{k:'facts',n:'小知識'},{k:'wear',n:'服飾'},{k:'food',n:'飲食'},{k:'house',n:'房子'},
+ {k:'harvest',n:'豐收的祭典'},{k:'ancestor',n:'祖先的祭典'},{k:'work',n:'男生女生'},{k:'animal',n:'重要的動物'},
+ {k:'pattern',n:'紋樣圖騰'},{k:'jewel',n:'飾品'},{k:'song',n:'歌舞'},{k:'hunt',n:'打獵'},{k:'millet',n:'小米和小米酒'},{k:'taboo',n:'部落禁忌'},{k:'now',n:'現在的生活'},{k:'make',n:'在家做做看'},{k:'lang',n:'族語'}
+];
+const NOTE={
+ harvest:'不是每一族都叫「豐年祭」，這裡寫的是每一族自己感謝豐收的祭典。',
+ ancestor:'不是每一族都有「祖靈祭」這個名字，這裡寫的是每一族紀念祖先的祭典。',
+ animal:'大部分的族群沒有「神獸」的說法，這裡寫的是在生活或傳說裡很重要的動物。',
+ work:'這是以前常見的分工，不是規定，現在男生女生什麼都可以做。',
+ now:'原民會的介紹頁沒有每一族都寫到現在的情形，沒寫到的只放大家共通的部分。',
+ hunt:'這裡寫的是以前打獵的規矩和分享，現在打獵有法律規定，也和以前不一樣了。',
+ millet:'小米酒是大人在祭典和重要日子分享的飲料，小朋友不能喝喔。',
+ taboo:'這些是以前族人相信或遵守的規矩，現在有些已經改變了。了解它，是為了尊重每一族的想法。'
+};
+const ANI=[
+ {id:'a_deer',k:'deer',mv:'walk',fr:4,n:'白鹿',tag:'故事角色',t:'白鹿是陪伴小探險家的故事角色。邵族的傳說裡，祖先追著一隻白鹿來到日月潭。真實的臺灣有梅花鹿和水鹿。'},
+ {id:'a_flyingfish',k:'flyingfish',mv:'leap',fr:1,n:'飛魚',t:'飛魚會張開又大又長的胸鰭，在海面上滑翔一段距離，躲開追牠的大魚。'},
+ {id:'a_goat',k:'goat',mv:'walk slow',fr:4,n:'臺灣山羊',t:'也叫臺灣長鬃山羊，住在高山的岩壁和森林，很會在陡峭的石頭上跳來跳去。'},
+ {id:'a_eagle',k:'eagle',mv:'fly',fr:3,n:'大冠鷲',t:'臺灣山區常見的猛禽，常在天空一圈一圈盤旋，喜歡吃蛇。'},
+ {k:'snake',mv:'slither',fr:1,n:'百步蛇',tr:'排灣族・魯凱族',t:'真的百步蛇有毒，在山上看到要遠遠走開。排灣族有些族人相信百步蛇是傳統領袖的祖先，魯凱族的祖靈傳說也和牠有關，所以常出現在雕刻上。'},
+ {k:'boar',mv:'walk',fr:4,n:'山豬',tr:'魯凱族・鄒族・太魯閣族',t:'鼻子很靈，會用鼻子在土裡找食物。以前是很多族打獵的主要對象，太魯閣族把獵到山豬看成祖靈給的祝福。'},
+ {k:'hawkeagle',mv:'fly',fr:3,n:'熊鷹',tr:'魯凱族',t:'臺灣很大的猛禽，翅膀又寬又大。魯凱族的熊鷹羽毛頭飾，只有大傳統領袖才能戴。'},
+ {k:'mikado',mv:'walk slow',fr:4,n:'帝雉',tr:'鄒族',t:'臺灣特有的鳥，也叫黑長尾雉，尾巴又長又漂亮，住在高山森林。鄒族男生的獸皮帽上，會插帝雉等羽毛，代表勇敢。'},
+ {k:'squirrel',mv:'glide',fr:2,n:'飛鼠',tr:'賽德克族',t:'晚上才出來活動，會張開身體兩邊的皮膜，從一棵樹滑翔到另一棵樹。賽德克族的介紹提到，飛鼠是以前打獵的動物之一。'},
+ {k:'rooster',mv:'walk',fr:4,n:'公雞',tr:'拉阿魯哇族',t:'拉阿魯哇族的傳說裡，公雞幫族人和太陽談判成功。女生還會用公雞的羽毛當髮飾。'},
+ {k:'dog',mv:'walk',fr:4,n:'狗',tr:'卡那卡那富族',t:'卡那卡那富族的遷徙傳說裡，有一隻母狗帶著小狗在兩個地方之間來回，好像在幫族人帶路。'},
+ {k:'eel',mv:'swim',fr:1,n:'白鰻',tr:'邵族',t:'鰻魚身體長長滑滑的，住在河流和湖裡。邵族狩獵後祭時，每戶會做鰻魚形狀的麻糬，祈求生命力像鰻魚一樣堅韌。'}
+];
+const REG=['北部','中部','南部','東部','蘭嶼'];
+/* 族語小詞：原住民族語言線上辭典「精準搜尋」查到的詞（2026 年 12 月 24 日查閱）。同一族不同地方的說法可能不一樣 */
+const WORD={amis:['秀姑巒阿美語','aray','hafay'],atayal:['賽考利克泰雅語','mhway','trakis'],paiwan:['北排灣語','maljimalji','vaqu'],bunun:['郡群布農語','uninang','maduh'],
+ puyuma:['南王卑南語','semangalan','dawa'],rukai:['霧台魯凱語','maelanenga','becenge'],tsou:['鄒語','ʼaveoveoyʉ','tonʼu'],saisiyat:['賽夏語','maʼaloʼ','tataʼ'],
+ tao:['雅美語','ayoy','kadai'],thao:['邵語','anuniza','kamar'],kavalan:['噶瑪蘭語','wanay','luzay'],truku:['太魯閣語','mhuway','masu'],
+ sakizaya:['撒奇萊雅語','kukay','habay'],seediq:['德固達雅賽德克語','mhuwe','macu'],hlaalua:['拉阿魯哇語','ʼʉʼʉraisa','ʉvʉcʉngʉ'],kanakanavu:['卡那卡那富語',null,'vinaʼʉ']};
+const REGBOX={'北部':{x:34,y:6,w:40,cx:55,cy:17},'中部':{x:28,y:28,w:36,cx:46,cy:44},'南部':{x:18,y:52,w:36,cx:33,cy:70},'東部':{x:40,y:26,w:52,cx:72,cy:50},'蘭嶼':{x:58,y:64,w:36,cx:80,cy:86}};
+
+const LANG=[{u:'https://web.klokah.tw/',n:'族語E樂園',d:'選這一族的語言，有歌謠、繪本、動畫'},{u:'https://e-dictionary.ilrdf.org.tw/',n:'原住民族語言線上辭典',d:'查單字，按喇叭聽族人錄的發音'}];
+const $=i=>document.getElementById(i);
+const img=(f,alt)=>`<img src="tribes/${f}" alt="${alt||''}" loading="lazy">`;
+
+/* placeholders for pictures still being drawn */
+function art(el){
+  const f=el.dataset.art;el.src='tribes/'+f;
+  el.onerror=()=>{const d=document.createElement('div');d.className='ph '+(el.className||'');d.innerHTML=el.dataset.label?`${el.dataset.label}<br>（待 GPT 畫）<br><small>${f}</small>`:`等 GPT 畫好<br>${f}`;el.replaceWith(d)};
+}
+document.querySelectorAll('img[data-art]').forEach(art);
+
+/* speech */
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/zh[-_]TW/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(text){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-TW';u.rate=.9;if(voice)u.voice=voice;u.onstart=()=>duck(true);u.onend=u.onerror=()=>duck(false);s.speak(u)}catch(e){}}
+
+/* original background music, made with code (Web Audio): wooden drum, bamboo knocks and a mouth-harp-like twang.
+   Not a tribal song and no recordings. Off until the music button is pressed; quieter while a voice is speaking. */
+let AC=null,master=null,vol=0,timer=null,step=0,nextT=0,ducked=false;
+const VOL=[0,.18,.4],VLAB=['🎵 音樂：關','🎵 音樂：小聲','🎵 音樂：大聲'];
+function noiseBuf(){const b=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+let NB=null;
+function drum(t,f){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f*1.6,t);o.frequency.exponentialRampToValueAtTime(f,t+.08);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g).connect(master);o.start(t);o.stop(t+.5)}
+function bamboo(t,f){const n=AC.createBufferSource(),bp=AC.createBiquadFilter(),g=AC.createGain();n.buffer=NB;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=12;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.7,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.12);n.connect(bp).connect(g).connect(master);n.start(t);n.stop(t+.15)}
+function harp(t,f,len){const o=AC.createOscillator(),bp=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=f;bp.type='bandpass';bp.Q.value=9;
+  bp.frequency.setValueAtTime(500,t);bp.frequency.exponentialRampToValueAtTime(1600,t+len*.4);bp.frequency.exponentialRampToValueAtTime(700,t+len);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(bp).connect(g).connect(master);o.start(t);o.stop(t+len+.05)}
+const BEAT=60/84/2; /* eighth notes at 84 bpm */
+const BAM=[0,0,880,0,1180,0,0,0,880,0,1180,0,880,0,1480,0];
+function tick(){
+  while(nextT<AC.currentTime+.3){
+    const i=step%16,bar=Math.floor(step/16)%4;
+    if(i===0||i===10)drum(nextT,i===0?92:110);
+    if(i===6&&bar%2===1)drum(nextT,110);
+    if(BAM[i])bamboo(nextT,BAM[i]*(bar===3?1.12:1));
+    if(i===0&&(bar===0||bar===2))harp(nextT,98,BEAT*6);
+    if(i===8&&bar===1)harp(nextT,110,BEAT*4);
+    if(i===12&&bar===3)harp(nextT,87,BEAT*3);
+    nextT+=BEAT;step++;
+  }
+}
+function setVol(){if(!master)return;const v=VOL[vol]*(ducked?.3:1);master.gain.setTargetAtTime(v,AC.currentTime,.15)}
+function duck(on){ducked=on;setVol()}
+function musicTo(v){
+  try{
+    if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;master.connect(AC.destination);NB=noiseBuf()}
+    if(AC.state==='suspended')AC.resume();
+    vol=v;$('music').textContent=VLAB[vol];$('music').setAttribute('aria-pressed',vol>0);
+    if(vol&&!timer){nextT=AC.currentTime+.1;step=0;timer=setInterval(tick,100)}
+    if(!vol&&timer){clearInterval(timer);timer=null}
+    setVol();
+  }catch(e){$('music').textContent='🎵 這台裝置不能播放'}
+}
+$('music').onclick=()=>musicTo((vol+1)%3);
+
+/* seen stamps */
+let seen=[];try{seen=JSON.parse(localStorage.getItem('tribes16.seen')||'[]')}catch(e){}
+function save(){try{localStorage.setItem('tribes16.seen',JSON.stringify(seen))}catch(e){}}
+function prog(){$('got').textContent=`已認識 ${seen.length} / 16 族`;$('progbar').style.width=(seen.length/16*100)+'%'}
+
+/* each tribe's own picture for a topic: <topic>_<id>.jpg, drawn by GPT */
+function pic(t,k,cls){const nm=TOP.find(x=>x.k===k).n;return `<img class="${cls}" data-art="${k}_${t.id}.jpg" data-label="${t.n}・${nm}圖" alt="${t.n}的${nm}（插畫）">`}
+/* one topic of one tribe: {h, html, speak} */
+function topic(t,k){
+  const nm=TOP.find(x=>x.k===k).n;
+  const p=v=>v?`<p>${v}</p>`:`<p class="miss">${MISS}</p>`;
+  let html='',sp='';
+  if(k==='story'){html=`<img class="extra story" data-art="story_${t.id}.jpg" alt="${t.n}的小故事（插畫）"><p>${t.story}</p><p class="hint">${t.legend||'這是為這個網站寫的原創小故事，不是部落流傳的傳說。'}</p>`;sp=t.story}
+  else if(k==='facts'){html=`<p>🏠 ${t.where}</p><ol>${t.f.map(x=>`<li>${x}</li>`).join('')}</ol>
+    <div class="obj"><img data-art="obj_${t.id}.png" alt="${t.obj}（插畫）"><div><b>${t.obj}</b><br><small>插畫示意，真實的樣子可以看原民會網站。</small></div></div>`;sp=`住在${t.where}${t.f.join('')}`}
+  else if(k==='work'){html=`${(t.boy||t.girl)?pic(t,k,'extra'):''}<p>👦 ${t.boy||MISS}</p><p>👧 ${t.girl||MISS}</p>`;sp=`男生：${t.boy||'介紹頁沒有寫'}。女生：${t.girl||'介紹頁沒有寫'}。`}
+  else if(k==='now'){html=`${pic(t,k,'extra')}<p>現在的${t.n}小朋友，也和你一樣上學、玩耍、交朋友。很多族人住在部落，也有很多人住在城市。國小有本土語文課，可以選族語來學。</p>${t.now?`<p>${t.now}</p>`:''}`;sp=`現在的${t.n}小朋友，也和你一樣上學、玩耍。${t.now||''}`}
+  else if(k==='make'){html=`${pic(t,k,'extra')}<p>✋ ${t.make}</p><p class="hint">用剪刀、牙籤或竹子的時候，請大人陪你一起做。</p>`;sp=`在家做做看：${t.make}`}
+  else if(k==='taboo'){html=`${pic(t,k,'extra')}<p>${t.taboo}</p><h4>禁忌小故事</h4><p>${t.tstory}</p><p class="hint">${t.tlegend||'這是為這個網站寫的原創小故事。'}</p>`;sp=`${t.taboo}禁忌小故事：${t.tstory}`}
+  else if(k==='lang'){
+    const w=WORD[t.id];
+    html=`<p>下面兩個詞是在「原住民族語言線上辭典」查到的${w[0]}。同一族不同地方的說法可能不一樣。想聽真正的發音，請點下面的辭典，查這個詞再按喇叭。</p>
+    <div class="words"><div class="word"><small>謝謝</small><b>${w[1]||'—'}</b>${w[1]?'':'<small>辭典沒有查到，先不寫</small>'}</div><div class="word"><small>小米</small><b>${w[2]}</b></div></div>
+    <div class="lang">${LANG.map(l=>`<a href="${l.u}">${l.n}<small>${l.d}</small></a>`).join('')}</div>
+    <p class="hint">族語的發音電腦念不準，所以這裡不放電腦聲音。想聽真正的族歌，請到族語E樂園的歌謠篇。網站上的背景音樂是用程式做的原創配樂，不是族歌。</p>`;
+    sp=`想學${t.n}的族語，可以到原住民族語言線上辭典，聽族人真正的發音。`}
+  else{
+    html=(t[k]?pic(t,k,'extra'):'')+p(t[k]);sp=t[k]||'介紹頁沒有寫到這一項。';
+    if(k==='food'&&t.keep){html+=`<h4>沒有冰箱的時候</h4><p>${t.keep}</p><p class="hint">這是以前保存食物的方法，小朋友不要自己試做喔。</p>`;sp+=`沒有冰箱的時候，${t.keep}`}
+    if(k==='pattern'&&TAT.includes(t.id))html+=`<h4>長輩的紋面</h4><img class="extra" data-art="elder_${t.id}.jpg" data-label="${t.n}長輩的紋面" alt="有紋面的${t.n}爺爺和奶奶（插畫）"><p>${TATTXT[t.id]}</p><p class="hint">紋面是長大成人、受到族人肯定的光榮印記，只出現在大人身上，小朋友不會有。日本時代被禁止，現在已經很少見了。</p>`;
+  }
+  if(NOTE[k])html+=`<p class="hint">${NOTE[k]}</p>`;
+  return {h:nm,html,speak:`${t.n}的${nm}。${sp}`};
+}
+
+/* cards */
+function cards(){
+  $('grid').innerHTML=T.map((t,i)=>`<button class="card" data-id="${t.id}">
+    ${img(t.id+'.jpg',t.n+'孩子（插畫）')}<span class="no">${i+1}</span>
+    ${seen.includes(t.id)?'<span class="stamp">認識<br>了</span>':''}
+    <b>${t.n}</b><small>${t.r}</small></button>`).join('');
+  document.querySelectorAll('#mapbox .mk').forEach(d=>d.classList.toggle('seen',seen.includes(d.dataset.id)));
+  $('stamps').innerHTML=T.map(t=>`<div class="stamp2 ${seen.includes(t.id)?'on':''}"><span class="sc"><img src="tribes/${t.id}.jpg" alt=""></span>${t.n}</div>`).join('');
+  $('certBtn').hidden=seen.length<16;
+  prog();
+}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(b.dataset.id)});
+
+let curT=null,curK='story';
+function showTopic(k){
+  curK=k;const o=topic(curT,k);
+  $('panel').innerHTML=`<h4>${o.h}</h4>${o.html}<div class="row"><button class="btn" id="sread">🔊 念給我聽</button></div>`;
+  $('panel').querySelectorAll('img[data-art]').forEach(art);
+  $('sread').onclick=()=>say(o.speak);
+  document.querySelectorAll('#stabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+}
+function open(id){
+  const t=T.find(x=>x.id===id);curT=t;
+  $('sheet').innerHTML=`<div class="top"><div class="pair2p">${img(t.id+'.jpg',t.n+'孩子（插畫）').replace('<img','<img class="pic"')}<img class="pic" data-art="${other(t)}" data-label="${t.n}${BOYS.includes(t.id)?'女生':'男生'}" alt="${t.n}孩子（插畫）"></div>
+    <div><h3 id="sname">${t.n}</h3>${t.a?`<div class="alias">${t.a}</div>`:''}<p class="where">🏠 ${t.where}</p></div></div>
+    <div class="tabs" id="stabs">${TOP.map(x=>`<button class="tab" data-k="${x.k}"><img data-art="icon_${x.k}.png" alt="">${x.n}</button>`).join('')}</div>
+    <div class="panel" id="panel"></div>
+    <p class="src">資料來源：<a href="${CIP+t.src+Q}">原民會・${t.n}</a></p>
+    <div class="row"><button class="btn ghost" id="sclose">關閉</button></div>`;
+  $('sheet').querySelectorAll('.top img[data-art]').forEach(art);
+  $('stabs').querySelectorAll('img[data-art]').forEach(art);
+  $('stabs').onclick=e=>{const b=e.target.closest('.tab');if(b){try{speechSynthesis.cancel()}catch(x){}showTopic(b.dataset.k)}};
+  showTopic('story');
+  $('veil').hidden=false;
+  $('sclose').onclick=close;$('sname').scrollIntoView({block:'nearest'});
+  if(!seen.includes(id)){seen.push(id);save();cards()}
+}
+function close(){try{speechSynthesis.cancel()}catch(e){}$('veil').hidden=true}
+$('veil').addEventListener('click',e=>{if(e.target.id==='veil')close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('veil').hidden)close()});
+
+/* map + regions */
+$('stage').insertAdjacentHTML('beforeend',T.map(t=>`<button class="mk" data-id="${t.id}" data-r="${t.r}" style="left:${t.x}%;top:${t.y}%" aria-label="${t.n}" hidden><span class="ring"><img src="tribes/mk_${t.id}.png" data-fb="${t.id}.jpg" alt=""></span><b>${t.n}</b></button>`).join('')
+  +REG.map(r=>`<button class="rg" data-r="${r}" style="left:${REGBOX[r].cx}%;top:${REGBOX[r].cy}%">${r}</button>`).join(''));
+/* marker is the tribe's round picture badge (mk_*.png from GPT); until it is drawn, the character picture */
+$('stage').querySelectorAll('img[data-fb]').forEach(m=>m.onerror=()=>{m.onerror=null;m.style.objectPosition='50% 18%';m.src='tribes/'+m.dataset.fb});
+let reg=null;
+function regions(){
+  const st=$('stage');
+  if(reg){const b=REGBOX[reg],sc=100/b.w;st.style.setProperty('--s',sc);st.style.transform=`scale(${sc}) translate(${-b.x}%,${-b.y}%)`}
+  else{st.style.setProperty('--s',1);st.style.transform='none'}
+  st.querySelectorAll('.mk').forEach(m=>m.hidden=m.dataset.r!==reg);
+  st.querySelectorAll('.rg').forEach(g=>g.hidden=!!reg);
+  $('whole').hidden=!reg;
+  $('regions').innerHTML=REG.map(r=>`<button class="${r===reg?'on':''}" data-r="${r}">${r}</button>`).join('');
+  $('rlist').innerHTML=reg?T.filter(t=>t.r===reg).map(t=>`<button data-id="${t.id}">${t.n}</button>`).join(''):'<p class="note">先選一個地區。</p>';
+}
+$('mapbox').addEventListener('click',e=>{
+  const m=e.target.closest('.mk');if(m)return open(m.dataset.id);
+  const g=e.target.closest('.rg');if(g){reg=g.dataset.r;regions()}
+});
+$('whole').onclick=e=>{e.stopPropagation();reg=null;regions()};
+$('regions').addEventListener('click',e=>{const b=e.target.closest('button');if(b){reg=b.dataset.r;regions();$('mapbox').scrollIntoView({block:'nearest',behavior:'smooth'})}});
+$('rlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.id)});
+
+/* compare */
+const CK=TOP.filter(x=>!['story','facts','lang'].includes(x.k));
+let ck='house';
+function compare(){
+  $('ctabs').innerHTML=CK.map(x=>`<button class="${x.k===ck?'on':''}" data-k="${x.k}">${x.n}</button>`).join('');
+  $('cnote').textContent=NOTE[ck]||'';
+  $('cmp').innerHTML=T.map(t=>{
+    const v=ck==='work'?`👦 ${t.boy||'沒寫'}　👧 ${t.girl||'沒寫'}`:t[ck];
+    const has=ck==='work'?(t.boy||t.girl):t[ck];
+    return `<div class="crow">${has?pic(t,ck,'cpic'):'<div class="ph cpic">沒有資料<br>不畫圖</div>'}<div><b>${t.n}</b>${v?`<p>${v}</p>`:`<p class="miss">${MISS}</p>`}</div><button class="say" data-id="${t.id}" aria-label="念${t.n}">🔊</button></div>`;
+  }).join('');
+  $('cmp').querySelectorAll('img[data-art]').forEach(art);
+}
+$('ctabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ck=b.dataset.k;compare()}});
+$('cmp').addEventListener('click',e=>{const b=e.target.closest('.say');if(b)say(topic(T.find(t=>t.id===b.dataset.id),ck).speak)});
+
+/* quiz clue bank: built from each tribe's own sourced text (12 topics), so rounds differ */
+const QT=[['c',''],['f',''],['wear','服飾'],['food','飲食'],['house','房子'],['harvest','祭典'],['ancestor','祭典'],['boy','男生'],['girl','女生'],['animal','動物'],['pattern','紋樣'],['jewel','飾品'],['song','歌舞'],['taboo','禁忌'],['hunt','打獵'],['millet','小米'],['keep','保存食物']];
+const norm=x=>x.replace(/[，。、「」（）：；！？\s]/g,'');
+const ALLTXT={};T.forEach(t=>{ALLTXT[t.id]=norm(QT.map(([k])=>[].concat(t[k]||[]).join('')).join(''))});
+const BANK={};
+T.forEach(t=>{
+  const list=[];
+  QT.forEach(([k,lab])=>[].concat(t[k]||[]).forEach(v=>{
+    if(!v||/介紹頁沒有|頁面沒有/.test(v))return;
+    const x=v;
+    if(x.includes(t.n.replace('族',''))||norm(x).length<12)return;
+    list.push({lab,x});
+  }));
+  BANK[t.id]=list;
+});
+/* a wrong option must not share a 5-character piece with the clue, so only one answer fits */
+function fits(t,clue){const c=norm(clue);for(let i=0;i+5<=c.length;i++)if(ALLTXT[t.id].includes(c.slice(i,i+5)))return true;return false}
+const used=new Set();
+function pickClue(t){
+  const L=BANK[t.id],fresh=L.filter(q=>!used.has(t.id+q.x)),pool=fresh.length?fresh:L;
+  const q=pool[Math.floor(Math.random()*pool.length)];used.add(t.id+q.x);return q;
+}
+let deck=[],qi=0,qs=0,cur=null,locked=false,mode=10;
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function qhead(){$('qscore').textContent=`${mode===16?'16 族全破　':''}第 ${qi} / ${deck.length} 題　答對 ${qs} 題`}
+function ask(){
+  if(qi>=deck.length)return finish();
+  locked=false;$('qfb').textContent='';$('qnext').hidden=true;$('qagain').hidden=false;$('qmodes').hidden=true;
+  const ans=deck[qi];qi++;
+  const q=pickClue(ans);
+  const others=shuf(T.filter(t=>t.id!==ans.id&&!fits(t,q.x))).slice(0,2);
+  cur={ans,clue:q.lab?`【${q.lab}】${q.x}`:q.x,speak:`猜猜我是哪一族？${q.lab?`說到${q.lab}，`:''}${q.x}`};qhead();
+  $('qtext').textContent='🎧 仔細聽，猜猜是哪一族？';
+  $('qopts').innerHTML=shuf([ans,...others]).map(t=>`<button class="opt" data-id="${t.id}">${img(t.id+'.jpg','')}${t.n}</button>`).join('');
+  say(cur.speak);
+}
+function finish(){
+  const n=deck.length;cur=null;$('qopts').innerHTML='';$('qagain').hidden=true;$('qnext').hidden=true;
+  $('qscore').textContent=`${n} 題答對 ${qs} 題`;
+  $('qtext').textContent=qs===n?(n===16?'🏆 16 族全破，太厲害了！':'🌟 全部答對，太厲害了！'):'⭐ 玩完一輪了！答對的族群也蓋上「認識了」的章。';
+  $('qfb').textContent='';$('qmodes').hidden=false;$('qstart').textContent='再玩 10 題';
+  say(`${n}題答對${qs}題。`);
+}
+function start(n){mode=n;deck=shuf(T).slice(0,n);qi=0;qs=0;ask()}
+$('qstart').onclick=()=>start(10);
+$('qall').onclick=()=>start(16);
+$('qagain').onclick=()=>cur&&say(cur.speak);
+$('qnext').onclick=ask;
+$('qopts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||locked||!cur)return;
+  if(b.dataset.id===cur.ans.id){
+    locked=true;qs++;b.classList.add('right');
+    $('qfb').textContent=`⭐ 答對了！是${cur.ans.n}。`;$('qtext').textContent=cur.clue;qhead();
+    if(!seen.includes(cur.ans.id)){seen.push(cur.ans.id);save();cards()}
+    say(`答對了！是${cur.ans.n}。`);$('qnext').textContent=qi>=deck.length?'看成績':'下一題';$('qnext').hidden=false;$('qnext').focus();
+  }else{b.classList.add('wrong');$('qfb').textContent='再想想看，可以再聽一次。';say('再想想看')}
+});
+
+/* animals: animated scenes. Background anibg_*.jpg + cut-out sprite ani_*_1/2.png (from GPT) walk, fly or leap
+   over twinkling stars. Until those are drawn, the current picture drifts gently under the stars. */
+const sparks=()=>Array.from({length:22},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*90).toFixed(1)}%;animation-delay:${(Math.random()*3).toFixed(2)}s;animation-duration:${(1.6+Math.random()*2.4).toFixed(2)}s;--z:${(0.5+Math.random()).toFixed(2)}"></i>`).join('');
+$('anis').innerHTML=ANI.map(a=>`<div class="ani" data-k="${a.k}"><div class="scene ${a.mv}">
+  <img class="bg" src="tribes/anibg_${a.k}.jpg" data-fb="${a.id?a.id+'.jpg':''}" data-label="${a.n}動畫" alt="${a.n}（插畫）">
+  <div class="path"><img class="sprite" src="tribes/ani_${a.k}${a.fr>1?'_1':''}.png" data-fr="${a.fr}" alt="" hidden></div>
+  <div class="sparks" aria-hidden="true">${sparks()}</div></div>
+  <div><b>${a.n}</b>${a.tag?`<span class="tag">${a.tag}</span>`:''}${a.tr?`<span class="tag tr">${a.tr}</span>`:''}<p>${a.t}</p><button class="btn ghost" data-say="${a.n}。${a.t}">🔊 聽</button></div></div>`).join('');
+$('anis').querySelectorAll('.ani').forEach(card=>{
+  const sc=card.querySelector('.scene'),bg=sc.querySelector('.bg'),sp=sc.querySelector('.sprite');
+  bg.onerror=()=>{bg.onerror=null;sc.classList.add('fallback');if(bg.dataset.fb)bg.src='tribes/'+bg.dataset.fb;else{const d=document.createElement('div');d.className='ph bg';d.innerHTML=`${bg.dataset.label}<br>（待 GPT 畫）`;bg.replaceWith(d)}};
+  sp.onload=()=>{if(!sc.classList.contains('fallback')){sp.hidden=false;sc.classList.add('live')}};
+  sp.onerror=()=>{sp.remove()};
+});
+/* sprites with several poses (walk cycle, wing beats) swap frames while their card is on screen */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const onScreen=new Set();
+const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('run',e.isIntersecting);e.isIntersecting?onScreen.add(e.target):onScreen.delete(e.target)}),{threshold:.15});
+$('anis').querySelectorAll('.scene').forEach(x=>io.observe(x));
+ANI.forEach(a=>{for(let i=2;i<=a.fr;i++){const im=new Image();im.src=`tribes/ani_${a.k}_${i}.png`}}); /* preload poses */
+let tickN=0;
+if(!reduce)setInterval(()=>{tickN++;onScreen.forEach(sc=>{const sp=sc.querySelector('.sprite'),n=+(sp&&sp.dataset.fr||1);if(!sp||sp.hidden||n<2)return;
+  if(sc.classList.contains('fly')&&tickN%2)return; /* wings beat a little slower than legs */
+  sp.dataset.i=(+(sp.dataset.i||1)%n)+1;sp.src=`tribes/ani_${sc.parentNode.dataset.k}_${sp.dataset.i}.png`})},170);
+$('anis').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+
+/* completion certificate */
+$('certBtn').onclick=()=>{
+  try{$('certName').value=localStorage.getItem('tribes16.name')||''}catch(e){}
+  const d=new Date();$('certDate').textContent=`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`;
+  $('cert').hidden=false;$('cert').querySelectorAll('img[data-art]').forEach(art);
+};
+$('certName').addEventListener('input',e=>{try{localStorage.setItem('tribes16.name',e.target.value)}catch(x){}});
+$('certClose').onclick=()=>$('cert').hidden=true;
+
+/* 慢慢逛: calm wander, no quiz or score. Slow fade from place to place with starlight and soft music */
+const SL=[];
+T.forEach((t,i)=>{SL.push({type:'t',t});if(i%4===3){const a=ANI[(i>>2)%ANI.length];SL.push({type:'a',a})}});
+let ci=0,cTimer=null,cPaused=false,prevVol=0;
+const csparks=()=>Array.from({length:34},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*70).toFixed(1)}%;animation-delay:${(Math.random()*3).toFixed(2)}s;animation-duration:${(2+Math.random()*3).toFixed(2)}s"></i>`).join('');
+function cShow(){
+  const it=SL[ci],st=$('cstage');
+  const old=st.querySelector('.cslide.on');if(old){old.classList.remove('on');setTimeout(()=>old.remove(),2600)}
+  const d=document.createElement('div');d.className='cslide';
+  if(it.type==='t'){d.innerHTML=`<img src="tribes/story_${it.t.id}.jpg" alt="">`;const im=d.querySelector('img');im.onerror=()=>{im.onerror=null;im.src=`tribes/${it.t.id}.jpg`};
+    $('ctitle').textContent=it.t.n;$('csub').textContent=it.t.where}
+  else{const card=document.querySelector(`#anis .ani[data-k="${it.a.k}"] .scene`);if(card){const c=card.cloneNode(true);c.classList.add('run');d.appendChild(c)}
+    $('ctitle').textContent=it.a.n;$('csub').textContent=it.a.t}
+  st.insertBefore(d,st.querySelector('.sparks'));requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));
+}
+function cAuto(){clearInterval(cTimer);if(!cPaused)cTimer=setInterval(()=>{ci=(ci+1)%SL.length;cShow()},20000)}
+$('calmGo').onclick=()=>{
+  $('cstage').innerHTML=`<div class="sparks" aria-hidden="true">${csparks()}</div>`;
+  ci=0;cPaused=false;$('cPause').textContent='⏸ 停下來';$('calm').hidden=false;document.body.style.overflow='hidden';
+  prevVol=vol;if(vol===0)musicTo(1);
+  cShow();cAuto();
+};
+$('cNext').onclick=()=>{ci=(ci+1)%SL.length;cShow();cAuto()};
+$('cPause').onclick=()=>{cPaused=!cPaused;$('cPause').textContent=cPaused?'▶ 繼續':'⏸ 停下來';cAuto()};
+$('cSay').onclick=()=>{const it=SL[ci];say(it.type==='t'?`${it.t.n}的小故事。${it.t.story}`:`${it.a.n}。${it.a.t}`)};
+$('cExit').onclick=()=>{clearInterval(cTimer);try{speechSynthesis.cancel()}catch(e){}$('calm').hidden=true;document.body.style.overflow='';musicTo(prevVol)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('calm').hidden)$('cExit').click()});
+
+cards();regions();compare();
+}
+</script>
+</body>
+</html>
