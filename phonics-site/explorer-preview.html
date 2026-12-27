@@ -3380,7 +3380,7 @@ function sceneFaces(kind){
   return F;
 }
 let SC=null;
-function sceneHTML(zone){const kind=SKIND[zone];if(!kind)return '';const bg=QART['bg_'+zone+'.jpg']?'<img class="zbg" src="qart/bg_'+zone+'.jpg" alt="">':'';
+function sceneHTML(zone){const kind=SKIND[zone];if(!kind)return '';const bg=(QART['bg_'+zone+'.png']||QART['bg_'+zone+'.jpg'])?'<img class="zbg" src="qart/bg_'+zone+(QART['bg_'+zone+'.png']?'.png':'.jpg')+'" alt="">':'';
   return bg+'<div class="scene3"><canvas id="sc3" width="'+Math.min(520,(app.clientWidth||540)-8)+'" height="'+Math.round(Math.min(520,(app.clientWidth||540)-8)*.62)+'" style="background:'+(SKY[kind]||'#e8f6ff')+'"></canvas><small>用手指轉一轉，看看'+Z[zone].name+'長什麼樣子</small></div>'}
 function sceneInit(zone){const cv=$('sc3');if(!cv)return;const kind=SKIND[zone];const v=View3(cv,{sc:cv.width/10.5,ax:.5,ay:.6,ctr:[0,1,0]});v.faces=sceneFaces(kind);v.draw();v.spin();SC=v}
 
@@ -3404,7 +3404,7 @@ function mapPage(strong){
     path+='<path d="M'+a[0]+' '+a[1]+' Q'+mx+' '+my+' '+b[0]+' '+b[1]+'" class="mroad'+(seen(route[i-1])&&seen(route[i])?' on':'')+'"/>'}
   const waves=Array.from({length:40},(_,i)=>{const x=(i*373)%MW,y=(i*211)%MH;return '<path d="M'+x+' '+y+' q12 -8 24 0 t24 0" class="mwave"/>'}).join('');
   const isl=zs.map(k=>{const [x,y]=ISL[k],adv=Z[k].adv,s=adv?118:150,got=zoneGot(k),n=Z[k].cards.length,t=Z[k].hist?null:zoneTier(k);
-    const bg=QART['bg_'+k+'.jpg']?'background-image:url(qart/bg_'+k+'.jpg)':'';
+    const bg=(QART['bgs_'+k+'.jpg']||QART['bg_'+k+'.jpg'])?'background-image:url(qart/'+(QART['bgs_'+k+'.jpg']?'bgs_':'bg_')+k+'.jpg)':'';
     return '<button class="isl '+k+(seen(k)?' seen':'')+(got===n?' full':'')+'" data-act="zone" data-z="'+k+'" data-strong="'+(strong?1:0)+'" style="left:'+(x-s/2)+'px;top:'+(y-s/2)+'px;width:'+s+'px;height:'+s+'px;'+bg+'" aria-label="'+Z[k].name+'">'+
       '<span class="ie">'+Z[k].icon+'</span>'+(t?'<span class="it">'+t[1]+'</span>':'')+(S.lastZone===k?'<span class="ibud" data-bpose="map" data-bsize="64">'+bpose('map',64)+'</span>':'')+
       '<span class="il">'+Z[k].name+'<small>'+got+' / '+n+(adv?' · 進階':'')+'</small></span></button>'}).join('');
