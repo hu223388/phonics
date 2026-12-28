@@ -992,6 +992,93 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
   .ez-free{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.ez-list{grid-template-columns:minmax(0,1fr)}.ezb{min-width:40px;height:46px;font-size:23px}.ez-tb .ezb{min-width:50px;height:56px;font-size:26px}.ez-slot{min-width:46px;height:52px}.ez-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ez-rw{flex-wrap:wrap}.ez-hero .petbox{width:60px;height:60px}.ezcoins{font-size:17px;padding:4px 10px}}
+
+/* ---------- 專注力暖身 ---------- */
+.fg{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.fg .fgi{width:60px;height:60px;display:inline-flex;flex:none}.fg .fgi svg{width:100%;height:100%}
+.fggo{width:100%;display:flex;align-items:center;gap:14px;text-align:left;min-height:96px;border-radius:24px;background:linear-gradient(90deg,#ff8a3c,#ffc93c);color:#3a2200;padding:12px 18px;box-shadow:0 6px 0 #d9822a}
+.fggo:active{transform:translateY(4px);box-shadow:0 2px 0 #d9822a}
+.fggo b{display:block;font-size:24px}.fggo small{display:block;font-size:15px;opacity:.9}.fggo>span:nth-child(2){flex:1}
+.fggo em{font-style:normal;font-weight:900;background:#fff;border-radius:999px;padding:8px 14px;white-space:nowrap;font-size:16px}
+.fgtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fgtile{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px 8px;min-height:180px;box-shadow:0 6px 0 var(--line);text-align:center;color:var(--ink)}
+.fgtile:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.fgtile b{font-size:21px}.fgtile small{color:var(--soft);font-size:14px}.fgtile em{font-style:normal;font-size:13px;font-weight:800;color:var(--ok)}
+.fgdays{text-align:center;color:var(--soft);font-weight:700;margin:0}
+.fgpar{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:10px 14px;color:var(--soft);font-size:15px}
+.fgpar summary{font-weight:800;color:var(--ink);cursor:pointer}.fgpar p{margin:8px 0 2px;line-height:1.6}
+.fglead{font-size:19px;line-height:1.6;margin:0;color:var(--ink)}.fgsmall{color:var(--soft);margin:0;font-size:16px}
+.fgbig{min-height:60px;border-radius:999px;background:var(--coral);color:#fff;font-weight:900;font-size:21px;padding:0 26px;box-shadow:0 5px 0 #c94a2e;flex:1}
+.fgbig.alt{background:#2f6fe4;box-shadow:0 5px 0 #1f4fae}
+.fgbig:active{transform:translateY(3px);box-shadow:0 2px 0 #c94a2e}
+.fglink{align-self:center;color:var(--soft);font-weight:800;text-decoration:underline;min-height:44px;padding:0 12px}
+.fgrow{display:flex;gap:12px;flex-wrap:wrap}
+.fgbar{display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:800;color:var(--ink)}
+.fgclock{font-variant-numeric:tabular-nums;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px;min-width:84px;text-align:center}
+.fgrule{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fgex{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:16px;color:var(--ink)}
+.fgex p{margin:0;line-height:1.5}
+.fglang{max-width:360px;align-self:center;width:100%}
+.fgwords{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:0;font-size:17px;color:var(--ink)}
+.fgwords span{display:inline-flex;align-items:center;gap:6px}.fgwords i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.fglv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fglv.sc{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.fglv button{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);min-height:84px}
+.fglv button.on{border-color:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 30%,transparent)}
+.fglv b{font-size:17px}.fglv small{font-size:13px;color:var(--soft);line-height:1.35}.fglv em{font-style:normal;font-size:13px;color:var(--ok);font-weight:800;min-height:16px}.fglv .star{width:16px;height:16px}
+/* 顏色字的框：圓框看顏色、方框看字。底色固定淺色，四種顏色在深色模式也看得清楚 */
+.fgstage{display:flex;flex-direction:column;align-items:center;gap:8px}
+.fgfr{width:min(70vw,300px);height:min(56vw,220px);display:grid;place-items:center;background:#f4f3ee;border:7px solid #33414a;font-size:min(22vw,104px);font-weight:900;line-height:1}
+.fgfr.o{border-radius:50%}.fgfr.s{border-radius:10px}
+.fgfr.sm{width:130px;height:96px;font-size:44px;border-width:5px}
+.fgfr .en{font-family:var(--en);font-size:.72em}
+.fgfr.pop{animation:fgpop .18s ease-out}
+@keyframes fgpop{from{transform:scale(.9);opacity:.4}to{transform:none;opacity:1}}
+.fghint{min-height:1.5em;margin:0;font-size:17px;font-weight:800;color:var(--soft);text-align:center}
+.fgans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fgans button{min-height:78px;border-radius:20px;background:var(--card);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--ink);font-size:22px}
+.fgans button i{width:26px;height:26px;border-radius:50%;display:block}
+.fgans button .en{font-family:var(--en);font-size:20px}
+.fgans button.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.fgans button.miss{animation:fgsh .35s}
+.fgans button.right{border-color:var(--ok);animation:fgpulse .5s 2}
+@keyframes fgsh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes fgpulse{50%{transform:scale(1.08)}}
+/* 找數字 */
+.fgnext{display:inline-grid;place-items:center;min-width:56px;height:52px;border-radius:14px;background:var(--sun);color:#3a2200;font-size:30px;padding:0 10px;margin-left:6px}
+.fgnext.en{font-family:var(--en)}
+.fggrid{display:grid;gap:8px;width:min(100%,560px);align-self:center;aspect-ratio:1}
+.fggrid.g3{grid-template-columns:repeat(3,1fr)}.fggrid.g4{grid-template-columns:repeat(4,1fr)}.fggrid.g5{grid-template-columns:repeat(5,1fr);gap:6px}
+.fggrid button{border-radius:14px;background:var(--card);border:3px solid var(--line);color:var(--ink);font-weight:900;font-size:clamp(20px,6vw,40px);transition:opacity .2s,background .2s}
+.fggrid.g5 button{font-size:clamp(18px,5vw,32px)}
+.fggrid button.en{font-family:var(--en)}
+.fggrid button.done{background:color-mix(in srgb,var(--ok) 22%,var(--card));opacity:.45}
+.fggrid button.shake{animation:fgsh .3s}
+/* 螢火蟲 */
+.fgsky{position:relative;width:100%;height:min(62vh,440px);border-radius:24px;overflow:hidden;background:#10263a;touch-action:none}
+.fgsky canvas{width:100%;height:100%;display:block}
+.fgmsg{position:absolute;left:50%;top:12px;transform:translateX(-50%);margin:0;background:rgba(255,255,255,.92);color:#10263a;font-weight:900;font-size:18px;border-radius:999px;padding:6px 16px;white-space:nowrap;pointer-events:none;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+/* 結果和三連 */
+.fgend{align-items:center;text-align:center}
+.fgend h3{margin:0;font-size:30px;color:var(--ink)}.fgend p{margin:0;font-size:17px;color:var(--ink)}
+.fgend .fgrow{width:100%}
+.fgstars .star{width:46px;height:46px}
+.fgtip{color:var(--soft)!important}
+.fgi.big{width:96px;height:96px}
+.fgres{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:17px;color:var(--ink)}
+.fgres li{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 14px}
+.fgsteps{list-style:none;display:flex;justify-content:center;gap:10px;margin:0;padding:0}
+.fgsteps li{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;color:var(--soft);opacity:.55;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 12px;min-width:96px}
+.fgsteps li.on{opacity:1;color:var(--ink);border-color:var(--coral)}
+.fgsteps li.ok{opacity:1;color:var(--ok)}
+.fgsteps li.ok::after{content:'✓';font-size:18px}
+@media (max-width:560px){
+ .fgtiles{grid-template-columns:1fr 1fr 1fr;gap:8px}.fgtile{min-height:150px;padding:10px 4px}.fgtile b{font-size:17px}.fgtile small{font-size:12px}.fg .fgtile .fgi{width:46px;height:46px}
+ .fggo b{font-size:20px}.fggo small{font-size:13px}.fg .fggo .fgi{width:48px;height:48px}.fggo em{padding:6px 10px;font-size:14px}
+ .fgans{grid-template-columns:1fr 1fr}.fgans button{min-height:64px}
+ .fglv small{display:none}.fgsteps li{min-width:0;flex:1;padding:8px 4px;font-size:14px}.fgsteps .fgi{width:40px;height:40px}
+ .fgrule{gap:8px}.fgfr.sm{width:104px;height:80px;font-size:36px}.fgex{padding:10px 6px;font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -1015,6 +1102,7 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
       <button class="htile" data-go="zh" data-say="國語寫作"><span class="tic" id="icZh"></span>國語寫作</button>
       <a class="htile" href="explorer.html" style="text-decoration:none;color:inherit" aria-label="小小探險家"><span class="tic" style="display:grid;place-items:center;font-size:58px;line-height:1">🧭</span>小小探險家</a>
       <a class="htile" href="tribes.html" style="text-decoration:none;color:inherit" aria-label="臺灣 16 族小旅行"><span class="tic" style="display:grid;place-items:center;font-size:58px;line-height:1"><img src="tribes/tile_tribes.png" alt="" style="width:100%;height:100%;object-fit:contain" onerror="this.outerHTML='🏔'"></span>臺灣 16 族小旅行</a>
+      <button class="htile" data-go="fg" data-say="專注力暖身"><span class="tic"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#ffc93c"/><path d="M32 12c8 6 11 15 9 26l-9 6-9-6c-2-11 1-20 9-26z" fill="#fff"/><circle cx="32" cy="28" r="4.5" fill="#2f6fe4"/><path d="M23 38l-6 8 8-2M41 38l6 8-8-2" fill="#e5482d"/><path d="M28 46l4 9 4-9z" fill="#ff6b4a"/></svg></span>專注力暖身</button>
     </div>
     <button class="ezbar" data-go="ez" data-say="積木拼字工坊"><span class="ezbi"><svg viewBox="0 0 48 48"><rect x="4" y="22" width="18" height="18" rx="3" fill="#2f6fe4"/><rect x="24" y="22" width="18" height="18" rx="3" fill="#e5482d"/><rect x="14" y="4" width="18" height="18" rx="3" fill="#f5c518"/><rect x="7" y="25" width="6" height="5" fill="#fff" opacity=".35"/><rect x="27" y="25" width="6" height="5" fill="#fff" opacity=".35"/><rect x="17" y="7" width="6" height="5" fill="#fff" opacity=".45"/></svg></span><span><b>積木拼字工坊</b><small>單字像積木，一塊一塊蓋；蓋好的作品可以上色、收藏</small></span></button>
     <button class="kkbar" data-go="kk" data-say="48 音和 KK 音標"><span class="kki">[ə]</span><span><b>48 音和 KK 音標</b><small>字母組合怎麼唸，再接到國中要用的 KK 音標</small></span></button>
@@ -1158,6 +1246,9 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
 
   <!-- MATH -->
   <section id="v-math" hidden><div id="mBody"></div></section>
+
+  <!-- 專注力暖身 -->
+  <section id="v-fg" hidden><div id="fgBody"></div></section>
 
   <!-- 積木拼字工坊 -->
   <section id="v-ez" hidden><div id="ezBody"></div></section>
@@ -1445,7 +1536,7 @@ function logGame(st,stars){try{let l=($('#gname')&&$('#gname').textContent)||st.
 const logWrap=a=>{if(!a||typeof a.json!=='function')return a;const o=Object.create(a);o.json=function(){logAdd('ai');return a.json.apply(a,arguments)};return o};
 let logAct=0,logFlush=0;
 ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{logAct=Date.now()},{passive:true,capture:true}));
-const LOGSUB={ez:'英',kk:'英',math:'數',zh:'國',game:'英',book:'英',short:'英',home:'英',letters:'英',mission:'英',tutor:'英'};
+const LOGSUB={fg:'專',ez:'英',kk:'英',math:'數',zh:'國',game:'英',book:'英',short:'英',home:'英',letters:'英',mission:'英',tutor:'英'};
 setInterval(()=>{if(document.hidden)return;
   if(document.documentElement.classList.contains('rlx-open')){const d=logDay();if((d.rx|0)<3600)d.rx=(d.rx|0)+30}
   else{if(Date.now()-logAct>90000)return;logAdd('s',30);const sj=LOGSUB[LOGV];if(sj){const d=logDay();d.ss=d.ss||{};d.ss[sj]=(d.ss[sj]|0)+30}}
@@ -3565,7 +3656,7 @@ const logBusy=x=>!!x&&((x.q|0)+(x.ai|0)+(x.r|0)+(x.ms|0)+(x.zw|0)>0||(x.s|0)>=60
 const logNew=(p,k)=>Object.keys(p.moe||{}).filter(w=>(p.moe[w]||{}).f===k);
 const logLevel=(p,k)=>{const x=(p.log||{})[k];if(!logBusy(x)&&!logNew(p,k).length)return 0;const m=(x&&x.s|0)/60,q=x?x.q|0:0;return m>=20||q>=40?3:m>=8||q>=15?2:1};
 function logStreak(p){let n=0;const d=dOf(logToday());if(!logLevel(p,ymdOf(d)))d.setDate(d.getDate()-1);while(logLevel(p,ymdOf(d))){n++;d.setDate(d.getDate()-1)}return n}
-const LOGSJ=[['英','英語'],['數','數學'],['國','國語']];
+const LOGSJ=[['英','英語'],['數','數學'],['國','國語'],['專','專注力暖身']];
 function logSubHTML(x){
   const u=x.u&&typeof x.u==='object'?x.u:{},ss=x.ss||{},by={};
   for(const k in u){const i=k.indexOf('|');if(i<0||!Array.isArray(u[k]))continue;(by[k.slice(0,i)]=by[k.slice(0,i)]||[]).push([k.slice(i+1),u[k]])}
@@ -4065,7 +4156,7 @@ function renderMe(){
   $('#meCard').innerHTML=`<div class="petbox">${petSVG(myPet(),'happy')}</div><div><h2 class="kn"></h2><p>${total()} 顆星・${b} 個徽章${prog.msCount?`・完成 ${prog.msCount} 次任務`:''}</p></div><button class="ghost" id="meKids" data-say="換小孩">換小孩</button>`;
   $('#meCard .kn').textContent=k.name;
   $('#meKids').onclick=()=>go('kids');
-  const T=[['ez','積木拼字工坊','<svg viewBox="0 0 48 48"><rect x="4" y="22" width="18" height="18" rx="3" fill="#2f6fe4"/><rect x="24" y="22" width="18" height="18" rx="3" fill="#e5482d"/><rect x="14" y="4" width="18" height="18" rx="3" fill="#f5c518"/><rect x="7" y="25" width="6" height="5" fill="#fff" opacity=".35"/><rect x="27" y="25" width="6" height="5" fill="#fff" opacity=".35"/><rect x="17" y="7" width="6" height="5" fill="#fff" opacity=".45"/></svg>'],['kk','48 音和 KK 音標','<svg viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="48" rx="12" fill="#8b4fd6"/><text x="32" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Helvetica Neue,Arial,sans-serif">[ə]</text></svg>'],['map','自然發音地圖',ICO.map],['short','短母音闖關',ICO.game],['letters','字母的音',ICO.abc],['family','家庭遊戲區',ICO.family],['badges','我的徽章',ICO.badge],['kids','換小孩',ICO.kids]];
+  const T=[['fg','專注力暖身','<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#ffc93c"/><path d="M32 12c8 6 11 15 9 26l-9 6-9-6c-2-11 1-20 9-26z" fill="#fff"/><circle cx="32" cy="28" r="4.5" fill="#2f6fe4"/><path d="M23 38l-6 8 8-2M41 38l6 8-8-2" fill="#e5482d"/><path d="M28 46l4 9 4-9z" fill="#ff6b4a"/></svg>'],['ez','積木拼字工坊','<svg viewBox="0 0 48 48"><rect x="4" y="22" width="18" height="18" rx="3" fill="#2f6fe4"/><rect x="24" y="22" width="18" height="18" rx="3" fill="#e5482d"/><rect x="14" y="4" width="18" height="18" rx="3" fill="#f5c518"/><rect x="7" y="25" width="6" height="5" fill="#fff" opacity=".35"/><rect x="27" y="25" width="6" height="5" fill="#fff" opacity=".35"/><rect x="17" y="7" width="6" height="5" fill="#fff" opacity=".45"/></svg>'],['kk','48 音和 KK 音標','<svg viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="48" rx="12" fill="#8b4fd6"/><text x="32" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Helvetica Neue,Arial,sans-serif">[ə]</text></svg>'],['map','自然發音地圖',ICO.map],['short','短母音闖關',ICO.game],['letters','字母的音',ICO.abc],['family','家庭遊戲區',ICO.family],['badges','我的徽章',ICO.badge],['kids','換小孩',ICO.kids]];
   $('#meMore').innerHTML=T.map(([h,n,ic])=>`<button class="htile" data-go="${h}" data-say="${n}"><span class="tic">${ic}</span>${n}</button>`).join('');
   renderSetup($('#meSetup'));
   const V=$('#meVoice');const rv=()=>{V.innerHTML=`<h4>按鈕第一次點會唸出名字</h4><div class="seg"><button data-v="1" class="${prog.btnVoice===false?'':'on'}">開</button><button data-v="0" class="${prog.btnVoice===false?'on':''}">關</button></div>`;
@@ -8701,17 +8792,261 @@ return {route,title,backTo,iso,parse,auto,bricksOf,_S:S}})();
 window.EZ=EZ;
 const ezIsH=h=>h==='ez'||h.startsWith('ez/');
 
+/* ---------- 專注力暖身：顏色字、找數字、螢火蟲。練習前玩 2～3 分鐘，把注意力收回來 ---------- */
+const FG=(()=>{
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const body=()=>document.getElementById('fgBody');
+const sv=()=>{try{save()}catch(e){}};
+const dg=ok=>{try{ding(ok)}catch(e){}};
+const STR=(n,max=3)=>{try{return Array.from({length:max},(_,i)=>STAR(i<n)).join('')}catch(e){return '★'.repeat(n)}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=n=>Math.floor(Math.random()*n);
+/* ---------- 存檔：每個孩子一份，存在這台平板 ---------- */
+let CK='',CD=null;
+const KEY=()=>'fgv1:'+ROOT.cur;
+function S(){if(CD&&CK===KEY())return CD;CK=KEY();let d=null;try{d=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
+  d=d&&typeof d==='object'?d:{};d.sc=d.sc&&typeof d.sc==='object'?d.sc:{};d.st=d.st&&typeof d.st==='object'?d.st:{};
+  d.mot=Math.max(1,Math.min(7,d.mot|0||1));d.motBest=d.motBest|0;d.lang=d.lang==='en'?'en':'zh';d.go=d.go&&typeof d.go==='object'?d.go:{};d.days=d.days|0;CD=d;return d}
+function put(){try{localStorage.setItem(KEY(),JSON.stringify(S()))}catch(e){}}
+const today=()=>{try{return logToday()}catch(e){return new Date().toISOString().slice(0,10)}};
+const lg=(label,ok,item)=>{try{logU('專',label,ok,item)}catch(e){}};
+const lr=(label,st)=>{try{logRunU('專',label,st)}catch(e){}sv()};
+/* ---------- 計時器：離開這一頁就全部停掉 ---------- */
+let TM=[],RAF=0;
+function stop(){TM.forEach(t=>{clearTimeout(t);clearInterval(t)});TM=[];if(RAF)cancelAnimationFrame(RAF);RAF=0}
+const later=(f,ms)=>{const t=setTimeout(f,ms);TM.push(t);return t};
+const every=(f,ms)=>{const t=setInterval(f,ms);TM.push(t);return t};
+const sec=ms=>(ms/1000).toFixed(1);
+/* ---------- 暖身三連 ---------- */
+let FLOW=null;
+const STEPS=[['st','顏色字'],['sc','找數字'],['mot','螢火蟲']];
+const IC={
+ st:'<svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="10" fill="#fff" stroke="#2f6fe4" stroke-width="4"/><text x="32" y="43" text-anchor="middle" font-size="26" font-weight="900" fill="#e5482d">藍</text><circle cx="12" cy="56" r="5" fill="#1f9d57"/><circle cx="52" cy="56" r="5" fill="#e5a500"/></svg>',
+ sc:'<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="8" fill="#fff" stroke="#8b4fd6" stroke-width="4"/><path d="M23 6v52M41 6v52M6 23h52M6 41h52" stroke="#d9c8f5" stroke-width="3"/><text x="14.5" y="20" text-anchor="middle" font-size="12" font-weight="900" fill="#5b2fa6">7</text><text x="32" y="38" text-anchor="middle" font-size="12" font-weight="900" fill="#5b2fa6">1</text><text x="49.5" y="56" text-anchor="middle" font-size="12" font-weight="900" fill="#5b2fa6">4</text><text x="49.5" y="20" text-anchor="middle" font-size="12" font-weight="900" fill="#5b2fa6">2</text><text x="14.5" y="56" text-anchor="middle" font-size="12" font-weight="900" fill="#5b2fa6">9</text></svg>',
+ mot:'<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="12" fill="#14304a"/><circle cx="20" cy="22" r="9" fill="#ffe36b" opacity=".35"/><circle cx="20" cy="22" r="5" fill="#ffe36b"/><circle cx="44" cy="40" r="9" fill="#ffe36b" opacity=".35"/><circle cx="44" cy="40" r="5" fill="#ffe36b"/><circle cx="40" cy="18" r="4" fill="#8fd6a0"/><circle cx="18" cy="46" r="4" fill="#8fd6a0"/><circle cx="30" cy="34" r="4" fill="#8fd6a0"/><circle cx="52" cy="14" r="1.5" fill="#fff"/><circle cx="10" cy="34" r="1.5" fill="#fff"/></svg>',
+ go:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#ffc93c"/><path d="M32 12c8 6 11 15 9 26l-9 6-9-6c-2-11 1-20 9-26z" fill="#fff"/><circle cx="32" cy="28" r="4.5" fill="#2f6fe4"/><path d="M23 38l-6 8 8-2M41 38l6 8-8-2" fill="#e5482d"/><path d="M28 46l4 9 4-9z" fill="#ff6b4a"/></svg>'};
+/* ---------- 首頁 ---------- */
+function home(){
+  const d=S(),done=d.go[today()];
+  const scB=d.sc.n4?sec(d.sc.n4)+' 秒':'還沒玩過';
+  const stB=Object.keys(d.st).length?`最高第 ${Math.max(...Object.keys(d.st).map(Number))} 關`:'還沒玩過';
+  body().innerHTML=`<div class="fg">
+  <button class="fggo" type="button" data-go="fg/go" data-say="暖身三連"><span class="fgi">${IC.go}</span><span><b>暖身三連</b><small>顏色字 → 找數字 → 螢火蟲，大約 3 分鐘。玩完腦袋醒了，再去練習</small></span><em>${done?'今天做過了 ✓':'開始'}</em></button>
+  <div class="fgtiles">
+    <button class="fgtile" type="button" data-go="fg/st" data-say="顏色字"><span class="fgi">${IC.st}</span><b>顏色字</b><small>圓框看顏色，方框看字</small><em>${stB}</em></button>
+    <button class="fgtile" type="button" data-go="fg/sc" data-say="找數字"><span class="fgi">${IC.sc}</span><b>找數字</b><small>從 1 開始，照順序點</small><em>${d.sc.n4?'4×4 最快 '+scB:'還沒玩過'}</em></button>
+    <button class="fgtile" type="button" data-go="fg/mot" data-say="螢火蟲"><span class="fgi">${IC.mot}</span><b>螢火蟲</b><small>盯住發亮的那幾隻</small><em>第 ${d.mot} 關</em></button>
+  </div>
+  ${d.days?`<p class="fgdays">已經暖身 ${d.days} 天了</p>`:''}
+  <details class="fgpar"><summary>給家長</summary><p>這三個小遊戲改編自心理學常用的注意力小測驗：顏色字要「停一下再選」，找數字練眼睛搜尋，螢火蟲練同時盯住幾樣東西。建議寫功課或練英文之前玩一輪暖身三連，2～3 分鐘就好，不用玩很久。紀錄只存在這台平板，學習日曆會記下玩了哪些。</p></details>
+  </div>`}
+/* ---------- 1. 顏色字 ---------- */
+const COL=[{zh:'紅',en:'red',c:'#e5482d'},{zh:'藍',en:'blue',c:'#2f6fe4'},{zh:'綠',en:'green',c:'#1f9d57'},{zh:'黃',en:'yellow',c:'#e5a500'}];
+const STL=['','只有圓框：看字的「顏色」','只有方框：看字的「意思」','圓框、方框混在一起'];
+let R=null;
+function stIntro(lv){
+  const d=S();lv=lv||Math.min(3,Math.max(1,...Object.keys(d.st).map(Number).filter(n=>(d.st[n]||{}).s>=2).map(n=>n+1),1));
+  const en=d.lang==='en',lab=c=>en?c.en:c.zh;
+  body().innerHTML=`<div class="fg fgst">
+  <div class="fgrule"><div class="fgex"><div class="fgfr o sm" style="color:${COL[3].c}"><span class="${en?'en':''}">${lab(COL[1])}</span></div><p><b>圓框</b>：看<b>顏色</b><br>這題要選「${lab(COL[3])}」</p></div>
+  <div class="fgex"><div class="fgfr s sm" style="color:${COL[3].c}"><span class="${en?'en':''}">${lab(COL[1])}</span></div><p><b>方框</b>：看<b>字</b><br>這題要選「${lab(COL[1])}」</p></div></div>
+  <div class="seg fglang"><button type="button" data-fl="zh" class="${en?'':'on'}">中文字</button><button type="button" data-fl="en" class="${en?'on':''}">English</button></div>
+  ${en?`<p class="fgwords">${COL.map(c=>`<span><i style="background:${c.c}"></i><b class="en">${c.en}</b> ${c.zh}</span>`).join('')}</p>`:''}
+  <div class="fglv">${[1,2,3].map(n=>`<button type="button" data-fs="${n}" class="${n===lv?'on':''}"><b>第 ${n} 關</b><small>${STL[n]}</small><em>${(d.st[n]||{}).s?STR(d.st[n].s):''}</em></button>`).join('')}</div>
+  <button class="fgbig" type="button" data-fst="${lv}">開始第 ${lv} 關</button></div>`;
+  const B=body();
+  B.querySelectorAll('[data-fl]').forEach(b=>b.onclick=()=>{S().lang=b.dataset.fl;put();stIntro(lv)});
+  B.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>stIntro(+b.dataset.fs));
+  B.querySelector('[data-fst]').onclick=()=>stStart(lv,12)}
+function stQ(lv){
+  const f=lv===1?'o':lv===2?'s':(Math.random()<.5?'o':'s');
+  const w=rnd(4);let c=rnd(4);if(c===w&&Math.random()<.8)c=(w+1+rnd(3))%4;
+  return {w,c,f,a:f==='o'?c:w}}
+function stStart(lv,n){stop();R={lv,n,i:0,ok:0,rt:[],en:S().lang==='en',t0:Date.now()};
+  const en=R.en;
+  body().innerHTML=`<div class="fg fgst">
+  <div class="fgbar"><span>第 <b id="fgN">1</b> / ${n} 題</span><span class="fgclock" id="fgT">0.0</span></div>
+  <div class="fgstage"><div class="fgfr" id="fgFr"><span id="fgW" class="${en?'en':''}"></span></div><p class="fghint" id="fgH">&nbsp;</p></div>
+  <div class="fgans">${COL.map((c,i)=>`<button type="button" data-fa="${i}"><i style="background:${c.c}"></i><b class="${en?'en':''}">${en?c.en:c.zh}</b></button>`).join('')}</div></div>`;
+  const T=document.getElementById('fgT');every(()=>{T.textContent=sec(Date.now()-R.t0)},100);
+  body().querySelectorAll('[data-fa]').forEach(b=>b.onclick=()=>stPick(+b.dataset.fa,b));
+  stShow()}
+function stShow(){const q=R.q=stQ(R.lv);R.busy=false;R.qt=Date.now();
+  const fr=document.getElementById('fgFr'),w=document.getElementById('fgW');
+  fr.className='fgfr '+q.f;fr.style.color=COL[q.c].c;w.textContent=R.en?COL[q.w].en:COL[q.w].zh;
+  document.getElementById('fgN').textContent=R.i+1;document.getElementById('fgH').innerHTML='&nbsp;';
+  fr.classList.remove('pop');void fr.offsetWidth;fr.classList.add('pop')}
+function stPick(i,b){if(!R||R.busy)return;R.busy=true;const q=R.q,ok=i===q.a;R.rt.push(Date.now()-R.qt);
+  const lab=c=>R.en?COL[c].en:COL[c].zh;
+  lg('顏色字・第 '+R.lv+' 關',ok,`${lab(q.w)}（${COL[q.c].zh}色、${q.f==='o'?'圓框':'方框'}）`);
+  if(ok){R.ok++;b.classList.add('good');dg(true)}
+  else{dg(false);b.classList.add('miss');const g=body().querySelector(`[data-fa="${q.a}"]`);g&&g.classList.add('right');
+    document.getElementById('fgH').textContent=q.f==='o'?`圓框要看顏色：這個字是${COL[q.c].zh}色的`:`方框要看字：這個字是「${lab(q.w)}」`}
+  later(()=>{body().querySelectorAll('[data-fa]').forEach(x=>x.classList.remove('good','miss','right'));
+    R.i++;if(R.i>=R.n)stEnd();else stShow()},ok?260:1300)}
+function stEnd(){stop();const d=S(),acc=R.ok/R.n,s=acc>=.9?3:acc>=.7?2:1,ms=Date.now()-R.t0,avg=R.rt.reduce((a,b)=>a+b,0)/R.rt.length;
+  const old=d.st[R.lv]||{};const nb=!old.ms||(s>=(old.s|0)&&ms<old.ms);
+  d.st[R.lv]={s:Math.max(s,old.s|0),ms:nb?ms:old.ms};put();lr('顏色字・第 '+R.lv+' 關',s);
+  if(FLOW){FLOW.res.push(`顏色字：答對 ${R.ok} / ${R.n} 題`);return flowNext(s)}
+  try{s===3&&confetti(18)}catch(e){}
+  body().innerHTML=`<div class="fg fgend"><div class="fgstars">${STR(s)}</div><h3>答對 ${R.ok} / ${R.n} 題</h3>
+  <p>用了 ${sec(ms)} 秒，每題平均 ${sec(avg)} 秒${nb&&old.ms?'，比上次更快！':''}</p>
+  <p class="fgtip">${s===3?'眼睛和腦袋配合得很好！':'慢一點沒關係，先看框框是圓的還是方的，再選。'}</p>
+  <div class="fgrow"><button class="fgbig" type="button" id="fgAg">再玩一次</button>${R.lv<3&&s>=2?`<button class="fgbig alt" type="button" id="fgNx">下一關</button>`:''}</div>
+  <button class="fglink" type="button" data-go="fg">回暖身區</button></div>`;
+  const lv=R.lv;document.getElementById('fgAg').onclick=()=>stStart(lv,12);const nx=document.getElementById('fgNx');nx&&(nx.onclick=()=>stIntro(lv+1))}
+/* ---------- 2. 找數字 ---------- */
+const SCM={n3:['數字 3×3',3,'n'],n4:['數字 4×4',4,'n'],n5:['數字 5×5',5,'n'],a4:['字母 A～P',4,'a'],a5:['字母 A～Y',5,'a']};
+const SCS={3:[8000,15000],4:[20000,35000],5:[35000,60000]};
+let Q=null;
+function scIntro(m){const d=S();m=m||(d.sc.n4&&d.sc.n4<25000?'n5':d.sc.n3&&d.sc.n3<10000?'n4':d.sc.n3?'n4':'n3');
+  body().innerHTML=`<div class="fg fgsc"><p class="fglead">數字全部打亂了。從最小的開始，<b>照順序</b>一個一個點，越快越好。</p>
+  <div class="fglv sc">${Object.keys(SCM).map(k=>`<button type="button" data-fm="${k}" class="${k===m?'on':''}"><b>${SCM[k][0]}</b><em>${d.sc[k]?'最快 '+sec(d.sc[k])+' 秒':''}</em></button>`).join('')}</div>
+  <button class="fgbig" type="button" id="fgGo">開始：${SCM[m][0]}</button></div>`;
+  body().querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>scIntro(b.dataset.fm));
+  document.getElementById('fgGo').onclick=()=>scStart(m)}
+const scLab=(m,i)=>SCM[m][2]==='a'?String.fromCharCode(65+i):String(i+1);
+function scStart(m){stop();const n=SCM[m][1],N=n*n;Q={m,n,N,k:0,err:0,t0:Date.now()};
+  const order=shuf([...Array(N).keys()]);
+  body().innerHTML=`<div class="fg fgsc"><div class="fgbar"><span>找 <b class="fgnext ${SCM[m][2]==='a'?'en':''}" id="fgNx">${scLab(m,0)}</b></span><span class="fgclock" id="fgT">0.0</span></div>
+  <div class="fggrid g${n}">${order.map(i=>`<button type="button" data-fc="${i}" class="${SCM[m][2]==='a'?'en':''}">${scLab(m,i)}</button>`).join('')}</div></div>`;
+  const T=document.getElementById('fgT');every(()=>{T.textContent=sec(Date.now()-Q.t0)},100);
+  body().querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>scTap(+b.dataset.fc,b))}
+function scTap(i,b){if(!Q||Q.k>=Q.N)return;
+  if(i===Q.k){b.classList.add('done');Q.k++;if(Q.k>=Q.N)return scEnd();document.getElementById('fgNx').textContent=scLab(Q.m,Q.k)}
+  else if(i>Q.k){Q.err++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}}
+function scEnd(){stop();dg(true);const d=S(),ms=Date.now()-Q.t0,lim=SCS[Q.n].map(x=>Q.m[0]==='a'?x*1.25:x),s=ms<lim[0]?3:ms<lim[1]?2:1;
+  const old=d.sc[Q.m],nb=!old||ms<old;if(nb)d.sc[Q.m]=ms;put();
+  lg('找數字・'+SCM[Q.m][0],Q.err===0,Q.err?`點錯 ${Q.err} 次`:'');lr('找數字・'+SCM[Q.m][0],s);
+  if(FLOW){FLOW.res.push(`找數字：${SCM[Q.m][0]} 用了 ${sec(ms)} 秒`);return flowNext(s)}
+  try{nb&&old&&confetti(18)}catch(e){}
+  const m=Q.m,nx=m==='n3'?'n4':m==='n4'?'n5':m==='a4'?'a5':'';
+  body().innerHTML=`<div class="fg fgend"><div class="fgstars">${STR(s)}</div><h3>${sec(ms)} 秒</h3>
+  <p>${SCM[m][0]}${Q.err?`，點錯 ${Q.err} 次`:'，一次都沒點錯'}${nb&&old?'。<b>新紀錄！</b>':old?`。最快紀錄 ${sec(d.sc[m])} 秒`:''}</p>
+  <p class="fgtip">${s===3?'眼睛找得好快！':'眼睛可以從中間往外看，不用一格一格找。'}</p>
+  <div class="fgrow"><button class="fgbig" type="button" id="fgAg">再玩一次</button>${nx?`<button class="fgbig alt" type="button" id="fgNx2">換 ${SCM[nx][0]}</button>`:''}</div>
+  <button class="fglink" type="button" data-go="fg">回暖身區</button></div>`;
+  document.getElementById('fgAg').onclick=()=>scStart(m);const b=document.getElementById('fgNx2');b&&(b.onclick=()=>scStart(nx))}
+/* ---------- 3. 螢火蟲（同時盯住幾個會動的東西） ---------- */
+const MOL=[null,[2,6,55],[3,7,65],[3,8,75],[4,9,80],[4,10,90],[5,11,95],[5,12,110]];
+let M=null;
+function motIntro(){const d=S();
+  body().innerHTML=`<div class="fg fgmot"><p class="fglead">先有幾隻螢火蟲會<b>發亮</b>，記住牠們。接著大家都變得一樣，到處飛。停下來以後，把剛剛發亮的那幾隻點出來。</p>
+  <p class="fgsmall">現在是第 ${d.mot} 關：記住 ${MOL[d.mot][0]} 隻，全部 ${MOL[d.mot][1]} 隻。全部點對就會升一關。</p>
+  <button class="fgbig" type="button" id="fgGo">開始（5 回合）</button></div>`;
+  document.getElementById('fgGo').onclick=()=>motStart(5)}
+function motStart(rounds){stop();M={rounds,k:0,hit:0,tot:0,lvMax:S().mot};
+  body().innerHTML=`<div class="fg fgmot"><div class="fgbar"><span>第 <b id="fgN">1</b> / ${rounds} 回合</span><span id="fgL"></span></div>
+  <div class="fgsky" id="fgSky"><canvas id="fgCv"></canvas><p class="fgmsg" id="fgMsg"></p></div>
+  <div class="fgrow" id="fgAct"></div></div>`;
+  const cv=document.getElementById('fgCv');cv.addEventListener('pointerdown',motTap);motRound()}
+function motSize(){const sky=document.getElementById('fgSky'),cv=document.getElementById('fgCv');if(!sky||!cv)return null;
+  const w=sky.clientWidth,h=sky.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  return {w,h,dpr,cv,x:cv.getContext('2d')}}
+function motRound(){const d=S(),L=MOL[d.mot],sz=motSize();if(!sz)return;
+  const r=Math.max(15,Math.min(24,Math.min(sz.w,sz.h)/16)),dots=[];
+  for(let i=0;i<L[1];i++){let p,tries=0;do{p={x:r+Math.random()*(sz.w-2*r),y:r+Math.random()*(sz.h-2*r)};tries++}while(tries<200&&dots.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<r*3));
+    const a=Math.random()*Math.PI*2;p.a=a;p.t=i<L[0];p.sel=false;dots.push(p)}
+  const sp=L[2]*Math.max(.8,Math.min(1.4,sz.w/600));
+  Object.assign(M,{dots,r,sp,ph:'show',need:L[0],lv:d.mot,pick:0});
+  document.getElementById('fgN').textContent=M.k+1;document.getElementById('fgL').textContent='第 '+d.mot+' 關';
+  document.getElementById('fgAct').innerHTML='';
+  msg(`記住發亮的 ${L[0]} 隻`);
+  let last=performance.now();const t0=last;
+  const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;const el=now-t0;
+    if(M.ph==='show'&&el>2400){M.ph='move';msg('')}
+    if(M.ph==='move'){M.dots.forEach(p=>{p.a+=(Math.random()-.5)*1.6*dt;p.x+=Math.cos(p.a)*M.sp*dt;p.y+=Math.sin(p.a)*M.sp*dt;
+        const s=motSize();if(!s)return;if(p.x<M.r){p.x=M.r;p.a=Math.PI-p.a}if(p.x>s.w-M.r){p.x=s.w-M.r;p.a=Math.PI-p.a}if(p.y<M.r){p.y=M.r;p.a=-p.a}if(p.y>s.h-M.r){p.y=s.h-M.r;p.a=-p.a}});
+      if(el>2400+6500){M.ph='pick';msg(`點出剛剛發亮的 ${M.need} 隻`)}}
+    motDraw(now);if(M.ph==='show'||M.ph==='move')RAF=requestAnimationFrame(loop);else RAF=0};
+  RAF=requestAnimationFrame(loop)}
+function msg(t){const m=document.getElementById('fgMsg');if(m){m.textContent=t;m.hidden=!t}}
+function motDraw(now){const s=motSize();if(!s||!M)return;const x=s.x;x.setTransform(s.dpr,0,0,s.dpr,0,0);
+  x.fillStyle='#10263a';x.fillRect(0,0,s.w,s.h);
+  x.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<40;i++){const sx=(i*97.3)%s.w,sy=(i*53.7+i*i*3.1)%s.h;x.fillRect(sx,sy,1.5,1.5)}
+  const tw=now?(Math.sin(now/180)+1)/2:1;
+  M.dots.forEach(p=>{const lit=M.ph==='show'&&p.t,rev=M.ph==='done';
+    let core='#9be0a9',glow='rgba(155,224,169,.18)';
+    if(lit||(rev&&p.t)){core='#ffe36b';glow=`rgba(255,227,107,${lit?.25+.25*tw:.35})`}
+    if(rev&&p.sel&&!p.t){core='#8a97a6';glow='rgba(138,151,166,.15)'}
+    x.beginPath();x.fillStyle=glow;x.arc(p.x,p.y,M.r*1.7,0,7);x.fill();
+    x.beginPath();x.fillStyle=core;x.arc(p.x,p.y,M.r*.72,0,7);x.fill();
+    x.fillStyle='rgba(16,38,58,.85)';[-1,1].forEach(k=>{x.beginPath();x.arc(p.x+k*M.r*.22,p.y-M.r*.1,M.r*.1,0,7);x.fill()});
+    if(p.sel&&M.ph!=='done'){x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(p.x,p.y,M.r*1.15,0,7);x.stroke()}
+    if(rev&&p.t){x.lineWidth=3;x.strokeStyle=p.sel?'#7ef0a2':'#ffe36b';x.setLineDash(p.sel?[]:[6,5]);x.beginPath();x.arc(p.x,p.y,M.r*1.25,0,7);x.stroke();x.setLineDash([])}})}
+function motTap(e){if(!M||M.ph!=='pick')return;const cv=e.currentTarget,b=cv.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top;
+  let best=null,bd=1e9;M.dots.forEach(p=>{const d=Math.hypot(p.x-px,p.y-py);if(d<bd){bd=d;best=p}});
+  if(!best||bd>M.r*2.2)return;
+  if(best.sel){best.sel=false;M.pick--}else if(M.pick<M.need){best.sel=true;M.pick++}
+  motDraw(0);if(M.pick===M.need)later(motCheck,350)}
+function motCheck(){if(!M||M.ph!=='pick'||M.pick!==M.need)return;M.ph='done';
+  const hit=M.dots.filter(p=>p.t&&p.sel).length,d=S();M.hit+=hit;M.tot+=M.need;M.k++;
+  lg('螢火蟲',hit===M.need,hit===M.need?'':`第 ${M.lv} 關：${M.need} 隻找到 ${hit} 隻`);
+  let note='';
+  if(hit===M.need){dg(true);if(d.mot<7){d.mot++;note='全部找到！升到第 '+d.mot+' 關'}else note='全部找到！'}
+  else{dg(false);if(hit<=M.need/2&&d.mot>1){d.mot--;note=`找到 ${hit} 隻。虛線圈是剛剛發亮的，下一回合簡單一點`}else note=`找到 ${hit} 隻，虛線圈是剛剛發亮的`}
+  d.motBest=Math.max(d.motBest|0,d.mot);M.lvMax=Math.max(M.lvMax,d.mot);put();
+  motDraw(0);msg(note);
+  const last=M.k>=M.rounds;
+  document.getElementById('fgAct').innerHTML=`<button class="fgbig" type="button" id="fgNext">${last?'看結果':'下一回合'}</button>`;
+  document.getElementById('fgNext').onclick=()=>{if(last)motEnd();else motRound()}}
+function motEnd(){stop();const d=S(),acc=M.tot?M.hit/M.tot:0,s=acc>=.9?3:acc>=.65?2:1;lr('螢火蟲',s);
+  if(FLOW){FLOW.res.push(`螢火蟲：${M.tot} 隻找到 ${M.hit} 隻`);return flowNext(s)}
+  try{s===3&&confetti(18)}catch(e){}
+  body().innerHTML=`<div class="fg fgend"><div class="fgstars">${STR(s)}</div><h3>${M.tot} 隻找到 ${M.hit} 隻</h3>
+  <p>現在是第 ${d.mot} 關${d.motBest>1?`，最高到過第 ${d.motBest} 關`:''}</p>
+  <p class="fgtip">${s===3?'眼睛盯得好穩！':'可以把發亮的幾隻想成一個形狀，跟著那個形狀看。'}</p>
+  <div class="fgrow"><button class="fgbig" type="button" id="fgAg">再玩一次</button></div>
+  <button class="fglink" type="button" data-go="fg">回暖身區</button></div>`;
+  document.getElementById('fgAg').onclick=()=>motStart(5)}
+/* ---------- 暖身三連：三個遊戲連著玩，最後去練習 ---------- */
+function goStart(){stop();FLOW={i:0,res:[],stars:[]};flowCard()}
+function flowCard(){const st=STEPS[FLOW.i];
+  body().innerHTML=`<div class="fg fgflow"><ol class="fgsteps">${STEPS.map((x,j)=>`<li class="${j<FLOW.i?'ok':j===FLOW.i?'on':''}"><span class="fgi">${IC[x[0]]}</span>${x[1]}</li>`).join('')}</ol>
+  <p class="fglead">${['第 1 個：顏色字。<b>圓框</b>看顏色，<b>方框</b>看字，8 題。','第 2 個：找數字。從 1 開始照順序點。','第 3 個：螢火蟲。記住發亮的，2 回合。'][FLOW.i]}</p>
+  <button class="fgbig" type="button" id="fgGo">開始${st[1]}</button></div>`;
+  document.getElementById('fgGo').onclick=()=>{const d=S();
+    if(st[0]==='st'){const lv=Math.min(3,1+Object.keys(d.st).map(Number).filter(n=>(d.st[n]||{}).s>=2).reduce((a,b)=>Math.max(a,b),0));stStart(lv,8)}
+    else if(st[0]==='sc')scStart(d.sc.n4&&d.sc.n4<25000?'n5':'n4');
+    else motStart(2)}}
+function flowNext(s){FLOW.stars.push(s);FLOW.i++;if(FLOW.i<STEPS.length)return flowCard();
+  const d=S(),t=today(),first=!d.go[t];d.go[t]=1;if(first)d.days=(d.days|0)+1;
+  const ks=Object.keys(d.go).sort();if(ks.length>60)ks.slice(0,ks.length-60).forEach(k=>delete d.go[k]);put();
+  let coin=false;if(first){try{const e=EZ._S();e.coins=(e.coins|0)+1;localStorage.setItem('ezv1:'+ROOT.cur,JSON.stringify(e));coin=true;document.querySelectorAll('.ezcoins b').forEach(b=>b.textContent=(e.coins|0)-(e.spent|0))}catch(x){}}
+  lr('暖身三連',Math.round(FLOW.stars.reduce((a,b)=>a+b,0)/FLOW.stars.length));
+  try{confetti(26)}catch(e){}
+  body().innerHTML=`<div class="fg fgend"><div class="fgi big">${IC.go}</div><h3>腦袋暖好了！</h3>
+  <ul class="fgres">${FLOW.res.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  ${coin?'<p class="fgtip">今天第一次做完暖身三連，送你 1 個方塊幣，可以在積木拼字工坊用。</p>':''}
+  <div class="fgrow"><button class="fgbig" type="button" data-go="mission" data-say="今天的任務">去今天的任務</button><button class="fgbig alt" type="button" data-go="ez" data-say="積木拼字工坊">去積木拼字工坊</button></div>
+  <button class="fglink" type="button" data-go="">回首頁</button></div>`;FLOW=null}
+/* ---------- 路由 ---------- */
+function route(h){const p=h.split('/');stop();if(p[1]!=='go'&&FLOW&&!['st','sc','mot'].includes(p[1]))FLOW=null;
+  if(p[1]==='go'){goStart();return}
+  FLOW=null;
+  if(p[1]==='st')stIntro(+p[2]||0);else if(p[1]==='sc')scIntro(SCM[p[2]]?p[2]:'');else if(p[1]==='mot')motIntro();else home()}
+function title(h){return {st:'顏色字',sc:'找數字',mot:'螢火蟲',go:'暖身三連'}[h.split('/')[1]]||'專注力暖身'}
+function backTo(h){return 'fg'}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!(h==='fg'||h.startsWith('fg/'))){stop();FLOW=null}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&M&&(M.ph==='move'||M.ph==='show')){stop();M.ph='pick';msg(`點出剛剛發亮的 ${M.need} 隻`);motDraw(0)}});
+addEventListener('resize',()=>{if(M&&document.getElementById('fgCv'))motDraw(0)});
+return {route,title,backTo,_S:S,_stop:stop,_M:()=>M}})();
+window.FG=FG;
+const fgIsH=h=>h==='fg'||h.startsWith('fg/');
+
 /* ---------- views ---------- */
-const TABOF={ez:'today',kk:'today',zh:'zh',math:'math',today:'today',mission:'today',book:'book',tutor:'tutor',me:'me',kids:'me',badges:'me',family:'me',home:'me',letters:'me',short:'me'};
+const TABOF={fg:'today',ez:'today',kk:'today',zh:'zh',math:'math',today:'today',mission:'today',book:'book',tutor:'tutor',me:'me',kids:'me',badges:'me',family:'me',home:'me',letters:'me',short:'me'};
 function show(v){
   LOGV=v;
-  ['today','mission','me','home','letters','short','game','badges','tutor','kids','family','book','math','zh','kk','ez'].forEach(x=>$('#v-'+x).hidden=x!==v);
+  ['today','mission','me','home','letters','short','game','badges','tutor','kids','family','book','math','zh','kk','ez','fg'].forEach(x=>$('#v-'+x).hidden=x!==v);
   const h=location.hash.slice(1);
   const root=v==='today'||v==='me'||(v==='book'&&!h.startsWith('book/'))||(v==='tutor'&&!BOOKCTX)||(v==='math'&&h==='math');
   $('#back').hidden=root;
   $('#ttl').textContent=v==='math'?MATH.title(h):{today:'自然發音大冒險',mission:'今天的任務',me:'我的',home:'自然發音地圖',letters:'字母的音',badges:'我的徽章',tutor:'AI 老師',kids:'選小孩',family:'家庭遊戲區',book:'課本單字樂園',game:'闖關中',short:'第 1 關 短母音'}[v]||'自然發音大冒險';
   const ms=G&&EXTRA[G.stage]&&EXTRA[G.stage].mission;
   $('#back').textContent=v==='math'?(h.split('/').length>2?'← 這一課':'← 數學'):v==='game'?(ms?'← 任務':G&&EXTRA[G.stage]&&EXTRA[G.stage].home?'← 單字表':G&&G.book?'← 這一課':'← 闖關路線'):v==='book'?'← 選課':v==='tutor'?(BOOKCTX&&BOOKCTX.mission?'← 任務':'← 這一課'):v==='mission'?'← 今天':(v==='short'||v==='letters')?'← 地圖':'← 我的';
+  if(v==='fg'){$('#ttl').textContent=FG.title(h);$('#back').hidden=h==='fg';$('#back').textContent='← 暖身區'}
   if(v==='ez'){$('#ttl').textContent=EZ.title(h);$('#back').hidden=h==='ez';$('#back').textContent=EZ.backTo(h)==='ez'?'← 積木工坊':'← 上一頁'}
   if(v==='kk'){$('#ttl').textContent=KK.title(h);$('#back').hidden=h==='kk';$('#back').textContent=KK.backTo(h)==='kk'?'← 發音和音標':'← 上一頁'}
   $$('#tabbar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===TABOF[v]));
@@ -8719,7 +9054,7 @@ function show(v){
   scrollTo(0,0);
 }
 $('#toB').onclick=()=>{hush();G=null;location.hash='badges'};
-$('#back').onclick=()=>{hush();const h=location.hash.slice(1);if(ezIsH(h)){goBack(EZ.backTo(h))}else if(kkIsH(h)){goBack(KK.backTo(h))}else if(zhIsH(h)){goBack(zhBackTo(h))}else if(h.startsWith('math/')){const p=h.split('/');goBack(p.length>2?'math/'+p[1]:'math')}else if(!$('#v-game').hidden){leaveGame(gameHome())}else if(h.startsWith('book/')){goBack('book')}else if(!$('#v-tutor').hidden&&BOOKCTX){goBack(BOOKCTX.mission?'mission':'book/'+BOOKCTX.id)}else{goBack(['short','letters'].includes(h)?'map':['map','kids','badges','family'].includes(h)?'me':'')}};
+$('#back').onclick=()=>{hush();const h=location.hash.slice(1);if(fgIsH(h)){goBack(FG.backTo(h))}else if(ezIsH(h)){goBack(EZ.backTo(h))}else if(kkIsH(h)){goBack(KK.backTo(h))}else if(zhIsH(h)){goBack(zhBackTo(h))}else if(h.startsWith('math/')){const p=h.split('/');goBack(p.length>2?'math/'+p[1]:'math')}else if(!$('#v-game').hidden){leaveGame(gameHome())}else if(h.startsWith('book/')){goBack('book')}else if(!$('#v-tutor').hidden&&BOOKCTX){goBack(BOOKCTX.mission?'mission':'book/'+BOOKCTX.id)}else{goBack(['short','letters'].includes(h)?'map':['map','kids','badges','family'].includes(h)?'me':'')}};
 function refresh(){$('#total').textContent=total();kidChip();$('#famAv').innerHTML=ROOT.kids.slice(0,3).map(k=>avatar(k.id)).join('');renderBadges();renderMap();renderPath()}
 function route(){
   const h=location.hash.slice(1);
@@ -8737,6 +9072,7 @@ function route(){
   else if(h==='me'){show('me');renderMe()}
   else if(zhIsH(h)){show('zh');zhRoute(h)}
   else if(h==='math'||h.startsWith('math/')){show('math');MATH.route(h)}
+  else if(fgIsH(h)){show('fg');FG.route(h)}
   else if(ezIsH(h)){show('ez');EZ.route(h)}
   else if(kkIsH(h)){show('kk');KK.route(h)}
   else if(h==='map'){show('home');IP.render();IP.upd();requestAnimationFrame(drawLines)}
