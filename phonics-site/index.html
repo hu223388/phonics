@@ -1080,6 +1080,27 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
  .fgrule{gap:8px}.fgfr.sm{width:104px;height:80px;font-size:36px}.fgex{padding:10px 6px;font-size:14px}
 }
 </style>
+<style>/* UX2 全站排版 */
+.pvoice{margin:6px 0 2px;font-size:15px}
+.pvoice summary{cursor:pointer;font-weight:700;color:var(--ink2,#6b5b45);min-height:40px;display:flex;align-items:center;gap:6px;list-style:none}
+.pvoice summary::-webkit-details-marker{display:none}
+.pvoice summary::before{content:'▸';font-size:14px}
+.pvoice[open] summary::before{content:'▾'}
+.ux2lab{align-self:center;margin-right:8px;font-weight:700;font-size:15px;opacity:.75}
+.ez-par{display:none}
+#v-today>.ezbar{margin:0 0 18px}
+.htiles a[href="explorer.html"]{order:99}
+.fgtile small{font-size:14px!important;line-height:1.35}
+.dots button{width:40px;height:40px;font-size:16px}
+#v-short .ux2set{margin-top:22px}
+@media (max-width:430px){
+  #kidName{display:none!important}
+  header .kid{padding:2px!important}
+  #cForm{flex-wrap:nowrap}
+  #cForm input{flex:1 1 auto;min-width:0;font-size:20px}
+  #cForm .big{padding:0 16px;flex:none}
+}
+</style>
 </head>
 <body>
 <header>
@@ -1426,7 +1447,8 @@ function zhN(t){let s=String(t).replace(/<[a-zA-Z\/][^>]*>/g,'');
   return s.replace(/\s+/g,' ').replace(/^[，、。\s]+/,'').trim()}
 const ZH_RATE={slow2:.85,slow:.93,norm:1};
 const zhRate=()=>{try{return ZH_RATE[prog&&prog.speed]||ZH_RATE.slow}catch(e){return ZH_RATE.slow}};
-function zhVoiceSeg(){const L=zhVoices().filter(v=>zhScore(v)>25),k=zhPick();
+function zhVoiceSeg(){return '<details class="pvoice"><summary>中文聲音（給爸媽調）</summary>'+zhVoiceSeg0().replace('<h4>中文聲音</h4>','')+'</details>'}
+function zhVoiceSeg0(){const L=zhVoices().filter(v=>zhScore(v)>25),k=zhPick();
   if(!L.length)return `<h4>中文聲音</h4><p class="tip">這台裝置找不到台灣中文的聲音。iPad：設定 › 輔助使用 › 朗讀內容 › 聲音 › 中文（台灣），下載「美佳」。</p>`;
   return `<h4>中文聲音</h4><select class="zhvSel" style="font-size:17px;padding:8px;border-radius:10px;max-width:100%"><option value="">自動（${zhVName(L[0])}）</option>${L.map(v=>`<option value="${v.voiceURI.replace(/"/g,'&quot;')}" ${k===v.voiceURI?'selected':''}>${zhVName(v)}</option>`).join('')}</select>
   <p class="tip" style="font-size:14px">想要更自然：iPad 到 設定 › 輔助使用 › 朗讀內容 › 聲音 › 中文（台灣），下載「美佳（加強版）」，回來再選它。</p>`}
@@ -4143,7 +4165,7 @@ function renderToday(){
   const U=unitOf(m.u);
   $('#tdSub').textContent=m.done?'今天的任務完成了，你好棒！':'今天一起練一課吧！';
   $('#msT').textContent=m.done?'再做一課':'今天的任務';
-  $('#msInfo').textContent=m.done?`完成了：${U.t}`:U.moe?(U.tk?`主題版・${U.t}`:`${U.qz?'千字王':'教育部單字'} 第 ${U.n} 組・${U.t}`):`${U.n}　${U.t}・${U.zt}`;
+  $('#msInfo').textContent=m.done?`完成了：${U.t}`:U.moe?(U.tk?`主題版・${U.t}`:`${U.qz?'千字王':'教育部單字'} 第 ${U.n} 組・${U.t}`):`${/^\d+$/.test(String(U.n))?'第 '+U.n+' 課・':''}${U.t}`;
   const SR=$('#msSrc');SR.innerHTML=`<button data-s="book" class="${prog.msSrc==='moe'?'':'on'}">用課本</button><button data-s="moe" class="${prog.msSrc==='moe'?'on':''}">背單字</button>`;
   SR.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const v=b.dataset.s==='moe'?'moe':'book';if((prog.msSrc==='moe'?'moe':'book')===v)return;prog.msSrc=v;prog.today=null;save();renderToday();sayMixed(v==='moe'?'今天的任務改成背單字':'今天的任務改用課本')});
   $('#msDots').innerHTML=MS.map((x,i)=>`<i class="${m.done||i<m.step?'ok':''}"></i>`).join('');
@@ -9046,15 +9068,15 @@ function show(v){
   $('#ttl').textContent=v==='math'?MATH.title(h):{today:'自然發音大冒險',mission:'今天的任務',me:'我的',home:'自然發音地圖',letters:'字母的音',badges:'我的徽章',tutor:'AI 老師',kids:'選小孩',family:'家庭遊戲區',book:'課本單字樂園',game:'闖關中',short:'第 1 關 短母音'}[v]||'自然發音大冒險';
   const ms=G&&EXTRA[G.stage]&&EXTRA[G.stage].mission;
   $('#back').textContent=v==='math'?(h.split('/').length>2?'← 這一課':'← 數學'):v==='game'?(ms?'← 任務':G&&EXTRA[G.stage]&&EXTRA[G.stage].home?'← 單字表':G&&G.book?'← 這一課':'← 闖關路線'):v==='book'?'← 選課':v==='tutor'?(BOOKCTX&&BOOKCTX.mission?'← 任務':'← 這一課'):v==='mission'?'← 今天':(v==='short'||v==='letters')?'← 地圖':'← 我的';
-  if(v==='fg'){$('#ttl').textContent=FG.title(h);$('#back').hidden=h==='fg';$('#back').textContent='← 暖身區'}
-  if(v==='ez'){$('#ttl').textContent=EZ.title(h);$('#back').hidden=h==='ez';$('#back').textContent=EZ.backTo(h)==='ez'?'← 積木工坊':'← 上一頁'}
-  if(v==='kk'){$('#ttl').textContent=KK.title(h);$('#back').hidden=h==='kk';$('#back').textContent=KK.backTo(h)==='kk'?'← 發音和音標':'← 上一頁'}
+  if(v==='fg'){$('#ttl').textContent=FG.title(h);$('#back').hidden=false;$('#back').textContent=h==='fg'?ux2Top():'← 暖身區'}
+  if(v==='ez'){$('#ttl').textContent=EZ.title(h);$('#back').hidden=false;$('#back').textContent=h==='ez'?ux2Top():EZ.backTo(h)==='ez'?'← 積木工坊':'← 上一頁'}
+  if(v==='kk'){$('#ttl').textContent=KK.title(h);$('#back').hidden=false;$('#back').textContent=h==='kk'?ux2Top():KK.backTo(h)==='kk'?'← 發音和音標':'← 上一頁'}
   $$('#tabbar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===TABOF[v]));
   document.body.classList.toggle('ingame',v==='game');
   scrollTo(0,0);
 }
 $('#toB').onclick=()=>{hush();G=null;location.hash='badges'};
-$('#back').onclick=()=>{hush();const h=location.hash.slice(1);if(fgIsH(h)){goBack(FG.backTo(h))}else if(ezIsH(h)){goBack(EZ.backTo(h))}else if(kkIsH(h)){goBack(KK.backTo(h))}else if(zhIsH(h)){goBack(zhBackTo(h))}else if(h.startsWith('math/')){const p=h.split('/');goBack(p.length>2?'math/'+p[1]:'math')}else if(!$('#v-game').hidden){leaveGame(gameHome())}else if(h.startsWith('book/')){goBack('book')}else if(!$('#v-tutor').hidden&&BOOKCTX){goBack(BOOKCTX.mission?'mission':'book/'+BOOKCTX.id)}else{goBack(['short','letters'].includes(h)?'map':['map','kids','badges','family'].includes(h)?'me':'')}};
+$('#back').onclick=()=>{hush();const h=location.hash.slice(1);if(h==='fg'||h==='ez'||h==='kk'){goBack(ux2From()==='me'?'me':'')}else if(fgIsH(h)){goBack(FG.backTo(h))}else if(ezIsH(h)){goBack(EZ.backTo(h))}else if(kkIsH(h)){goBack(KK.backTo(h))}else if(zhIsH(h)){goBack(zhBackTo(h))}else if(h.startsWith('math/')){const p=h.split('/');goBack(p.length>2?'math/'+p[1]:'math')}else if(!$('#v-game').hidden){leaveGame(gameHome())}else if(h.startsWith('book/')){goBack('book')}else if(!$('#v-tutor').hidden&&BOOKCTX){goBack(BOOKCTX.mission?'mission':'book/'+BOOKCTX.id)}else{goBack(['short','letters'].includes(h)?'map':['map','kids','badges','family'].includes(h)?'me':'')}};
 function refresh(){$('#total').textContent=total();kidChip();$('#famAv').innerHTML=ROOT.kids.slice(0,3).map(k=>avatar(k.id)).join('');renderBadges();renderMap();renderPath()}
 function route(){
   const h=location.hash.slice(1);
@@ -9081,6 +9103,7 @@ function route(){
 
 /* ---------- 回上一頁：滑動返回和 ← 按鈕走同一條路 ---------- */
 const NAV=[];let NAVI=0,NAVH=location.hash,LEAVE=null;
+const ux2From=()=>NAVI>0?NAV[NAVI-1]:'';const ux2Top=()=>ux2From()==='me'?'← 我的':'← 今天';
 try{const st=history.state;if(st&&st.i!=null)NAVI=st.i|0;else history.replaceState({i:0},'',location.href)}catch(e){}
 NAV[NAVI]=location.hash.slice(1);
 function navSeen(){const st=history.state;if(st&&st.i!=null){NAVI=st.i|0}else{NAVI=NAVI+1;try{history.replaceState({i:NAVI},'',location.href)}catch(e){}NAV.length=NAVI}NAV[NAVI]=location.hash.slice(1);NAVH=location.hash}
@@ -9368,6 +9391,18 @@ route();
   window.TabbarPin={fix,nudge,get off(){return off}};
   soon(false);
 })();
+</script>
+<script>/* UX2 全站排版：首頁順序、短母音設定往下放、任務來源加說明 */
+(function(){try{
+  var td=document.getElementById('v-today');
+  if(td){
+    var src=td.querySelector('.msrc'),ez=td.querySelector('.ezbar'),tiles=td.querySelector('.htiles');
+    if(src&&ez)src.parentNode.insertBefore(ez,src.nextSibling);
+    if(src&&!src.querySelector('.ux2lab')){var l=document.createElement('span');l.className='ux2lab';l.textContent='今天練：';src.insertBefore(l,src.firstChild)}
+  }
+  var st=document.getElementById('setup'),pa=document.getElementById('path');
+  if(st&&pa&&pa.parentNode===st.parentNode){var h=document.createElement('h2');h.className='ux2set';h.textContent='設定';pa.parentNode.appendChild(h);pa.parentNode.appendChild(st)}
+}catch(e){}})();
 </script>
 </body>
 </html>
