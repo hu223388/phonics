@@ -1193,6 +1193,94 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
 .qs-end .ez-endb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .qs-end .qs-bossp{display:block;margin:0 auto}
 @media (max-width:520px){.qs-nb{width:54px;height:54px}.qs-node.boss .qs-nb{width:64px;height:64px}.qs-k{width:70px;height:64px}.qs-pad .qs-j{width:120px}.qs-q{font-size:.92rem}.qs-bl{font-size:1.15rem}}
+
+/* ---------- 每日任務 ---------- */
+.dmbar{width:100%;display:flex;align-items:center;gap:14px;text-align:left;margin-bottom:16px;min-height:84px;border-radius:24px;background:var(--c,#3aa655);color:#fff;padding:10px 18px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.dmbar:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.dmbar .dmbi{flex:none;width:60px;height:60px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:38px;line-height:1}
+.dmbar>span:nth-child(2){flex:1;min-width:0}.dmbar b{display:block;font-size:22px}.dmbar small{display:block;opacity:.95;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dmbar em{font-style:normal;font-weight:900;background:#fff;color:#3a2a00;border-radius:999px;padding:7px 12px;white-space:nowrap;font-size:15px}
+.dm{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.dm .en{font-family:Andika,'Comic Sans MS',system-ui,sans-serif}
+.dmhero{display:flex;align-items:center;gap:16px;background:var(--card);border:3px solid var(--c);border-radius:26px;padding:14px 18px}
+.dmhero h2{margin:2px 0 6px;font-size:26px;color:var(--c)}.dmhero small{color:var(--soft);font-weight:700}.dmhero p{margin:6px 0 0;color:var(--soft);font-size:15px}.dmhero>div{flex:1}
+.dmisl{font-size:64px;line-height:1;flex:none}
+.dmbarp{height:14px;border-radius:999px;background:var(--line);overflow:hidden}.dmbarp i{display:block;height:100%;background:var(--c);border-radius:999px}
+.dmgo{width:100%;display:flex;align-items:center;gap:14px;text-align:left;min-height:100px;border-radius:26px;background:var(--c);color:#fff;padding:12px 18px;box-shadow:0 7px 0 rgba(0,0,0,.2)}
+.dmgo:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}.dmgo:disabled{opacity:.6}
+.dmgo .dmgi{font-size:46px;flex:none}.dmgo>span:nth-child(2){flex:1}.dmgo b{display:block;font-size:24px}.dmgo small{display:block;font-size:16px;opacity:.95}
+.dmgo em{font-style:normal;font-weight:900;background:#fff;color:#3a2a00;border-radius:999px;padding:8px 14px;white-space:nowrap;font-size:16px}
+.dmstat{margin:0;text-align:center;font-weight:800;color:var(--soft);font-size:17px}.dmstat.good{color:var(--ok)}
+.dmpath{list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.dmpath li{width:52px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.dmpath li span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--card);border:3px solid var(--line)}
+.dmpath li.ok span{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:900}.dmpath li.on span{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 30%,transparent);transform:scale(1.12)}
+.dmpath li small{color:var(--soft);font-weight:700;font-size:13px}
+.dmrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dmisls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dmis{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 4px;color:var(--ink);text-align:center}
+.dmis span{font-size:32px;line-height:1.1}.dmis b{font-size:15px}.dmis small{font-size:12px;color:var(--soft)}
+.dmis.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card))}.dmis.ok{border-color:var(--ok)}.dmis.lock{opacity:.6}
+.dmsheet{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:12px 16px}.dmsheet h4{margin:0 0 6px;font-size:19px}.dmsheet p{margin:4px 0}
+.dmpar{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:12px 14px;color:var(--soft);font-size:15px;font-weight:700}
+.dmfine{margin:0;text-align:center;color:var(--soft);font-size:14px}
+.dmlist{display:flex;flex-direction:column;gap:8px}.dmlist button{display:grid;grid-template-columns:36px 90px 1fr auto;align-items:center;gap:8px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;color:var(--ink)}
+.dmlist small{color:var(--soft)}.dmlist em .star{width:16px;height:16px}
+/* 闖關 */
+.dmtop{display:flex;flex-direction:column;gap:6px;align-items:center}.dmday{font-weight:900;color:var(--c);font-size:18px}
+.dmsteps{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dmsteps li{padding:6px 12px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:15px;color:var(--soft)}
+.dmsteps li.on{border-color:var(--c);color:var(--ink);background:color-mix(in srgb,var(--c) 16%,var(--card))}.dmsteps li.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dmpet{display:flex;align-items:center;gap:10px}.dmpet .petbox{width:64px;height:64px;flex:none}
+.dmbub{flex:1;margin:0;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;font-size:18px;font-weight:700;min-height:48px}
+.dmbub.good{border-color:var(--ok);color:var(--ok)}.dmbub.bad{border-color:#e5a500}
+.dmcard{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:280px}
+.dmqn{margin:0;color:var(--soft);font-weight:800}
+.dmlearn{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}
+.dmlc{flex:1 1 180px;max-width:240px;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--bg);border:3px solid var(--line);border-radius:20px;padding:14px 8px;color:var(--ink)}
+.dmlc.on{border-color:var(--c);transform:scale(1.04)}.dmlc small{color:var(--soft);font-size:16px;font-weight:700}.dmlc>span{font-size:20px}
+.dmbigL{font-size:72px;line-height:1;font-family:Andika,'Comic Sans MS',system-ui,sans-serif;color:var(--c)}
+.dmpic{font-size:52px;line-height:1.1}
+.dmwd{display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.dmt{min-width:42px;height:50px;padding:0 8px;border-radius:10px;display:inline-grid;place-items:center;font-size:28px;font-weight:800;color:#fff;font-family:Andika,'Comic Sans MS',system-ui,sans-serif;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}
+.dmt-c{background:#2f6fe4}.dmt-v{background:#e5482d}.dmt-m{background:#d4a017;color:#3a2a00}.dmt-s{background:#8b4fd6}.dmt-q{background:var(--line);color:var(--soft)}
+.dmshow{display:flex;flex-direction:column;align-items:center;gap:6px}.dmw{font-size:34px}.dmzh{color:var(--soft);font-size:17px;font-weight:700}
+.dmhear{display:inline-flex;align-items:center;gap:6px}.dmhear svg{width:22px;height:22px}
+.dmch{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;width:100%}
+.dmch.dmchL{grid-template-columns:repeat(auto-fit,minmax(80px,110px));justify-content:center}
+.dmc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:90px;background:var(--bg);border:3px solid var(--line);border-radius:20px;padding:10px 6px;color:var(--ink);font-size:24px}
+.dmc b{font-size:24px}.dmc small{font-size:14px;color:var(--soft)}
+.dmc.dmL b{font-size:40px}.dmc.dmV b{color:#e5482d}
+.dmc.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}.dmc.no{opacity:.35}.dmc.lit{border-color:var(--c)}
+.dmc.glow,.dmtb.glow{animation:dmglow 1s ease-in-out infinite}
+@keyframes dmglow{0%,100%{box-shadow:0 0 0 0 rgba(255,176,32,.0)}50%{box-shadow:0 0 0 6px rgba(255,176,32,.85)}}
+.dmans{grid-template-columns:1fr}.dmans .dmc{min-height:64px}.dmans .dmc b{font-size:21px}
+.dmslots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:56px}
+.dmslot{min-width:46px;height:54px;border-radius:12px;border:3px dashed var(--line);display:grid;place-items:center}.dmslot.fill{border:none}
+.dmpool{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dmtb{min-width:56px;height:60px;border:none;cursor:pointer}.dmtb.used{opacity:.2}
+.dmtb.shake{animation:dmshake .35s}@keyframes dmshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.dmtip{margin:0;color:var(--soft);font-size:15px;text-align:center}
+.dmsay{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.dmsen{font-size:32px;line-height:1.3}.dmsay small{color:var(--soft);font-size:17px}
+#dmSp{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.dmmic{display:flex;align-items:center;gap:10px;min-height:66px;padding:0 24px;border-radius:999px;background:var(--c);color:#fff;font-weight:800;font-size:20px;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.dmmic svg{width:28px;height:28px}.dmmic.on{animation:dmglow 1s infinite}.dmmic.ok{background:var(--ok)}
+.dmheard{margin:0;color:var(--soft);min-height:20px}
+.dmline{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:var(--bg);border-radius:20px;padding:12px;width:100%}.dmline b{font-size:26px}.dmline small{color:var(--soft);font-size:16px}
+/* 完成 */
+.dmend{align-items:center;text-align:center}.dmend h3{margin:0;font-size:26px}
+.dmchest{position:relative;font-size:96px;line-height:1}.dmchest.open .dmbox{display:inline-block;animation:dmpop .8s ease-out}
+@keyframes dmpop{0%{transform:scale(.4) rotate(-12deg)}60%{transform:scale(1.2) rotate(6deg)}100%{transform:scale(1)}}
+.dmcoin{position:absolute;right:-30px;top:-6px;background:#d4a017;color:#3a2a00;font-weight:900;font-size:26px;border-radius:999px;padding:4px 12px;animation:dmpop .8s .3s both}
+.dmstars{display:flex;gap:4px;justify-content:center}.dmstars .star{width:44px;height:44px}
+.dmnext2{margin:0;font-size:17px}
+.dmend .big.alt{background:#2f6fe4;box-shadow:0 5px 0 #1f4fa8}
+/* 家長路線表 */
+.dmparbox{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;font-size:16px;line-height:1.6}.dmparbox h3{margin:0 0 6px}.dmparbox p{margin:6px 0}.dmparbox ul{margin:6px 0;padding-left:20px}
+.dmnx{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}.dmnx li{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 12px}.dmnx .dmd{display:inline-block;min-width:92px;color:var(--soft);font-weight:700}
+.dmtw{overflow-x:auto}.dmtab{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}.dmtab th,.dmtab td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.dmtab tr.on td{background:color-mix(in srgb,#ffb020 16%,var(--card))}.dmtab small{color:var(--soft)}
+.dmpeek{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.dmpeek input{width:90px;font-size:18px;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+@media (max-width:560px){.dmisls{grid-template-columns:repeat(3,minmax(0,1fr))}.dmisl{font-size:48px}.dmhero h2{font-size:22px}.dmgo b{font-size:20px}.dmgo em{font-size:14px;padding:6px 10px}.dmbar b{font-size:19px}.dmbar em{display:none}.dmsen{font-size:26px}.dmlist button{grid-template-columns:30px 70px 1fr}.dmlist em{display:none}}
 </style>
 </head>
 <body>
@@ -1207,6 +1295,7 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
   <!-- TODAY: simple home -->
   <section id="v-today">
     <div class="hello"><div class="petbox" id="tdPet"></div><div><h2 id="tdHi"></h2><p id="tdSub"></p></div></div>
+    <button class="dmbar" id="dmBar" data-go="dm" data-say="每日任務"></button>
     <button class="hero" id="msGo" data-say="今天的任務"><span class="hic" id="msIc"></span><span><b id="msT">今天的任務</b><small id="msInfo"></small><span class="msdots" id="msDots"></span></span></button>
     <div class="msrc"><div class="seg" id="msSrc"></div></div>
     <div class="htiles h4">
@@ -1361,6 +1450,9 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
   <!-- MATH -->
   <section id="v-math" hidden><div id="mBody"></div></section>
 
+  <!-- 每日任務 -->
+  <section id="v-dm" hidden><div id="dmBody"></div></section>
+
   <!-- 專注力暖身 -->
   <section id="v-fg" hidden><div id="fgBody"></div></section>
 
@@ -1419,17 +1511,18 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
         if(rec){try{rec.abort()}catch(e){}if(rec&&rec.__end)rec.__end('hidden');rec=null}
         let r;try{r=new SR()}catch(e){window.__micOn=false;return rej(err('error'))}
         rec=r;r.lang='en-US';r.interimResults=true;r.continuous=!!opt.long;r.maxAlternatives=1;
-        let started=false,ended=false,finalText='',live='',why='';
+        let started=false,ended=false,finalText='',live='',why='';/* MIC2 說完自動收音 */let tS=null,tN=null;const SIL=opt.silence||(opt.long?1700:1300),NOS=(opt.nospeech||8)*1000;
         /* iPad / iPhone 有時不會送出 onstart 或 onend，這裡自己收尾，畫面才不會卡住 */
-        const finish=reason=>{if(ended)return;ended=true;window.__micOn=false;clearTimeout(t0);clearTimeout(t1);if(rec===r)rec=null;setTimeout(()=>{try{r.abort()}catch(e){}},0);
+        const finish=reason=>{if(ended)return;ended=true;window.__micOn=false;clearTimeout(t0);clearTimeout(t1);clearTimeout(tS);clearTimeout(tN);if(rec===r)rec=null;setTimeout(()=>{try{r.abort()}catch(e){}},0);
           if(!started){rej(err(reason==='hidden'?'dismissed':reason==='not_granted'?'not_granted':'error'));return}
           const txt=finalText||live.trim();if(txt)emit(F,{text:txt});emit(S,{state:'idle',reason:reason||(why==='aborted'?'hidden':why)})};
         r.__end=finish;
-        const t0=setTimeout(()=>{if(!started){try{r.abort()}catch(e){}finish('error')}},5000);
+        const t0=setTimeout(()=>{if(!started){try{r.abort()}catch(e){}finish('error')}},4000);
         const t1=setTimeout(()=>{try{r.stop()}catch(e){}setTimeout(()=>finish(''),1500)},(opt.max||30)*1000+5000);
-        r.onstart=()=>{if(ended)return;started=true;clearTimeout(t0);emit(S,{state:'listening'});res()};
+        r.onstart=()=>{if(ended)return;started=true;clearTimeout(t0);tN=setTimeout(()=>{if(!ended&&!(finalText||live.trim())){try{r.stop()}catch(e){}finish('nospeech')}},NOS);emit(S,{state:'listening'});res()};
         r.onresult=ev=>{if(ended)return;live='';for(let i=ev.resultIndex;i<ev.results.length;i++){const x=ev.results[i];if(x.isFinal){if(!x.__used){x.__used=1;finalText=(finalText+' '+x[0].transcript).trim()}}else live+=x[0].transcript}
-          emit(P,{text:(finalText+' '+live).trim()})};
+          const all=(finalText+' '+live).trim();emit(P,{text:all});
+          if(all){clearTimeout(tN);clearTimeout(tS);tS=setTimeout(()=>{if(!ended){try{r.stop()}catch(e){}finish('')}},SIL)}};
         r.onerror=ev=>{why=ev.error||'error';if(!started)finish(why==='aborted'?'hidden':(why==='not-allowed'||why==='service-not-allowed')?'not_granted':'error')};
         r.onend=()=>finish('');
         try{r.start()}catch(e){finish('error')}
@@ -1437,7 +1530,7 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
       stop(){return new Promise(res=>{const r=rec;if(!r)return res();
         let fin=false;const go=()=>{if(fin)return;fin=true;res()};
         r.addEventListener('end',()=>setTimeout(go,0),{once:true});
-        setTimeout(()=>{if(r.__end)r.__end('');go()},1500);try{r.stop()}catch(e){if(r.__end)r.__end('');go()}})}
+        setTimeout(()=>{if(r.__end)r.__end('');go()},700);try{r.stop()}catch(e){if(r.__end)r.__end('');go()}})}
     };
   }
   function makeTutor(){
@@ -1651,7 +1744,7 @@ function logGame(st,stars){try{let l=($('#gname')&&$('#gname').textContent)||st.
 const logWrap=a=>{if(!a||typeof a.json!=='function')return a;const o=Object.create(a);o.json=function(){logAdd('ai');return a.json.apply(a,arguments)};return o};
 let logAct=0,logFlush=0;
 ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{logAct=Date.now()},{passive:true,capture:true}));
-const LOGSUB={fg:'專',ez:'英',kk:'英',math:'數',zh:'國',game:'英',book:'英',short:'英',home:'英',letters:'英',mission:'英',tutor:'英'};
+const LOGSUB={dm:'英',fg:'專',ez:'英',kk:'英',math:'數',zh:'國',game:'英',book:'英',short:'英',home:'英',letters:'英',mission:'英',tutor:'英'};
 setInterval(()=>{if(document.hidden)return;
   if(document.documentElement.classList.contains('rlx-open')){const d=logDay();if((d.rx|0)<3600)d.rx=(d.rx|0)+30}
   else{if(Date.now()-logAct>90000)return;logAdd('s',30);const sj=LOGSUB[LOGV];if(sj){const d=logDay();d.ss=d.ss||{};d.ss[sj]=(d.ss[sj]|0)+30}}
@@ -2240,7 +2333,7 @@ function micFlow(q,check,okMsg,onResult){
     if(kind==='partial'){got=a;$('#heard').textContent='我聽到：'+a}
     if(kind==='final'){got=a;$('#heard').textContent='我聽到：'+a;judge()}
     if(kind==='state'){listening=a==='listening';mic.classList.toggle('on',listening);$('#micT').textContent=listening?'我說完了':'按我，開始說';if(listening)cdOn();else cdOff();
-      if(!listening&&got===''&&b!=='hidden'){setBub('我沒聽清楚，靠近一點、大聲一點再說一次！','bad');setPet('sad')}}
+      if(!listening&&got===''&&b!=='hidden'){q.__e=(q.__e|0)+1;if(q.__e>=2){selfRate();setBub('麥克風沒聽到聲音，沒關係！大聲唸出來，再跟老師比比看。')}else{setBub('我沒聽清楚，靠近一點、大聲一點再說一次！','bad');setPet('sad')}}}
   };
   let opening=false;
   const fallback=()=>{dictOK=false;opening=false;listening=false;mic.classList.remove('on');setBub('麥克風沒辦法用，沒關係！大聲唸出來，再跟老師比比看。');$('#micT').textContent='我唸出來了！';$('#note2')&&($('#note2').hidden=true);mic.onclick=()=>{if(G.busy)return;selfRate()}};
@@ -2253,7 +2346,7 @@ function micFlow(q,check,okMsg,onResult){
     try{await say(q.w,'en',.8)}catch(e){}
     if(!G||G.qs[G.i]!==q||G.busy){opening=false;return}
     $('#micT').textContent='換你說……';
-    await quiet(800);
+    await quiet(400);
     if(!G||G.qs[G.i]!==q||G.busy){opening=false;return}
     let p;try{p=dict.start({long:true,max:LISTEN})}catch(e){p=Promise.reject(e)}
     Promise.resolve(p).then(()=>{opening=false},e=>{opening=false;if(e&&e.code==='dismissed'){$('#micT').textContent='按我，開始說';return}fallback()});
@@ -4250,6 +4343,7 @@ function renderMission(){
   }
 }
 function renderToday(){
+  try{DM.bar()}catch(e){}
   const k=curKid(),m=msState();
   $('#tdPet').innerHTML=petSVG(myPet(),'happy');
   $('#tdHi').textContent=`嗨，${k.name}！`;
@@ -4271,7 +4365,7 @@ function renderMe(){
   $('#meCard').innerHTML=`<div class="petbox">${petSVG(myPet(),'happy')}</div><div><h2 class="kn"></h2><p>${total()} 顆星・${b} 個徽章${prog.msCount?`・完成 ${prog.msCount} 次任務`:''}</p></div><button class="ghost" id="meKids" data-say="換小孩">換小孩</button>`;
   $('#meCard .kn').textContent=k.name;
   $('#meKids').onclick=()=>go('kids');
-  const T=[['fg','專注力暖身','<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#ffc93c"/><path d="M32 12c8 6 11 15 9 26l-9 6-9-6c-2-11 1-20 9-26z" fill="#fff"/><circle cx="32" cy="28" r="4.5" fill="#2f6fe4"/><path d="M23 38l-6 8 8-2M41 38l6 8-8-2" fill="#e5482d"/><path d="M28 46l4 9 4-9z" fill="#ff6b4a"/></svg>'],['ez','積木拼字工坊','<svg viewBox="0 0 48 48"><rect x="4" y="22" width="18" height="18" rx="3" fill="#2f6fe4"/><rect x="24" y="22" width="18" height="18" rx="3" fill="#e5482d"/><rect x="14" y="4" width="18" height="18" rx="3" fill="#f5c518"/><rect x="7" y="25" width="6" height="5" fill="#fff" opacity=".35"/><rect x="27" y="25" width="6" height="5" fill="#fff" opacity=".35"/><rect x="17" y="7" width="6" height="5" fill="#fff" opacity=".45"/></svg>'],['kk','48 音和 KK 音標','<svg viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="48" rx="12" fill="#8b4fd6"/><text x="32" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Helvetica Neue,Arial,sans-serif">[ə]</text></svg>'],['map','自然發音地圖',ICO.map],['short','短母音闖關',ICO.game],['letters','字母的音',ICO.abc],['family','家庭遊戲區',ICO.family],['badges','我的徽章',ICO.badge],['kids','換小孩',ICO.kids]];
+  const T=[['dm','每日任務','<span style="display:grid;place-items:center;width:100%;height:100%;font-size:52px;line-height:1">🗓️</span>'],['fg','專注力暖身','<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#ffc93c"/><path d="M32 12c8 6 11 15 9 26l-9 6-9-6c-2-11 1-20 9-26z" fill="#fff"/><circle cx="32" cy="28" r="4.5" fill="#2f6fe4"/><path d="M23 38l-6 8 8-2M41 38l6 8-8-2" fill="#e5482d"/><path d="M28 46l4 9 4-9z" fill="#ff6b4a"/></svg>'],['ez','積木拼字工坊','<svg viewBox="0 0 48 48"><rect x="4" y="22" width="18" height="18" rx="3" fill="#2f6fe4"/><rect x="24" y="22" width="18" height="18" rx="3" fill="#e5482d"/><rect x="14" y="4" width="18" height="18" rx="3" fill="#f5c518"/><rect x="7" y="25" width="6" height="5" fill="#fff" opacity=".35"/><rect x="27" y="25" width="6" height="5" fill="#fff" opacity=".35"/><rect x="17" y="7" width="6" height="5" fill="#fff" opacity=".45"/></svg>'],['kk','48 音和 KK 音標','<svg viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="48" rx="12" fill="#8b4fd6"/><text x="32" y="43" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Helvetica Neue,Arial,sans-serif">[ə]</text></svg>'],['map','自然發音地圖',ICO.map],['short','短母音闖關',ICO.game],['letters','字母的音',ICO.abc],['family','家庭遊戲區',ICO.family],['badges','我的徽章',ICO.badge],['kids','換小孩',ICO.kids]];
   $('#meMore').innerHTML=T.map(([h,n,ic])=>`<button class="htile" data-go="${h}" data-say="${n}"><span class="tic">${ic}</span>${n}</button>`).join('');
   renderSetup($('#meSetup'));
   const V=$('#meVoice');const rv=()=>{V.innerHTML=`<h4>按鈕第一次點會唸出名字</h4><div class="seg"><button data-v="1" class="${prog.btnVoice===false?'':'on'}">開</button><button data-v="0" class="${prog.btnVoice===false?'on':''}">關</button></div>`;
@@ -8652,7 +8746,7 @@ function listen(btn,onText){
   talkH=(k,a,b)=>{if(k==='partial'){got=a;const h=btn.parentNode.querySelector('.ezheard');if(h)h.textContent='我聽到：'+a}
     if(k==='final'){got=a;end(a)}
     if(k==='state'){btn.classList.toggle('on',a==='listening');if(a!=='listening')setTimeout(()=>end(got),400)}};
-  quiet(600).then(()=>{let p;try{p=dict.start({long:false,max:10})}catch(e){p=Promise.reject(e)}
+  quiet(300).then(()=>{let p;try{p=dict.start({long:false,max:10})}catch(e){p=Promise.reject(e)}
     Promise.resolve(p).catch(e=>{if(e&&e.code==='dismissed'){fin=true;talkH=null;btn.classList.remove('on');return}dictOK=false;end('\u0000')})});
   return true}
 const sayW=(w,r)=>{hush();say(w,'en',r||.9).catch(()=>{})};
@@ -9981,17 +10075,565 @@ return {route,title,backTo,_S:S,_stop:stop,_M:()=>M}})();
 window.FG=FG;
 const fgIsH=h=>h==='fg'||h.startsWith('fg/');
 
+/* ---------- 每日任務：三年 1,095 天的資料（句子、對話、圖示都是自己寫的；單字表用教育部 1,200 字） ---------- */
+/* 第 1 座島自己的單字：[字, 中文, 圖示] */
+const DM_LETTERS=[['s','sun','太陽','☀️','sock','襪子','🧦'],['a','apple','蘋果','🍎','ant','螞蟻','🐜'],['t','ten','十','🔟','tiger','老虎','🐯'],['p','pig','豬','🐷','pen','筆','🖊️'],
+ ['i','insect','昆蟲','🐛','in','在裡面','📥'],['n','net','網子','🥅','nose','鼻子','👃'],['m','map','地圖','🗺️','moon','月亮','🌙'],['d','dog','狗','🐶','duck','鴨子','🦆'],
+ ['g','goat','山羊','🐐','gift','禮物','🎁'],['o','octopus','章魚','🐙','ox','公牛','🐂'],['c','cat','貓','🐱','cup','杯子','🥤'],['k','kite','風箏','🪁','king','國王','🤴'],
+ ['e','egg','蛋','🥚','elephant','大象','🐘'],['u','umbrella','雨傘','☂️','up','往上','⬆️'],['r','rabbit','兔子','🐰','rain','雨','🌧️'],['h','hat','帽子','🎩','hand','手','✋'],
+ ['b','ball','球','⚽','bus','公車','🚌'],['f','fish','魚','🐟','fan','扇子','🪭'],['l','lion','獅子','🦁','leg','腿','🦵'],['j','juice','果汁','🧃','jet','噴射機','✈️'],
+ ['v','van','廂型車','🚐','violin','小提琴','🎻'],['w','web','蜘蛛網','🕸️','wolf','狼','🐺'],['x','fox','狐狸','🦊','box','箱子','📦'],['y','yo-yo','溜溜球','🪀','yellow','黃色','🟨'],
+ ['z','zebra','斑馬','🦓','zoo','動物園','🦒'],['q','queen','女王','👑','quiz','小考','📝']];
+const DM_CVC=[['cat hat bat','a'],['map bag cap','a'],['man can fan','a'],['bed red ten','e'],['pen hen net','e'],['leg wet pet','e'],
+ ['pig big dig','i'],['six sit hit','i'],['pin win lip','i'],['dog log hop','o'],['box fox pot','o'],['hot top mop','o'],
+ ['sun run bun','u'],['cup bus bug','u'],['mud hut cut','u'],['cat bed pig','m'],['dog sun hen','m'],['map pen fox','m']];
+const DM_ZH={cat:'貓',hat:'帽子',bat:'蝙蝠',map:'地圖',bag:'袋子',cap:'棒球帽',man:'男人',can:'罐頭',fan:'扇子',bed:'床',red:'紅色',ten:'十',pen:'筆',hen:'母雞',net:'網子',leg:'腿',wet:'濕的',pet:'寵物',
+ pig:'豬',big:'大的',dig:'挖',six:'六',sit:'坐',hit:'打',pin:'別針',win:'贏',lip:'嘴唇',dog:'狗',log:'木頭',hop:'跳',box:'箱子',fox:'狐狸',pot:'鍋子',hot:'熱的',top:'頂端',mop:'拖把',
+ sun:'太陽',run:'跑',bun:'小圓麵包',cup:'杯子',bus:'公車',bug:'蟲',mud:'泥巴',hut:'小屋',cut:'切'};
+/* 圖示：有圖的字就放上去，沒有的只顯示中文 */
+const DM_EMO={cat:'🐱',hat:'🎩',bat:'🦇',map:'🗺️',bag:'👜',cap:'🧢',man:'👨',can:'🥫',fan:'🪭',bed:'🛏️',red:'🟥',ten:'🔟',pen:'🖊️',hen:'🐔',net:'🥅',leg:'🦵',wet:'💦',pet:'🐾',
+ pig:'🐷',big:'🐘',dig:'⛏️',six:'6️⃣',sit:'🪑',hit:'👊',pin:'📌',win:'🏆',lip:'👄',dog:'🐶',log:'🪵',hop:'🐸',box:'📦',fox:'🦊',pot:'🍲',hot:'🔥',top:'🔝',mop:'🧹',
+ sun:'☀️',run:'🏃',bun:'🍞',cup:'🥤',bus:'🚌',bug:'🐛',mud:'🟫',hut:'🛖',cut:'✂️',
+ black:'⬛',sad:'😢',hand:'✋',stand:'🧍',thank:'🙏',class:'🏫',fast:'💨',ask:'🙋',math:'➗',egg:'🥚',desk:'🗄️',help:'🆘',dress:'👗',yes:'✅',twelve:'🕛',sick:'🤒',sing:'🎤',think:'🤔',drink:'🥤',
+ fish:'🐟',milk:'🥛',swim:'🏊',clock:'⏰',long:'📏',song:'🎵',stop:'🛑',shop:'🏪',jump:'🤸',lunch:'🍱',ant:'🐜',pants:'👖',test:'📝',left:'⬅️',thin:'🥢',king:'🤴',spring:'🌸',pink:'🩷',ship:'🚢',kid:'🧒',
+ frog:'🐸',jog:'🏃',socks:'🧦',doll:'🪆',brush:'🪥',duck:'🦆',lamp:'💡',stamp:'📮',camp:'🏕️',band:'🥁',bank:'🏦',clap:'👏',glass:'🥛',grass:'🌱',rat:'🐀',mask:'😷',ham:'🍖',bath:'🛁',trash:'🗑️',plant:'🪴',
+ bell:'🔔',smell:'👃',spell:'🔤',end:'🔚',send:'📤',wet:'💦',check:'✔️',neck:'🧣',belt:'🥋',bench:'🪑',kick:'🦶',pick:'👆',hill:'⛰️',ring:'💍',swing:'🎢',string:'🧵',gift:'🎁',dish:'🍽️',kiss:'😘',
+ rock:'🪨',block:'🧱',drop:'💧',pond:'🏞️',bug:'🐛',drum:'🥁',truck:'🚚',call:'📞',walk:'🚶',wash:'🧼',watch:'⌚',old:'👴',small:'🐭',tall:'🦒',cold:'🥶',child:'🧒',wall:'🧱',chalk:'🖍️',wind:'🌬️',
+ face:'🙂',cake:'🎂',name:'📛',game:'🎮',nice:'👍',ride:'🚲',nine:'9️⃣',white:'⬜',five:'5️⃣',time:'⏰',nose:'👃',home:'🏠',June:'📅',snake:'🐍',rice:'🍚',kite:'🪁',cute:'🥰',lake:'🏞️',grape:'🍇',
+ tape:'📼',plate:'🍽️',gate:'🚪',wave:'🌊',ice:'🧊',smile:'😄',bike:'🚲',drive:'🚗',prize:'🏆',rose:'🌹',rope:'🪢',joke:'🤣',note:'🎵',rain:'🌧️',hair:'💇',chair:'🪑',draw:'🎨',play:'⚽',day:'🌞',
+ beach:'🏖️',read:'📖',head:'🙆',bread:'🍞',clean:'🧽',bear:'🐻',ear:'👂',eat:'🍽️',three:'3️⃣',sleep:'😴',green:'🟩',right:'➡️',night:'🌙',eight:'8️⃣',boat:'⛵',cook:'🍳',look:'👀',book:'📕',school:'🏫',
+ foot:'🦶',good:'👍',food:'🍱',room:'🛋️',mouth:'👄',house:'🏠',brown:'🟫',down:'⬇️',boy:'👦',blue:'🟦',fruit:'🍉',train:'🚆',tea:'🍵',sea:'🌊',bee:'🐝',tree:'🌳',sheep:'🐑',queen:'👑',coat:'🧥',
+ moon:'🌙',tooth:'🦷',zoo:'🦒',mouse:'🐭',cow:'🐮',toy:'🧸',car:'🚗',park:'🏞️',arm:'💪',bird:'🐦',shirt:'👕',girl:'👧',star:'⭐',card:'🃏',horse:'🐴',nurse:'👩‍⚕️',skirt:'👗',cry:'😭',fly:'🪰',
+ tail:'🐒',nail:'💅',mail:'✉️',paint:'🖌️',peach:'🍑',teach:'👩‍🏫',meal:'🍽️',pear:'🍐',seat:'💺',meat:'🥩',key:'🔑',pie:'🥧',tie:'👔',light:'💡',goat:'🐐',toast:'🍞',road:'🛣️',oil:'🛢️',pool:'🏊',
+ spoon:'🥄',cloud:'☁️',soup:'🍲',snow:'❄️',bowl:'🥣',sky:'🌌',farm:'🚜',fire:'🔥',fork:'🍴',store:'🏬',church:'⛪',knee:'🦵',knife:'🔪',ghost:'👻',castle:'🏰',island:'🏝️',comb:'🪮',juice:'🧃',dance:'💃',
+ bridge:'🌉',giant:'🗿',eye:'👁️',shoe:'👟',door:'🚪',four:'4️⃣',one:'1️⃣',two:'2️⃣',money:'💰',apple:'🍎',baby:'👶',candy:'🍬',chicken:'🐔',water:'💧',picture:'🖼️',table:'🍽️',doctor:'👨‍⚕️',flower:'🌸',
+ pencil:'✏️',teacher:'👩‍🏫',baseball:'⚾',birthday:'🎂',airplane:'✈️',summer:'🏖️',lion:'🦁',monkey:'🐵',puppy:'🐶',rabbit:'🐰',tiger:'🐯',zebra:'🦓',jacket:'🧥',cookie:'🍪',noodle:'🍜',pizza:'🍕',
+ sandwich:'🥪',kitchen:'🍳',window:'🪟',farmer:'🧑‍🌾',police:'👮',robot:'🤖',mountain:'⛰️',music:'🎵',ruler:'📏',movie:'🎬',soccer:'⚽',scooter:'🛵',taxi:'🚕',rainy:'🌧️',sunny:'☀️',windy:'🌬️',winter:'⛄',
+ hamburger:'🍔',telephone:'☎️',umbrella:'☂️',hospital:'🏥',library:'📚',eraser:'🧽',piano:'🎹',television:'📺',spider:'🕷️',turtle:'🐢',insect:'🐛',button:'🔘',glasses:'👓',coffee:'☕',honey:'🍯',lemon:'🍋',
+ popcorn:'🍿',pumpkin:'🎃',salad:'🥗',basket:'🧺',bottle:'🍼',candle:'🕯️',cellphone:'📱',chopsticks:'🥢',garden:'🌷',photo:'📷',sofa:'🛋️',wallet:'👛',dentist:'🦷',guitar:'🎸',tennis:'🎾',picnic:'🧺',
+ rainbow:'🌈',planet:'🪐',typhoon:'🌀',earthquake:'🫨',butterfly:'🦋',medicine:'💊',camera:'📷',newspaper:'📰',radio:'📻',bakery:'🥐',museum:'🏛️',restaurant:'🍽️',violin:'🎻',chocolate:'🍫',
+ strawberry:'🍓',tomato:'🍅',papaya:'🥭',watermelon:'🍉',vegetable:'🥦',banana:'🍌',computer:'💻',basketball:'🏀',elephant:'🐘',bicycle:'🚲',animal:'🐾',family:'👨‍👩‍👧‍👦'};
+/* 12 座島：每座 91 天（13 週）。sets＝教育部 1,200 字的組別；says＝這座島要開口說的句子；talk＝說話日的小對話 */
+/* 對話一輪：[夥伴說, 中文, 對的回答, 中文, 另一個回答, 中文] */
+const DM_ISL=[
+ {id:'i1',n:'字母音草原',e:'🌱',c:'#3aa655',f:'26 個字母的聲音，三個字母拼成短母音小字（cat、pig）',sp:'打招呼、說「我看到…」',
+  says:[['Hi!','嗨！'],['Good morning!','早安！'],['I see a cat.','我看到一隻貓。'],['I see a dog.','我看到一隻狗。'],['It is a pig.','它是一隻豬。'],['It is red.','它是紅色的。'],
+   ['A big bus.','一台大公車。'],['A red cup.','一個紅色杯子。'],['Sit down, please.','請坐下。'],['Stand up, please.','請站起來。'],['Thank you!','謝謝你！'],['You are welcome.','不客氣。'],
+   ['Look at me.','看我。'],['I can run.','我會跑。'],['The sun is hot.','太陽很熱。'],['Bye-bye!','掰掰！']],
+  talk:[['打招呼',[['Hi!','嗨！','Hi!','嗨！','Bye-bye!','掰掰！'],['Good morning!','早安！','Good morning!','早安！','Thank you!','謝謝你！'],['Bye-bye!','掰掰！','Bye-bye!','掰掰！','Hi!','嗨！']]],
+   ['看到什麼',[['Look! What is it?','你看！那是什麼？','It is a cat.','它是一隻貓。','It is hot.','它很熱。'],['Is it big?','它大嗎？','Yes! It is big.','對！它很大。','Sit down.','坐下。'],['Thank you!','謝謝你！','You are welcome.','不客氣。','Good morning!','早安！']]],
+   ['上課囉',[['Stand up, please.','請站起來。','OK!','好！','Bye-bye!','掰掰！'],['Sit down, please.','請坐下。','OK!','好！','I see a dog.','我看到一隻狗。'],['Look at me.','看我。','OK!','好！','It is red.','它是紅色的。']]],
+   ['跑跑跑',[['Can you run?','你會跑嗎？','Yes! I can run.','會！我會跑。','It is a pig.','它是一隻豬。'],['The sun is hot!','太陽好熱！','Yes, it is hot.','對，好熱。','I see a cat.','我看到一隻貓。'],['Bye-bye!','掰掰！','Bye-bye!','掰掰！','Sit down.','坐下。']]]]},
+ {id:'i2',n:'短母音小鎮',e:'🏘️',c:'#e08a00',f:'短母音 a e i o u 的單字，兩個子音黏在一起（st、bl、mp）',sp:'說「我喜歡…」「我有…」',sets:['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10','A11','A12','B01','B02','B03','B04','C01','C02','C03','C04','C05','C06','C07','C08','C09','C10','C11','C12','C13','C14','C15','C16','C17','C18','C19','C20','C21'],nodg:1,
+  says:[['I like apples.','我喜歡蘋果。'],['I like dogs.','我喜歡狗。'],['I have a pen.','我有一支筆。'],['I have a big bag.','我有一個大袋子。'],['This is my hand.','這是我的手。'],['This is my desk.','這是我的書桌。'],
+   ['Can I help you?','需要幫忙嗎？'],['Yes, please.','好，麻煩你。'],['No, thank you.','不用了，謝謝。'],['I can jump.','我會跳。'],['I can swim.','我會游泳。'],['It is fast.','它很快。'],
+   ['Let\'s go!','我們走吧！'],['Come in, please.','請進。'],['Good job!','做得好！'],['See you!','再見！']],
+  talk:[['我喜歡',[['Do you like dogs?','你喜歡狗嗎？','Yes! I like dogs.','喜歡！我喜歡狗。','I have a pen.','我有一支筆。'],['Do you like apples?','你喜歡蘋果嗎？','Yes! I like apples.','喜歡！我喜歡蘋果。','It is fast.','它很快。'],['Good job!','做得好！','Thank you!','謝謝你！','Come in.','請進。']]],
+   ['借東西',[['Can I help you?','需要幫忙嗎？','Yes, please.','好，麻煩你。','I can swim.','我會游泳。'],['Do you have a pen?','你有筆嗎？','Yes. I have a pen.','有，我有一支筆。','I like dogs.','我喜歡狗。'],['Thank you!','謝謝你！','You are welcome.','不客氣。','Let\'s go!','我們走吧！']]],
+   ['敲門',[['Hello! Can I come in?','哈囉！我可以進來嗎？','Come in, please.','請進。','No, it is fast.','不，它很快。'],['Is this your desk?','這是你的書桌嗎？','Yes. This is my desk.','對，這是我的書桌。','I can jump.','我會跳。'],['See you!','再見！','See you!','再見！','Yes, please.','好，麻煩你。']]],
+   ['運動時間',[['Can you swim?','你會游泳嗎？','Yes! I can swim.','會！我會游泳。','This is my hand.','這是我的手。'],['Can you jump?','你會跳嗎？','Yes! I can jump.','會！我會跳。','No, thank you.','不用了，謝謝。'],['Let\'s go!','我們走吧！','OK! Let\'s go!','好！走吧！','I have a big bag.','我有一個大袋子。']]]]},
+ {id:'i3',n:'子音組合山洞',e:'🕳️',c:'#8b4fd6',f:'兩個字母唸一個音：sh、ch、th、wh、ck、ng；特殊家族 -all、-old、-ind',sp:'問「這是什麼？」、說「我會…」',sets:['A13','A14','B05','C22','C23'],dg:1,
+  says:[['What is this?','這是什麼？'],['It is a fish.','它是一條魚。'],['It is a ship.','它是一艘船。'],['This is my lunch.','這是我的午餐。'],['Thank you very much.','非常謝謝你。'],['I think so.','我也這麼覺得。'],
+   ['Wash your hands.','去洗手。'],['I can sing.','我會唱歌。'],['Catch the ball!','接住球！'],['Which one?','哪一個？'],['This one.','這一個。'],['Watch out!','小心！'],
+   ['Let\'s talk.','我們來聊天。'],['It is cold.','好冷。'],['I want a small one.','我想要一個小的。'],['Shh! Be quiet.','噓！安靜。']],
+  talk:[['這是什麼',[['What is this?','這是什麼？','It is a fish.','它是一條魚。','Watch out!','小心！'],['What is that?','那是什麼？','It is a ship.','它是一艘船。','I can sing.','我會唱歌。'],['Thank you very much.','非常謝謝你。','You are welcome.','不客氣。','Which one?','哪一個？']]],
+   ['挑一個',[['Which one do you want?','你要哪一個？','This one, please.','這一個，謝謝。','It is cold.','好冷。'],['A big one or a small one?','要大的還是小的？','A small one, please.','小的，謝謝。','Wash your hands.','去洗手。'],['Here you go.','給你。','Thank you!','謝謝！','I think so.','我也這麼覺得。']]],
+   ['吃午餐',[['It is lunch time!','午餐時間到了！','Yay! Let\'s eat.','耶！我們來吃。','Catch the ball!','接住球！'],['Wash your hands first.','先洗手。','OK!','好！','It is a ship.','它是一艘船。'],['Is it good?','好吃嗎？','Yes! I think so.','好吃！我覺得好吃。','Which one?','哪一個？']]],
+   ['接球',[['Catch the ball!','接住球！','OK! I got it!','好！我接到了！','This is my lunch.','這是我的午餐。'],['Watch out!','小心！','Oh! Thank you.','喔！謝謝你。','I can sing.','我會唱歌。'],['Can you sing?','你會唱歌嗎？','Yes! I can sing.','會！我會唱歌。','It is a fish.','它是一條魚。']]]]},
+ {id:'i4',n:'Magic e 魔法城堡',e:'🏰',c:'#e5482d',f:'字尾的 e 不唸，讓前面的母音唸自己的名字（cake、kite、home）；he、go 這種開口長母音',sp:'問時間、說「很高興認識你」',sets:['A15','A16','A17','A18','B06','C24','C25','C26','C27','C28','C29','C30','C31','C32','C33','C34'],
+  says:[['What time is it?','現在幾點？'],['It is five.','五點了。'],['Nice to meet you.','很高興認識你。'],['I am fine, thank you.','我很好，謝謝。'],['I like cake.','我喜歡蛋糕。'],['I ride a bike.','我騎腳踏車。'],
+   ['Let\'s make a cake.','我們來做蛋糕。'],['I like this game.','我喜歡這個遊戲。'],['Close the door, please.','請關門。'],['I go home at five.','我五點回家。'],['It is time to go.','該走了。'],['I hope so.','希望如此。'],
+   ['Wake up!','起床了！'],['Have a nice day!','祝你有美好的一天！'],['I can fly a kite.','我會放風箏。'],['Take your time.','慢慢來。']],
+  talk:[['認識新朋友',[['Hi! Nice to meet you.','嗨！很高興認識你。','Nice to meet you, too.','我也很高興認識你。','Wake up!','起床了！'],['How are you?','你好嗎？','I am fine, thank you.','我很好，謝謝。','It is five.','五點了。'],['Have a nice day!','祝你有美好的一天！','You too!','你也是！','I ride a bike.','我騎腳踏車。']]],
+   ['幾點了',[['What time is it?','現在幾點？','It is five.','五點了。','I like cake.','我喜歡蛋糕。'],['It is time to go home!','該回家了！','OK! Let\'s go.','好！走吧。','Nice to meet you.','很高興認識你。'],['Close the door, please.','請關門。','OK!','好！','I hope so.','希望如此。']]],
+   ['做蛋糕',[['Let\'s make a cake!','我們來做蛋糕！','Yes! I like cake.','好！我喜歡蛋糕。','Wake up!','起床了！'],['Is it nice?','好吃嗎？','Yes! It is nice.','好吃！很棒。','It is five.','五點了。'],['Take your time.','慢慢來。','Thank you!','謝謝！','Close the door.','關門。']]],
+   ['放風箏',[['Can you fly a kite?','你會放風箏嗎？','Yes! I can fly a kite.','會！我會放風箏。','I am fine.','我很好。'],['Look! It is so high!','你看！好高！','Wow! I like this game.','哇！我喜歡這個遊戲。','Close the door.','關門。'],['Have a nice day!','祝你有美好的一天！','You too!','你也是！','What time is it?','現在幾點？']]]]},
+ {id:'i5',n:'母音組合海灣',e:'🏖️',c:'#1e88c7',f:'兩個母音走在一起：ai、ay、ee、ea、ey',sp:'說心情和天氣',sets:['A20','A21','A22','A23','A24','B08','B09','C37','C38','C39','C40','C41','C42','C43','C44','C45','C46','C47','C48'],
+  says:[['How are you?','你好嗎？'],['I am happy.','我很開心。'],['I am sleepy.','我很想睡。'],['It is rainy today.','今天下雨。'],['It is a sunny day.','今天是晴天。'],['Let\'s play!','我們來玩！'],
+   ['I eat bread.','我吃麵包。'],['I read a book.','我看一本書。'],['I can see a tree.','我看得到一棵樹。'],['Please wait.','請等一下。'],['Clean your room.','整理你的房間。'],['I need a pen.','我需要一支筆。'],
+   ['Let\'s meet at three.','我們三點見。'],['I feel great.','我覺得很棒。'],['Say it again, please.','請再說一次。'],['See you next week.','下週見。']],
+  talk:[['今天好嗎',[['How are you today?','你今天好嗎？','I am happy.','我很開心。','I need a pen.','我需要一支筆。'],['Why are you happy?','你為什麼開心？','It is a sunny day!','今天是晴天！','Please wait.','請等一下。'],['Let\'s play!','我們來玩！','OK! Let\'s play.','好！來玩。','I eat bread.','我吃麵包。']]],
+   ['下雨天',[['Oh no! It is rainy today.','糟糕！今天下雨。','Let\'s read a book.','我們來看書吧。','I feel great.','我覺得很棒。'],['Which book?','哪一本書？','This one, please.','這一本，謝謝。','See you next week.','下週見。'],['I am sleepy.','我好想睡。','Me too!','我也是！','Clean your room.','整理你的房間。']]],
+   ['約時間',[['Let\'s meet at three.','我們三點見。','OK! See you at three.','好！三點見。','I am sleepy.','我很想睡。'],['Say it again, please.','請再說一次。','Three o\'clock.','三點。','I eat bread.','我吃麵包。'],['See you!','再見！','See you!','再見！','It is rainy.','下雨了。']]],
+   ['整理房間',[['Clean your room, please.','請整理你的房間。','OK! I can do it.','好！我可以。','It is a sunny day.','今天是晴天。'],['Do you need help?','需要幫忙嗎？','Yes, please.','好，麻煩你。','I read a book.','我看一本書。'],['Great job!','做得好！','Thank you! I feel great.','謝謝！我覺得很棒。','Please wait.','請等一下。']]]]},
+ {id:'i6',n:'月亮彩虹谷',e:'🌙',c:'#3c4cc2',f:'igh、ie、oa、oo、ow、ue 和 y 結尾（night、boat、moon、snow、fly）',sp:'說東西在哪裡、問路',sets:['A25','A26','A27','A32','B10','C49','C50','C51','C53','C54','C58','C59','C60','C68'],
+  says:[['Where is my book?','我的書在哪裡？'],['It is on the desk.','在書桌上。'],['It is in the box.','在箱子裡。'],['It is under the bed.','在床底下。'],['Good night!','晚安！'],['Look at the moon.','看月亮。'],
+   ['I go to school.','我去上學。'],['Turn right.','右轉。'],['Turn left.','左轉。'],['Why?','為什麼？'],['I don\'t know.','我不知道。'],['Let\'s cook food.','我們來煮東西。'],
+   ['It is too big.','它太大了。'],['Show me, please.','請給我看。'],['The snow is white.','雪是白色的。'],['Good night, sleep tight.','晚安，睡個好覺。']],
+  talk:[['找東西',[['Where is my book?','我的書在哪裡？','It is on the desk.','在書桌上。','Good night!','晚安！'],['Where is my pen?','我的筆在哪裡？','It is in the box.','在箱子裡。','Turn right.','右轉。'],['Thank you!','謝謝！','You are welcome.','不客氣。','Why?','為什麼？']]],
+   ['問路',[['Where is the school?','學校在哪裡？','Go and turn right.','往前走再右轉。','Look at the moon.','看月亮。'],['Is it far?','遠嗎？','No. It is near.','不遠，很近。','It is too big.','它太大了。'],['Thank you!','謝謝！','No problem.','沒問題。','I don\'t know.','我不知道。']]],
+   ['晚上了',[['Look at the moon!','你看月亮！','Wow! It is so bright.','哇！好亮。','I go to school.','我去上學。'],['It is late. Time for bed.','很晚了，該睡了。','OK. Good night!','好，晚安！','Turn left.','左轉。'],['Good night, sleep tight.','晚安，睡個好覺。','Good night!','晚安！','Show me, please.','請給我看。']]],
+   ['一起煮飯',[['Let\'s cook food!','我們來煮東西！','Yes! Show me, please.','好！請教我。','Good night!','晚安！'],['Is the bowl too big?','碗太大嗎？','No. It is good.','不會，剛剛好。','Turn right.','右轉。'],['Look! The food is ready.','你看！煮好了。','Yummy!','好好吃！','Why?','為什麼？']]]]},
+ {id:'i7',n:'r 音火山',e:'🌋',c:'#c0392b',f:'母音後面有 r（car、bird、fork、turn），還有 ou、ow、oi、oy',sp:'問「你喜歡…嗎？」用 Yes, I do. 回答',sets:['A28','A29','A30','A31','B11','C52','C55','C56','C57','C61','C62','C63','C64','C65','C66','C67'],
+  says:[['Do you like birds?','你喜歡鳥嗎？'],['Yes, I do.','是的，我喜歡。'],['No, I don\'t.','不，我不喜歡。'],['I like the park.','我喜歡公園。'],['Is it far?','遠嗎？'],['Let\'s start.','我們開始吧。'],
+   ['Turn around.','轉一圈。'],['It is my turn.','輪到我了。'],['I love my family.','我愛我的家人。'],['Count to ten.','數到十。'],['Point to the car.','指一下車子。'],['Don\'t shout.','不要大叫。'],
+   ['The house is big.','房子很大。'],['I am sorry.','對不起。'],['It is my first time.','這是我第一次。'],['Work hard, play hard.','認真做，盡情玩。']],
+  talk:[['你喜歡嗎',[['Do you like birds?','你喜歡鳥嗎？','Yes, I do.','是的，我喜歡。','It is my turn.','輪到我了。'],['Do you like the park?','你喜歡公園嗎？','Yes, I do. I like the park.','喜歡，我喜歡公園。','Count to ten.','數到十。'],['Let\'s go to the park!','我們去公園吧！','OK! Let\'s start.','好！出發。','I am sorry.','對不起。']]],
+   ['輪流玩',[['Whose turn is it?','輪到誰了？','It is my turn.','輪到我了。','Turn around.','轉一圈。'],['OK. Count to ten.','好，數到十。','One, two, three ... ten!','一、二、三……十！','The house is big.','房子很大。'],['Great!','太棒了！','Thank you!','謝謝！','Is it far?','遠嗎？']]],
+   ['不小心',[['Ouch! You hit my arm.','唉唷！你打到我的手臂。','I am sorry.','對不起。','I like the park.','我喜歡公園。'],['It is OK.','沒關係。','Thank you.','謝謝你。','Point to the car.','指一下車子。'],['Don\'t shout, OK?','不要大叫，好嗎？','OK.','好。','Yes, I do.','是的，我喜歡。']]],
+   ['第一次',[['Is this your first time here?','你是第一次來這裡嗎？','Yes. It is my first time.','對，這是我第一次。','No, I don\'t.','不，我不喜歡。'],['Do you like it?','你喜歡嗎？','Yes, I do!','我喜歡！','Count to ten.','數到十。'],['Come again!','再來玩喔！','I will!','我會的！','Turn around.','轉一圈。']]]]},
+ {id:'i8',n:'特別字森林',e:'🌲',c:'#2e7d4f',f:'軟音 c、g（dance、giant）、不發音的字母（know、write），和要看整體記的特別字（the、said、one）',sp:'點餐、問「多少錢？」「你住哪裡？」',sets:['A19','B07','C35','C36','A33','C69','C70','A48','A49','A50','A51','A52','A53','C126','C127','C128','C129'],
+  says:[['Can I have some juice?','我可以喝一點果汁嗎？'],['Here you are.','給你。'],['I would like rice, please.','我想要飯，謝謝。'],['How much is it?','這個多少錢？'],['It is ten dollars.','十元。'],['Where do you live?','你住在哪裡？'],
+   ['I live in Taiwan.','我住在台灣。'],['Who is he?','他是誰？'],['He is my friend.','他是我的朋友。'],['What do you want?','你想要什麼？'],['I want some water.','我想要一些水。'],['Give me five!','擊掌！'],
+   ['Come here, please.','請過來。'],['I know the answer.','我知道答案。'],['Let\'s dance!','我們來跳舞！'],['Write your name here.','把你的名字寫在這裡。']],
+  talk:[['點飲料',[['What do you want?','你想要什麼？','Can I have some juice?','我可以喝果汁嗎？','He is my friend.','他是我的朋友。'],['Here you are.','給你。','Thank you!','謝謝！','I live in Taiwan.','我住在台灣。'],['How about some water?','要不要喝點水？','No, thank you.','不用，謝謝。','Let\'s dance!','我們來跳舞！']]],
+   ['買東西',[['Hello! Can I help you?','你好！需要什麼嗎？','How much is it?','這個多少錢？','Who is he?','他是誰？'],['It is ten dollars.','十元。','OK. Here you are.','好，給你。','Give me five!','擊掌！'],['Thank you! Have a nice day!','謝謝！祝你愉快！','You too!','你也是！','I know the answer.','我知道答案。']]],
+   ['新朋友',[['Who is he?','他是誰？','He is my friend.','他是我的朋友。','It is ten dollars.','十元。'],['Where does he live?','他住在哪裡？','He lives in Taiwan.','他住在台灣。','Come here, please.','請過來。'],['Nice!','真好！','Give me five!','擊掌！','Here you are.','給你。']]],
+   ['上課問答',[['Do you know the answer?','你知道答案嗎？','Yes! I know the answer.','知道！我知道答案。','Let\'s dance!','我們來跳舞！'],['Come here, please.','請過來。','OK!','好！','How much is it?','這個多少錢？'],['Write your name here.','把你的名字寫在這裡。','OK. Here you are.','好，寫好了。','I want some water.','我想要一些水。']]]]},
+ {id:'i9',n:'雙拍子音節谷',e:'🥁',c:'#d4880f',f:'兩個音節的字，一拍一拍拆開記（rab·bit、yel·low），星期和月份',sp:'說生日、星期、顏色、家人',sets:['A34','A35','A36','A37','A38','A39','A40','A41','A42','A43','B12','B13','B14','B15','B16','B17'],
+  says:[['When is your birthday?','你的生日是什麼時候？'],['It is in April.','在四月。'],['What day is it today?','今天星期幾？'],['It is Monday.','今天星期一。'],['My sister is funny.','我的姊姊很好笑。'],['I am hungry.','我肚子餓了。'],
+   ['Sorry, I am late.','對不起，我遲到了。'],['What color is it?','它是什麼顏色？'],['It is yellow.','它是黃色的。'],['I have homework.','我有功課。'],['My teacher is nice.','我的老師很好。'],['I like rabbits.','我喜歡兔子。'],
+   ['Open the window, please.','請打開窗戶。'],['I play baseball after school.','我放學後打棒球。'],['Happy birthday!','生日快樂！'],['Let\'s have dinner.','我們來吃晚餐。']],
+  talk:[['生日',[['When is your birthday?','你的生日是什麼時候？','It is in April.','在四月。','I have homework.','我有功課。'],['Happy birthday!','生日快樂！','Thank you!','謝謝！','It is Monday.','今天星期一。'],['Do you like cake?','你喜歡蛋糕嗎？','Yes, I do!','喜歡！','Open the window.','打開窗戶。']]],
+   ['星期幾',[['What day is it today?','今天星期幾？','It is Monday.','今天星期一。','It is yellow.','它是黃色的。'],['Do you have homework?','你有功課嗎？','Yes. I have homework.','有，我有功課。','Happy birthday!','生日快樂！'],['Let\'s do it together.','我們一起寫吧。','OK! Thank you.','好！謝謝。','I like rabbits.','我喜歡兔子。']]],
+   ['肚子餓',[['I am hungry!','我好餓！','Me too! Let\'s have dinner.','我也是！我們吃晚餐吧。','It is in April.','在四月。'],['What do you want?','你想吃什麼？','Chicken, please.','雞肉，謝謝。','My sister is funny.','我姊姊很好笑。'],['Here you are.','給你。','Thank you!','謝謝！','It is Monday.','今天星期一。']]],
+   ['遲到了',[['You are late!','你遲到了！','Sorry, I am late.','對不起，我遲到了。','I like rabbits.','我喜歡兔子。'],['It is OK. Sit down, please.','沒關係，請坐。','Thank you.','謝謝。','What color is it?','它是什麼顏色？'],['Open the window, please.','請打開窗戶。','OK!','好！','I am hungry.','我肚子餓了。']]]]},
+ {id:'i10',n:'動作冒險港',e:'⚓',c:'#0b7a8a',f:'更多兩拍的字：動作、心情、地方（visit、finish、careful、around）',sp:'說「昨天我做了什麼」',sets:['B18','B19','B20','B21','B22','B23','C71','C72','C73','C74','C75','C76','C77','C78','C79','C80','C81','C82','C83','C84','C85','C86','C87','C88','C89','C90'],
+  says:[['What did you do yesterday?','你昨天做了什麼？'],['I visited my grandma.','我去看奶奶。'],['I played soccer.','我踢足球。'],['I watched a movie.','我看了一部電影。'],['I finished my homework.','我寫完功課了。'],['I forgot my pencil.','我忘了帶鉛筆。'],
+   ['Please follow me.','請跟我來。'],['Let me explain.','我來解釋。'],['Can you repeat that?','可以再說一次嗎？'],['Don\'t worry.','別擔心。'],['Hurry up!','快一點！'],['I enjoy music.','我喜歡音樂。'],
+   ['It is my hobby.','這是我的嗜好。'],['I am ready.','我準備好了。'],['I like weekends.','我喜歡週末。'],['Welcome to my home.','歡迎來我家。']],
+  talk:[['昨天',[['What did you do yesterday?','你昨天做了什麼？','I played soccer.','我踢足球。','Hurry up!','快一點！'],['Was it fun?','好玩嗎？','Yes! It was fun.','好玩！很好玩。','Welcome to my home.','歡迎來我家。'],['Did you finish your homework?','你寫完功課了嗎？','Yes, I finished it.','寫完了。','I forgot my pencil.','我忘了帶鉛筆。']]],
+   ['忘了帶',[['Oh no! I forgot my pencil.','糟糕！我忘了帶鉛筆。','Don\'t worry. Here you are.','別擔心，給你。','I like weekends.','我喜歡週末。'],['Thank you so much!','非常謝謝你！','You are welcome.','不客氣。','Let me explain.','我來解釋。'],['You are so nice.','你人真好。','Thank you!','謝謝！','Hurry up!','快一點！']]],
+   ['來我家',[['Welcome to my home!','歡迎來我家！','Thank you! Your home is nice.','謝謝！你家好漂亮。','I forgot my pencil.','我忘了帶鉛筆。'],['Please follow me.','請跟我來。','OK!','好！','I visited my grandma.','我去看奶奶。'],['This is my room.','這是我的房間。','Wow! I like it.','哇！我好喜歡。','Can you repeat that?','可以再說一次嗎？']]],
+   ['聽不清楚',[['The bus is at seven fifteen.','公車七點十五分來。','Can you repeat that?','可以再說一次嗎？','I enjoy music.','我喜歡音樂。'],['Seven fifteen.','七點十五分。','OK. Thank you!','好，謝謝！','It is my hobby.','這是我的嗜好。'],['Hurry up! We are late.','快一點！我們要遲到了。','OK! I am ready.','好！我準備好了。','I watched a movie.','我看了一部電影。']]]]},
+ {id:'i11',n:'長單字高塔',e:'🗼',c:'#6d4c41',f:'三拍、四拍的長單字，一段一段疊起來（ba·na·na、com·pu·ter、in·ter·est·ing）',sp:'說「我要去…」「我最喜歡…」',sets:['A44','A45','A46','A47','C91','C92','C93','C94','C95','C96','C97','C98','C99','C100','C101','C102','C103','C104','C105','C106','C107','C108','C109','C110','C111','C112','C113','C114','C115','C116','C117','C118','C119','C120','C121','C122','C123','C124','C125'],
+  says:[['I am going to the museum.','我要去博物館。'],['It is going to rain.','快要下雨了。'],['This is delicious!','這個好好吃！'],['It is very interesting.','這很有趣。'],['I am excited!','我好興奮！'],['Let\'s go together.','我們一起去吧。'],
+   ['What is your favorite food?','你最喜歡的食物是什麼？'],['My favorite food is noodles.','我最喜歡的食物是麵。'],['I usually get up at seven.','我通常七點起床。'],['I want to be an engineer.','我想當工程師。'],['I remember that.','我記得那件事。'],['Do you understand?','你懂嗎？'],
+   ['Yes, I understand.','懂，我懂了。'],['That is wonderful!','太棒了！'],['It is not difficult.','它不難。'],['Practice makes it easy.','多練習就會變簡單。']],
+  talk:[['最喜歡',[['What is your favorite food?','你最喜歡的食物是什麼？','My favorite food is noodles.','我最喜歡吃麵。','It is going to rain.','快要下雨了。'],['Why?','為什麼？','They are delicious!','因為很好吃！','I remember that.','我記得那件事。'],['That is wonderful!','太棒了！','Thank you!','謝謝！','Do you understand?','你懂嗎？']]],
+   ['週末計畫',[['Where are you going this weekend?','你這個週末要去哪裡？','I am going to the museum.','我要去博物館。','I am excited.','我好興奮。'],['Can I go with you?','我可以跟你去嗎？','Sure! Let\'s go together.','當然！一起去吧。','It is not difficult.','它不難。'],['Take an umbrella. It is going to rain.','帶傘，快下雨了。','OK. Thank you!','好，謝謝！','My favorite food is noodles.','我最喜歡吃麵。']]],
+   ['長大以後',[['What do you want to be?','你長大想做什麼？','I want to be an engineer.','我想當工程師。','It is going to rain.','快要下雨了。'],['Why?','為什麼？','I like building things.','我喜歡做東西。','Yes, I understand.','懂，我懂了。'],['That is wonderful!','太棒了！','Thank you!','謝謝！','Let\'s go together.','我們一起去吧。']]],
+   ['教你一招',[['Look. Do it like this.','你看，這樣做。','OK. Let me try.','好，我試試看。','I am going to the museum.','我要去博物館。'],['Do you understand?','你懂了嗎？','Yes, I understand.','懂了。','My favorite food is noodles.','我最喜歡吃麵。'],['It is not difficult, right?','不難吧？','No. Practice makes it easy.','不難，多練習就簡單。','It is going to rain.','快要下雨了。']]]]},
+ {id:'i12',n:'英語冠軍城',e:'🏆',c:'#b8860b',f:'剩下的單字和三年總複習，準備上國中',sp:'自我介紹、用 First、Then、Finally 說一個小故事',sets:[],
+  says:[['Let me introduce myself.','我來介紹我自己。'],['I live in Taiwan.','我住在台灣。'],['I am good at drawing.','我很會畫畫。'],['I like building things.','我喜歡做東西。'],['My dream is to travel.','我的夢想是去旅行。'],['What about you?','那你呢？'],
+   ['That sounds fun!','聽起來好好玩！'],['I agree.','我同意。'],['I don\'t think so.','我不這麼認為。'],['Let me tell you a story.','我來說一個故事。'],['First, I got up.','首先，我起床。'],['Then, I ate breakfast.','然後，我吃早餐。'],
+   ['After that, I went to school.','接著，我去上學。'],['Finally, I went home.','最後，我回家了。'],['Thank you for listening.','謝謝你聽我說。'],['Nice talking to you.','很高興跟你聊天。']],
+  talk:[['自我介紹',[['Hello! Can you tell me about yourself?','哈囉！可以介紹一下你自己嗎？','Sure. I live in Taiwan.','好，我住在台灣。','That sounds fun!','聽起來好好玩！'],['What are you good at?','你擅長什麼？','I am good at drawing.','我很會畫畫。','I don\'t think so.','我不這麼認為。'],['Nice! What about your dream?','真好！你的夢想呢？','My dream is to travel.','我的夢想是去旅行。','Finally, I went home.','最後，我回家了。']]],
+   ['說故事',[['Tell me about your day.','說說你今天做了什麼。','First, I got up.','首先，我起床。','I agree.','我同意。'],['And then?','然後呢？','Then, I ate breakfast.','然後我吃早餐。','What about you?','那你呢？'],['What did you do after that?','接下來呢？','I went to school.','我去上學。','My dream is to travel.','我的夢想是去旅行。']]],
+   ['聊興趣',[['What do you like to do?','你喜歡做什麼？','I like building things.','我喜歡做東西。','Thank you for listening.','謝謝你聽我說。'],['That sounds fun! What about drawing?','聽起來好好玩！那畫畫呢？','I like it, too.','我也喜歡。','First, I got up.','首先，我起床。'],['Me too! I agree.','我也是！我同意。','Nice talking to you.','很高興跟你聊天。','I live in Taiwan.','我住在台灣。']]],
+   ['意見不同',[['Math is boring.','數學好無聊。','I don\'t think so. It is fun.','我不這麼覺得，它很好玩。','Let me introduce myself.','我來介紹我自己。'],['Really? Why?','真的嗎？為什麼？','I like puzzles.','我喜歡解謎題。','Finally, I went home.','最後，我回家了。'],['OK. Maybe you are right.','好吧，你可能是對的。','Thank you for listening.','謝謝你聽我說。','My dream is to travel.','我的夢想是去旅行。']]]]}
+];
+/* 畢業三天：自我介紹五句 */
+const DM_GRAD=[['Hello, everyone!','大家好！'],['Let me introduce myself.','我來介紹我自己。'],['I like building things and drawing.','我喜歡做東西和畫畫。'],['I learned English for three years.','我學了三年英文。'],['Thank you for listening!','謝謝大家聽我說！']];
+
+/* ---------- 每日任務：三年 1,095 天，一天一關（認識 → 聽一聽 → 拼一拼 → 說一說），完成拿 5 個方塊幣 ---------- */
+const DM=(()=>{
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const body=()=>document.getElementById('dmBody');
+const sv=()=>{try{save()}catch(e){}};
+const dg=ok=>{try{ding(ok)}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const STR=n=>{try{return [0,1,2].map(i=>STAR(i<n)).join('')}catch(e){return '★'.repeat(n)}};
+const TOTAL=1095,SEAS=91,COINS=5;
+const sayE=(t,r)=>{try{return say(t,'en',r||.85)}catch(e){return Promise.resolve()}};
+const sayZ=t=>{try{return sayMixed(t)}catch(e){return Promise.resolve()}};
+/* ---------- 計時器 ---------- */
+let TM=[];
+function stop(){TM.forEach(t=>clearTimeout(t));TM=[];try{talkH=null}catch(e){}}
+const later=(f,ms)=>{const t=setTimeout(f,ms);TM.push(t);return t};
+/* ---------- 存檔：每個孩子一份，存在這台平板 ---------- */
+let CK='',CD=null;
+const KEY=()=>'dmv1:'+ROOT.cur;
+function S(){if(CD&&CK===KEY())return CD;CK=KEY();let d=null;try{d=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
+  d=d&&typeof d==='object'?d:{};d.done=Math.max(0,Math.min(TOTAL,d.done|0));d.got=d.got&&typeof d.got==='object'?d.got:{};d.st=d.st&&typeof d.st==='object'?d.st:{};
+  d.start=typeof d.start==='string'?d.start:'';CD=d;return d}
+function put(){try{const d=S(),ks=Object.keys(d.got).sort();if(ks.length>40)ks.slice(0,ks.length-40).forEach(k=>delete d.got[k]);localStorage.setItem(KEY(),JSON.stringify(d))}catch(e){}}
+const today=()=>{try{return logToday()}catch(e){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}};
+const dOf=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addD=(s,n)=>{const d=dOf(s);d.setDate(d.getDate()+n);return ymd(d)};
+const md=s=>{const d=dOf(s);return `${d.getMonth()+1}/${d.getDate()}`};
+const wk=s=>'日一二三四五六'[dOf(s).getDay()];
+const since=()=>{const d=S();if(!d.start)return 1;return Math.round((dOf(today())-dOf(d.start))/864e5)+1};
+const gotToday=()=>S().got[today()]|0;
+/* 今天還能不能往前一天：每天一關；有漏掉的天數，可以多補一關 */
+function canEarn(){const d=S();if(d.done>=TOTAL)return false;const g=gotToday();if(g===0)return true;return g<2&&d.done<since()}
+const behind=()=>{const d=S();return d.start?Math.max(0,since()-d.done-(gotToday()?0:1)):0};
+const next=()=>Math.min(TOTAL,S().done+1);
+const dateOf=D=>{const d=S();const base=d.start||today();const off=d.start?0:-d.done;return addD(base,D-1+off)};
+/* ---------- 單字庫：第 1 座島自己寫，第 2 座起用教育部 1,200 字（照拼音規則分組） ---------- */
+const DGR=/(sh|ch|th|wh|ph|ck|ng)/i;
+let BANK=null;
+function bank(){if(BANK)return BANK;
+  const info={},M=window.MOE_WORDS_MIN||{fields:[],words:[],sets:[]},F=M.fields||[],ix=n=>F.indexOf(n),W={};
+  (M.words||[]).forEach(a=>{W[a[ix('w')]]=a});
+  const SETS={};(M.sets||[]).forEach(s=>{SETS[s[0]]=s});
+  const add=(w,zh,emo,ch,pat)=>{if(!info[w])info[w]={w,zh,emo:emo||DM_EMO[w]||'',ch,pat}};
+  /* 第 1 座島：13 組字母 + 18 組短母音小字 */
+  const isl=[];const u1=[];
+  for(let i=0;i<DM_LETTERS.length;i+=2){const L=DM_LETTERS.slice(i,i+2);L.forEach(x=>{add(x[1],x[2],x[3]);add(x[4],x[5],x[6])});u1.push({k:'L',L:L.map(x=>x[0]),ws:L.map(x=>x[1]),ex:L.map(x=>x[4])})}
+  DM_CVC.forEach(([ws,v])=>{const a=ws.split(' ');a.forEach(w=>add(w,DM_ZH[w],DM_EMO[w],null,'short'));u1.push({k:'C',v,ws:a})});
+  isl.push(u1);
+  const used=new Set();isl[0].forEach(u=>u.ws.forEach(w=>used.add(w)));
+  const ok=w=>/^[A-Za-z]{2,14}$/.test(w)&&!used.has(w);
+  let carry=[],dgPool=[];
+  for(let s=1;s<DM_ISL.length;s++){const I=DM_ISL[s];let ws=carry.slice();carry=[];
+    if(I.dg)ws=ws.concat(dgPool);
+    (I.sets||[]).forEach(id=>{const st=SETS[id];if(!st)return;st[4].forEach(w=>{const a=W[w];if(!a||!ok(w))return;
+      if(I.nodg&&DGR.test(w)){dgPool.push(w);used.add(w);add(w,a[ix('zh')],'',a[ix('chunks')],a[ix('pattern')]);return}
+      used.add(w);add(w,a[ix('zh')],'',a[ix('chunks')],a[ix('pattern')]);ws.push(w)})});
+    ws=ws.filter((w,i)=>ws.indexOf(w)===i);
+    const cap=65*3;if(ws.length>cap){carry=ws.slice(cap);ws=ws.slice(0,cap)}
+    const us=[];for(let i=0;i<ws.length;i+=3){const g=ws.slice(i,i+3);if(g.length<3&&us.length){us[us.length-1].ws.push(...g)}else us.push({k:'W',ws:g})}
+    isl.push(us)}
+  /* 最後一座島新字不多：空出來的天數用前面學過的字總複習 */
+  const last=isl[isl.length-1],need=65-last.length;
+  if(need>0){const allW=[];isl.slice(1,-1).forEach(us=>us.forEach(u=>allW.push(...u.ws)));const step=Math.max(1,Math.floor(allW.length/(need*3)));
+    const pick=[];for(let i=0;pick.length<need*3&&i<allW.length;i+=step)pick.push(allW[i]);
+    for(let i=0;i<need;i++){const g=pick.slice(i*3,i*3+3);if(g.length)last.push({k:'W',ws:g,rv:1})}
+    /* 新字和複習交錯 */
+    const nw=last.filter(u=>!u.rv),rv=last.filter(u=>u.rv),mix=[];while(nw.length||rv.length){if(nw.length)mix.push(nw.shift());if(rv.length)mix.push(rv.shift());if(rv.length)mix.push(rv.shift());if(rv.length)mix.push(rv.shift());if(rv.length)mix.push(rv.shift())}
+    isl[isl.length-1]=mix}
+  BANK={info,isl};return BANK}
+const inf=w=>bank().info[w]||{w,zh:'',emo:''};
+/* ---------- 一天的計畫 ---------- */
+const PCACHE={};
+function plan(D){if(PCACHE[D])return PCACHE[D];D=Math.max(1,Math.min(TOTAL,D|0));
+  let p;
+  if(D>1092){p={D,s:11,kind:'grad',g:D-1092,title:['畢業考：第一年的字','畢業考：第二、三年的字','畢業典禮：用英文介紹自己'][D-1093]}}
+  else{const s=Math.floor((D-1)/SEAS),k=(D-1)%SEAS,w=Math.floor(k/7),wd=k%7,I=DM_ISL[s],us=bank().isl[s];
+    p={D,s,k,w,wd};
+    if(wd<5){const n=w*5+wd;p.n=n;p.kind='new';
+      if(us.length){const gi=Math.floor(n*us.length/65);p.u=us[gi];p.again=n>0&&Math.floor((n-1)*us.length/65)===gi}
+      else{p.kind='mix'}
+      p.say=I.says[Math.floor(n*I.says.length/65)];
+      p.title=ttl(p)}
+    else if(wd===5){p.kind='rev';p.title=`第 ${w+1} 週寶箱複習`}
+    else{p.kind='talk';p.dlg=I.talk[w%I.talk.length];p.title=`說話日：${p.dlg[0]}`}}
+  PCACHE[D]=p;return p}
+function ttl(p){const u=p.u;if(!u)return '綜合練習';
+  if(u.k==='L')return `${p.again?'再練一次：':''}字母 ${u.L.join(' 和 ')} 的聲音`;
+  if(u.k==='C')return `${p.again?'再練一次：':''}${u.v==='m'?'短母音大集合':'短母音 '+u.v}：${u.ws.join('、')}`;
+  return `${p.again?'再練一次：':u.rv?'總複習：':''}${u.ws.join('、')}`}
+/* 第 D 天以前學過的字（最近的在後面） */
+function learned(D){const out=[];for(let d=1;d<D&&d<=1092;d++){const p=plan(d);if(p.kind==='new'&&p.u&&!p.again&&!p.u.rv)out.push(...p.u.ws)}return out}
+function weekWords(D){const p=plan(D),out=[];for(let d=D-1;d>=Math.max(1,D-13);d--){const q=plan(d);if(q.kind==='new'&&q.u)q.u.ws.forEach(w=>{if(!out.includes(w))out.push(w)})}return out.length?out:learned(D).slice(-9)}
+function weekSays(D){const out=[];for(let d=D-1;d>=Math.max(1,D-6);d--){const q=plan(d);if(q.kind==='new'&&q.say&&!out.some(x=>x[0]===q.say[0]))out.push(q.say)}return out.length?out:[DM_ISL[plan(D).s].says[0]]}
+/* 難度：選項數、拼字方式 */
+const nCh=D=>D<=14?2:D<=120?3:4;
+const ISLAND_NAME=s=>DM_ISL[Math.min(s,11)].n;
+/* ---------- 拆字：子音藍、母音紅、Magic e 金 ---------- */
+const GR=['tch','igh','sh','ch','th','wh','ph','ck','ng','qu','kn','wr','ee','ea','ai','ay','oa','ow','oo','ou','oi','oy','ar','or','er','ir','ur','aw','ew','ie','ue','ey'];
+function tiles(w){const I=inf(w);if(I.ch&&I.ch.length>1&&w.length>5)return I.ch.map(t=>({t,k:'s'}));
+  const out=[];let i=0;const lw=w.toLowerCase();
+  while(i<w.length){const g=GR.find(x=>lw.startsWith(x,i));const t=g?w.slice(i,i+g.length):w[i];
+    const magic=I.pat==='magic'&&i===w.length-1&&lw[i]==='e';
+    out.push({t,k:magic?'m':/^[aeiou]/i.test(t)&&!/^(qu)/i.test(t)?'v':(t.toLowerCase()==='y'&&i>0?'v':'c')});i+=t.length}
+  return out}
+const tileH=(b,x='')=>`<span class="dmt dmt-${b.k}${x}">${esc(b.t)}</span>`;
+const wordH=w=>`<span class="dmwd">${tiles(w).map(b=>tileH(b)).join('')}</span>`;
+const picH=w=>{const I=inf(w);return I.emo?`<span class="dmpic">${I.emo}</span>`:''};
+/* ---------- 做出一天的關卡 ---------- */
+function pool(D,except,n){const L=learned(D).filter(w=>!except.includes(w));const near=L.slice(-30);return shuf(near.length>=n?near:L).slice(0,n)}
+function opts(D,ans,others,n){const o=shuf(others.filter(w=>w!==ans)).slice(0,n-1);return shuf([ans,...o])}
+function make(D){const p=plan(D),n=nCh(D),steps=[];
+  const q=(t,o)=>Object.assign({t},o);
+  if(p.kind==='new'||p.kind==='mix'){
+    const u=p.u||{k:'W',ws:shuf(learned(D)).slice(0,3)},ws=u.ws;
+    if(u.k==='L'){
+      const letters=[...new Set(learned(D).map(w=>w[0]).concat(u.L))];
+      const picks=DM_LETTERS.filter(x=>u.L.includes(x[0]));
+      steps.push({t:'learn',name:'認識',L:picks});
+      const ls=[];picks.forEach(x=>{ls.push(q('first',{w:x[1],ans:x[0],end:x[0]==='x',ch:opts(D,x[0],letters.length>=n?letters:'stpinm'.split(''),n)}))});
+      picks.forEach(x=>{ls.push(q('first',{w:x[4],ans:x[0],end:x[0]==='x',ch:opts(D,x[0],letters.length>=n?letters:'stpinm'.split(''),n)}))});
+      steps.push({t:'qs',name:'聽一聽',qs:shuf(ls).slice(0,D<=6?2:3)});
+      const fp=picks.map(x=>{const oth=DM_LETTERS.filter(y=>y[0]!==x[0]&&!u.L.includes(y[0])).map(y=>y[1]);return q('find',{L:x[0],ans:x[1],end:x[0]==='x',ch:opts(D,x[1],oth,n)})});
+      steps.push({t:'qs',name:'找一找',qs:fp});
+      steps.push({t:'say',name:'說一說',items:[[picks[0][1],inf(picks[0][1]).zh],p.say||['Hi!','嗨！']]})}
+    else{
+      steps.push({t:'learn',name:'認識',ws});
+      const oth=ws.concat(pool(D,ws,8));const rv=learned(D).length>=9?pool(D,ws,1)[0]:null;
+      let ls=[];
+      if(p.again){ls=ws.map(w=>q(D>91?'mean':'pick',{w,ch:D>91?opts(D,w,oth,n):opts(D,w,oth,n)}))}
+      else{ls=ws.map((w,i)=>q(D>91&&i===2?'mean':'pick',{w,ch:opts(D,w,oth,n)}))}
+      if(rv)ls.push(q(D>91?'mean':'pick',{w:rv,ch:opts(D,rv,oth.concat(ws),n),rv:1}));
+      steps.push({t:'qs',name:'聽一聽',qs:ls});
+      const sp=[];const fill=u.k==='C'&&D<=45;
+      const sw=shuf(ws).slice(0,p.again?3:2);
+      sw.forEach(w=>{if(fill){const v=w.match(/[aeiou]/)[0];sp.push(q('fill',{w,ans:v,ch:opts(D,v,['a','e','i','o','u'],Math.min(n+(D>20?1:0),5))}))}
+        else sp.push(q('build',{w,ex:D<=91?0:D<=273?1:2}))});
+      steps.push({t:'qs',name:fill?'補一補':'拼一拼',qs:sp});
+      const items=[[ws[0],inf(ws[0]).zh],p.say||['Hi!','嗨！']];
+      if(p.again){const ss=DM_ISL[p.s].says;items.push(ss[(ss.indexOf(p.say)+ss.length-1)%ss.length])}
+      steps.push({t:'say',name:'說一說',items})}}
+  else if(p.kind==='rev'||p.kind==='grad'&&p.g<3){
+    let ws;if(p.kind==='grad'){const L=learned(1093);ws=p.g===1?L.slice(0,learned(365).length):L.slice(learned(365).length)}else ws=weekWords(D);
+    const pk=shuf(ws).slice(0,p.kind==='grad'?8:6),oth=ws.concat(pool(D,ws,6));
+    const qs=pk.map((w,i)=>{if(i%3===2&&w.length<=10)return D<=45&&/^[a-z]{3}$/.test(w)?q('fill',{w,ans:w.match(/[aeiou]/)[0],ch:opts(D,w.match(/[aeiou]/)[0],['a','e','i','o','u'],n)}):q('build',{w,ex:D<=91?0:1});
+      return q(D>91&&i%3===1?'mean':'pick',{w,ch:opts(D,w,oth,n)})});
+    steps.push({t:'qs',name:p.kind==='grad'?'畢業考':'開寶箱',qs});
+    steps.push({t:'say',name:'說一說',items:shuf(weekSays(D)).slice(0,2)})}
+  else if(p.kind==='talk'){
+    const ss=DM_ISL[p.s].says;
+    steps.push({t:'talk',name:'說話日',title:p.dlg[0],turns:p.dlg[1].map(tn=>{const ch=[[tn[2],tn[3]],[tn[4],tn[5]]];
+      if(D>273){const x=shuf(ss.filter(a=>a[0]!==tn[2]&&a[0]!==tn[4]))[0];if(x)ch.push(x)}return {pet:[tn[0],tn[1]],ans:tn[2],ch:shuf(ch)}})})}
+  else{steps.push({t:'say',name:'畢業典禮',items:DM_GRAD,grad:1})}
+  return steps}
+/* ---------- 跑一關 ---------- */
+let R=null;
+function petH(mood){try{return petSVG(myPet(),mood||'happy')}catch(e){return '🙂'}}
+function bub(t,c=''){const b=document.getElementById('dmBub');if(b){b.textContent=t;b.className='dmbub '+c}}
+function start(D,practice){stop();hush();const steps=make(D);R={D,practice,steps,si:0,qi:0,wrong:0,tw:0};frame();runStep()}
+function frame(){const p=plan(R.D);
+  body().innerHTML=`<div class="dm dmplay" style="--c:${DM_ISL[p.s].c}">
+   <div class="dmtop"><span class="dmday">第 ${R.D} 天${R.practice?'・練習':''}</span><ol class="dmsteps">${R.steps.map((s,i)=>`<li data-i="${i}">${esc(s.name)}</li>`).join('')}</ol></div>
+   <div class="dmpet"><span class="petbox">${petH()}</span><p class="dmbub" id="dmBub"></p></div>
+   <div class="dmcard" id="dmCard"></div></div>`}
+function marks(){document.querySelectorAll('.dmsteps li').forEach((li,i)=>{li.className=i<R.si?'ok':i===R.si?'on':''})}
+const card=()=>document.getElementById('dmCard');
+function nextStep(){R.si++;R.qi=0;if(R.si>=R.steps.length)return finish();runStep()}
+function runStep(){if(!R)return;marks();const st=R.steps[R.si];scrollTo(0,0);
+  if(st.t==='learn')learnStep(st);else if(st.t==='qs')qStep(st);else if(st.t==='say')sayStep(st);else if(st.t==='talk')talkStep(st)}
+/* 認識 */
+function learnStep(st){
+  if(st.L){bub('先認識今天的字母。點卡片聽聲音，聽到的第一個音就是這個字母。');
+    card().innerHTML=`<div class="dmlearn">${st.L.map((x,i)=>`<button class="dmlc" type="button" data-i="${i}"><b class="dmbigL">${esc(x[0])}</b><span>${x[3]} <b class="en">${esc(x[1])}</b></span><small>${esc(x[2])}${x[0]==='x'?'（x 的音在最後面）':''}</small></button>`).join('')}</div>
+     <button class="big dmnext" type="button" id="dmOk">我聽好了 →</button>`;
+    const cs=card().querySelectorAll('.dmlc');
+    const play=i=>{const x=st.L[i];cs.forEach((c,j)=>c.classList.toggle('on',j===i));hush();return sayE(x[1],.7).then(()=>new Promise(r=>later(r,250))).then(()=>sayE(x[1],.7))};
+    cs.forEach(c=>c.onclick=()=>play(+c.dataset.i));
+    (async()=>{const D=R.D;for(let i=0;i<st.L.length;i++){if(!R||R.D!==D||R.si!==0)return;await play(i);await new Promise(r=>later(r,400))}if(R)cs.forEach(c=>c.classList.remove('on'))})();
+  }else{bub(R.steps.length&&plan(R.D).again?'這幾個字前幾天見過，再聽一次，看看你記得多少！':'今天的新朋友！點卡片聽英文，看彩色積木：藍色子音、紅色母音。');
+    card().innerHTML=`<div class="dmlearn">${st.ws.map((w,i)=>{const I=inf(w);return `<button class="dmlc" type="button" data-i="${i}">${picH(w)}${wordH(w)}<small>${esc(I.zh)}</small></button>`}).join('')}</div>
+     <button class="big dmnext" type="button" id="dmOk">我看好了 →</button>`;
+    const cs=card().querySelectorAll('.dmlc');
+    const play=i=>{const w=st.ws[i];cs.forEach((c,j)=>c.classList.toggle('on',j===i));hush();return sayE(w,.75).then(()=>sayZ(inf(w).zh))};
+    cs.forEach(c=>c.onclick=()=>play(+c.dataset.i));
+    (async()=>{const D=R.D;for(let i=0;i<st.ws.length;i++){if(!R||R.D!==D||R.si!==0)return;await play(i);await new Promise(r=>later(r,350))}if(R)cs.forEach(c=>c.classList.remove('on'))})()}
+  document.getElementById('dmOk').onclick=()=>{hush();R.si=0;nextStep()}}
+/* 一題一題 */
+function qStep(st){R.qi=0;showQ(st)}
+function showQ(st){const x=st.qs[R.qi];if(!x)return nextStep();R.tw=0;
+  const head=`<p class="dmqn">${R.qi+1} / ${st.qs.length}</p>`;
+  const hear=`<button class="ghost dmhear" type="button" id="dmHear">${SPK}<span>再聽一次</span></button>`;
+  let h='',said=x.w;
+  if(x.t==='pick'){bub(x.rv?'複習一下以前的字：聽到的是哪一個？':'聽聽看，是哪一個字？');
+    h=`${head}${hear}<div class="dmch">${x.ch.map(w=>`<button class="dmc" type="button" data-v="${esc(w)}">${R.D<=273?picH(w):''}<b class="en">${esc(w)}</b></button>`).join('')}</div>`}
+  else if(x.t==='mean'){bub('這個字是什麼意思？');
+    h=`${head}<div class="dmshow">${wordH(x.w)}</div>${hear}<div class="dmch">${x.ch.map(w=>`<button class="dmc" type="button" data-v="${esc(w)}"><b>${esc(inf(w).zh)}</b></button>`).join('')}</div>`}
+  else if(x.t==='first'){bub(x.end?`聽：${x.w}。最後的音是哪個字母？`:`聽：${x.w}。開頭第一個音是哪個字母？`);
+    h=`${head}<div class="dmshow">${picH(x.w)}<b class="en dmw">${esc(x.w)}</b></div>${hear}<div class="dmch dmchL">${x.ch.map(l=>`<button class="dmc dmL" type="button" data-v="${l}"><b class="en">${l}</b></button>`).join('')}</div>`}
+  else if(x.t==='find'){bub(x.end?`哪一個字的最後有 ${x.L} 的音？`:`哪一個字是 ${x.L} 的音開頭？`);said=null;
+    h=`${head}<div class="dmshow"><b class="dmbigL">${esc(x.L)}</b></div><button class="ghost dmhear" type="button" id="dmAll">${SPK}<span>每張都聽一次</span></button><div class="dmch">${x.ch.map(w=>`<button class="dmc" type="button" data-v="${esc(w)}">${picH(w)}<b class="en">${esc(w)}</b></button>`).join('')}</div>`}
+  else if(x.t==='fill'){bub('聽聽看，中間少了哪個母音？');
+    const t=x.w.replace(/[aeiou]/,'_');
+    h=`${head}<div class="dmshow">${picH(x.w)}<span class="dmwd">${t.split('').map(c=>c==='_'?'<span class="dmt dmt-q">?</span>':tileH({t:c,k:'c'})).join('')}</span></div>${hear}<div class="dmch dmchL">${x.ch.map(l=>`<button class="dmc dmL dmV" type="button" data-v="${l}"><b class="en">${l}</b></button>`).join('')}</div>`}
+  else if(x.t==='build'){return buildQ(st,x)}
+  card().innerHTML=h;
+  const hb=document.getElementById('dmHear');if(hb)hb.onclick=()=>{hush();sayE(x.w,.75)};
+  const al=document.getElementById('dmAll');if(al)al.onclick=async()=>{hush();const cs=[...card().querySelectorAll('.dmc')];for(const c of cs){if(!R||!c.isConnected)return;cs.forEach(e=>e.classList.toggle('lit',e===c));await sayE(c.dataset.v,.8);await new Promise(r=>later(r,300))}cs.forEach(e=>e.classList.remove('lit'))};
+  if(said)later(()=>{if(R)sayE(said,.8)},250);
+  const ans=x.t==='first'||x.t==='fill'?x.ans:x.t==='find'?x.ans:x.w;
+  let picked=false;
+  card().querySelectorAll('.dmc').forEach(b=>b.onclick=()=>{if(picked||b.disabled)return;const v=b.dataset.v;
+    if(v===ans){picked=true;b.classList.add('ok');dg(true);
+      try{logU('英','每日任務',true)}catch(e){}
+      bub(['答對了！','好耳朵！','沒錯！','太棒了！'][Math.floor(Math.random()*4)],'good');
+      if(x.t==='fill'){const s=card().querySelector('.dmt-q');if(s){s.className='dmt dmt-v';s.textContent=ans}}
+      hush();sayE(x.t==='first'||x.t==='find'?x.t==='find'?ans:x.w:x.w,.85);
+      later(()=>{if(!R)return;R.qi++;showQ(st)},1100)}
+    else{b.disabled=true;b.classList.add('no');dg(false);R.wrong++;R.tw++;
+      try{logU('英','每日任務',false,x.w||x.ans)}catch(e){}
+      if(R.tw>=2){const g=[...card().querySelectorAll('.dmc')].find(c=>c.dataset.v===ans);if(g)g.classList.add('glow');bub('沒關係，發亮的那個就是答案，點它！')}
+      else{bub('差一點！再聽一次。','bad');hush();if(x.t==='find')sayE(ans,.75);else later(()=>sayE(x.w,.7),200)}}})}
+/* 拼一拼：照順序點積木 */
+function buildQ(st,x){const B=tiles(x.w);let pool=B.map((b,i)=>Object.assign({i},b));
+  const ALT={v:['a','e','i','o','u'],c:['b','d','g','m','n','p','s','t'],s:[],m:[]};
+  for(let k=0;k<(x.ex|0);k++){const b=shuf(B.filter(b=>b.k==='v'||b.k==='c'))[0];if(!b)break;const t=shuf(ALT[b.k].filter(y=>y!==b.t.toLowerCase()&&!pool.some(p=>p.t===y)))[0];if(t)pool.push({i:-1,t,k:b.k})}
+  if(B.length>1&&B.every(b=>b.k==='s')&&x.ex){const syl=shuf(learned(R.D).filter(w=>w!==x.w).map(w=>inf(w).ch||[]).filter(c=>c.length>1).flat())[0];if(syl&&!B.some(b=>b.t===syl))pool.push({i:-1,t:syl,k:'s'})}
+  pool=shuf(pool);let at=0;
+  bub(B[0].k==='s'?'長的字一拍一拍拼：聽音節，照順序點。':'聽一聽，照聲音的順序點積木，拼出這個字。');
+  card().innerHTML=`<p class="dmqn">${R.qi+1} / ${st.qs.length}</p><div class="dmshow">${picH(x.w)}<small class="dmzh">${esc(inf(x.w).zh)}</small></div>
+   <button class="ghost dmhear" type="button" id="dmHear">${SPK}<span>再聽一次</span></button>
+   <div class="dmslots" id="dmSlots">${B.map((b,i)=>`<span class="dmslot" data-i="${i}"></span>`).join('')}</div>
+   <div class="dmpool">${pool.map((b,j)=>`<button class="dmtb dmt dmt-${b.k}" type="button" data-j="${j}">${esc(b.t)}</button>`).join('')}</div>`;
+  document.getElementById('dmHear').onclick=()=>{hush();sayE(x.w,.7)};
+  later(()=>{if(R)sayE(x.w,.75)},250);
+  let miss=0;
+  card().querySelectorAll('.dmtb').forEach(btn=>btn.onclick=()=>{if(btn.disabled||at>=B.length)return;const b=pool[+btn.dataset.j];
+    if(b.t===B[at].t){btn.disabled=true;btn.classList.add('used');const s=card().querySelector(`.dmslot[data-i="${at}"]`);s.innerHTML=tileH(B[at]);s.classList.add('fill');at++;miss=0;dg(true);
+      card().querySelectorAll('.dmtb.glow').forEach(g=>g.classList.remove('glow'));
+      if(B[at-1].k==='s'){hush();sayE(B[at-1].t,.8)}
+      if(at>=B.length){try{logU('英','每日任務',true)}catch(e){}bub(`${x.w}！拼好了！`,'good');later(()=>{hush();sayE(x.w,.8)},450);later(()=>{if(!R)return;R.qi++;showQ(st)},1600)}}
+    else{btn.classList.add('shake');later(()=>btn.classList.remove('shake'),400);dg(false);miss++;R.wrong++;
+      try{logU('英','每日任務',false,x.w)}catch(e){}
+      if(miss>=2){const g=[...card().querySelectorAll('.dmtb')].find(c=>!c.disabled&&pool[+c.dataset.j].t===B[at].t);if(g)g.classList.add('glow');bub('看發亮的那一塊！')}
+      else{bub('聽聽看下一個音是什麼？','bad');hush();sayE(x.w,.65)}}})}
+/* 說一說：先聽，再跟著說；說了就算 */
+function listenOnce(btn,onText){
+  if(typeof canHear!=='function'||!canHear())return false;let fin=false;const end=t=>{if(fin)return;fin=true;talkH=null;btn.classList.remove('on');onText(t||'')};
+  if(btn.classList.contains('on')){try{dict.stop().catch(()=>{})}catch(e){}return true}
+  hush();let got='';
+  talkH=(k,a)=>{if(k==='partial'){got=a;const h=document.getElementById('dmHeard');if(h)h.textContent='我聽到：'+a}
+    if(k==='final'){got=a;end(a)}
+    if(k==='state'){btn.classList.toggle('on',a==='listening');if(a!=='listening')later(()=>end(got),400)}};
+  quiet(300).then(()=>{let p;try{p=dict.start({long:false,max:12})}catch(e){p=Promise.reject(e)}
+    Promise.resolve(p).catch(e=>{if(e&&e.code==='dismissed'){fin=true;talkH=null;btn.classList.remove('on');return}try{dictOK=false}catch(x){}end('\u0000')})});
+  return true}
+function speak(box,text,done){
+  box.innerHTML=`<button class="ghost dmhear" type="button" data-hear="1">${SPK}<span class="en">${esc(text)}</span></button>
+   <button class="dmmic" type="button" id="dmMic">${MIC}<span>先聽，再跟著說</span></button><p class="dmheard" id="dmHeard"></p>
+   <button class="ghost dmself" type="button" id="dmSelf" hidden>我唸完了 →</button>`;
+  const mic=box.querySelector('#dmMic'),self=box.querySelector('#dmSelf');let ok=false,busy=false;
+  box.querySelector('[data-hear]').onclick=()=>{hush();sayE(text,.75)};
+  const win=msg=>{if(ok)return;ok=true;try{if(mic.classList.contains('on'))dict.stop().catch(()=>{})}catch(e){}talkH=null;mic.classList.add('ok');mic.querySelector('span').textContent='說得好！';self.hidden=true;dg(true);bub(msg||'你開口說了，好勇敢！','good');
+    try{logU('英','每日任務・開口說',true)}catch(e){}later(done,900)};
+  self.onclick=()=>win('唸出來就是最棒的練習！');
+  mic.onclick=async()=>{if(ok||busy)return;
+    if(mic.classList.contains('on')){try{dict.stop().catch(()=>{})}catch(e){}return}
+    busy=true;mic.querySelector('span').textContent='先聽……';hush();try{await Promise.race([sayE(text,.75),new Promise(r=>later(r,600+text.length*140))])}catch(e){}busy=false;
+    if(ok||!R)return;self.hidden=false;
+    mic.querySelector('span').textContent='換你說！';
+    const lis=listenOnce(mic,t=>{if(ok)return;const h=document.getElementById('dmHeard');
+      if(t==='\u0000'){mic.querySelector('span').textContent='大聲唸出來，唸完按下面';return}
+      if(String(t).trim()){if(h)h.textContent='我聽到：'+t;win('你開口說了，就算過關！')}
+      else{mic.querySelector('span').textContent='再說一次';if(h)h.textContent='我沒聽到聲音，沒關係，唸完按「我唸完了」。'}});
+    if(!lis){mic.querySelector('span').textContent='大聲跟著唸，唸完按下面';}}}
+function sayStep(st){let i=0;
+  const one=()=>{const it=st.items[i];if(!it)return st.grad?gradEnd():nextStep();
+    bub(st.grad?`畢業典禮：第 ${i+1} 句，大聲說給大家聽！`:i===0&&st.items.length>1&&!/\s/.test(it[0])?'先說今天的字。':'跟著夥伴說這一句。說錯也沒關係，敢說就算！');
+    card().innerHTML=`<p class="dmqn">${i+1} / ${st.items.length}</p><div class="dmsay"><b class="en dmsen">${esc(it[0])}</b><small>${esc(it[1])}</small></div><div id="dmSp"></div>`;
+    speak(document.getElementById('dmSp'),it[0],()=>{i++;one()});
+    later(()=>{if(R){hush();sayE(it[0],.8)}},300)};
+  one()}
+/* 說話日：夥伴說一句，你選一句回答，再說出來 */
+function talkStep(st){let i=0;
+  const one=()=>{const tn=st.turns[i];if(!tn)return nextStep();
+    bub(i===0?`說話日：${st.title}。聽夥伴說，選一句回答他。`:'再來！聽夥伴說，選你的回答。');
+    card().innerHTML=`<p class="dmqn">${i+1} / ${st.turns.length}</p>
+     <div class="dmline"><button class="ghost dmhear" type="button" id="dmHear">${SPK}<span>聽夥伴說</span></button><b class="en">${esc(tn.pet[0])}</b><small>${esc(tn.pet[1])}</small></div>
+     <p class="dmtip">你要怎麼回答？</p><div class="dmch dmans">${tn.ch.map(a=>`<button class="dmc" type="button" data-v="${esc(a[0])}"><b class="en">${esc(a[0])}</b><small>${esc(a[1])}</small></button>`).join('')}</div><div id="dmSp"></div>`;
+    document.getElementById('dmHear').onclick=()=>{hush();sayE(tn.pet[0],.8)};
+    later(()=>{if(R){hush();sayE(tn.pet[0],.8)}},300);
+    let tries=0,got=false;
+    card().querySelectorAll('.dmc').forEach(b=>b.onclick=()=>{if(got||b.disabled)return;
+      if(b.dataset.v===tn.ans){got=true;b.classList.add('ok');dg(true);card().querySelectorAll('.dmc').forEach(c=>{if(c!==b)c.hidden=true});
+        bub('對！現在把這句說出來。','good');speak(document.getElementById('dmSp'),tn.ans,()=>{i++;one()})}
+      else{b.disabled=true;b.classList.add('no');dg(false);R.wrong++;tries++;
+        if(tries>=1){const g=[...card().querySelectorAll('.dmc')].find(c=>c.dataset.v===tn.ans);if(g&&tries>=2)g.classList.add('glow')}
+        bub('這句接不太上，再聽一次夥伴說什麼。','bad');hush();sayE(tn.pet[0],.75)}})};
+  one()}
+/* ---------- 完成 ---------- */
+function stars(){return R.wrong<=1?3:R.wrong<=4?2:1}
+function coinsLeft(){try{const e=EZ._S();return Math.max(0,(e.coins|0)-(e.spent|0))}catch(x){return 0}}
+function addCoins(n){try{const e=EZ._S();e.coins=(e.coins|0)+n;localStorage.setItem('ezv1:'+ROOT.cur,JSON.stringify(e));document.querySelectorAll('.ezcoins b').forEach(b=>b.textContent=(e.coins|0)-(e.spent|0));return true}catch(x){return false}}
+function finish(){const d=S(),D=R.D,s=stars(),p=plan(D);
+  let earned=false;
+  if(!R.practice&&D===d.done+1&&canEarn()){const t=today();if(!d.start)d.start=t;d.done=D;d.got[t]=(d.got[t]|0)+1;earned=addCoins(COINS)}
+  d.st[D]=Math.max(d.st[D]|0,s);put();
+  try{logRunU('英','每日任務',s)}catch(e){}sv();
+  try{confetti(earned?60:24)}catch(e){}hush();
+  const nx=plan(next());const more=canEarn()&&d.done<TOTAL;
+  const isl=p.kind!=='grad'&&D%SEAS===0&&D<=1092;
+  body().innerHTML=`<div class="dm dmend" style="--c:${DM_ISL[p.s].c}">
+   <div class="dmchest ${earned?'open':''}"><span class="dmbox">🎁</span>${earned?`<span class="dmcoin">+${COINS}</span>`:''}</div>
+   <h3>${D===TOTAL&&earned?'三年 1,095 天全部完成！你是英語冠軍！':isl&&earned?`${DM_ISL[p.s].n} 全部完成！`:`第 ${D} 天完成！`}</h3>
+   <div class="dmstars">${STR(s)}</div>
+   ${earned?`<p class="dmtip">拿到 ${COINS} 個方塊幣，可以在積木拼字工坊用。</p>`:R.practice?'<p class="dmtip">這是練習，以前的關卡不再給方塊幣。</p>':'<p class="dmtip">今天的方塊幣已經拿過了，明天再來拿。</p>'}
+   ${isl&&earned?`<p class="dmtip">下一站：${DM_ISL[Math.min(11,p.s+1)].e} ${DM_ISL[Math.min(11,p.s+1)].n}</p>`:''}
+   ${d.done<TOTAL?`<p class="dmnext2">${more?'還可以補做一天：':'明天的關卡：'}<b>第 ${nx.D} 天・${esc(nx.title)}</b></p>`:''}
+   <div class="dmrow">${more?`<button class="big" type="button" data-go="dm/go" data-say="補做一天">補做第 ${nx.D} 天</button>`:''}
+    <button class="big alt" type="button" data-go="ez" data-say="積木拼字工坊">去積木工坊用方塊幣</button></div>
+   <button class="ghost" type="button" data-go="dm">回每日任務</button></div>`;
+  if(earned)later(()=>{try{sayZ(`第 ${D} 天完成了！拿到 ${COINS} 個方塊幣！`)}catch(e){}},400);
+  R=null;try{bar()}catch(e){}}
+function gradEnd(){R.si=R.steps.length;finish()}
+/* ---------- 首頁 ---------- */
+const KIND={new:['🧩','新關卡'],mix:['🧩','綜合練習'],rev:['🎁','寶箱複習'],talk:['💬','說話日'],grad:['🎓','畢業']};
+function home(){stop();const d=S(),N=next(),p=plan(N),I=DM_ISL[p.s],all=d.done>=TOTAL;
+  const can=canEarn(),g=gotToday(),bh=behind();
+  const k=p.kind==='grad'?0:p.k;
+  let status='';
+  if(all)status='<p class="dmstat good">三年 1,095 天全部完成了！以前的關卡都可以再玩。</p>';
+  else if(!can)status=`<p class="dmstat good">今天的任務完成了 ✓ 明天再來！</p>`;
+  else if(g&&bh)status=`<p class="dmstat">你有 ${bh} 天還沒做，可以補做一天，一樣拿 ${COINS} 個方塊幣。</p>`;
+  else if(!g&&bh)status=`<p class="dmstat">有 ${bh} 天沒來沒關係！從第 ${N} 天接著做，今天可以做兩天。</p>`;
+  const path=[];for(let x=Math.max(1,N-3);x<=Math.min(TOTAL,N+4);x++){const q=plan(x);path.push(`<li class="${x<=d.done?'ok':x===N?'on':''}" title="${esc(q.title)}"><span>${x<=d.done?'✓':KIND[q.kind][0]}</span><small>${x}</small></li>`)}
+  body().innerHTML=`<div class="dm" style="--c:${I.c}">
+   <div class="dmhero"><span class="dmisl">${I.e}</span><div><small>第 ${Math.floor(p.s/4)+1} 年・第 ${p.s+1} 座島</small><h2>${esc(I.n)}</h2>
+    <div class="dmbarp"><i style="width:${Math.round(((p.kind==='grad'?SEAS:k)/SEAS)*100)}%"></i></div><p>這座島第 ${p.kind==='grad'?SEAS:k+1} / ${SEAS} 天・總共完成 ${d.done} / ${TOTAL} 天・方塊幣 ${coinsLeft()} 個</p></div></div>
+   ${all?'':`<button class="dmgo" type="button" ${can?'data-go="dm/go"':''} ${can?'':'disabled'} data-say="開始每日任務"><span class="dmgi">${KIND[p.kind][0]}</span><span><b>第 ${N} 天・${esc(KIND[p.kind][1])}</b><small>${esc(p.title)}</small></span><em>${can?`開始　+${COINS} 方塊幣`:'明天開放'}</em></button>`}
+   ${status}
+   <ol class="dmpath">${path.join('')}</ol>
+   <div class="dmrow">${d.done?`<button class="ghost" type="button" id="dmAgain" data-say="再玩一次">再玩第 ${d.done} 天（練習）</button>`:''}<button class="ghost" type="button" id="dmOld" data-say="以前的關卡">以前的關卡</button></div>
+   <h3 class="sub">三年冒險地圖</h3>
+   <div class="dmisls">${DM_ISL.map((x,i)=>{const st=d.done>=(i+1)*SEAS?'ok':i===p.s?'on':i<p.s?'ok':'lock';return `<button class="dmis ${st}" type="button" data-s="${i}" style="--c:${x.c}"><span>${st==='lock'?'🔒':x.e}</span><b>${esc(x.n)}</b><small>第 ${i*SEAS+1}～${(i+1)*SEAS} 天</small></button>`}).join('')}
+    <button class="dmis ${d.done>=1092?'on':'lock'}" type="button" data-s="12" style="--c:#b8860b"><span>${d.done>=1092?'🎓':'🔒'}</span><b>畢業典禮</b><small>第 1093～1095 天</small></button></div>
+   <button class="dmpar" type="button" data-go="dm/plan" data-say="給爸爸媽媽">給爸爸媽媽：三年路線表和每天的內容</button>
+   <p class="dmfine">每天大約 5～8 分鐘。進度存在這台平板。</p></div>`;
+  const a=document.getElementById('dmAgain');if(a)a.onclick=()=>{location.hash='dm/play/'+d.done};
+  document.getElementById('dmOld').onclick=oldList;
+  body().querySelectorAll('.dmis').forEach(b=>b.onclick=()=>islSheet(+b.dataset.s))}
+function islSheet(i){const x=i<12?DM_ISL[i]:{n:'畢業典禮',e:'🎓',f:'用三年學到的字考一次，最後一天用英文介紹自己',sp:'說五句自我介紹'};
+  const box=body().querySelector('.dmsheet');if(box)box.remove();
+  const el=document.createElement('div');el.className='dmsheet';el.innerHTML=`<h4>${x.e} ${esc(x.n)}</h4><p><b>拼音：</b>${esc(x.f)}</p><p><b>開口說：</b>${esc(x.sp)}</p>${i<12?`<p class="dmfine">例句：${x.says.slice(0,3).map(s=>`<span class="en">${esc(s[0])}</span>`).join('、')}</p>`:''}<button class="ghost" type="button">好</button>`;
+  el.querySelector('button').onclick=()=>el.remove();body().querySelector('.dmisls').after(el);el.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function oldList(){const d=S();if(!d.done){bub0('還沒有完成的關卡，先做第 1 天吧！');return}
+  const ds=[];for(let x=d.done;x>=Math.max(1,d.done-29);x--)ds.push(x);
+  body().innerHTML=`<div class="dm"><h3 class="sub">以前的關卡（練習，不給方塊幣）</h3><div class="dmlist">${ds.map(x=>{const q=plan(x);return `<button type="button" data-go="dm/play/${x}"><span>${KIND[q.kind][0]}</span><b>第 ${x} 天</b><small>${esc(q.title)}</small><em>${STR(d.st[x]|0)}</em></button>`}).join('')}</div>
+   <button class="ghost" type="button" data-go="dm">回每日任務</button></div>`}
+function bub0(t){const s=body().querySelector('.dmstat');if(s)s.textContent=t;else{const p=document.createElement('p');p.className='dmstat';p.textContent=t;body().querySelector('.dmrow').after(p)}}
+/* ---------- 給爸爸媽媽：三年路線表 ---------- */
+function planPage(){stop();const d=S(),N=next();
+  const rows=DM_ISL.map((x,i)=>{const a=i*SEAS+1,b=(i+1)*SEAS,nw=bank().isl[i].reduce((s,u)=>s+(u.k==='L'?0:u.ws.length),0);
+    return `<tr class="${N>=a&&N<=b?'on':''}"><td>${x.e} <b>${esc(x.n)}</b><br><small>第 ${a}～${b} 天</small><br><small>${md(dateOf(a))}～${md(dateOf(b))}</small></td><td>${esc(x.f)}${i===0?'（26 個字母＋45 個短母音字）':nw?`（約 ${nw} 個字）`:''}</td><td>${esc(x.sp)}</td></tr>`}).join('');
+  const nx=[];for(let x=N;x<Math.min(TOTAL+1,N+14);x++){const q=plan(x);nx.push(`<li><span class="dmd">${md(dateOf(x))}（${wk(dateOf(x))}）</span><b>第 ${x} 天</b> ${KIND[q.kind][0]} ${esc(q.title)}</li>`)}
+  body().innerHTML=`<div class="dm dmplan">
+   <div class="dmparbox"><h3>三年 1,095 天怎麼走</h3>
+    <p>一年 4 座島，三年 12 座島，最後 3 天是畢業典禮。每座島 13 週，每週固定：<b>5 天新關卡</b>（每天 2～3 個新字＋1 句要開口說的話）、<b>1 天寶箱複習</b>、<b>1 天說話日</b>（跟夥伴一問一答）。</p>
+    <p>每一關四步：<b>認識</b>（聽字、看彩色積木）→ <b>聽一聽</b>（聽音選字，偶爾複習以前的字）→ <b>拼一拼</b>（照聲音順序點積木）→ <b>說一說</b>（先聽再說，開口就算過）。答錯不打叉，第二次會亮出答案。</p>
+    <p>難度慢慢加：前兩週每題 2 個選項，之後 3 個，第 121 天起 4 個；短母音前 45 天先「補母音」，之後才整個字拼；拼字裡的干擾積木從第 92 天開始出現。</p>
+    <p>完成一天拿 ${COINS} 個方塊幣（放進積木拼字工坊）。一天一關；漏掉的天數，可以一天補兩關，兩關都給方塊幣。以前的關卡可以再玩練習，不給方塊幣。日期從第一次完成第 1 天那天開始算。</p></div>
+   <h3 class="sub">接下來 14 天</h3><ol class="dmnx">${nx.join('')}</ol>
+   <h3 class="sub">12 座島</h3><div class="dmtw"><table class="dmtab"><thead><tr><th>島和日期</th><th>拼音重點</th><th>開口說</th></tr></thead><tbody>${rows}<tr><td>🎓 <b>畢業典禮</b><br><small>第 1093～1095 天</small><br><small>${md(dateOf(1093))}～${md(dateOf(1095))}</small></td><td>三年的字各考一次</td><td>五句英文自我介紹</td></tr></tbody></table></div>
+   <h3 class="sub">看某一天的內容</h3>
+   <div class="dmpeek"><label>第 <input id="dmPk" type="number" min="1" max="${TOTAL}" value="${N}" inputmode="numeric"> 天</label><button class="ghost" type="button" id="dmPkGo">看內容</button></div><div id="dmPkOut"></div>
+   <h3 class="sub">家長調整進度</h3>
+   <div class="dmparbox"><p>如果前面太簡單，可以讓他直接跳到某一天（之前的天數算完成，但不給方塊幣）。</p>
+    <div class="dmpeek"><label>跳到第 <input id="dmJp" type="number" min="1" max="${TOTAL}" value="${N}" inputmode="numeric"> 天</label><button class="ghost" type="button" id="dmJpGo">跳過去</button></div><div id="dmJpOut"></div></div>
+   <button class="ghost" type="button" data-go="dm">回每日任務</button></div>`;
+  document.getElementById('dmPkGo').onclick=()=>peek(+document.getElementById('dmPk').value);
+  document.getElementById('dmJpGo').onclick=()=>jump(+document.getElementById('dmJp').value);
+  peek(N)}
+function peek(D){D=Math.max(1,Math.min(TOTAL,D|0||1));const p=plan(D),out=document.getElementById('dmPkOut');const st=make(D);
+  const lines=st.map(s=>{if(s.t==='learn')return `<li><b>認識：</b>${s.L?s.L.map(x=>`${x[0]}（${x[1]}）`).join('、'):s.ws.map(w=>`<span class="en">${esc(w)}</span> ${esc(inf(w).zh)}`).join('、')}</li>`;
+    if(s.t==='qs')return `<li><b>${esc(s.name)}：</b>${s.qs.length} 題（${[...new Set(s.qs.map(q=>({pick:'聽音選字',mean:'選意思',first:'聽第一個音',find:'找字母開頭的字',fill:'補母音',build:'照聲音拼字'})[q.t]))].join('、')}）</li>`;
+    if(s.t==='say')return `<li><b>${esc(s.name)}：</b>${s.items.map(x=>`<span class="en">${esc(x[0])}</span>`).join(' ／ ')}</li>`;
+    return `<li><b>說話日：</b>${s.turns.map(t=>`<span class="en">${esc(t.pet[0])}</span> → <span class="en">${esc(t.ans)}</span>`).join('<br>')}</li>`});
+  out.innerHTML=`<div class="dmparbox"><p><b>第 ${D} 天（預計 ${md(dateOf(D))}）・${esc(ISLAND_NAME(p.s))}・${esc(p.title)}</b></p><ul>${lines.join('')}</ul>${D<=S().done?`<button class="ghost" type="button" data-go="dm/play/${D}">試玩這一天（練習）</button>`:''}</div>`}
+function jump(D){D=Math.max(1,Math.min(TOTAL,D|0||1));const out=document.getElementById('dmJpOut');const a=3+Math.floor(Math.random()*7),b=11+Math.floor(Math.random()*8);
+  out.innerHTML=`<p>家長確認：${a} × ${b} ＝ <input id="dmGate" type="number" inputmode="numeric" style="width:90px"> <button class="ghost" type="button" id="dmGateOk">確定跳到第 ${D} 天</button></p>`;
+  document.getElementById('dmGateOk').onclick=()=>{if(+document.getElementById('dmGate').value!==a*b){out.innerHTML='<p>答案不對，沒有改。</p>';return}
+    const d=S();d.done=D-1;if(!d.start)d.start=addD(today(),-(D-1));put();out.innerHTML=`<p>好了，下一關是第 ${D} 天。</p>`;try{bar()}catch(e){}}}
+/* ---------- 今天頁的大按鈕 ---------- */
+function bar(){const el=document.getElementById('dmBar');if(!el)return;const d=S(),N=next(),p=plan(N),I=DM_ISL[p.s],can=canEarn();
+  el.style.setProperty('--c',I.c);
+  el.innerHTML=`<span class="dmbi">${I.e}</span><span><b>每日任務・第 ${d.done>=TOTAL?TOTAL:N} 天</b><small>${d.done>=TOTAL?'三年全部完成！':can?esc(p.title):'今天完成了 ✓ 明天見'}</small></span><em>${can?`+${COINS} 方塊幣`:'✓'}</em>`}
+/* ---------- 路由 ---------- */
+function route(h){const p=h.split('/');stop();hush();
+  if(p[1]==='go'){if(!canEarn()){home();return}start(next(),false);return}
+  if(p[1]==='play'){const D=+p[2]|0,d=S();if(D>=1&&D<=d.done){start(D,true);return}if(D===d.done+1&&canEarn()){start(D,false);return}home();return}
+  R=null;
+  if(p[1]==='plan')planPage();else home()}
+function title(h){const p=h.split('/');return p[1]==='plan'?'三年路線表':p[1]==='go'||p[1]==='play'?'每日任務・闖關中':'每日任務'}
+function backTo(h){return h==='dm'?'':'dm'}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(!(h==='dm'||h.startsWith('dm/'))){stop();R=null}});
+return {route,title,backTo,bar,_S:S,_plan:plan,_make:make,_bank:bank,_tiles:tiles,_R:()=>R,_put:put,_reset:()=>{CD=null;CK=""}}})();
+window.DM=DM;
+const dmIsH=h=>h==='dm'||h.startsWith('dm/');
+
 /* ---------- views ---------- */
-const TABOF={fg:'today',ez:'today',kk:'today',zh:'zh',math:'math',today:'today',mission:'today',book:'book',tutor:'tutor',me:'me',kids:'me',badges:'me',family:'me',home:'me',letters:'me',short:'me'};
+const TABOF={dm:'today',fg:'today',ez:'today',kk:'today',zh:'zh',math:'math',today:'today',mission:'today',book:'book',tutor:'tutor',me:'me',kids:'me',badges:'me',family:'me',home:'me',letters:'me',short:'me'};
 function show(v){
   LOGV=v;
-  ['today','mission','me','home','letters','short','game','badges','tutor','kids','family','book','math','zh','kk','ez','fg'].forEach(x=>$('#v-'+x).hidden=x!==v);
+  ['today','mission','me','home','letters','short','game','badges','tutor','kids','family','book','math','zh','kk','ez','fg','dm'].forEach(x=>$('#v-'+x).hidden=x!==v);
   const h=location.hash.slice(1);
   const root=v==='today'||v==='me'||(v==='book'&&!h.startsWith('book/'))||(v==='tutor'&&!BOOKCTX)||(v==='math'&&h==='math');
   $('#back').hidden=root;
   $('#ttl').textContent=v==='math'?MATH.title(h):{today:'自然發音大冒險',mission:'今天的任務',me:'我的',home:'自然發音地圖',letters:'字母的音',badges:'我的徽章',tutor:'AI 老師',kids:'選小孩',family:'家庭遊戲區',book:'課本單字樂園',game:'闖關中',short:'第 1 關 短母音'}[v]||'自然發音大冒險';
   const ms=G&&EXTRA[G.stage]&&EXTRA[G.stage].mission;
   $('#back').textContent=v==='math'?(h.split('/').length>2?'← 這一課':'← 數學'):v==='game'?(ms?'← 任務':G&&EXTRA[G.stage]&&EXTRA[G.stage].home?'← 單字表':G&&G.book?'← 這一課':'← 闖關路線'):v==='book'?'← 選課':v==='tutor'?(BOOKCTX&&BOOKCTX.mission?'← 任務':'← 這一課'):v==='mission'?'← 今天':(v==='short'||v==='letters')?'← 地圖':'← 我的';
+  if(v==='dm'){$('#ttl').textContent=DM.title(h);$('#back').hidden=false;$('#back').textContent=h==='dm'?ux2Top():'← 每日任務'}
   if(v==='fg'){$('#ttl').textContent=FG.title(h);$('#back').hidden=false;$('#back').textContent=h==='fg'?ux2Top():'← 暖身區'}
   if(v==='ez'){$('#ttl').textContent=EZ.title(h);$('#back').hidden=false;$('#back').textContent=h==='ez'?ux2Top():EZ.backTo(h)==='ez'?'← 積木工坊':'← 上一頁'}
   if(v==='kk'){$('#ttl').textContent=KK.title(h);$('#back').hidden=false;$('#back').textContent=h==='kk'?ux2Top():KK.backTo(h)==='kk'?'← 發音和音標':'← 上一頁'}
@@ -10000,7 +10642,7 @@ function show(v){
   scrollTo(0,0);
 }
 $('#toB').onclick=()=>{hush();G=null;location.hash='badges'};
-$('#back').onclick=()=>{hush();const h=location.hash.slice(1);if(h==='fg'||h==='ez'||h==='kk'){goBack(ux2From()==='me'?'me':'')}else if(fgIsH(h)){goBack(FG.backTo(h))}else if(ezIsH(h)){goBack(EZ.backTo(h))}else if(kkIsH(h)){goBack(KK.backTo(h))}else if(zhIsH(h)){goBack(zhBackTo(h))}else if(h.startsWith('math/')){const p=h.split('/');goBack(p.length>2?'math/'+p[1]:'math')}else if(!$('#v-game').hidden){leaveGame(gameHome())}else if(h.startsWith('book/')){goBack('book')}else if(!$('#v-tutor').hidden&&BOOKCTX){goBack(BOOKCTX.mission?'mission':'book/'+BOOKCTX.id)}else{goBack(['short','letters'].includes(h)?'map':['map','kids','badges','family'].includes(h)?'me':'')}};
+$('#back').onclick=()=>{hush();const h=location.hash.slice(1);if(h==='dm'||h==='fg'||h==='ez'||h==='kk'){goBack(ux2From()==='me'?'me':'')}else if(dmIsH(h)){goBack(DM.backTo(h))}else if(fgIsH(h)){goBack(FG.backTo(h))}else if(ezIsH(h)){goBack(EZ.backTo(h))}else if(kkIsH(h)){goBack(KK.backTo(h))}else if(zhIsH(h)){goBack(zhBackTo(h))}else if(h.startsWith('math/')){const p=h.split('/');goBack(p.length>2?'math/'+p[1]:'math')}else if(!$('#v-game').hidden){leaveGame(gameHome())}else if(h.startsWith('book/')){goBack('book')}else if(!$('#v-tutor').hidden&&BOOKCTX){goBack(BOOKCTX.mission?'mission':'book/'+BOOKCTX.id)}else{goBack(['short','letters'].includes(h)?'map':['map','kids','badges','family'].includes(h)?'me':'')}};
 function refresh(){$('#total').textContent=total();kidChip();$('#famAv').innerHTML=ROOT.kids.slice(0,3).map(k=>avatar(k.id)).join('');renderBadges();renderMap();renderPath()}
 function route(){
   const h=location.hash.slice(1);
@@ -10018,6 +10660,7 @@ function route(){
   else if(h==='me'){show('me');renderMe()}
   else if(zhIsH(h)){show('zh');zhRoute(h)}
   else if(h==='math'||h.startsWith('math/')){show('math');MATH.route(h)}
+  else if(dmIsH(h)){show('dm');DM.route(h)}
   else if(fgIsH(h)){show('fg');FG.route(h)}
   else if(ezIsH(h)){show('ez');EZ.route(h)}
   else if(kkIsH(h)){show('kk');KK.route(h)}
