@@ -1137,6 +1137,62 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
 .fm-ava{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
 .fm-new{background:light-dark(#fff6d6,#3a3214);border-radius:14px;padding:8px 12px;font-weight:700}
 .fm-sky{text-align:center;min-height:20px;margin:-4px 0 4px;color:var(--soft);font-weight:700}
+/* 冒險之路 */
+.qs-world{background:var(--card);border:3px solid var(--line);border-left:10px solid var(--wc);border-radius:20px;padding:10px 12px 12px;margin:12px 0}
+.qs-world h3{margin:0 0 8px;font-size:1.1rem;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.qs-world h3 span{background:var(--wc);color:#fff;border-radius:999px;padding:2px 10px;font-size:.85rem}
+.qs-world h3 small{color:var(--soft);font-weight:400;font-size:.9rem}
+.qs-path{display:flex;align-items:center;flex-wrap:wrap;gap:4px 0}
+.qs-dash{flex:0 0 14px;height:4px;border-top:4px dotted var(--line);margin:0 2px 18px}
+.qs-node{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:2px;color:var(--ink);cursor:pointer;font:inherit}
+.qs-nb{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--wk);border:4px solid var(--wc);color:#1d2a30;font-size:1rem;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.qs-nb .en{font-size:.95rem;line-height:1.05;text-align:center;padding:0 4px}
+.qs-node.boss .qs-nb{width:76px;height:76px;border-radius:22px;background:#3b2a5c;color:#ffe066;border-color:#a98bea}
+.qs-bi{font-size:1rem}
+.qs-node.lock .qs-nb{background:var(--line);border-color:var(--line);filter:grayscale(1);opacity:.7}
+.qs-node.cur .qs-nb{animation:qsPulse 1.2s ease-in-out infinite}
+.qs-node small{font-size:.8rem;color:#d49a00;min-height:1.1em;max-width:84px;text-align:center}
+.qs-node.boss small{color:var(--soft)}
+@keyframes qsPulse{50%{transform:scale(1.08);box-shadow:0 0 0 6px color-mix(in srgb,var(--wc) 35%,transparent)}}
+.qs-intro{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--card);border:3px solid var(--line);border-top:8px solid var(--wc);border-radius:20px;padding:12px 14px;margin-bottom:12px}
+.qs-intro h2{margin:0 0 6px}
+.qs-bossp{width:180px;height:auto;max-width:44vw}
+.qs-snds{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0 14px}
+.qs-snds.sm{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.qs-snd{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;text-align:left}
+.qs-sp{font-size:1.6rem;font-weight:700;color:var(--wc,#3f9a5a)}
+.qs-sx{display:flex;gap:6px;flex-wrap:wrap}
+.qs-xw .en b{color:#e5482d}
+.qs-snd small{color:var(--soft);font-size:.88rem}
+.qs-wrap{max-width:1100px;margin:0 auto;user-select:none;-webkit-user-select:none}
+.qs-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.qs-tt{flex:1 1 160px;font-size:1.05rem}
+.qs-gm{font-weight:700}
+.qs-top .ghost{padding:6px 10px;font-size:.92rem}
+.qs-top .ghost.on{background:var(--ink);color:var(--bg)}
+.qs-stage{position:relative;border-radius:18px;overflow:hidden;border:3px solid var(--line);touch-action:none}
+.qs-stage canvas{display:block;width:100%}
+.qs-q{position:absolute;left:8px;top:8px;right:8px;max-width:640px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.94);color:#1d2a30;border-radius:14px;padding:7px 10px;font-size:1rem;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.qs-q .qs-qt{flex:1 1 200px}
+.qs-bl{font-size:1.35rem;letter-spacing:.06em}
+.qs-bl i{font-style:normal;color:#e5482d}
+.qs-hb{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;color:#1d2a30;border-color:#c9c2a8;background:#fff}
+.qs-spell{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,16,40,.45)}
+.qs-spbox{background:var(--card);color:var(--ink);border-radius:20px;padding:14px 16px;max-width:420px;width:calc(100% - 24px);text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.qs-spbox p{margin:0 0 8px}
+.qs-spbox .ez-say{justify-content:center}
+.qs-pz{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35);color:#fff;font-size:1.3rem;font-weight:700}
+.qs-pz[hidden],.qs-q[hidden],.qs-spell[hidden]{display:none}
+.qs-pad{display:flex;gap:12px;justify-content:space-between;margin-top:8px;touch-action:none}
+.qs-k{flex:0 0 auto;width:84px;height:72px;border-radius:20px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-size:1.8rem;font-weight:700;touch-action:none;-webkit-tap-highlight-color:transparent}
+.qs-k.on{transform:translateY(3px);background:var(--line)}
+.qs-pad .qs-j{margin-left:auto;width:150px;background:#ff8a3d;border-color:#d96a1d;color:#fff;font-size:1.5rem}
+.qs-pad .qs-j.on{background:#d96a1d}
+.qs-end .petbox{margin:0 auto}
+.qs-end .ez-stars{font-size:2.2rem;color:#f0b400;margin:4px 0;letter-spacing:.1em}
+.qs-end .ez-endb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.qs-end .qs-bossp{display:block;margin:0 auto}
+@media (max-width:520px){.qs-nb{width:54px;height:54px}.qs-node.boss .qs-nb{width:64px;height:64px}.qs-k{width:70px;height:64px}.qs-pad .qs-j{width:120px}.qs-q{font-size:.92rem}.qs-bl{font-size:1.15rem}}
 </style>
 </head>
 <body>
@@ -8619,6 +8675,7 @@ function home(){
    ${rewardBar()}
    <button class="ez-start" data-go="ez/play/${nx.id}" data-say="開始蓋"><span class="ez-si">▶</span><span><b>開始蓋：${esc(nx.t)}</b><small>${NW} 個字，大約 2 分鐘，蓋好就有一個作品</small></span></button>
    <div class="ez-mini">
+    <button class="ez-tile" data-go="ez/quest" data-say="冒險之路"><span class="ez-ti ez-emo2">🗺️</span><b>冒險之路</b><small>26 個字母音到 48 音，一關一關闖，最後打大魔王</small></button>
     <button class="ez-tile" data-go="ez/farm" data-say="動物農場"><span class="ez-ti ez-emo2">🐷</span><b>動物農場</b><small>拼好動物的字，農場就多一隻</small></button>
     <button class="ez-tile" data-go="ez/rain" data-say="字母方塊雨"><span class="ez-ti"><span class="ezw sm"><span class="ezsy" style="flex-direction:column;align-items:center">${brickH({t:'b',k:'c'})}${brickH({t:'o',k:'v'})}</span></span></span><b>字母方塊雨</b><small>字母掉下來，排成單字就消掉</small></button>
     <button class="ez-tile" data-go="ez/rules" data-say="積木說明書"><span class="ez-ti">${wordBricks('cave',{small:1})}</span><b>積木說明書</b><small>看圖就懂的拼字規則</small></button>
@@ -9203,6 +9260,376 @@ function farmBuild(){
   $('#fmDone').onclick=()=>{if(Object.keys(f.free).length&&dayN('fb')<2){dayAdd('fb');coin(1)}try{logRunU('英','積木拼字・動物農場自己蓋',3)}catch(e){}sv();farmHome()};
   visit('積木拼字・動物農場自己蓋')}
 
+/* ---------- 冒險之路：26 個字母的音 → 48 音。跑、跳、碰對的水晶開石門，每一區最後有魔王，最後是亂音大魔王（英雄是自己的夥伴，場景、怪獸、音樂都是原創） ---------- */
+let QS=null;
+const QWD=[
+ {id:'w1',t:'字母草原',sub:'26 個字母的音',g:'abc',sky:['#8fd0ff','#e6f6ff'],hill:'#a6dc8f',top:'#5cbc47',dirt:'#b27b47',dot:'#9a6638',deco:'cloud',crys:'#6fc8ff',crit:'#f7b267',
+  boss:{n:'咕嚕泥球',k:'blob',c:'#8a5a3a',c2:'#c99366',end:'咕嚕泥球把 26 個字母的聲音還給你了！原來它只是想有人陪它唸字母。'}},
+ {id:'w2',t:'魔法森林',sub:'Magic e 長母音',g:'magic',sky:['#a995f5','#efe9ff'],hill:'#76b886',top:'#3f9a5a',dirt:'#6b4f2c',dot:'#563f22',deco:'tree',crys:'#ffd84d',crit:'#ff9ecf',
+  boss:{n:'打結藤藤',k:'vine',c:'#3e8f45',c2:'#9bd76f',end:'藤藤的結解開了！字尾的 e 又會幫前面的母音唸名字了。'}},
+ {id:'w3',t:'回音洞穴',sub:'子音組合',g:'digraph',sky:['#2b3150','#565f88'],hill:'#434a6d',top:'#a2a8c4',dirt:'#5a5f7a',dot:'#4a4f68',deco:'rock',crys:'#7cf2c8',crit:'#c9b8ff',
+  boss:{n:'嗡嗡石頭怪',k:'rock',c:'#7d8399',c2:'#bcc2d8',end:'石頭怪不再亂叫了！sh、ch、th 這些黏在一起的音都回來了。'}},
+ {id:'w4',t:'泡泡海灣',sub:'母音組合',g:'team',sky:['#73d6ec','#e0fbff'],hill:'#86cfdc',top:'#f2d78f',dirt:'#cfa55c',dot:'#b48a45',deco:'bubble',crys:'#ff9ad5',crit:'#7ad3a0',
+  boss:{n:'泡泡水母王',k:'jelly',c:'#cf63d6',c2:'#f6bdf3',end:'水母王的泡泡破了，兩個母音手牽手又一起唸了！'}},
+ {id:'w5',t:'捲舌火山',sub:'r 控制母音',g:'rctrl',sky:['#ff9467','#ffe1c8'],hill:'#c86a4c',top:'#8d5841',dirt:'#4f2f24',dot:'#3f241b',deco:'smoke',crys:'#ffe066',crit:'#ffb36b',
+  boss:{n:'亂音大魔王',k:'king',c:'#5b3a9e',c2:'#a98bea',big:1,end:'亂音大魔王的皇冠掉下來了，48 個聲音全部回家！你把自然發音整條路都闖完了。'}}];
+const QN=(()=>{const N=[];QWD.forEach((w,wi)=>{const ps=P48.filter(e=>e.g===w.g);
+  const sz=w.g==='abc'?[5,5,5,5,6]:ps.length>5?[4,ps.length-4]:[ps.length];let k=0;
+  sz.forEach((n,si)=>{const part=ps.slice(k,k+n);k+=n;N.push({id:w.id+'s'+(si+1),w:wi,si,kind:'run',ps:part,
+    t:w.g==='abc'?part[0].p+' 到 '+part[part.length-1].p:part.map(e=>e.p).join('、')})});
+  N.push({id:w.id+'b',w:wi,kind:'boss',ps:w.boss.big?P48:ps,t:w.boss.n})});return N})();
+const qNode=id=>QN.find(n=>n.id===id);
+function qD(){const d=S();if(!d.quest||typeof d.quest!=='object')d.quest={done:{},gems:0,auto:0};if(!d.quest.done)d.quest.done={};return d.quest}
+function qOpen(i){return i===0||!!qD().done[QN[i-1].id]}
+function qNext(){const d=qD().done;return QN.find(n=>!d[n.id])||null}
+function qStop(){if(QS){QS.dead=true;cancelAnimationFrame(QS.raf);qMusic(false)}QS=null}
+/* ---------- 題目 ---------- */
+const QVOW='aeiou';
+function qEx(e){return e.ex.filter(x=>!x.includes(':')).map(x=>{const up=(x.match(/[A-Z]+/g)||[]).join('').toLowerCase();
+  return {w:x.toLowerCase(),blank:x.replace(/[A-Z]/g,'_'),lab:e.g==='magic'?e.p:up,one:(x.match(/[A-Z]/g)||[]).length}})}
+function qLab(e){const xs=qEx(e);return e.g==='abc'?(xs.find(x=>x.one===1)||xs[0]).lab:xs[0].lab}
+function qMake(e,type,pool){
+  let xs=qEx(e);if(type==='A'&&e.g==='abc'){const one=xs.filter(x=>x.one===1||e.p==='q');if(one.length)xs=one}
+  const x=xs[Math.floor(Math.random()*xs.length)];
+  if(type==='C')return {type,e,w:x.w};
+  let others=shuffle(pool.filter(o=>o!==e)).concat(shuffle(P48.filter(o=>o.g===e.g&&o!==e&&!pool.includes(o))));
+  if(type==='A'){
+    if(e.g==='abc'){const v=QVOW.includes(e.p);const same=others.filter(o=>QVOW.includes(o.p)===v);if(same.length>=2)others=same}
+    const labs=[];others.forEach(o=>{if(labs.length>=2)return;const l=qLab(o);if(l&&l!==x.lab&&!labs.includes(l))labs.push(l)});
+    return {type,e,w:x.w,blank:x.blank,opts:shuffle([x.lab].concat(labs)),ans:x.lab}}
+  const ws=[];others.forEach(o=>{if(ws.length>=2)return;const y=qEx(o)[0];if(y&&y.w!==x.w&&!ws.includes(y.w))ws.push(y.w)});
+  return {type,e,w:x.w,opts:shuffle([x.w].concat(ws)),ans:x.w}}
+const qTypes=n=>Array.from({length:n},(_,i)=>i%3===2?'C':i%2?'B':'A');
+/* ---------- 音效和音樂（自己寫的小旋律） ---------- */
+let QA=null;
+function qac(){try{QA=QA||new (window.AudioContext||window.webkitAudioContext)();if(QA.state==='suspended')QA.resume()}catch(e){QA=null}return QA}
+function qTone(f,d,type='square',v=.05,f2){const a=qac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function sfx(k){try{if(k==='jump')qTone(330,.16,'square',.035,620);else if(k==='gem'){qTone(988,.08,'sine',.05);setTimeout(()=>qTone(1319,.12,'sine',.05),70)}
+  else if(k==='ok'){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>qTone(f,.14,'triangle',.06),i*80))}else if(k==='no')qTone(260,.22,'triangle',.05,200)
+  else if(k==='bonk')qTone(180,.15,'square',.04,110);else if(k==='hit'){qTone(140,.25,'sawtooth',.05,60);setTimeout(()=>qTone(880,.12,'sine',.04,1200),60)}
+  else if(k==='door')qTone(110,.45,'triangle',.06,220);else if(k==='win'){[523,659,784,659,784,1047].forEach((f,i)=>setTimeout(()=>qTone(f,.18,'triangle',.06),i*120))}}catch(e){}}
+const QMEL=[0,2,4,7,4,2,4,9, 7,4,2,4,2,0,2,-3, 0,2,4,7,9,7,4,7, 9,12,9,7,4,2,0,0];
+function qMusic(on){if(QS){clearInterval(QS.mus);QS.mus=0}if(!on||!QS)return;let i=0;
+  QS.mus=setInterval(()=>{if(!QS||QS.paused)return;const n=QMEL[i%QMEL.length];const f=392*Math.pow(2,n/12);qTone(f,.22,'triangle',.022);if(i%4===0)qTone(196*Math.pow(2,(QMEL[(i)%QMEL.length]%12)/12)/2,.4,'sine',.02);i++},260)}
+/* ---------- 地圖 ---------- */
+function questHome(){
+  qStop();const d=qD(),nx=qNext(),pn=PETS[myPet()]||'夥伴';
+  body().innerHTML=`<div class="ez-hero"><div class="petbox">${petSVG(myPet(),'happy')}</div><div><h2>冒險之路</h2>
+    <p>亂音大魔王把字母的聲音全部弄亂了！帶著${esc(pn)}一關一關跑過去：聽一聽、跳起來碰對的水晶、大聲唸出咒語，把聲音找回來。</p></div><div class="ezcoins" title="方塊幣"></div></div>
+   ${nx?`<button class="ez-start" type="button" data-qn="${nx.id}"><span class="ez-si">▶</span><span><b>${d.done[QN[0].id]?'繼續冒險':'出發'}：${esc(QWD[nx.w].t)}・${esc(nx.kind==='boss'?'魔王 '+nx.t:nx.t)}</b><small>${nx.kind==='boss'?'答對就能施魔法打魔王，唸出咒語打得更用力':'大約 2 分鐘，跑到終點的光圈就過關'}</small></span></button>`
+     :`<p class="ez-msg ok">整條冒險之路都闖完了！想再玩哪一關都可以。</p>`}
+   ${QWD.map((w,wi)=>`<div class="qs-world" style="--wc:${w.top};--wk:${w.sky[0]}"><h3><span>世界 ${wi+1}</span>${esc(w.t)}<small>${esc(w.sub)}</small></h3><div class="qs-path">${QN.map((n,i)=>[n,i]).filter(([n])=>n.w===wi).map(([n,i])=>
+     `<button class="qs-node${n.kind==='boss'?' boss':''}${qOpen(i)?'':' lock'}${nx===n?' cur':''}" type="button" data-qn="${n.id}" aria-label="${esc(n.kind==='boss'?n.t:n.t)}">
+       <span class="qs-nb">${qOpen(i)?(n.kind==='boss'?'<b class="qs-bi">魔王</b>':`<b class="en">${esc(n.kind==='run'&&w.g==='abc'?n.ps[0].p+'–'+n.ps[n.ps.length-1].p:n.ps.map(e=>e.p.split('/')[0]).join(' '))}</b>`):'🔒'}</span>
+       <small>${d.done[n.id]?'★'.repeat(d.done[n.id])+'☆'.repeat(3-d.done[n.id]):n.kind==='boss'?esc(n.t):'&nbsp;'}</small></button>`).join('<i class="qs-dash"></i>')}</div></div>`).join('')}
+   <p class="tip">怎麼玩：按 ◀ ▶ 走路、按「跳」跳起來（電腦可以用方向鍵和空白鍵）。看到問題就聽一聽，跳起來碰對的水晶，石門就會打開。碰錯沒關係，會給你提示再試一次。想輕鬆一點，可以打開「自動走」，只要按跳。</p>`;
+  body().querySelectorAll('[data-qn]').forEach(b=>b.onclick=()=>{const i=QN.findIndex(n=>n.id===b.dataset.qn);if(!qOpen(i)){const m=b.querySelector('small');if(m)m.textContent='先過前一關';ding(false);return}go('ez/quest/'+b.dataset.qn)});
+  paintCoins();visit('積木拼字・冒險之路')}
+function questRoute(id){const n=qNode(id||'');if(!n){questHome();return}const i=QN.indexOf(n);if(!qOpen(i)){questHome();return}qIntro(n)}
+function exH(x){return esc(x.split(':')[0]).replace(/[A-Z]+/g,m=>`<b>${m.toLowerCase()}</b>`)}
+function qIntro(n){
+  qStop();const w=QWD[n.w];
+  if(n.kind==='boss'){
+    body().innerHTML=`<div class="qs-intro" style="--wc:${w.top}"><canvas class="qs-bossp" id="qsBP" width="220" height="180"></canvas>
+     <div><h2>${esc(w.t)}的魔王：${esc(n.t)}</h2><p class="lead">${w.boss.big?'所有的聲音都被它弄亂了！這是最後一戰，48 個音都可能出現。':'它把這一區的聲音藏起來了！'}答對就會發出魔法打它；看到<b>咒語石</b>，大聲唸出單字，魔法會更強。</p>
+     <p class="tip">它會丟出慢慢滾的亂音球，跳過去就好。被打到也不會輸，只會被彈開一下。</p></div></div>
+     <button class="big" type="button" id="qsGo">開始打魔王！</button>`;
+    const c=$('#qsBP').getContext('2d');let t=0;const an=()=>{if(!$('#qsBP'))return;c.clearRect(0,0,220,180);drawBoss(c,w.boss,110,96,62,0,t);t+=1/30;setTimeout(()=>requestAnimationFrame(an),33)};an()}
+  else{
+    body().innerHTML=`<div class="qs-intro" style="--wc:${w.top}"><div><h2>${esc(w.t)} 第 ${n.si+1} 關：<span class="en">${esc(n.t)}</span></h2>
+     <p class="lead">這一關會遇到這些聲音。點一下聽例字，記住了就出發！</p></div></div>
+     <div class="qs-snds">${n.ps.map(e=>`<div class="qs-snd"><span class="qs-sp en">${esc(e.p)}</span><span class="qs-sx">${e.ex.filter(x=>!x.includes(':')).map(x=>`<button class="ez-wbtn qs-xw" type="button" data-sw="${esc(x.toLowerCase())}"><span class="en">${exH(x)}</span></button>`).join('')}</span><small>${esc(e.h)}</small></div>`).join('')}</div>
+     <button class="big" type="button" id="qsGo">出發！</button>`}
+  bindSay();$('#qsGo').onclick=()=>qPlay(n)}
+/* ---------- 關卡地形 ---------- */
+const QH=9,QG=2;
+function qLevel(n){
+  const G=[],plats=[],gems=[],crit=[],gates=[];let x=0;const wi=n.w,hard=wi+(n.si||0)*.5;
+  const col=h=>{G[x]=h;x++};const flat=k=>{for(let i=0;i<k;i++)col(QG)};
+  const gemArc=(x0,x1,y0,hgt)=>{const m=Math.max(2,Math.round(x1-x0));for(let i=0;i<=m;i++){const t=i/m;gems.push({x:x0+(x1-x0)*t,y:y0+Math.sin(t*Math.PI)*hgt,got:0})}};
+  flat(7);
+  if(n.kind==='boss'){flat(16);return {G,plats,gems,crit,gates,len:G.length,end:-1,boss:1}}
+  const kinds=['flat','gap','step','plat','gap','crit'];
+  qTypes(n.ps.length).forEach((tp,gi)=>{
+    for(let k=0;k<2;k++){const pc=kinds[(gi*2+k+n.w)%kinds.length];
+      if(pc==='flat'){gemArc(x+.5,x+3.5,QG+1.1,.1);flat(4)}
+      else if(pc==='gap'){const gw=wi>=3?3:2;flat(1);gemArc(x-.6,x+gw+.6,QG+1.2,1.4);for(let i=0;i<gw;i++)col(0);flat(2)}
+      else if(pc==='step'){flat(1);gemArc(x+.3,x+2.7,QG+2.2,.2);for(let i=0;i<3;i++)col(QG+1);flat(2)}
+      else if(pc==='plat'){flat(1);plats.push({x:x+1,y:QG+1.3,w:2});gemArc(x+1.2,x+2.8,QG+2.4,.1);for(let i=0;i<4;i++)col(0);flat(2)}
+      else{flat(1);if(hard>=.5)crit.push({x:x+1,x0:x,x1:x+4,y:QG,dir:1,sp:.9+wi*.15});else gemArc(x+.5,x+3.5,QG+1.1,.1);flat(5)}}
+    flat(12);gates.push({d:x-1,tp,e:n.ps[gi],open:0,ot:0,on:0});G[x-1]=QG});
+  flat(10);
+  return {G,plats,gems,crit,gates,len:G.length,end:G.length-5}}
+/* ---------- 開始玩 ---------- */
+function qPlay(n){
+  qStop();const w=QWD[n.w],L=qLevel(n),qd=qD();
+  QS={n,w,L,h:{x:2,y:QG,vx:0,vy:0,face:1,gr:1,co:0,inv:0,sq:0},keys:{l:0,r:0},jb:0,cam:0,t:0,last:0,raf:0,dead:false,paused:false,freeze:false,
+    cur:null,crys:[],parts:[],spells:[],orbs:[],wrong:0,tries:0,gemsN:0,safe:{x:2,y:QG},auto:!!qd.auto,mus:0,done:false,msgT:0,
+    boss:L.boss?{x:L.len-4.2,y:QG+2.6,hp:w.boss.big?10:6,max:w.boss.big?10:6,hurt:0,atk:3.5,out:0,qn:0}:null,pool:n.ps,img:null};
+  body().innerHTML=`<div class="qs-wrap">
+   <div class="qs-top"><b class="qs-tt">${esc(w.t)}・${esc(n.kind==='boss'?n.t:n.t)}</b><span class="qs-gm">💎 <b id="qsGm">0</b></span>
+    <button class="ghost${QS.auto?' on':''}" type="button" id="qsAuto">🚶 自動走</button><button class="ghost" type="button" id="qsMus">🎵 音樂</button><button class="ghost" type="button" id="qsPause">⏸ 暫停</button></div>
+   <div class="qs-stage" id="qsSt"><canvas id="qsC"></canvas><div class="qs-q" id="qsQ" hidden></div><div class="qs-spell" id="qsSp" hidden></div><div class="qs-pz" id="qsPz" hidden>暫停中，按 ▶ 繼續</div></div>
+   <p class="ez-msg" id="qsMsg"></p>
+   <div class="qs-pad"><button type="button" class="qs-k" id="qsL" aria-label="往左">◀</button><button type="button" class="qs-k" id="qsR" aria-label="往右">▶</button><button type="button" class="qs-k qs-j" id="qsJ" aria-label="跳">跳</button></div></div>`;
+  const pet=new Image();pet.onload=()=>{if(QS)QS.img=pet};let sv0=petSVG(myPet(),'happy');if(!/xmlns=/.test(sv0))sv0=sv0.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+  pet.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv0.replace('<svg','<svg width="200" height="200"'));
+  const hold=(id,k)=>{const b=$(id);const on=e=>{e.preventDefault();qac();if(QS)QS.keys[k]=1;b.classList.add('on')},off=()=>{if(QS)QS.keys[k]=0;b.classList.remove('on')};
+    b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,off))};
+  hold('#qsL','l');hold('#qsR','r');
+  $('#qsJ').addEventListener('pointerdown',e=>{e.preventDefault();qac();if(QS)QS.jb=.15;$('#qsJ').classList.add('on')});
+  ['pointerup','pointerleave','pointercancel'].forEach(t=>$('#qsJ').addEventListener(t,()=>$('#qsJ').classList.remove('on')));
+  $('#qsAuto').onclick=()=>{QS.auto=!QS.auto;qD().auto=QS.auto?1:0;put();$('#qsAuto').classList.toggle('on',QS.auto);qMsg(QS.auto?'自動走打開了：只要按「跳」就好。':'自動走關掉了：用 ◀ ▶ 走路。')};
+  $('#qsMus').onclick=()=>{const on=!QS.mus;qac();qMusic(on);$('#qsMus').classList.toggle('on',on)};
+  $('#qsPause').onclick=()=>qPause(!QS.paused);
+  $('#qsC').addEventListener('pointerdown',e=>{if(QS&&!QS.paused&&!QS.freeze){e.preventDefault();qac();QS.jb=.15}});
+  qSize();qMsg(n.kind==='boss'?`${w.boss.n}出現了！先等水晶出現。`:'往右走！看到問題就聽一聽。');
+  if(L.boss)setTimeout(()=>{if(QS&&QS.n===n)qBossQ()},1400);
+  QS.last=performance.now();QS.raf=requestAnimationFrame(qLoop)}
+function qArena(){const Q=QS;if(!Q||!Q.boss)return;const n=Math.max(13,Math.ceil(Q.cw/Q.ts));Q.L.G=Array(n).fill(QG);Q.L.len=n;Q.boss.x=n-(Q.w.boss.big?2.9:2.4);if(Q.h.x>Q.boss.x-2.3)Q.h.x=Q.boss.x-2.3}
+function qSize(){const c=$('#qsC');if(!c||!QS)return;const st=$('#qsSt'),cw=st.clientWidth||360;
+  const vh=window.innerHeight||700,port=vh>(window.innerWidth||400)*1.15;const ch=Math.round(Math.max(230,Math.min(port?600:520,cw*(port?(cw<500?.9:.72):.56),vh-(port?260:385))));
+  const dpr=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(cw*dpr);c.height=Math.round(ch*dpr);c.style.height=ch+'px';QS.cw=cw;QS.ch=ch;QS.dpr=dpr;QS.ts=ch/QH;QS.sky=null;qArena()}
+function qMsg(t,c=''){const m=$('#qsMsg');if(m){m.textContent=t;m.className='ez-msg '+c}}
+function qPause(p){if(!QS)return;QS.paused=p;$('#qsPause').textContent=p?'▶ 繼續':'⏸ 暫停';$('#qsPz').hidden=!p;if(p){QS.keys.l=QS.keys.r=0;hush()}else QS.last=performance.now()}
+/* ---------- 碰撞 ---------- */
+function qSolid(cx,cy){const L=QS.L;if(cx<0||cx>=L.len)return true;if(cy<0)return false;
+  for(const g of L.gates)if(cx===g.d&&!g.open)return true;
+  return cy<(L.G[cx]||0)}
+function qHit(x,y,w,h){const x0=Math.floor(x),x1=Math.floor(x+w-1e-6),y0=Math.floor(y),y1=Math.floor(y+h-1e-6);
+  for(let cx=x0;cx<=x1;cx++)for(let cy=y0;cy<=y1;cy++)if(qSolid(cx,cy))return true;return false}
+const HW=.78,HH=1.08;
+function qPhys(dt){const h=QS.h,L=QS.L;
+  const maxR=QS.boss?QS.boss.x-2.3:L.len-1;
+  let dir=(QS.keys.r?1:0)-(QS.keys.l?1:0);if(QS.auto&&!QS.boss&&!QS.keys.l)dir=1;
+  if(dir){h.vx+=dir*34*dt;h.face=dir}else{const f=28*dt;h.vx=Math.abs(h.vx)<f?0:h.vx-Math.sign(h.vx)*f}
+  const mx=QS.auto&&!QS.keys.r?3.6:4.8;h.vx=Math.max(-mx,Math.min(mx,h.vx));
+  if(QS.jb>0&&(h.gr||h.co>0)){h.vy=13.4;h.gr=0;h.co=0;QS.jb=0;h.sq=-.25;sfx('jump')}
+  QS.jb=Math.max(0,QS.jb-dt);h.co=Math.max(0,h.co-dt);h.inv=Math.max(0,h.inv-dt);
+  h.vy-=34*dt;if(h.vy<-20)h.vy=-20;
+  if(qHit(h.x,h.y,HW,HH)){h.y=Math.floor(h.y)+1;h.vy=Math.max(0,h.vy)}
+  let nx=h.x+h.vx*dt;if(nx>maxR)nx=maxR;
+  if(h.vx&&qHit(nx,h.y,HW,HH)){nx=h.vx>0?Math.floor(nx+HW)-HW-.001:Math.floor(nx)+1.001;h.vx=0}h.x=nx;
+  const py=h.y;let ny=h.y+h.vy*dt,was=h.gr;h.gr=0;
+  if(h.vy<=0){if(qHit(h.x,ny,HW,HH)){ny=Math.floor(ny)+1;h.vy=0;h.gr=1}
+    else for(const p of L.plats)if(py>=p.y-.01&&ny<p.y&&h.x+HW>p.x&&h.x<p.x+p.w){ny=p.y;h.vy=0;h.gr=1}}
+  else if(qHit(h.x,ny,HW,HH)){ny=Math.floor(ny+HH)-HH-.001;h.vy=0}
+  h.y=ny;if(was&&!h.gr)h.co=.1;if(!was&&h.gr)h.sq=.22;h.sq*=Math.pow(.02,dt);
+  if(h.gr&&(L.G[Math.floor(h.x+HW/2)]||0)>0&&Math.abs(h.y-(L.G[Math.floor(h.x+HW/2)]||0))<.01)QS.safe={x:h.x,y:h.y};
+  if(h.y<-2.5){h.x=Math.max(1,QS.safe.x-1.2);while(h.x>1&&!(L.G[Math.floor(h.x)]>0&&L.G[Math.floor(h.x+HW)]>0))h.x-=.5;h.y=Math.max(L.G[Math.floor(h.x)]|0,L.G[Math.floor(h.x+HW)]|0,QG)+.01;h.vx=h.vy=0;h.inv=1;qMsg('掉下去了，沒關係！從這裡再跳一次。');sfx('bonk')}
+  /* 寶石 */
+  for(const g of L.gems)if(!g.got&&Math.abs(g.x-(h.x+HW/2))<.55&&Math.abs(g.y-(h.y+HH/2))<.75){g.got=1;QS.gemsN++;const e=$('#qsGm');if(e)e.textContent=QS.gemsN;sfx('gem');qBurst(g.x,g.y,'#ffe066',5)}
+  /* 小毛球 */
+  for(const c of L.crit){c.x+=c.dir*c.sp*dt;if(c.x<c.x0||c.x>c.x1){c.dir*=-1;c.x=Math.max(c.x0,Math.min(c.x1,c.x))}
+    if(!h.inv&&Math.abs(c.x+.45-(h.x+HW/2))<.75&&h.y<c.y+.75&&h.y+HH>c.y){h.vx=(h.x+HW/2<c.x+.45?-1:1)*7;h.vy=6.5;h.inv=1.1;sfx('bonk');qMsg('被毛球彈開了，跳過去就好！')}}
+  /* 問題觸發 */
+  if(!QS.boss)for(const g of L.gates)if(!g.on&&h.x>g.d-13){g.on=1;qAsk(g)}
+  /* 水晶 */
+  for(const c of QS.crys)if(c.st===0&&Math.hypot(c.x-(h.x+HW/2),c.y-(h.y+HH*.55))<(c.stone?.95:.85))qTouch(c);
+  /* 終點 */
+  if(!QS.boss&&L.end>0&&h.x>L.end-.6&&!QS.done){QS.done=true;qWin()}}
+function qBurst(x,y,c,n=8){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=2+Math.random()*3;QS.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s+2,t:.7,c})}}
+/* ---------- 問題 ---------- */
+function qHud(html){const q=$('#qsQ');if(!q)return;q.hidden=!html;q.innerHTML=html||'';bindSay(q);const hb=q.querySelector('[data-qh]');if(hb)hb.onclick=e=>{e.stopPropagation();qSayQ()}}
+function qSayQ(){const q=QS&&QS.cur&&QS.cur.q;if(q)sayW(q.w,.75)}
+function qAsk(g){const pool=QS.n.ps;const q=qMake(g.e,g.tp,pool);QS.cur={g,q,miss:0,first:1};qShowQ(g.d)}
+function qShowQ(d){const {q}=QS.cur;QS.crys=[];
+  const base=QS.boss?[2.6,4.7,6.8]:[d-8.4,d-6,d-3.6],y=QG+2.45;
+  if(q.type==='C'){QS.crys.push({x:QS.boss?4.7:d-5,y:QG+.75,stone:1,st:0,lab:q.w,t:0});
+    qHud(`<span class="qs-qt">✨ <b>唸咒語</b>：走過去碰一下發光的咒語石</span><button class="ghost qs-hb" type="button" data-qh>${SPK}<span class="en">${esc(q.w)}</span></button>`)}
+  else{q.opts.forEach((o,i)=>QS.crys.push({x:base[i],y:y+(i===1?.15:0),lab:o,ok:o===q.ans,st:0,t:0}));
+    qHud(q.type==='A'?`<span class="qs-qt">聽一聽，<b class="en qs-bl">${esc(q.blank).replace(/_/g,'<i>＿</i>')}</b> 少了哪個音？跳起來碰對的水晶</span><button class="ghost qs-hb" type="button" data-qh>${SPK}<span>再聽</span></button>`
+      :`<span class="qs-qt">聽一聽，是哪一個字？跳起來碰對的水晶</span><button class="ghost qs-hb" type="button" data-qh>${SPK}<span>再聽</span></button>`);
+    setTimeout(()=>{if(QS&&QS.cur&&QS.cur.q===q)qSayQ()},300)}
+  QS.crys.forEach(c=>qBurst(c.x,c.y,'#ffffff',4))}
+function qTouch(c){const cur=QS.cur;if(!cur)return;
+  if(c.stone){c.st=2;qSpell(cur.q);return}
+  if(c.ok){c.st=2;qBurst(c.x,c.y,QS.w.crys,14);sfx('ok');
+    if(cur.first)try{logU('英','冒險之路・'+QS.w.t,true)}catch(e){}
+    qRight(cur.q,1)}
+  else{c.st=1;c.t=0;cur.miss++;QS.wrong++;sfx('no');
+    if(cur.first){cur.first=0;try{logU('英','冒險之路・'+QS.w.t,false,cur.q.w)}catch(e){}}
+    QS.crys.forEach(o=>{if(o.ok&&cur.miss>=2)o.glow=1});
+    const e=cur.q.e;qMsg(`不是這個，沒關係！再聽一次：${cur.q.w}。提示：${e.h}`);setTimeout(()=>{if(QS&&QS.cur===cur)qSayQ()},250)}}
+function qRight(q,dmg){const cur=QS.cur;const g=cur.g;QS.cur=null;
+  if(QS.boss){qCast(q.w,dmg);qHud('');setTimeout(()=>{if(QS&&!QS.cur)QS.crys=[]},500)}
+  else{g.open=1;sfx('door');qHud('');qMsg(`答對了！${q.w}，石門打開了 →`,'ok');setTimeout(()=>{if(QS)QS.crys=[]},600)}
+  sayW(q.w,.85)}
+/* 咒語：先聽、再說，說了就算 */
+function qSpell(q){QS.freeze=true;QS.keys.l=QS.keys.r=0;const sp=$('#qsSp');sp.hidden=false;
+  sp.innerHTML=`<div class="qs-spbox"><p><b>✨ 唸出咒語</b>${QS.boss?'，魔法會更強！':'，石門就會打開'}</p>
+    <button class="ez-sl" type="button" data-sw="${esc(q.w)}" data-r=".75">${SPK}<span class="en"><b>${esc(q.w)}</b></span></button>
+    <div class="ez-say"><button class="ez-mic" type="button" id="qsMic">${MIC}<span>先聽，再跟著說：<b class="en">${esc(q.w)}</b></span></button><span class="ezheard"></span><small>開口跟著唸就算數</small></div></div>`;
+  bindSay(sp);const mic=$('#qsMic');let busy=false,done=false,lis=false;
+  const win=()=>{if(done)return;done=true;try{if(mic.classList.contains('on'))dict.stop().catch(()=>{})}catch(e){}talkH=null;mic.classList.add('ok');mic.querySelector('span').textContent='咒語成功！';ding(true);
+    try{logU('英','冒險之路・'+QS.w.t,true)}catch(e){}
+    setTimeout(()=>{if(!QS)return;sp.hidden=true;sp.innerHTML='';QS.freeze=false;QS.last=performance.now();QS.crys=[];qRight(q,2)},700)};
+  const self=()=>{mic.dataset.self=1;sayW(q.w,.75);mic.querySelector('span').innerHTML=`跟著唸：<b class="en">${esc(q.w)}</b>，唸完按這裡`};
+  mic.onclick=async()=>{if(done||busy)return;if(lis){win();return}
+    if(!canHear()||mic.dataset.self){if(mic.dataset.self){win();return}self();return}
+    if(mic.classList.contains('on')){listen(mic,()=>{});return}
+    busy=true;mic.querySelector('span').innerHTML=`先聽：<b class="en">${esc(q.w)}</b>`;hush();try{await Promise.race([say(q.w,'en',.75),wait(2600)])}catch(e){}busy=false;
+    if(done||!QS)return;mic.querySelector('span').innerHTML=`換你說：<b class="en">${esc(q.w)}</b>`;
+    lis=true;const ok=listen(mic,t=>{lis=false;const h=mic.parentNode.querySelector('.ezheard');
+      if(t==='\u0000'){self();return}
+      if(String(t).trim()){if(h)h.textContent=heardOK(t,q.w)?'唸得很像！':'你開口唸了，就算數！';win()}
+      else{mic.dataset.self=1;mic.querySelector('span').innerHTML=`再唸一次 <b class="en">${esc(q.w)}</b>，唸完按這裡`;if(h)h.textContent='我沒聽到聲音，沒關係，唸完按一下就好。'}});
+    if(!ok){lis=false;self()}};
+  setTimeout(()=>{if(!done)sayW(q.w,.75)},200)}
+/* ---------- 魔王 ---------- */
+function qBossQ(){if(!QS||!QS.boss||QS.boss.hp<=0)return;const B=QS.boss,ps=QS.pool;
+  let e;if(QWD[QS.n.w].boss.big){const gs=['abc','magic','digraph','team','rctrl'];const g=gs[B.qn%5];e=shuffle(ps.filter(o=>o.g===g))[0]}else e=ps[Math.floor(Math.random()*ps.length)];
+  const tp=['A','B','C'][B.qn%3];B.qn++;
+  const pool=QWD[QS.n.w].boss.big?P48.filter(o=>o.g===e.g):ps;
+  QS.cur={g:null,q:qMake(e,tp,pool),miss:0,first:1};qShowQ(0)}
+function qCast(w,dmg){const h=QS.h;QS.spells.push({x:h.x+HW,y:h.y+HH*.7,w,dmg,t:0})}
+function qBossTick(dt){const B=QS.boss,h=QS.h;B.hurt=Math.max(0,B.hurt-dt);
+  if(B.hp<=0){B.out+=dt;if(B.out>2.4&&!QS.done){QS.done=true;qWin()}return}
+  B.atk-=dt;if(B.atk<=0&&!QS.freeze){B.atk=(QWD[QS.n.w].boss.big?3.4:4.2)+Math.random()*1.2;QS.orbs.push({x:B.x-1.4,y:QG+.38,vx:-(2.6+QS.n.w*.2)})}
+  QS.orbs.forEach(o=>{o.x+=o.vx*dt;if(!h.inv&&Math.abs(o.x-(h.x+HW/2))<.65&&h.y<o.y+.3){h.vx=-6;h.vy=7;h.inv=1.2;o.dead=1;sfx('bonk');qMsg('被亂音球彈開了，下次跳過去！');qBurst(o.x,o.y,'#b48bff',8)}if(o.x<-1)o.dead=1});
+  QS.orbs=QS.orbs.filter(o=>!o.dead);
+  QS.spells.forEach(s=>{s.t+=dt;const k=Math.min(1,s.t/.7);s.cx=s.x+(B.x-s.x)*k;s.cy=s.y+(B.y-s.y)*k+Math.sin(k*Math.PI)*1.6;
+    if(k>=1&&!s.hit){s.hit=1;B.hp=Math.max(0,B.hp-s.dmg);B.hurt=.5;sfx('hit');qBurst(B.x,B.y,QS.w.crys,16);
+      qMsg(B.hp?(s.dmg>1?`咒語超強！${QS.w.boss.n}被打得好痛！`:`打中了！還差 ${B.hp} 下。`):`${QS.w.boss.n}被打敗了！`,'ok');
+      if(B.hp>0)setTimeout(()=>{if(QS&&QS.boss===B)qBossQ()},1100);else{sfx('win');confetti(30)}}});
+  QS.spells=QS.spells.filter(s=>s.t<1.1)}
+/* ---------- 迴圈 ---------- */
+function qLoop(now){if(!QS||QS.dead)return;const c=$('#qsC');if(!c||!c.isConnected){qStop();return}
+  let dt=Math.min(.033,(now-QS.last)/1000);QS.last=now;
+  if(!QS.paused&&!QS.freeze){QS.t+=dt;qPhys(dt);if(QS.boss)qBossTick(dt)}
+  QS.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=8*dt;p.t-=dt});QS.parts=QS.parts.filter(p=>p.t>0);
+  QS.crys.forEach(cr=>cr.t+=dt);
+  qDraw(c);QS.raf=requestAnimationFrame(qLoop)}
+/* ---------- 畫面（全部自己畫） ---------- */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function qDraw(cv){const c=cv.getContext('2d'),Q=QS,W=Q.cw,H=Q.ch,ts=Q.ts,w=Q.w,L=Q.L,h=Q.h;
+  c.setTransform(Q.dpr,0,0,Q.dpr,0,0);
+  const vw=W/ts;Q.cam+=((Math.max(0,Math.min(L.len-vw,h.x-vw*.35)))-Q.cam)*.18;if(L.len<vw)Q.cam=0;
+  const X=x=>(x-Q.cam)*ts,Y=y=>H-y*ts;
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,w.sky[0]);g.addColorStop(1,w.sky[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+  /* 遠景 */
+  c.fillStyle=w.hill;c.globalAlpha=.55;c.beginPath();c.moveTo(0,H);for(let px=0;px<=W;px+=12){const wx=px/ts+Q.cam*.3;c.lineTo(px,H-ts*(2.6+1.2*Math.sin(wx*.35)+.6*Math.sin(wx*.9+1)))}c.lineTo(W,H);c.fill();c.globalAlpha=1;
+  const dk=w.deco;
+  for(let i=-1;i<vw/3+2;i++){const base=Math.floor(Q.cam*.5/3)+i,px=(base*3-Q.cam*.5)*ts,sd=(base*9301+49297)%233280/233280;
+    if(dk==='cloud'&&sd<.5){c.fillStyle='rgba(255,255,255,.85)';const cy=ts*(1.2+sd*2);[[0,0,.7],[.6,-.2,.8],[1.2,0,.6]].forEach(([a,b,r])=>{c.beginPath();c.arc(px+a*ts,cy+b*ts,r*ts,0,7);c.fill()})}
+    else if(dk==='tree'&&sd<.7){c.fillStyle='rgba(40,90,60,.45)';c.fillRect(px+ts*.9,Y(QG+2.2),ts*.3,ts*2.2);c.beginPath();c.arc(px+ts*1.05,Y(QG+2.9),ts*(.9+sd*.5),0,7);c.fill();
+      c.fillStyle='rgba(255,240,150,.8)';c.beginPath();c.arc(px+ts*(.6+sd),Y(QG+4.8+Math.sin(Q.t*2+base)*.3),ts*.08,0,7);c.fill()}
+    else if(dk==='rock'){c.fillStyle='rgba(20,24,44,.55)';c.beginPath();c.moveTo(px,0);c.lineTo(px+ts*.5,ts*(.8+sd*1.6));c.lineTo(px+ts*1.1,0);c.fill();
+      if(sd<.4){c.fillStyle='rgba(124,242,200,.7)';c.beginPath();c.arc(px+ts*1.8,ts*(2+sd*3),ts*.07,0,7);c.fill()}}
+    else if(dk==='bubble'){c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=2;const by=((Q.t*.6+sd*9)%9);c.beginPath();c.arc(px+ts*sd*2,Y(by),ts*(.12+sd*.15),0,7);c.stroke()}
+    else if(dk==='smoke'){if(sd<.25){c.fillStyle='rgba(90,40,30,.55)';c.beginPath();c.moveTo(px-ts,Y(QG));c.lineTo(px+ts*.7,Y(QG+4.2));c.lineTo(px+ts*1.5,Y(QG+4.2));c.lineTo(px+ts*3.2,Y(QG));c.fill();
+      c.fillStyle='rgba(255,120,60,.7)';c.fillRect(px+ts*.75,Y(QG+4.2),ts*.7,ts*.2)}
+      c.fillStyle='rgba(80,60,60,.18)';c.beginPath();c.arc(px+ts*sd*3,Y(6+((Q.t*.3+sd*4)%3)),ts*(.4+sd*.3),0,7);c.fill()}}
+  /* 地面 */
+  const x0=Math.max(0,Math.floor(Q.cam)-1),x1=Math.min(L.len-1,Math.ceil(Q.cam+vw)+1);
+  for(let cx=x0;cx<=x1;cx++){const gh=L.G[cx]||0;if(!gh)continue;const px=X(cx);
+    c.fillStyle=w.dirt;c.fillRect(px,Y(gh),ts+.6,gh*ts);
+    c.fillStyle=w.dot;for(let cy=0;cy<gh;cy++){if((cx*7+cy*3)%4===0){c.beginPath();c.arc(px+ts*.3,Y(cy+.4),ts*.07,0,7);c.fill()}if((cx*5+cy)%3===0){c.beginPath();c.arc(px+ts*.72,Y(cy+.75),ts*.05,0,7);c.fill()}}
+    const lh=L.G[cx-1]||0,rh=L.G[cx+1]||0;c.fillStyle=w.top;rr(c,px-(lh>=gh?1:0),Y(gh)-ts*.02,ts+(lh>=gh?1:0)+(rh>=gh?1:0),ts*.3,lh>=gh&&rh>=gh?1:ts*.14);c.fill();
+    if(dk==='cloud'||dk==='tree'){c.fillStyle='rgba(255,255,255,.25)';c.fillRect(px,Y(gh)+ts*.05,ts,ts*.06)}}
+  L.plats.forEach(p=>{if(X(p.x+p.w)<0||X(p.x)>W)return;c.fillStyle='#b9874f';rr(c,X(p.x),Y(p.y),p.w*ts,ts*.34,ts*.12);c.fill();c.fillStyle='#e0b47a';c.fillRect(X(p.x)+ts*.15,Y(p.y)+ts*.06,p.w*ts-ts*.3,ts*.07)});
+  /* 寶石 */
+  L.gems.forEach(gm=>{if(gm.got)return;const px=X(gm.x),py=Y(gm.y+Math.sin(Q.t*3+gm.x)*.08);if(px<-ts||px>W+ts)return;const s=ts*.22;
+    c.fillStyle='#ffd447';c.beginPath();c.moveTo(px,py-s*1.3);c.lineTo(px+s,py);c.lineTo(px,py+s*1.3);c.lineTo(px-s,py);c.closePath();c.fill();c.fillStyle='rgba(255,255,255,.8)';c.beginPath();c.moveTo(px,py-s*1.1);c.lineTo(px+s*.4,py-s*.2);c.lineTo(px,py);c.closePath();c.fill()});
+  /* 石門 */
+  L.gates.forEach(gt=>{const px=X(gt.d);if(px<-ts*2||px>W+ts)return;if(gt.open)gt.ot=Math.min(1,gt.ot+.03);if(gt.ot>=1)return;const gh=L.G[gt.d]||QG,off=gt.ot*(QH-gh);
+    c.save();c.beginPath();c.rect(px-ts,0,ts*3,Y(gh));c.clip();
+    c.fillStyle='#8d919f';rr(c,px+ts*.05,0-ts+off*ts,ts*.9,Y(gh)+ts,ts*.12);c.fill();c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=2;for(let k=1;k<9;k++){c.beginPath();c.moveTo(px+ts*.05,Y(gh+k)+off*ts);c.lineTo(px+ts*.95,Y(gh+k)+off*ts);c.stroke()}
+    c.fillStyle=w.crys;c.beginPath();c.arc(px+ts*.5,Y(gh+2.2)+off*ts,ts*.28,0,7);c.fill();c.fillStyle='#fff';c.font=`bold ${ts*.34}px system-ui,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('?',px+ts*.5,Y(gh+2.2)+off*ts);c.restore()});
+  /* 小毛球 */
+  L.crit.forEach(cr=>{const px=X(cr.x+.45),py=Y(cr.y+.36);if(px<-ts||px>W+ts)return;const b=Math.abs(Math.sin(Q.t*6+cr.x))*ts*.08;
+    c.fillStyle=w.crit;for(let k=0;k<8;k++){const a=k/8*6.28;c.beginPath();c.arc(px+Math.cos(a)*ts*.3,py-b+Math.sin(a)*ts*.28,ts*.14,0,7);c.fill()}c.beginPath();c.arc(px,py-b,ts*.32,0,7);c.fill();
+    c.fillStyle='#2b2233';c.beginPath();c.arc(px-ts*.1+cr.dir*ts*.05,py-b-ts*.05,ts*.05,0,7);c.arc(px+ts*.1+cr.dir*ts*.05,py-b-ts*.05,ts*.05,0,7);c.fill()});
+  /* 終點光圈 */
+  if(L.end>0){const px=X(L.end),py=Y(QG+1.3);for(let k=0;k<4;k++){c.strokeStyle=`hsla(${(Q.t*120+k*60)%360},90%,65%,.9)`;c.lineWidth=ts*.12;c.beginPath();c.ellipse(px,py,ts*(.5+k*.13),ts*(1.1+k*.13),0,0,7);c.stroke()}}
+  /* 水晶 */
+  Q.crys.forEach(cr=>{if(cr.st===2)return;const px=X(cr.x),py=Y(cr.y+Math.sin(Q.t*2.4+cr.x)*.07),wob=cr.st===1&&cr.t<.6?Math.sin(cr.t*40)*ts*.08:0,s=ts*.5;
+    c.save();c.translate(px+wob,py);
+    if(cr.stone){c.fillStyle='#6f6a80';rr(c,-s*1.1,-s*.9,s*2.2,s*1.6,s*.4);c.fill();c.strokeStyle=`hsla(${(Q.t*90)%360},90%,70%,.95)`;c.lineWidth=ts*.08;c.beginPath();c.arc(0,-s*.1,s*.5+Math.sin(Q.t*4)*s*.08,0,7);c.stroke();
+      c.fillStyle='#fff';c.font=`bold ${ts*.3}px system-ui,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('✨',0,-s*.1)}
+    else{if(cr.glow){c.fillStyle='rgba(255,255,160,.45)';c.beginPath();c.arc(0,0,s*1.5+Math.sin(Q.t*6)*s*.15,0,7);c.fill()}
+      c.globalAlpha=cr.st===1?.45:1;c.fillStyle=cr.st===1?'#9aa0ad':w.crys;c.beginPath();for(let k=0;k<6;k++){const a=k/6*6.28+Math.PI/6;c.lineTo(Math.cos(a)*s,Math.sin(a)*s*1.15)}c.closePath();c.fill();
+      c.fillStyle='rgba(255,255,255,.45)';c.beginPath();c.moveTo(-s*.5,-s*.75);c.lineTo(0,-s*1.1);c.lineTo(s*.1,-s*.4);c.closePath();c.fill();
+      const lab=cr.lab;let fs=ts*.46;c.font=`bold ${fs}px Andika,system-ui,sans-serif`;const tw=c.measureText(lab).width;const mw=Math.max(s*1.5,tw+ts*.24);
+      if(tw>ts*1.9){fs=fs*ts*1.9/tw;c.font=`bold ${fs}px Andika,system-ui,sans-serif`}
+      const bw=Math.min(Math.max(s*1.5,c.measureText(lab).width+ts*.24),ts*2.15);c.fillStyle='#fff';rr(c,-bw/2,-fs*.68,bw,fs*1.36,fs*.4);c.fill();
+      c.fillStyle='#1d2a30';c.textAlign='center';c.textBaseline='middle';c.fillText(lab,0,fs*.04);void mw}
+    c.restore()});
+  /* 魔王 */
+  if(Q.boss){const B=Q.boss,bs=(w.boss.big?1.35:1)*ts*1.5;const px=X(B.x)+(B.hurt?Math.sin(Q.t*60)*ts*.1:0),py=Y(B.y+Math.sin(Q.t*1.6)*.25);
+    c.save();if(B.hp<=0){const k=Math.min(1,B.out/2);c.globalAlpha=1-k*.6;c.translate(px,py-k*ts*3);c.scale(1-k*.6,1-k*.6);c.translate(-px,-py)}
+    if(B.hurt&&Math.floor(Q.t*18)%2)c.globalAlpha*=.4;drawBoss(c,w.boss,px,py,bs,B.hurt,Q.t);c.restore();
+    Q.orbs.forEach(o=>{const ox=X(o.x),oy=Y(o.y);c.fillStyle='#8f63e6';c.beginPath();c.arc(ox,oy,ts*.36,0,7);c.fill();c.strokeStyle='#e7dbff';c.lineWidth=2;c.beginPath();c.arc(ox,oy,ts*.2,Q.t*8,Q.t*8+4);c.stroke()});
+    /* 血條 */
+    const bw=Math.min(W*.5,280),bx=W-bw-10,by=H-38;c.fillStyle='rgba(0,0,0,.35)';rr(c,bx,by,bw,28,10);c.fill();c.fillStyle='#fff';c.font='bold 13px system-ui,sans-serif';c.textAlign='left';c.textBaseline='middle';c.fillText(w.boss.n,bx+10,by+14);
+    const hx=bx+bw*.48,hw=bw*.48;c.fillStyle='rgba(255,255,255,.25)';rr(c,hx,by+8,hw,12,6);c.fill();c.fillStyle=B.hp>B.max*.3?'#ff6b8a':'#ffd447';rr(c,hx,by+8,Math.max(.01,hw*B.hp/B.max),12,6);c.fill()}
+  /* 咒語飛出去 */
+  Q.spells.forEach(s=>{if(s.cx==null)return;const px=X(s.cx),py=Y(s.cy);c.fillStyle='rgba(255,255,255,.9)';c.font=`bold ${ts*.42}px Andika,system-ui,sans-serif`;const tw=c.measureText(s.w).width;
+    c.save();c.shadowColor=w.crys;c.shadowBlur=14;rr(c,px-tw/2-8,py-ts*.32,tw+16,ts*.64,ts*.3);c.fill();c.restore();c.fillStyle='#4a2e8a';c.textAlign='center';c.textBaseline='middle';c.fillText(s.w,px,py)});
+  /* 夥伴 */
+  {const px=X(h.x+HW/2),py=Y(h.y),s=ts*1.42;const sq=h.sq||0;
+    if(!(h.inv&&Math.floor(Q.t*14)%2)){c.save();c.translate(px,py);c.scale(h.face*(1+sq*.6),1-sq*.7);
+      const sw=Math.sin(Q.t*12)*ts*.12;c.fillStyle='#ff5a5f';c.beginPath();c.moveTo(-s*.05,-s*.5);c.quadraticCurveTo(-s*.5,-s*.55+sw,-s*.72,-s*.38+sw);c.lineTo(-s*.62,-s*.3+sw*.6);c.quadraticCurveTo(-s*.4,-s*.42,-s*.05,-s*.4);c.fill();
+      if(Q.img)c.drawImage(Q.img,-s/2,-s*.98,s,s);else{c.fillStyle='#ffd7a8';c.beginPath();c.arc(0,-s*.45,s*.42,0,7);c.fill()}
+      c.restore()}
+    c.fillStyle='rgba(0,0,0,.12)';c.beginPath();c.ellipse(px,Y((L.G[Math.floor(h.x+HW/2)]||0)),ts*.4,ts*.08,0,0,7);c.fill()}
+  Q.parts.forEach(p=>{c.globalAlpha=Math.max(0,p.t/.7);c.fillStyle=p.c;c.beginPath();c.arc(X(p.x),Y(p.y),ts*.08,0,7);c.fill()});c.globalAlpha=1}
+/* 原創魔王：泥球、藤藤、石頭怪、水母王、亂音大魔王 */
+function drawBoss(c,b,x,y,s,hurt,t){c.save();c.translate(x,y);const k=b.k;
+  const eyes=(ex,ey,r,ang)=>{[-1,1].forEach(d=>{c.fillStyle='#fff';c.beginPath();c.ellipse(d*ex,ey,r,r*1.15,0,0,7);c.fill();c.fillStyle='#231a2e';c.beginPath();c.arc(d*ex+r*.2,ey+r*.15,r*.5,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(d*ex+r*.35,ey-r*.1,r*.16,0,7);c.fill();
+    if(ang){c.strokeStyle='#231a2e';c.lineWidth=r*.35;c.lineCap='round';c.beginPath();c.moveTo(d*(ex+r*1.1),ey-r*1.5);c.lineTo(d*(ex-r*.6),ey-r*1.05);c.stroke()}})};
+  if(k==='blob'){c.fillStyle=b.c;c.beginPath();c.moveTo(-s*.9,s*.5);for(let i=0;i<=12;i++){const a=Math.PI+i/12*Math.PI;c.lineTo(Math.cos(a)*s*.9,Math.sin(a)*s*.95)}
+      for(let i=0;i<=8;i++){const xx=s*.9-i/8*s*1.8;c.lineTo(xx,s*.5+Math.sin(t*4+i)*s*.06)}c.fill();
+    c.fillStyle=b.c2;[[-.5,-.6,.12],[.3,-.75,.1],[.55,-.3,.08]].forEach(([a,bb,r])=>{c.beginPath();c.arc(a*s,bb*s,r*s,0,7);c.fill()});eyes(s*.32,-s*.25,s*.17,1);
+    c.strokeStyle='#4a2c1a';c.lineWidth=s*.06;c.beginPath();c.arc(0,s*.12,s*.22,.2,Math.PI-.2);c.stroke()}
+  else if(k==='vine'){c.fillStyle=b.c;c.beginPath();c.arc(0,0,s*.82,0,7);c.fill();c.strokeStyle=b.c2;c.lineWidth=s*.07;c.lineCap='round';
+    for(let i=0;i<7;i++){const a=i/7*6.28+t*.3;c.beginPath();c.arc(Math.cos(a)*s*.55,Math.sin(a)*s*.55,s*.22,a,a+4);c.stroke()}
+    c.fillStyle='#ff8fc8';for(let i=0;i<5;i++){const a=i/5*6.28;c.beginPath();c.arc(Math.cos(a)*s*.13,-s*.92+Math.sin(a)*s*.13,s*.1,0,7);c.fill()}c.fillStyle='#ffe066';c.beginPath();c.arc(0,-s*.92,s*.08,0,7);c.fill();
+    eyes(s*.3,-s*.12,s*.16,1);c.fillStyle='#1f4a24';c.beginPath();c.ellipse(0,s*.3,s*.2,s*.1+Math.abs(Math.sin(t*3))*s*.05,0,0,7);c.fill()}
+  else if(k==='rock'){c.strokeStyle='rgba(124,242,200,.5)';c.lineWidth=s*.04;for(let i=1;i<=3;i++){const r=s*(.9+((t*.6+i*.33)%1)*.6);c.globalAlpha=1-((t*.6+i*.33)%1);c.beginPath();c.arc(0,0,r,0,7);c.stroke()}c.globalAlpha=1;
+    c.fillStyle=b.c;c.beginPath();[[-.85,.2],[-.7,-.55],[-.2,-.85],[.45,-.75],[.85,-.25],[.8,.45],[.2,.7],[-.5,.65]].forEach(([a,bb],i)=>i?c.lineTo(a*s,bb*s):c.moveTo(a*s,bb*s));c.closePath();c.fill();
+    c.strokeStyle='#5b6076';c.lineWidth=s*.04;c.beginPath();c.moveTo(-s*.3,-s*.8);c.lineTo(-s*.15,-s*.5);c.lineTo(-s*.35,-s*.3);c.moveTo(s*.5,s*.1);c.lineTo(s*.3,s*.35);c.stroke();
+    c.fillStyle='#7cf2c8';[-1,1].forEach(d=>{c.beginPath();c.ellipse(d*s*.3,-s*.15,s*.14,s*.09,0,0,7);c.fill()});
+    c.fillStyle='#3a3e52';rr(c,-s*.3,s*.18,s*.6,s*.16,s*.06);c.fill();c.fillStyle='#e8ecff';for(let i=0;i<4;i++)c.fillRect(-s*.26+i*s*.14,s*.19,s*.08,s*.07)}
+  else if(k==='jelly'){c.strokeStyle=b.c2;c.lineWidth=s*.08;c.lineCap='round';for(let i=0;i<6;i++){const xx=-s*.6+i*s*.24;c.beginPath();c.moveTo(xx,s*.2);for(let j=1;j<=6;j++)c.lineTo(xx+Math.sin(t*3+i+j)*s*.08,s*.2+j*s*.13);c.stroke()}
+    const g=c.createRadialGradient(-s*.2,-s*.4,s*.1,0,0,s);g.addColorStop(0,b.c2);g.addColorStop(1,b.c);c.fillStyle=g;c.beginPath();c.moveTo(-s*.85,s*.25);c.quadraticCurveTo(-s*.9,-s*.85,0,-s*.85);c.quadraticCurveTo(s*.9,-s*.85,s*.85,s*.25);
+    for(let i=0;i<=6;i++)c.lineTo(s*.85-i*s*.283,s*.25+(i%2?s*.08:0));c.fill();eyes(s*.28,-s*.2,s*.15,0);
+    c.fillStyle='#8a2f8e';c.beginPath();c.arc(0,s*.02,s*.1,0,Math.PI);c.fill();
+    c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=2;for(let i=0;i<3;i++){c.beginPath();c.arc(s*(.6+i*.1),-s*(.6+((t*.8+i*.4)%1)*.8),s*.06,0,7);c.stroke()}}
+  else{/* 亂音大魔王：會打雷的紫色雲，皇冠上是亂掉的字母 */
+    c.fillStyle=b.c;[[0,0,.75],[-.6,.15,.5],[.6,.15,.5],[-.35,-.4,.5],[.35,-.45,.5],[0,.35,.55]].forEach(([a,bb,r])=>{c.beginPath();c.arc(a*s+Math.sin(t*2+a*3)*s*.03,bb*s,r*s,0,7);c.fill()});
+    c.fillStyle=b.c2;c.globalAlpha=.5;c.beginPath();c.arc(-s*.3,-s*.45,s*.25,0,7);c.fill();c.globalAlpha=1;
+    c.fillStyle='#ffd447';c.beginPath();c.moveTo(-s*.55,-s*.82);c.lineTo(-s*.45,-s*1.3);c.lineTo(-s*.2,-s*.98);c.lineTo(0,-s*1.42);c.lineTo(s*.2,-s*.98);c.lineTo(s*.45,-s*1.3);c.lineTo(s*.55,-s*.82);c.closePath();c.fill();
+    c.fillStyle='#5b3a9e';c.font=`bold ${s*.22}px Andika,system-ui,sans-serif`;c.textAlign='center';c.textBaseline='middle';['z','q','?'].forEach((L,i)=>{c.save();c.translate((i-1)*s*.28,-s*.98);c.rotate(Math.sin(t*3+i)*.4);c.fillText(L,0,0);c.restore()});
+    eyes(s*.3,-s*.08,s*.16,1);c.fillStyle='#231a2e';c.beginPath();c.moveTo(-s*.32,s*.25);for(let i=0;i<=6;i++)c.lineTo(-s*.32+i*s*.107,s*.25+(i%2?s*.1:0));c.lineTo(s*.32,s*.32);c.lineTo(-s*.32,s*.32);c.fill();
+    if(Math.sin(t*2.3)>.75){c.strokeStyle='#ffe066';c.lineWidth=s*.05;c.beginPath();c.moveTo(s*.7,s*.4);c.lineTo(s*.55,s*.75);c.lineTo(s*.75,s*.75);c.lineTo(s*.58,s*1.1);c.stroke()}}
+  c.restore()}
+/* ---------- 過關 ---------- */
+function qWin(){const Q=QS;if(!Q)return;const n=Q.n,w=Q.w,d=qD();const stars=Q.wrong<=1?3:Q.wrong<=3?2:1;
+  const first=!d.done[n.id];d.done[n.id]=Math.max(d.done[n.id]|0,stars);d.gems=(d.gems|0)+Q.gemsN;
+  let got=0;if(first)got=n.kind==='boss'?(w.boss.big?10:5):2;else if(dayN('qx')<6){dayAdd('qx');got=1}
+  coin(got);put();try{logRunU('英','冒險之路・'+w.t,stars)}catch(e){}sv();sfx('win');
+  const i=QN.indexOf(n),nx=QN[i+1];
+  setTimeout(()=>{if(QS!==Q)return;qStop();
+    body().innerHTML=`<div class="ez-end qs-end" style="--wc:${w.top}">
+     ${n.kind==='boss'?`<canvas class="qs-bossp" id="qsBP" width="220" height="180"></canvas><h2>打敗${esc(w.boss.n)}了！</h2><p class="lead">${esc(w.boss.end)}</p>`:`<div class="petbox">${petSVG(myPet(),'happy')}</div><h2>過關了！${esc(w.t)} 第 ${n.si+1} 關</h2>`}
+     <p class="ez-stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</p>
+     <p>撿到 💎 ${Q.gemsN} 顆${got?`，得到 ${COIN} ${got} 個方塊幣`:''}</p>
+     <h3 class="sub">這一關的聲音（點一下聽）</h3>
+     <div class="qs-snds sm">${(n.kind==='boss'&&w.boss.big?[]:n.ps).map(e=>`<div class="qs-snd"><span class="qs-sp en">${esc(e.p)}</span><span class="qs-sx">${e.ex.filter(x=>!x.includes(':')).map(x=>`<button class="ez-wbtn qs-xw" type="button" data-sw="${esc(x.toLowerCase())}"><span class="en">${exH(x)}</span></button>`).join('')}</span></div>`).join('')}</div>
+     ${n.kind==='boss'&&w.boss.big?'<p class="ez-msg ok">26 個字母、Magic e、子音組合、母音組合、r 控制母音，全部闖完了！</p>':''}
+     <div class="ez-endb">${nx?`<button class="big" type="button" id="qsNx">下一關：${esc(nx.kind==='boss'?'魔王 '+nx.t:QWD[nx.w].t+' '+nx.t)} →</button>`:''}<button class="ghost" type="button" id="qsAg">再玩一次</button><button class="ghost" type="button" id="qsMap">回地圖</button></div></div>`;
+    bindSay();confetti(n.kind==='boss'?60:30);
+    if(n.kind==='boss'){const c=$('#qsBP').getContext('2d');let t=0;const an=()=>{if(!$('#qsBP'))return;c.clearRect(0,0,220,180);c.save();c.translate(110,110);c.scale(.6,.6);c.translate(-110,-110);drawBoss(c,w.boss,110,110,62,0,t);c.restore();
+      c.font='28px system-ui';c.fillText('💤',150,50);t+=1/30;setTimeout(()=>requestAnimationFrame(an),33)};an()}
+    if(nx)$('#qsNx').onclick=()=>go('ez/quest/'+nx.id);$('#qsAg').onclick=()=>qIntro(n);$('#qsMap').onclick=()=>go('ez/quest')},n.kind==='boss'?400:700)}
+document.addEventListener('keydown',e=>{if(!QS||!$('#qsC')||QS.freeze)return;const k=e.key;
+  if(k==='ArrowLeft'){QS.keys.l=1;e.preventDefault()}else if(k==='ArrowRight'){QS.keys.r=1;e.preventDefault()}else if(k===' '||k==='ArrowUp'){if(!e.repeat){qac();QS.jb=.15}e.preventDefault()}});
+document.addEventListener('keyup',e=>{if(!QS)return;if(e.key==='ArrowLeft')QS.keys.l=0;else if(e.key==='ArrowRight')QS.keys.r=0});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&QS&&!QS.paused&&$('#qsC'))qPause(true)});
+window.addEventListener('resize',()=>{if(QS&&$('#qsC'))qSize()});
+
 /* ---------- 字母方塊雨：字母積木一塊一塊掉下來，排成單字那一排就消掉（原創玩法） ---------- */
 let RN=null;
 const RN_N=8,RN_H=9;
@@ -9301,13 +9728,13 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&RN&&!RN.pa
 /* ---------- 路由 ---------- */
 function route(h){const p=h.split('/');hush();talkH=null;
   if(p[1]!=='play'||!R)VOX3.clear();
-  rainStop();
+  rainStop();qStop();
   if(p[1]!=='play')R=null;
   if(!p[1])home();else if(p[1]==='rules')rules();else if(p[1]==='play'){if(R&&R.st===p[2]&&!body().querySelector('.ez-bps'))return;R=null;pickBp(p[2]||'s1')}
-  else if(p[1]==='paint')paint(p[2]);else if(p[1]==='free')free();else if(p[1]==='draw')draw();else if(p[1]==='chat')chat();else if(p[1]==='gallery')gallery();else if(p[1]==='book')book();else if(p[1]==='rain')rainPick();else if(p[1]==='farm')farmHome();else home()}
-function title(h){const p=h.split('/');return {rules:'積木說明書',play:p[2]?(p[2].startsWith('bk:')?'課本單字':stTitle(p[2]).replace(/^第 (\d) 關：/,'$1 ')):'積木拼字',paint:'幫作品上色',free:'說顏色蓋方塊',draw:'畫單字',chat:'聊建造',gallery:'我的作品',book:'課本單字也能蓋',rain:'字母方塊雨',farm:'動物農場'}[p[1]]||'積木拼字工坊'}
-function backTo(h){const p=h.split('/');if(p[1]==='paint')return 'ez/gallery';if(p[1]==='play'&&p[2]&&p[2].startsWith('bk:'))return 'ez/book';return 'ez'}
-return {route,title,backTo,iso,parse,auto,bricksOf,_S:S,_RN:()=>RN,_farm:()=>farmD(),_hc:()=>RN&&RN.cur?hintCol():-1}})();
+  else if(p[1]==='paint')paint(p[2]);else if(p[1]==='free')free();else if(p[1]==='draw')draw();else if(p[1]==='chat')chat();else if(p[1]==='gallery')gallery();else if(p[1]==='book')book();else if(p[1]==='rain')rainPick();else if(p[1]==='farm')farmHome();else if(p[1]==='quest')questRoute(p[2]);else home()}
+function title(h){const p=h.split('/');return {rules:'積木說明書',play:p[2]?(p[2].startsWith('bk:')?'課本單字':stTitle(p[2]).replace(/^第 (\d) 關：/,'$1 ')):'積木拼字',paint:'幫作品上色',free:'說顏色蓋方塊',draw:'畫單字',chat:'聊建造',gallery:'我的作品',book:'課本單字也能蓋',rain:'字母方塊雨',farm:'動物農場',quest:'冒險之路'}[p[1]]||'積木拼字工坊'}
+function backTo(h){const p=h.split('/');if(p[1]==='quest'&&p[2])return 'ez/quest';if(p[1]==='paint')return 'ez/gallery';if(p[1]==='play'&&p[2]&&p[2].startsWith('bk:'))return 'ez/book';return 'ez'}
+return {route,title,backTo,iso,parse,auto,bricksOf,_S:S,_RN:()=>RN,_QS:()=>QS,_QN:QN,_farm:()=>farmD(),_hc:()=>RN&&RN.cur?hintCol():-1}})();
 window.EZ=EZ;
 const ezIsH=h=>h==='ez'||h.startsWith('ez/');
 
