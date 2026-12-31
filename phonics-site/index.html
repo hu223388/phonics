@@ -1303,6 +1303,7 @@ html.rlx-open,html.rlx-open body{overflow:hidden}
       <button class="htile" data-go="tutor" data-say="跟老師說話"><span class="tic" id="icTeach"></span>跟老師說話</button>
       <button class="htile" data-go="math" data-say="數學"><span class="tic" id="icMath"></span>數學</button>
       <button class="htile" data-go="zh" data-say="國語寫作"><span class="tic" id="icZh"></span>國語寫作</button>
+      <button class="htile" data-go="jh" data-say="國中英文預習"><span class="tic" style="display:grid;place-items:center;font-size:58px;line-height:1">🎒</span>國中英文預習</button>
       <a class="htile" href="explorer.html" style="text-decoration:none;color:inherit" aria-label="小小探險家"><span class="tic" style="display:grid;place-items:center;font-size:58px;line-height:1">🧭</span>小小探險家</a>
       <a class="htile" href="tribes.html" style="text-decoration:none;color:inherit" aria-label="臺灣 16 族小旅行"><span class="tic" style="display:grid;place-items:center;font-size:58px;line-height:1"><img src="tribes/tile_tribes.png" alt="" style="width:100%;height:100%;object-fit:contain" onerror="this.outerHTML='🏔'"></span>臺灣 16 族小旅行</a>
       <button class="htile" data-go="fg" data-say="專注力暖身"><span class="tic"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#ffc93c"/><path d="M32 12c8 6 11 15 9 26l-9 6-9-6c-2-11 1-20 9-26z" fill="#fff"/><circle cx="32" cy="28" r="4.5" fill="#2f6fe4"/><path d="M23 38l-6 8 8-2M41 38l6 8-8-2" fill="#e5482d"/><path d="M28 46l4 9 4-9z" fill="#ff6b4a"/></svg></span>專注力暖身</button>
@@ -3280,10 +3281,265 @@ const BOOK_K=[
  x:"I want to be an artist.=我想當藝術家。|She wants to be a writer.=她想當作家。|Does he want to be an engineer?=他想當工程師嗎？|What does she want to be?=她想當什麼？"}
 ];
 
+/* ---------- 國中英文預習（七到九年級；單元順序參考康軒、翰林公開課程計畫，內容自己寫） ---------- */
+const BOOK_J=[
+// ===== 國中預習 七年級（單元順序參考康軒、翰林 115 學年度公開課程計畫；單字、句子、對話、短文都是自己寫的） =====
+{id:'j7a1',g:7,s:'上',n:'L1',t:'Who Is That Tall Girl?',zt:'家人和職業・be 動詞 is',ph:'th：this, that, father, mother',
+ w:"father=爸爸|mother=媽媽|brother=哥哥、弟弟|sister=姊姊、妹妹|grandfather=爺爺、外公|grandmother=奶奶、外婆|uncle=叔叔、舅舅|aunt=阿姨、姑姑|cousin=堂（表）兄弟姊妹|teacher=老師|doctor=醫生|nurse=護理師|cook=廚師|farmer=農夫|tall=高的|short=矮的|young=年輕的|friendly=友善的",
+ p:"Who is that tall girl?=那個高高的女生是誰？|She is my cousin.=她是我的表姊。|Is he a doctor?=他是醫生嗎？|Yes, he is.=是的，他是。|No, he isn't. He's a nurse.=不，他不是。他是護理師。|What is your aunt like?=你阿姨是怎樣的人？",
+ d:"Ken:Who is that man?=那個男人是誰？|Amy:He is my uncle Tom.=他是我的舅舅 Tom。|Ken:Is he a cook?=他是廚師嗎？|Amy:Yes, he is. He is very friendly.=是的，他是。他很友善。",
+ r:"This is my family photo.=這是我的全家福照片。|My father is a farmer.=我爸爸是農夫。|My mother is a nurse.=我媽媽是護理師。|My brother is tall and young.=我哥哥又高又年輕。|I am a student.=我是學生。",
+ x:"She is not short.=她不矮。|Is your grandmother a teacher?=你奶奶是老師嗎？|He's my friendly cousin.=他是我友善的表哥。|My aunt is a doctor.=我阿姨是醫生。",
+ gram:"be 動詞：am / is / are|#主詞,be 動詞,例子|I,am,I am a student.|he / she / it,is,She is a nurse.|you / we / they,are,They are farmers.|問句：把 be 動詞放前面,,|Is he a cook?,Yes he is.,No he isn't."},
+{id:'j7a2',g:7,s:'上',n:'L2',t:'What Are Those Animals?',zt:'動物・this / these、名詞複數',ph:'複數 s 的三種音：cats [s]、dogs [z]、boxes [iz]',
+ w:"animal=動物|bird=鳥|fish=魚|rabbit=兔子|monkey=猴子|tiger=老虎|lion=獅子|elephant=大象|giraffe=長頸鹿|horse=馬|this=這個|that=那個|these=這些|those=那些|box=箱子|boxes=箱子（複數）|bus=公車|buses=公車（複數）",
+ p:"What is this?=這是什麼？|It is a rabbit.=它是一隻兔子。|What are those?=那些是什麼？|They are monkeys.=牠們是猴子。|Are these tigers?=這些是老虎嗎？|No, they aren't. They are lions.=不，牠們不是。牠們是獅子。",
+ d:"Leo:Look! What are those?=你看！那些是什麼？|Ivy:They are giraffes.=牠們是長頸鹿。|Leo:Wow, they are so tall!=哇，牠們好高！|Ivy:And this is an elephant.=而這是一頭大象。",
+ r:"We are at the zoo today.=我們今天在動物園。|These are two big lions.=這些是兩隻大獅子。|Those are three little monkeys.=那些是三隻小猴子。|That is a white horse.=那是一匹白馬。|I like animals a lot.=我非常喜歡動物。",
+ x:"This is a fish.=這是一條魚。|Those are birds.=那些是鳥。|These boxes are big.=這些箱子很大。|Are those horses?=那些是馬嗎？",
+ gram:"單數和複數|#單數,複數,怎麼變|this,these,這個 → 這些|that,those,那個 → 那些|it is,they are,它是 → 它們是|a cat,two cats,大多數加 s|a box,two boxes,s x ch sh 結尾加 es|a baby,two babies,子音 + y 改 ies"},
+{id:'j7a3',g:7,s:'上',n:'L3',t:'Where Is My Phone?',zt:'房間和位置・Where、介系詞、祈使句、Let\'s',ph:'oo：room, food / book, look',
+ w:"bedroom=臥室|kitchen=廚房|living room=客廳|bathroom=浴室|sofa=沙發|bed=床|desk=書桌|chair=椅子|table=桌子|lamp=檯燈|in=在…裡面|on=在…上面|under=在…下面|next to=在…旁邊|behind=在…後面|in front of=在…前面|phone=手機",
+ p:"Where is my phone?=我的手機在哪裡？|It's under the sofa.=它在沙發下面。|Where are my shoes?=我的鞋子在哪裡？|They're next to the door.=它們在門旁邊。|Please close the window.=請關窗戶。|Let's clean the living room.=我們來打掃客廳吧。",
+ d:"Sam:Mom, where is my phone?=媽，我的手機在哪裡？|Mom:Is it on your desk?=在你書桌上嗎？|Sam:No, it isn't.=不，不在。|Mom:Look! It's behind the lamp.=你看！在檯燈後面。",
+ r:"This is my bedroom.=這是我的房間。|My bed is next to the window.=我的床在窗戶旁邊。|My desk is in front of the bed.=我的書桌在床前面。|My cat is under the chair.=我的貓在椅子下面。|Let's play in my room!=我們在我房間玩吧！",
+ x:"The lamp is on the table.=檯燈在桌上。|Don't sit on the desk.=不要坐在書桌上。|Let's not watch TV now.=我們現在不要看電視。|Is the dog in the kitchen?=狗在廚房嗎？",
+ gram:"Where 和祈使句|#句型,意思,例子|Where is + 單數?,…在哪裡？,Where is the cat?|Where are + 複數?,…在哪裡？,Where are the keys?|原形動詞開頭,叫人做事,Open the door.|Don't + 原形動詞,叫人不要做,Don't run.|Let's + 原形動詞,我們一起…吧,Let's go."},
+{id:'j7a4',g:7,s:'上',n:'L4',t:'I Can Swim but I Can\'t Dive',zt:'能力和安全・can / can\'t',ph:'can [æ] 和 can\'t：句尾的 t 輕輕的',
+ w:"can=會、能|can't=不會、不能|swim=游泳|dive=跳水|ride=騎|climb=爬|jump=跳|skate=溜冰|careful=小心的|safe=安全的|dangerous=危險的|helmet=安全帽|rule=規則|always=總是|never=從不|life jacket=救生衣",
+ p:"Can you swim?=你會游泳嗎？|Yes, I can.=是的，我會。|No, I can't.=不，我不會。|She can ride a bike.=她會騎腳踏車。|He can't climb the tree.=他不會爬那棵樹。|Always wear a helmet.=一定要戴安全帽。",
+ d:"Coach:Can you swim, Tim?=Tim，你會游泳嗎？|Tim:Yes, I can. But I can't dive.=會，我會。但我不會跳水。|Coach:OK. Put on your life jacket first.=好。先穿上你的救生衣。|Tim:Sure. Safety first!=好的。安全第一！",
+ r:"Our school has some safety rules.=我們學校有一些安全規則。|Don't run in the hallway.=不要在走廊奔跑。|Always be careful in the lab.=在實驗室一定要小心。|We can't swim without a teacher.=沒有老師我們不能游泳。|Rules keep us safe.=規則讓我們安全。",
+ x:"Can your brother skate?=你弟弟會溜冰嗎？|I can jump very high.=我可以跳得很高。|It's dangerous here.=這裡很危險。|We can't play here.=我們不能在這裡玩。",
+ gram:"can + 原形動詞|#肯定,否定,疑問|I can swim.,I can't swim.,Can you swim?|He can ride.,He can't ride.,Can he ride?|can 後面的動詞不加 s,,|簡答,Yes I can.,No I can't."},
+{id:'j7a5',g:7,s:'上',n:'L5',t:'What Are You Doing Now?',zt:'時間和星期・現在進行式',ph:'-ing 的 ng：sing, ring, morning',
+ w:"Monday=星期一|Tuesday=星期二|Wednesday=星期三|Thursday=星期四|Friday=星期五|Saturday=星期六|Sunday=星期天|o'clock=…點鐘|morning=早上|afternoon=下午|evening=晚上|now=現在|practice=練習|video call=視訊通話|cooking=正在煮|watching=正在看",
+ p:"What are you doing?=你正在做什麼？|I'm watching a movie.=我正在看電影。|What time is it?=現在幾點？|It's seven o'clock.=七點鐘。|What day is it today?=今天星期幾？|It's Friday.=今天星期五。",
+ d:"Jay:Hi, Lily! What are you doing?=嗨，Lily！你在做什麼？|Lily:I'm practicing the piano.=我在練鋼琴。|Jay:What time is your lesson?=你的課幾點？|Lily:It's at four o'clock on Saturday.=星期六四點。",
+ r:"It's Sunday evening.=現在是星期天晚上。|Grandpa is reading in the living room.=爺爺在客廳看書。|Mom and Dad are cooking dinner.=爸媽在煮晚餐。|My sister is on a video call.=我妹妹在視訊通話。|I'm doing my homework.=我在寫功課。",
+ x:"They are playing basketball.=他們正在打籃球。|Is she sleeping now?=她現在在睡覺嗎？|It's ten in the morning.=現在是早上十點。|We aren't watching TV.=我們沒有在看電視。",
+ gram:"現在進行式 be + V-ing|#主詞,句型,例子|I,am + V-ing,I am reading.|he / she / it,is + V-ing,She is cooking.|you / we / they,are + V-ing,We are singing.|問時間,What time is it?,It's nine o'clock.|問星期,What day is it?,It's Monday."},
+{id:'j7a6',g:7,s:'上',n:'L6',t:'There Is a Big Library at Our School',zt:'學校設施・There is / There are',ph:'gym 的 g 唸 [dʒ]、library 的 r',
+ w:"library=圖書館|gym=體育館|playground=操場|classroom=教室|office=辦公室|restroom=廁所|cafeteria=餐廳|hallway=走廊|there is=有（單數）|there are=有（複數）|any=任何|some=一些|many=很多|near=在…附近|computer=電腦|garden=花園",
+ p:"There is a library at our school.=我們學校有一間圖書館。|There are many trees in the garden.=花園裡有很多樹。|Is there a gym?=有體育館嗎？|Yes, there is.=是的，有。|Are there any computers?=有任何電腦嗎？|No, there aren't.=不，沒有。",
+ d:"New student:Excuse me. Is there a restroom near here?=不好意思，這附近有廁所嗎？|Ben:Yes, there is. It's next to the office.=有。在辦公室旁邊。|New student:Thanks. Is there a cafeteria?=謝謝。有學生餐廳嗎？|Ben:Yes. It's behind the gym.=有。在體育館後面。",
+ r:"Welcome to my school!=歡迎來到我的學校！|There is a big playground.=有一個大操場。|There are twenty classrooms.=有二十間教室。|There is a garden near the library.=圖書館附近有一座花園。|There are some fish in the pond.=池塘裡有一些魚。",
+ x:"There isn't a pool.=沒有游泳池。|There are some books on the desk.=書桌上有一些書。|Is there a computer room?=有電腦教室嗎？|There are two gyms.=有兩間體育館。",
+ gram:"There is / There are|#肯定,否定,疑問|There is a gym.,There isn't a gym.,Is there a gym?|There are some desks.,There aren't any desks.,Are there any desks?|肯定句用 some；否定和疑問用 any,,"},
+{id:'j7ax',g:7,s:'上',n:'總複習',t:'七年級上學期總複習',zt:'L1–L6 單字和句子一起練',ph:'',mix:'j7a1,j7a2,j7a3,j7a4,j7a5,j7a6',w:'',p:'',d:'',r:'',x:''},
+
+{id:'j7b1',g:7,s:'下',n:'L1',t:'Max Plays Soccer Every Day',zt:'球類運動・現在簡單式（第三人稱加 s）',ph:'加 s 的三種音：plays [z]、likes [s]、watches [iz]',
+ w:"play=玩、打|plays=玩、打（他）|watch=看|watches=看（他）|study=讀書|studies=讀書（他）|have=有|has=有（他）|go=去|goes=去（他）|every day=每天|after school=放學後|soccer=足球|baseball=棒球|volleyball=排球|badminton=羽毛球|team=隊",
+ p:"Max plays soccer every day.=Max 每天踢足球。|Does he like baseball?=他喜歡棒球嗎？|Yes, he does.=是的，他喜歡。|No, he doesn't.=不，他不喜歡。|What does she do after school?=她放學後做什麼？|She studies in the library.=她在圖書館讀書。",
+ d:"Nina:What do you do after school?=你放學後做什麼？|Max:I play soccer with my team.=我跟我的球隊踢足球。|Nina:Does your brother play soccer too?=你哥哥也踢足球嗎？|Max:No. He plays badminton.=不。他打羽毛球。",
+ r:"My friend Max loves sports.=我的朋友 Max 很愛運動。|He gets up at six every day.=他每天六點起床。|He goes to school by bike.=他騎腳踏車上學。|After school, he plays soccer.=放學後，他踢足球。|He has a big soccer game on Sunday.=他星期天有一場大比賽。",
+ x:"She watches TV at night.=她晚上看電視。|We don't play volleyball.=我們不打排球。|Does your dad have a car?=你爸爸有車嗎？|He goes to bed at ten.=他十點睡覺。",
+ gram:"現在簡單式|#主詞,動詞,例子|I / you / we / they,原形,They play soccer.|he / she / it,加 s 或 es,He plays soccer.|have 的變化,has,She has a cat.|問句,Do / Does + 主詞 + 原形?,Does he play?|否定,don't / doesn't + 原形,He doesn't play."},
+{id:'j7b2',g:7,s:'下',n:'L2',t:'How Often Do You Wash the Dishes?',zt:'做家事・頻率副詞、How often',ph:'sh：wash, dish, brush',
+ w:"always=總是|usually=通常|often=常常|sometimes=有時候|seldom=很少|never=從不|wash the dishes=洗碗|sweep the floor=掃地|take out the trash=倒垃圾|make the bed=整理床鋪|fold the clothes=摺衣服|once a week=一週一次|twice a month=一個月兩次|three times a day=一天三次|how often=多常",
+ p:"How often do you wash the dishes?=你多常洗碗？|I wash the dishes every night.=我每天晚上洗碗。|How often does he sweep the floor?=他多常掃地？|He sweeps the floor once a week.=他一週掃一次地。|I always make my bed.=我總是整理床鋪。|She never takes out the trash.=她從不倒垃圾。",
+ d:"Mom:Ray, how often do you clean your room?=Ray，你多常打掃房間？|Ray:Sometimes. Maybe twice a month.=有時候。大概一個月兩次。|Mom:That's not enough!=那不夠！|Ray:OK, OK. I'll clean it now.=好啦好啦。我現在就去打掃。",
+ r:"Everyone in my family does chores.=我家每個人都做家事。|Dad usually cooks dinner.=爸爸通常煮晚餐。|My sister often folds the clothes.=我妹妹常常摺衣服。|I take out the trash three times a week.=我一週倒三次垃圾。|Our cat never helps!=我們的貓從來不幫忙！",
+ x:"I am always busy.=我總是很忙。|He seldom watches TV.=他很少看電視。|We sometimes eat out.=我們有時候外食。|Do you often sweep the floor?=你常常掃地嗎？",
+ gram:"頻率副詞放哪裡|#句子種類,位置,例子|一般動詞,放動詞前面,I always walk to school.|be 動詞,放 be 動詞後面,She is never late.|多常 100% → 0%,,|always > usually > often,> sometimes > seldom,> never|How often?,once / twice / three times,once a week"},
+{id:'j7b3',g:7,s:'下',n:'L3',t:'When Is Your Birthday?',zt:'月份和日期・序數、When、Whose、所有格代名詞',ph:'序數尾巴：first, second, third, fourth (th)',
+ w:"January=一月|February=二月|March=三月|April=四月|May=五月|June=六月|July=七月|August=八月|September=九月|October=十月|November=十一月|December=十二月|first=第一|second=第二|third=第三|fifth=第五|birthday=生日|date=日期|whose=誰的|mine=我的（東西）|yours=你的（東西）",
+ p:"When is your birthday?=你的生日是什麼時候？|It's on May 2nd.=在五月二日。|What's the date today?=今天幾月幾號？|It's October 10th.=今天十月十日。|Whose cap is this?=這是誰的帽子？|It's mine.=是我的。",
+ d:"Amy:When is your birthday, Eric?=Eric，你的生日是什麼時候？|Eric:It's in March. On March 3rd.=在三月。三月三日。|Amy:Hey, whose cake is this?=嘿，這是誰的蛋糕？|Eric:It's yours! Happy birthday!=是你的！生日快樂！",
+ r:"May is a special month for me.=五月對我來說是特別的月份。|Mother's Day is in May.=母親節在五月。|My birthday is in May too.=我的生日也在五月。|It's on May 21st.=在五月二十一日。|This year, I want to make a card for Mom.=今年我想做一張卡片給媽媽。",
+ x:"Is this bag yours?=這個包包是你的嗎？|That pen is hers.=那支筆是她的。|His birthday is in July.=他的生日在七月。|The books are ours.=這些書是我們的。",
+ gram:"所有格和所有格代名詞|#主格,所有格（+ 名詞）,所有格代名詞（單獨用）|I,my book,mine|you,your book,yours|he,his book,his|she,her book,hers|we,our book,ours|they,their book,theirs"},
+{id:'j7b4',g:7,s:'下',n:'L4',t:'How Much Milk Do You Need?',zt:'食物和量詞・How many / How much、Which',ph:'ea：bread, head / tea, meat',
+ w:"milk=牛奶|water=水|juice=果汁|tea=茶|bread=麵包|rice=米飯|egg=蛋|apple=蘋果|cake=蛋糕|meat=肉|a glass of=一杯（玻璃杯）|a bottle of=一瓶|a piece of=一片|a bowl of=一碗|a cup of=一杯（杯子）|how many=多少（可數）|how much=多少（不可數）|which=哪一個",
+ p:"How many eggs do you need?=你需要幾顆蛋？|I need three eggs.=我需要三顆蛋。|How much milk do we have?=我們有多少牛奶？|We have two bottles of milk.=我們有兩瓶牛奶。|Which cake do you want?=你要哪一個蛋糕？|I want the chocolate one.=我要巧克力的。",
+ d:"Dad:Let's make pancakes!=我們來做鬆餅吧！|Lucy:How much milk do we need?=我們需要多少牛奶？|Dad:One cup of milk and two eggs.=一杯牛奶和兩顆蛋。|Lucy:Which pan can I use?=我可以用哪個鍋子？",
+ r:"I'm making breakfast for my family.=我正在幫家人做早餐。|We need four pieces of bread.=我們需要四片麵包。|We need some eggs and a bottle of juice.=我們需要一些蛋和一瓶果汁。|Dad wants a cup of tea.=爸爸想要一杯茶。|Grandma wants a bowl of rice.=奶奶想要一碗飯。",
+ x:"How many apples are there?=有幾顆蘋果？|I want a glass of water.=我想要一杯水。|How much is the cake?=這個蛋糕多少錢？|She eats a bowl of rice.=她吃一碗飯。",
+ gram:"可數和不可數|#種類,問多少,例子|可數名詞（可加 s）,How many + 複數?,How many eggs?|不可數名詞（不加 s）,How much + 名詞?,How much milk?|量詞,a + 單位 + of,a bottle of water|兩杯以上,單位加 s,two glasses of juice|問價錢,How much is it?,It's fifty dollars."},
+{id:'j7b5',g:7,s:'下',n:'L5',t:'Did You Have Fun Last Weekend?',zt:'假期活動・過去式 was / were、規則動詞、Did',ph:'-ed 的三種音：played [d]、helped [t]、visited [id]',
+ w:"was=是（過去，單數）|were=是（過去，複數）|yesterday=昨天|last week=上週|last weekend=上週末|ago=…以前|visited=拜訪了|played=玩了|watched=看了|cleaned=打掃了|stayed=待了|helped=幫忙了|cooked=煮了|vacation=假期|fun=好玩",
+ p:"Where were you yesterday?=你昨天在哪裡？|I was at my grandma's house.=我在我奶奶家。|Did you have fun last weekend?=你上週末玩得開心嗎？|Yes, I did.=是的，很開心。|What did you do?=你做了什麼？|I visited a museum.=我參觀了博物館。",
+ d:"Kai:Did you have fun last weekend?=你上週末玩得開心嗎？|Zoe:Yes! I visited my aunt in Tainan.=很開心！我去台南拜訪阿姨。|Kai:What did you do there?=你在那裡做什麼？|Zoe:We cooked dinner and watched a movie.=我們煮晚餐，還看了電影。",
+ r:"Last week was our winter vacation.=上週是我們的寒假。|I stayed home on Monday.=星期一我待在家。|I cleaned my room and helped Mom.=我打掃房間還幫媽媽的忙。|On Friday, we visited the zoo.=星期五，我們去了動物園。|It was a fun week.=那是好玩的一週。",
+ x:"He was tired yesterday.=他昨天很累。|They were in the park.=他們在公園。|Did she play the piano?=她彈了鋼琴嗎？|We didn't watch TV.=我們沒看電視。",
+ gram:"過去式|#種類,怎麼寫,例子|be 動詞,am / is → was；are → were,I was happy.|規則動詞,加 ed,play → played|字尾 e,加 d,like → liked|子音 + y,改 ied,study → studied|問句,Did + 主詞 + 原形?,Did you play?|否定,didn't + 原形,I didn't play."},
+{id:'j7b6',g:7,s:'下',n:'L6',t:'We Went to the Beach Last Summer',zt:'大自然和戶外・不規則過去式',ph:'aw / ough：saw, bought, thought',
+ w:"went=去了|saw=看見了|ate=吃了|took=拿了、搭了|got=得到了|made=做了|had=有了、吃了|swam=游泳了|bought=買了|beach=海灘|mountain=山|river=河|sand=沙子|shell=貝殼|trash=垃圾|clean up=清理乾淨",
+ p:"Where did you go last summer?=你去年夏天去了哪裡？|We went to the beach.=我們去了海灘。|What did you see?=你看到了什麼？|I saw many shells.=我看到很多貝殼。|Did you swim in the sea?=你有在海裡游泳嗎？|No, I didn't.=不，沒有。",
+ d:"Ted:How was your trip?=你的旅行怎麼樣？|Mia:Great! We went to Kenting.=很棒！我們去了墾丁。|Ted:Did you swim?=你有游泳嗎？|Mia:Yes. And we cleaned up the beach too.=有。我們也清理了海灘。",
+ r:"Last summer, my class went to the beach.=去年夏天，我們班去了海灘。|We saw a lot of trash in the sand.=我們在沙子裡看到很多垃圾。|We took some bags and cleaned up.=我們拿了一些袋子來清理。|Then we ate lunch under a tree.=然後我們在樹下吃午餐。|The beach was clean again.=海灘又變乾淨了。",
+ x:"I bought a hat.=我買了一頂帽子。|She made a sandcastle.=她做了一座沙堡。|We had fun at the river.=我們在河邊玩得很開心。|They went up the mountain.=他們爬上了山。",
+ gram:"不規則過去式（要背的）|#原形,過去式,例子|go,went,I went home.|see,saw,I saw a bird.|eat,ate,We ate rice.|take,took,He took a bus.|have,had,She had fun.|buy,bought,I bought a pen."},
+{id:'j7bx',g:7,s:'下',n:'總複習',t:'七年級下學期總複習',zt:'L1–L6 單字和句子一起練',ph:'',mix:'j7b1,j7b2,j7b3,j7b4,j7b5,j7b6',w:'',p:'',d:'',r:'',x:''},
+// ===== 國中預習 八年級 =====
+{id:'j8a1',g:8,s:'上',n:'L1',t:'What\'s the Weather Like Today?',zt:'天氣和季節・How\'s the weather?',ph:'ai / ay：rainy, rain, day',
+ w:"weather=天氣|sunny=晴朗的|cloudy=多雲的|rainy=下雨的|windy=颳風的|snowy=下雪的|hot=熱的|warm=溫暖的|cool=涼爽的|cold=冷的|rain=下雨；雨|snow=下雪；雪|spring=春天|summer=夏天|fall=秋天|winter=冬天|typhoon=颱風|umbrella=雨傘",
+ p:"How's the weather today?=今天天氣怎麼樣？|It's sunny and hot.=天氣晴朗又熱。|What's the weather like in Taipei?=台北的天氣怎麼樣？|It's raining now.=現在正在下雨。|It rained a lot yesterday.=昨天下了很多雨。|Does it snow in Taiwan?=台灣會下雪嗎？",
+ d:"Grandma:How's the weather in Tokyo?=東京的天氣怎麼樣？|Ivy:It's cold and windy.=又冷又颳風。|Grandma:Is it snowing?=有在下雪嗎？|Ivy:Not now. But it snowed last night!=現在沒有。但是昨晚下雪了！",
+ r:"Taiwan has four seasons.=台灣有四個季節。|Summer is hot, and there are typhoons.=夏天很熱，還有颱風。|Fall is cool and windy.=秋天涼爽又有風。|Winter is cold, but it seldom snows.=冬天很冷，但很少下雪。|I like spring best because it's warm.=我最喜歡春天，因為很溫暖。",
+ x:"Take an umbrella with you.=帶把傘在身上。|It was cloudy yesterday.=昨天是陰天。|There is a typhoon tomorrow.=明天有颱風。|It often rains in spring.=春天常常下雨。",
+ gram:"天氣的說法|#用法,句型,例子|形容詞,It is + 形容詞.,It is rainy.|動詞（正在）,It is + V-ing.,It is raining.|動詞（過去）,It + 過去式.,It snowed.|名詞,There is / was + 名詞.,There was a lot of rain.|問天氣,How's the weather?,What's the weather like?"},
+{id:'j8a2',g:8,s:'上',n:'L2',t:'Why Didn\'t You Come to School?',zt:'生病和照顧・授與動詞、Why、because / so',ph:'ch / gh：stomachache [k]、cough [f]',
+ w:"give=給|send=寄、送|show=給…看|lend=借出|buy=買|cold=感冒|fever=發燒|headache=頭痛|stomachache=肚子痛|cough=咳嗽|medicine=藥|see a doctor=看醫生|rest=休息|why=為什麼|because=因為|so=所以",
+ p:"Why didn't you come to school?=你為什麼沒來上學？|Because I had a fever.=因為我發燒了。|I had a cold, so I stayed home.=我感冒了，所以待在家。|Mom gave me some medicine.=媽媽給我一些藥。|Can you lend me your notes?=你可以借我你的筆記嗎？|I'll show you my notes.=我給你看我的筆記。",
+ d:"Ann:Why didn't you come to school yesterday?=你昨天為什麼沒來上學？|Joe:I had a bad headache, so I saw a doctor.=我頭很痛，所以去看醫生。|Ann:Oh no! Are you OK now?=喔不！你現在還好嗎？|Joe:Yes. Can you send me the homework?=好多了。你可以傳功課給我嗎？",
+ r:"Last week, I had a cold.=上週我感冒了。|I had a cough and a fever.=我咳嗽又發燒。|My mom took me to the doctor.=我媽媽帶我去看醫生。|The doctor gave me some medicine.=醫生給我一些藥。|I drank a lot of water and rested.=我喝了很多水並休息。",
+ x:"He bought his sister a gift.=他買了一份禮物給他妹妹。|Please show me the photo.=請給我看那張照片。|I was tired, so I went to bed.=我很累，所以去睡了。|Why are you so happy?=你為什麼這麼開心？",
+ gram:"授與動詞（給某人某物）|#句型,怎麼寫,例子|動詞 + 人 + 物,人在前,She gave me a book.|動詞 + 物 + to + 人,give send show lend,She gave a book to me.|動詞 + 物 + for + 人,buy make,He made a cake for me.|because 和 so,because 說原因,so 說結果|例子,I stayed home because I was sick.,I was sick so I stayed home."},
+{id:'j8a3',g:8,s:'上',n:'L3',t:'What Were You Doing When the Lights Went Out?',zt:'故事・過去進行式、when / before / after',ph:'ow：down, town / show, know',
+ w:"was doing=（那時）正在做|were doing=（那時）正在做|when=當…的時候|while=在…期間|before=在…之前|after=在…之後|suddenly=突然|lights=燈|went out=熄滅了|storm=暴風雨|story=故事|fox=狐狸|crow=烏鴉|look for=尋找|find=找到|found=找到了",
+ p:"What were you doing at eight last night?=你昨晚八點在做什麼？|I was taking a shower.=我那時正在洗澡。|What were you doing when the lights went out?=燈熄滅的時候你在做什麼？|I was reading a story.=我正在看一個故事。|After dinner, we played a game.=晚餐後我們玩了遊戲。|Before I went to bed, I brushed my teeth.=睡覺前我刷了牙。",
+ d:"Dad:Where were you when the storm came?=暴風雨來的時候你在哪裡？|Ben:I was walking home from school.=我那時正從學校走回家。|Dad:Were you scared?=你害怕嗎？|Ben:A little. But I ran into a store.=有一點。但我跑進一家店裡。",
+ r:"A fox was looking for food.=一隻狐狸正在找食物。|Suddenly, he saw a crow in a tree.=突然，牠看到樹上有一隻烏鴉。|The crow was holding some cheese.=烏鴉嘴裡叼著一些起司。|When the crow sang, the cheese fell down.=烏鴉一唱歌，起司就掉下來了。|The fox ate it and ran away.=狐狸吃掉它然後跑走了。",
+ x:"They were playing when it rained.=下雨的時候他們正在玩。|I was sleeping at midnight.=我半夜在睡覺。|She called me while I was cooking.=我煮飯的時候她打電話給我。|We found the cat after lunch.=午餐後我們找到了貓。",
+ gram:"過去進行式 was / were + V-ing|#主詞,句型,例子|I / he / she / it,was + V-ing,I was reading.|you / we / they,were + V-ing,They were playing.|搭配 when,長的動作用進行式；短的用過去式,I was reading when he called.|before / after,說誰先誰後,After school I went home."},
+{id:'j8a4',g:8,s:'上',n:'L4',t:'I Want to Be a Game Designer',zt:'夢想和職業・不定詞、動名詞、虛主詞 it',ph:'-er / -or：designer, actor, doctor',
+ w:"want to=想要|hope to=希望|plan to=打算|decide to=決定|enjoy=喜歡（+ V-ing）|finish=完成（+ V-ing）|practice=練習（+ V-ing）|be good at=擅長|designer=設計師|engineer=工程師|vet=獸醫|pilot=飛行員|police officer=警察|actor=演員|dream=夢想|future=未來",
+ p:"What do you want to be in the future?=你未來想當什麼？|I want to be a game designer.=我想當遊戲設計師。|I enjoy drawing pictures.=我喜歡畫畫。|He is good at building things.=他很會蓋東西。|Playing games is fun.=玩遊戲很好玩。|It is hard to be a pilot.=當飛行員很難。",
+ d:"Teacher:What's your dream job, Leo?=Leo，你的夢想工作是什麼？|Leo:I want to be a game designer.=我想當遊戲設計師。|Teacher:Why?=為什麼？|Leo:Because I enjoy building worlds with blocks.=因為我喜歡用方塊蓋世界。",
+ r:"My cousin is a vet.=我表姊是獸醫。|She loves animals and enjoys helping them.=她很愛動物，也喜歡幫助牠們。|It is not easy to be a vet.=當獸醫不容易。|She studied for many years.=她讀了很多年的書。|I hope to be like her one day.=我希望有一天像她一樣。",
+ x:"I decided to learn English.=我決定學英文。|She finished cleaning her room.=她打掃完她的房間了。|We plan to visit Japan.=我們打算去日本。|Drawing makes me happy.=畫畫讓我開心。",
+ gram:"不定詞和動名詞|#動詞,後面接,例子|want hope plan decide,to + 原形,I want to fly.|enjoy finish practice,V-ing,I enjoy singing.|like love start,兩種都可以,I like to swim. / I like swimming.|介系詞後面,V-ing,good at drawing|當主詞,V-ing 或 It is … to …,Swimming is fun. / It is fun to swim."},
+{id:'j8a5',g:8,s:'上',n:'L5',t:'How Long Will the Trip Take?',zt:'旅行計畫・will / be going to、cost / spend / pay / take',ph:'ee / ea：street, see / beach, sea',
+ w:"will=將會|be going to=打算、將要|tomorrow=明天|next week=下週|trip=旅行|ticket=票|hotel=飯店|museum=博物館|temple=廟|cost=花費（東西）|spend=花費（人）|pay=付錢|take=花（時間）|how long=多久|dollar=元",
+ p:"Where are you going to go?=你打算去哪裡？|We're going to visit Tainan.=我們打算去台南。|How long will the trip take?=這趟旅行要花多久？|It will take two hours by train.=搭火車要花兩個小時。|The ticket costs 500 dollars.=這張票要 500 元。|I spent 300 dollars on food.=我在食物上花了 300 元。",
+ d:"Mom:We're going to Hualien next week.=我們下週要去花蓮。|Ken:Cool! How long will it take?=酷！要花多久？|Mom:It takes about two hours by train.=搭火車大概兩個小時。|Ken:Will we stay in a hotel?=我們會住飯店嗎？",
+ r:"My family is going to take a trip.=我家要去旅行。|We will stay in Tainan for three days.=我們會在台南待三天。|We are going to visit old temples.=我們打算去看古老的廟。|The hotel costs 2,000 dollars a night.=飯店一晚 2,000 元。|Dad will pay for the tickets.=爸爸會付票錢。",
+ x:"It will rain tomorrow.=明天會下雨。|I'm going to buy a ticket.=我要去買票。|How much did you spend?=你花了多少錢？|It took me an hour to finish.=我花了一小時做完。",
+ gram:"未來式和花費|#用法,句型,例子|will,will + 原形,I will go.|be going to,am / is / are going to + 原形,She is going to swim.|東西 cost 錢,物 + cost + 錢,It costs 100 dollars.|人 spend 錢或時間,人 + spend + 錢 + on 物,I spend money on books.|人 pay 錢,人 + pay + 錢 + for 物,He paid 50 for it.|It takes 時間,It takes + 人 + 時間 + to V,It takes me ten minutes."},
+{id:'j8a6',g:8,s:'上',n:'L6',t:'How Can I Get to the Station?',zt:'問路和交通・指方向、by + 交通工具',ph:'st / str：station, straight, street',
+ w:"turn left=左轉|turn right=右轉|go straight=直走|corner=轉角|block=街區|station=車站|bus stop=公車站|MRT=捷運|by bus=搭公車|by train=搭火車|on foot=走路|take the bus=搭公車|ride a bike=騎腳踏車|drive=開車|across from=在…對面|between=在…之間",
+ p:"How can I get to the station?=我要怎麼去車站？|Go straight and turn left at the corner.=直走然後在轉角左轉。|It's across from the bank.=它在銀行對面。|How do you go to school?=你怎麼上學？|I go to school by bus.=我搭公車上學。|I walk to school.=我走路上學。",
+ d:"Tourist:Excuse me. How can I get to the museum?=不好意思，我要怎麼去博物館？|Amy:Go straight for two blocks.=直走兩個街區。|Amy:Then turn right. It's between the park and the bank.=然後右轉。它在公園和銀行中間。|Tourist:Thank you so much!=非常謝謝你！",
+ r:"I live near an MRT station.=我住在捷運站附近。|Every morning, I take the MRT to school.=每天早上我搭捷運上學。|My dad drives to work.=我爸爸開車上班。|My mom rides a bike.=我媽媽騎腳踏車。|My grandpa goes to the park on foot.=我爺爺走路去公園。",
+ x:"The bus stop is on the corner.=公車站在轉角。|Turn left at the second street.=在第二條街左轉。|She goes home by train.=她搭火車回家。|The bank is next to the station.=銀行在車站旁邊。",
+ gram:"交通工具的兩種說法|#說法,句型,例子|by + 交通工具,go to school by bus,I go by MRT.|走路,on foot / walk,I walk to school.|動詞 + 交通工具,take / ride / drive,I take the bus.|問路,How can I get to …?,Where is the …?|指方向,go straight / turn left / turn right,Turn left at the corner."},
+{id:'j8ax',g:8,s:'上',n:'總複習',t:'八年級上學期總複習',zt:'L1–L6 單字和句子一起練',ph:'',mix:'j8a1,j8a2,j8a3,j8a4,j8a5,j8a6',w:'',p:'',d:'',r:'',x:''},
+
+{id:'j8b1',g:8,s:'下',n:'L1',t:'This Jacket Is Warmer Than That One',zt:'衣服・比較級、as…as、one / ones',ph:'比較級 -er：warm → warmer、big → bigger',
+ w:"jacket=夾克|coat=外套|sweater=毛衣|T-shirt=T 恤|pants=長褲|shoes=鞋子|cheap=便宜的|expensive=貴的|light=輕的|heavy=重的|warmer=比較溫暖的|cheaper=比較便宜的|bigger=比較大的|more comfortable=比較舒服的|than=比|one=（單數）那一件|ones=（複數）那些",
+ p:"This jacket is warmer than that one.=這件夾克比那件暖。|The red shoes are cheaper than the blue ones.=紅鞋比藍鞋便宜。|Which coat is lighter?=哪件外套比較輕？|This sweater is as soft as that one.=這件毛衣和那件一樣軟。|My pants are not as long as yours.=我的褲子沒有你的長。|This one is more comfortable.=這件比較舒服。",
+ d:"Clerk:Can I help you?=需要幫忙嗎？|Ray:I need a coat. Which one is warmer?=我需要外套。哪一件比較暖？|Clerk:The gray one is warmer than the black one.=灰色的比黑色的暖。|Ray:But it's more expensive.=但它比較貴。",
+ r:"I went shopping with my sister.=我跟妹妹去買東西。|She wanted a T-shirt.=她想要一件 T 恤。|The pink one was cheaper than the white one.=粉紅色那件比白色那件便宜。|But the white one was softer.=但白色那件比較軟。|In the end, she bought both!=最後她兩件都買了！",
+ x:"My bag is heavier than yours.=我的包包比你的重。|He is taller than his dad.=他比他爸爸高。|Is the coat as warm as the jacket?=外套和夾克一樣暖嗎？|These shoes are bigger.=這雙鞋比較大。",
+ gram:"比較級|#單字,比較級,規則|tall / warm,taller / warmer,加 er|nice / large,nicer / larger,字尾 e 加 r|big / hot,bigger / hotter,短母音 + 子音：重複再加 er|easy / heavy,easier / heavier,y 改 ier|beautiful,more beautiful,長的字前面加 more|good / bad,better / worse,要背的|一樣…,as + 原級 + as,as tall as me"},
+{id:'j8b2',g:8,s:'下',n:'L2',t:'It\'s the Best Phone in the Store',zt:'3C 和家電・最高級、used to',ph:'-est：fast → fastest、big → biggest',
+ w:"best=最好的|worst=最差的|fastest=最快的|newest=最新的|cheapest=最便宜的|the most popular=最受歡迎的|used to=以前常常|phone=手機|computer=電腦|camera=相機|fridge=冰箱|fan=電風扇|smartwatch=智慧手錶|tablet=平板|battery=電池|store=商店",
+ p:"It's the best phone in the store.=它是店裡最好的手機。|This is the fastest computer.=這是最快的電腦。|Which tablet is the most popular?=哪台平板最受歡迎？|This camera is the cheapest of all.=這台相機是全部裡面最便宜的。|I used to play with blocks.=我以前常常玩積木。|My grandpa used to listen to the radio.=我爺爺以前常聽收音機。",
+ d:"Clerk:This smartwatch is the newest one.=這支智慧手錶是最新的。|Dad:Is it the most expensive?=它是最貴的嗎？|Clerk:No. That gold one is the most expensive.=不是。那支金色的最貴。|Dad:OK. I'll take the newest one.=好。我要最新的那支。",
+ r:"My grandpa used to have a big old TV.=我爺爺以前有一台又大又舊的電視。|It was the heaviest thing in the house.=它是家裡最重的東西。|Now he has a thin TV.=現在他有一台很薄的電視。|It is the lightest TV in the store.=它是店裡最輕的電視。|He says it's the best TV in the world!=他說它是全世界最好的電視！",
+ x:"He is the tallest boy in our class.=他是我們班最高的男生。|This is the worst day ever!=這是史上最糟的一天！|I used to be afraid of dogs.=我以前很怕狗。|Summer is the hottest season.=夏天是最熱的季節。",
+ gram:"最高級和 used to|#單字,最高級,規則|tall,the tallest,加 est|big,the biggest,重複字尾再加 est|happy,the happiest,y 改 iest|popular,the most popular,長的字前面加 most|good / bad,the best / the worst,要背的|以前常常,used to + 原形,I used to swim."},
+{id:'j8b3',g:8,s:'下',n:'L3',t:'The Soup Smells Great',zt:'食物和味道・連綴動詞、使役動詞 make / let / have',ph:'ou：soup [u]、sour [aʊ]',
+ w:"look=看起來|smell=聞起來|taste=嚐起來|sound=聽起來|feel=感覺|make=使、讓|let=讓|have=叫（某人做）|delicious=好吃的|sweet=甜的|sour=酸的|salty=鹹的|spicy=辣的|bitter=苦的|soup=湯|sign=招牌",
+ p:"The soup smells great.=這湯聞起來很香。|The cake looks delicious.=蛋糕看起來很好吃。|This lemon tastes sour.=這顆檸檬嚐起來很酸。|That sounds like a good idea.=那聽起來是個好主意。|Mom let me cook dinner.=媽媽讓我煮晚餐。|The movie made me cry.=那部電影讓我哭了。",
+ d:"Kai:Wow, the noodles smell so good!=哇，麵聞起來好香！|Chef:Try some. Do they taste too spicy?=試吃一些。會太辣嗎？|Kai:No. They taste perfect!=不會。吃起來剛剛好！|Chef:Great. I'll have my helper bring you some soup.=太好了。我叫助手幫你拿一些湯來。",
+ r:"There is a new food stand near my school.=我學校附近有一家新的小吃攤。|Its sign is bright red, so it looks fun.=它的招牌是亮紅色的，所以看起來很有趣。|The fried chicken smells great.=炸雞聞起來很香。|It tastes a little salty.=吃起來有點鹹。|The owner let us try some for free!=老闆讓我們免費試吃！",
+ x:"You look tired today.=你今天看起來很累。|The music sounds nice.=這音樂聽起來很好聽。|My teacher made us clean the room.=老師叫我們打掃教室。|This blanket feels soft.=這條毯子摸起來很軟。",
+ gram:"連綴動詞和使役動詞|#動詞,後面接,例子|look smell taste sound feel,形容詞,It smells good.|…起來像,連綴動詞 + like + 名詞,It looks like a cat.|make / let / have,人 + 原形動詞,Mom let me go.|make + 人 + 形容詞,讓人覺得…,It made me happy."},
+{id:'j8b4',g:8,s:'下',n:'L4',t:'Walk Slowly and Look Carefully',zt:'露營・情態副詞、副詞比較級',ph:'-ly：quick → quickly、careful → carefully',
+ w:"quickly=很快地|slowly=慢慢地|carefully=小心地|quietly=安靜地|loudly=大聲地|happily=開心地|well=好地|hard=努力地|fast=快地|early=早地|late=晚地|tent=帳篷|campfire=營火|camp=露營|first=首先|then=然後|finally=最後",
+ p:"Walk slowly and look carefully.=慢慢走，仔細看。|He runs fast.=他跑得很快。|She sings well.=她唱得很好。|Please talk quietly.=請小聲說話。|Tom runs faster than Ben.=Tom 跑得比 Ben 快。|Who got up the earliest?=誰最早起床？",
+ d:"Teacher:First, let's set up the tents.=首先，我們來搭帳篷。|Sue:Our group finished quickly!=我們這組很快就搭好了！|Teacher:Great. Then put the bags inside carefully.=很好。然後小心地把包包放進去。|Sue:Finally, can we make a campfire?=最後我們可以生營火嗎？",
+ r:"Last weekend, our class went camping.=上週末我們班去露營。|First, we walked slowly up the hill.=首先，我們慢慢爬上山坡。|Then we set up our tents quickly.=然後我們很快地搭好帳篷。|At night, we sang loudly by the campfire.=晚上我們在營火旁大聲唱歌。|Finally, we slept happily under the stars.=最後我們在星空下開心地睡著。",
+ x:"He works hard every day.=他每天都很努力。|She speaks English well.=她英文說得很好。|Please drive carefully.=請小心開車。|I got up later than my sister.=我比妹妹晚起床。",
+ gram:"副詞怎麼變|#形容詞,副詞,規則|quick / slow,quickly / slowly,加 ly|careful,carefully,加 ly|happy / easy,happily / easily,y 改 ily|good,well,要背的|fast / hard / early,fast / hard / early,形容詞和副詞一樣|副詞比較,faster than / more carefully than,He runs faster than me."},
+{id:'j8b5',g:8,s:'下',n:'L5',t:'I Felt the Floor Shaking',zt:'地震和防災・感官動詞、反身代名詞、not only…but also',ph:'-self：myself, yourself, herself',
+ w:"see=看見|hear=聽見|watch=看著|notice=注意到|feel=感覺到|myself=我自己|yourself=你自己|himself=他自己|herself=她自己|ourselves=我們自己|themselves=他們自己|earthquake=地震|shake=搖晃|under the table=在桌子下|not only=不只|but also=而且也",
+ p:"I felt the floor shaking.=我感覺到地板在搖。|I heard someone call my name.=我聽見有人叫我的名字。|She saw a dog crossing the street.=她看見一隻狗正在過馬路。|Take care of yourself.=好好照顧你自己。|He hurt himself.=他弄傷了自己。|It was not only scary but also loud.=那不只可怕，還很大聲。",
+ d:"Mia:Did you feel the earthquake last night?=你昨晚有感覺到地震嗎？|Leo:Yes! I felt my bed shaking.=有！我感覺到我的床在搖。|Mia:What did you do?=你怎麼做？|Leo:I got under my desk and protected myself.=我躲到書桌下保護自己。",
+ r:"Taiwan has many earthquakes.=台灣有很多地震。|When the ground shakes, don't run outside.=地面搖晃時不要往外跑。|Get down, cover your head, and hold on.=趴下、掩護頭部、穩住。|Not only students but also teachers practice this.=不只學生，老師也要練習。|We can keep ourselves safe.=我們可以保護自己的安全。",
+ x:"I watched the birds fly away.=我看著鳥飛走。|We made the cake ourselves.=我們自己做了蛋糕。|Did you hear the bell ring?=你有聽到鐘響嗎？|She noticed a man standing there.=她注意到一個男人站在那裡。",
+ gram:"感官動詞和反身代名詞|#用法,句型,例子|看到整件事,感官動詞 + 人或物 + 原形,I saw him run.|看到正在做,感官動詞 + 人或物 + V-ing,I saw him running.|反身代名詞,I → myself；you → yourself,She did it herself.|複數,we → ourselves；they → themselves,Help yourselves.|不只…還…,not only A but also B,not only cute but also smart"},
+{id:'j8b6',g:8,s:'下',n:'L6',t:'If We Recycle, the Ocean Will Be Cleaner',zt:'環保・不定代名詞、if、although',ph:'cy / cle：recycle [saɪ-kəl]',
+ w:"if=如果|although=雖然|though=雖然|someone=某人|something=某事物|everyone=每個人|nothing=沒有東西|anything=任何東西|recycle=回收|reuse=重複使用|reduce=減少|plastic=塑膠|bag=袋子|straw=吸管|ocean=海洋|earth=地球",
+ p:"If we recycle, the ocean will be cleaner.=如果我們回收，海洋會更乾淨。|If it rains tomorrow, we will stay home.=如果明天下雨，我們會待在家。|Although it's small, it's useful.=雖然它很小，但很有用。|Everyone can help the earth.=每個人都可以幫助地球。|Is there anything in the box?=箱子裡有任何東西嗎？|Someone left a bag here.=有人把袋子留在這裡。",
+ d:"Ann:Do you need a plastic bag?=你需要塑膠袋嗎？|Ted:No, thanks. I have my own bag.=不用，謝謝。我有自己的袋子。|Ann:Great! If everyone does that, there will be less trash.=太好了！如果每個人都這樣做，垃圾就會變少。|Ted:Although it's a small thing, it helps.=雖然是小事，但有幫助。",
+ r:"There is a lot of plastic in the ocean.=海洋裡有很多塑膠。|Sea turtles sometimes eat plastic bags.=海龜有時候會吃下塑膠袋。|If we reduce plastic, the turtles will be safer.=如果我們減少塑膠，海龜就會更安全。|We can reuse bottles and bring our own straws.=我們可以重複使用瓶子，帶自己的吸管。|Everyone can do something for the earth.=每個人都可以為地球做點事。",
+ x:"Nothing is in my bag.=我的包包裡什麼都沒有。|If you're hungry, eat something.=如果你餓了就吃點東西。|Though he was tired, he kept going.=雖然他很累，他還是繼續走。|Everyone is here.=每個人都到了。",
+ gram:"if 和 although|#用法,句型,例子|if 條件句,If + 現在式，主要句用 will,If it rains we will stay home.|although / though,雖然…（後面不加 but）,Although it's cold I'm happy.|不定代名詞,some- / any- / every- / no-,someone anything everyone nothing|當主詞,不定代名詞用單數動詞,Everyone is happy."},
+{id:'j8bx',g:8,s:'下',n:'總複習',t:'八年級下學期總複習',zt:'L1–L6 單字和句子一起練',ph:'',mix:'j8b1,j8b2,j8b3,j8b4,j8b5,j8b6',w:'',p:'',d:'',r:'',x:''},
+// ===== 國中預習 九年級 =====
+{id:'j9a1',g:9,s:'上',n:'L1',t:'Have You Ever Tried Stinky Tofu?',zt:'飲食文化・現在完成式',ph:'過去分詞：eat → eaten、see → seen、be → been',
+ w:"ever=曾經|never=從來沒有|already=已經|yet=還（沒）、已經（問句）|just=剛剛|since=自從|for=（持續）多久|tried=嘗試過|eaten=吃過|been=去過、是|seen=看過|stinky tofu=臭豆腐|bubble tea=珍珠奶茶|festival=節日|dish=菜餚|culture=文化",
+ p:"Have you ever tried stinky tofu?=你吃過臭豆腐嗎？|Yes, I have.=是的，我吃過。|No, I haven't.=不，我沒吃過。|I have never been to Japan.=我從來沒去過日本。|She has lived here since 2020.=她從 2020 年就住在這裡。|We have known each other for five years.=我們認識五年了。",
+ d:"Kate:Have you ever eaten bubble tea?=你喝過珍珠奶茶嗎？|Ryan:Not yet. Is it good?=還沒。好喝嗎？|Kate:Yes! I've already had three cups this week.=好喝！我這週已經喝了三杯。|Ryan:Wow. I'll try it today.=哇。我今天就要試試。",
+ r:"Ryan has lived in Taiwan for two months.=Ryan 住在台灣兩個月了。|He has tried many Taiwanese dishes.=他已經嚐過很多台灣菜。|He has eaten beef noodles and dumplings.=他吃過牛肉麵和水餃。|But he hasn't tried stinky tofu yet.=但他還沒吃過臭豆腐。|He says he will try it at the night market.=他說他會在夜市試試看。",
+ x:"I have just finished my homework.=我剛寫完功課。|Has he seen this movie?=他看過這部電影嗎？|They have been friends since 2022.=他們從 2022 年就是朋友。|I've never eaten durian.=我從沒吃過榴槤。",
+ gram:"現在完成式 have / has + 過去分詞|#用法,句型,例子|經驗,Have you ever + p.p.?,Have you ever been to Japan?|完成,already / just / yet,I have already eaten.|持續,since + 時間點,since 2020|持續,for + 一段時間,for three years|主詞是 he she it,has + p.p.,She has seen it.|過去分詞要背,go → gone；eat → eaten,see → seen"},
+{id:'j9a2',g:9,s:'上',n:'L2',t:'Are You Interested in Online Games?',zt:'科技生活・情緒形容詞 -ing / -ed、that 子句',ph:'-ed 形容詞：bored [d]、excited [ɪd]',
+ w:"interested=感興趣的|interesting=有趣的|excited=興奮的|exciting=令人興奮的|bored=覺得無聊的|boring=無聊的|surprised=驚訝的|surprising=令人驚訝的|tired=疲累的|tiring=令人疲累的|app=應用程式|online=線上的|order=訂購|deliver=送貨|think that=認為…|know that=知道…",
+ p:"Are you interested in online games?=你對線上遊戲有興趣嗎？|The game is very exciting.=這個遊戲很刺激。|I'm excited about the trip.=我對這趟旅行很興奮。|The movie was boring, so I was bored.=電影很無聊，所以我覺得無聊。|I think that this app is useful.=我認為這個 app 很實用。|Do you know that he is sick?=你知道他生病了嗎？",
+ d:"Mom:Are you bored?=你覺得無聊嗎？|Eli:Yes. This show is so boring.=對。這個節目好無聊。|Mom:Let's order food with this app. It's interesting.=我們用這個 app 訂餐吧。很有趣喔。|Eli:Cool! I think that's a great idea.=酷！我覺得那是好主意。",
+ r:"Many people order food online now.=現在很多人在網路上訂餐。|It's not surprising because it's easy.=這並不奇怪，因為很方便。|Delivery workers are often tired.=外送員常常很累。|Riding all day is very tiring.=整天騎車很累人。|I think that we should say thank you to them.=我認為我們應該跟他們說謝謝。",
+ x:"I was surprised at the news.=我對這個消息很驚訝。|This book is interesting.=這本書很有趣。|She knows that I like cats.=她知道我喜歡貓。|We were tired after the game.=比賽後我們很累。",
+ gram:"-ing 和 -ed 形容詞|#形容詞,用在,例子|-ing,事物讓人覺得…,The game is exciting.|-ed,人自己覺得…,I am excited.|be interested in,對…有興趣,I'm interested in art.|that 子句,think / know / hope + that + 句子,I think that he is right.|that 可以省略,,I think he is right."},
+{id:'j9a3',g:9,s:'上',n:'L3',t:'This Bridge Was Built 100 Years Ago',zt:'發明和工作・被動語態、附加問句',ph:'-en / -t：written, built, made',
+ w:"be made of=由…製成|be made in=在…製造|was built=被建造|was written=被寫|is used=被使用|is spoken=被說|by=被（某人）|bridge=橋|invent=發明|invented=被發明|paper=紙|glass=玻璃|wood=木頭|isn't it=不是嗎|aren't they=不是嗎|didn't you=不是嗎",
+ p:"This bridge was built 100 years ago.=這座橋是一百年前建的。|The table is made of wood.=這張桌子是木頭做的。|English is spoken in many countries.=很多國家說英語。|The book was written by a teacher.=這本書是一位老師寫的。|It's a nice day, isn't it?=今天天氣很好，不是嗎？|You went there, didn't you?=你去過那裡，不是嗎？",
+ d:"Guide:This old bridge was built in 1920.=這座老橋是 1920 年建的。|Sam:Wow! Was it made of stone?=哇！它是石頭做的嗎？|Guide:Yes. And it is still used today.=是的。而且到今天還在使用。|Sam:That's amazing, isn't it?=那很驚人，不是嗎？",
+ r:"Paper was invented a long time ago.=紙是很久以前發明的。|Today, paper is used every day.=今天每天都會用到紙。|Books are made of paper.=書是用紙做的。|Many things are made in Taiwan.=很多東西是台灣製造的。|Both men and women can do any job, can't they?=男生和女生都可以做任何工作，不是嗎？",
+ x:"The window was broken.=窗戶被打破了。|This cake was made by my mom.=這個蛋糕是我媽媽做的。|She is your sister, isn't she?=她是你妹妹，不是嗎？|They can swim, can't they?=他們會游泳，不是嗎？",
+ gram:"被動語態和附加問句|#時態,被動句型,例子|現在,am / is / are + p.p.,It is used every day.|過去,was / were + p.p.,It was built in 1920.|誰做的,by + 人,written by Tom|附加問句：前肯定後否定,It is nice.,isn't it?|附加問句：前否定後肯定,You can't swim.,can you?|一般動詞,You like it.,don't you?"},
+{id:'j9a4',g:9,s:'上',n:'L4',t:'Do You Know What This Emoji Means?',zt:'新字和表情符號・間接問句、wh- + to V、whether / if',ph:'wh：what, where, when [hw / w]',
+ w:"emoji=表情符號|word=字|meaning=意思|mean=意思是|explain=解釋|guess=猜|message=訊息|whether=是否|if=是否|what to do=該做什麼|where to go=該去哪裡|how to use=怎麼使用|when to start=何時開始|wonder=想知道|sure=確定的|new word=新字",
+ p:"Do you know what this emoji means?=你知道這個表情符號是什麼意思嗎？|I don't know where he lives.=我不知道他住在哪裡。|Can you tell me how to use this app?=你可以告訴我怎麼用這個 app 嗎？|I don't know what to do.=我不知道該做什麼。|I wonder whether it will rain.=我想知道會不會下雨。|Do you know if she is home?=你知道她在不在家嗎？",
+ d:"Grandma:What does this little yellow face mean?=這個黃色小臉是什麼意思？|Jay:It means that you're laughing.=它的意思是你在笑。|Grandma:Can you show me how to send one?=你可以教我怎麼傳一個嗎？|Jay:Sure. Just tap here.=當然。點這裡就好。",
+ r:"New words come out every year.=每年都有新字出現。|Sometimes I don't know what they mean.=有時候我不知道它們是什麼意思。|So I ask my brother how to use them.=所以我問哥哥怎麼用。|He explains what each word means.=他解釋每個字的意思。|Now I know when to use them.=現在我知道什麼時候用它們。",
+ x:"Tell me what you want.=告訴我你想要什麼。|I'm not sure if he is right.=我不確定他是不是對的。|She asked me where to buy it.=她問我該去哪裡買。|Do you know who that is?=你知道那是誰嗎？",
+ gram:"間接問句（問句放進句子裡）|#直接問句,間接問句,重點|Where does he live?,I know where he lives.,疑問詞 + 主詞 + 動詞|What is this?,Tell me what this is.,主詞在動詞前面|Is she home?,I wonder if she is home.,yes / no 問句用 if 或 whether|疑問詞 + to V,what to do / how to use,= 該…"},
+{id:'j9a5',g:9,s:'上',n:'L5',t:'The Robot That Cleans Your Room',zt:'發明解決問題・關係代名詞（主格）、介系詞片語修飾',ph:'-tion：invention, solution',
+ w:"who=（指人）…的|which=（指物）…的|that=（人或物）…的|robot=機器人|problem=問題|solve=解決|solution=解決方法|idea=點子|invention=發明|inventor=發明家|useful=有用的|clean=打掃|the boy in the red cap=戴紅帽子的男孩|the cup on the desk=桌上的杯子|candy=糖果|tooth=牙齒",
+ p:"I want a robot that cleans my room.=我想要一台會打掃房間的機器人。|She is the girl who won the race.=她是那個贏了比賽的女生。|This is a pen which can write in the dark.=這是一支可以在黑暗中寫字的筆。|The boy in the red cap is my brother.=戴紅帽子的男孩是我弟弟。|The book on the desk is mine.=桌上的書是我的。|An inventor is a person who invents things.=發明家是發明東西的人。",
+ d:"Lily:What's your idea for the science fair?=你科展的點子是什麼？|Max:A cup that tells you the water is too hot.=一個會告訴你水太燙的杯子。|Lily:Cool! It's an invention that helps kids.=酷！那是一個幫助小孩的發明。|Max:Yes. It solves a real problem.=對。它解決一個真的問題。",
+ r:"Many inventions solve problems.=很多發明解決問題。|There is candy that cleans your teeth.=有一種會清潔牙齒的糖果。|There are shoes which light up at night.=有一種晚上會發光的鞋子。|Inventors are people who never give up.=發明家是從不放棄的人。|Maybe you can be an inventor who changes the world!=也許你可以當一個改變世界的發明家！",
+ x:"The man who lives next door is a cook.=住在隔壁的男人是廚師。|I like stories that are funny.=我喜歡好笑的故事。|The dog under the table is sleeping.=桌子下的狗在睡覺。|This is the bus which goes to the zoo.=這是去動物園的公車。",
+ gram:"關係代名詞（主格）|#先行詞,關係代名詞,例子|人,who / that,the girl who sings|物或動物,which / that,the dog which barks|關代後面接動詞,動詞跟先行詞一致,a boy who likes art|介系詞片語也可以放名詞後面,,the boy in the red cap"},
+{id:'j9a6',g:9,s:'上',n:'L6',t:'The Friend Whose Dog Can Dance',zt:'聰明消費・關係代名詞（受格）、whose',ph:'wh 在 whose / who 唸 [h]',
+ w:"whose=…的（所有格）|the book that I read=我讀的書|the shoes which I bought=我買的鞋子|customer=顧客|company=公司|buy=買|sell=賣|price=價格|sale=特價|ad=廣告|choose=選擇|need=需要|want=想要|cheap=便宜的|trick=騙|smart=聰明的",
+ p:"This is the book that I read last week.=這是我上週讀的書。|The shoes which I bought are too small.=我買的鞋太小了。|He is the friend whose dog can dance.=他是那個狗會跳舞的朋友。|I have a friend whose mom is a pilot.=我有一個朋友的媽媽是飛行員。|The person that you met is my teacher.=你見到的那個人是我的老師。|Don't buy things that you don't need.=不要買你不需要的東西。",
+ d:"Zoe:Look at this ad! Everything is on sale.=你看這個廣告！全部都在特價。|Ken:Do you really need the things that they sell?=你真的需要他們賣的東西嗎？|Zoe:Hmm. Maybe not.=嗯。可能不需要。|Ken:Smart customers buy what they need.=聰明的顧客買他們需要的東西。",
+ r:"Companies use ads to sell things.=公司用廣告來賣東西。|Some ads show things that we don't need.=有些廣告展示我們不需要的東西。|A customer whose money is limited must choose carefully.=錢有限的顧客要小心選擇。|Before you buy, think about the price.=買之前先想想價格。|Ask yourself whether you need it or want it.=問問自己是需要還是想要。",
+ x:"The cake that Mom made was great.=媽媽做的蛋糕很棒。|I met a girl whose name is Joy.=我遇見一個叫 Joy 的女生。|Is this the phone that you want?=這是你想要的手機嗎？|The movie which we saw was long.=我們看的電影很長。",
+ gram:"關係代名詞（受格）和 whose|#種類,句型,例子|受格（人）,who / whom / that + 主詞 + 動詞,the girl that I met|受格（物）,which / that + 主詞 + 動詞,the book that I read|受格可以省略,,the book I read|所有格,whose + 名詞,the boy whose dog is big"},
+{id:'j9ax',g:9,s:'上',n:'總複習',t:'九年級上學期總複習',zt:'L1–L6 單字和句子一起練',ph:'',mix:'j9a1,j9a2,j9a3,j9a4,j9a5,j9a6',w:'',p:'',d:'',r:'',x:''},
+
+{id:'j9b1',g:9,s:'下',n:'L1',t:'Check the News Before You Share It',zt:'假新聞・as soon as、as long as、while',ph:'ew：news, new, few',
+ w:"as soon as=一…就…|as long as=只要|while=當…的時候|news=新聞|fake=假的|true=真的|check=確認|share=分享|post=貼文|online=網路上|report=報導|source=來源|believe=相信|careful=小心的|website=網站",
+ p:"Check the news before you share it.=分享新聞前先確認。|As soon as I got home, I turned on the TV.=我一回到家就打開電視。|You can share it as long as it's true.=只要是真的，你就可以分享。|While I was reading, my phone rang.=我在看書的時候手機響了。|Is this news true or fake?=這則新聞是真的還是假的？|Don't believe everything online.=不要相信網路上的每件事。",
+ d:"Amy:Look! This post says school is closed tomorrow!=你看！這篇貼文說明天停課！|Ben:Wait. Let's check the school website first.=等等。我們先看看學校網站。|Amy:Oh, the website says it's fake news.=喔，網站說那是假消息。|Ben:See? Always check the source.=看吧？一定要確認來源。",
+ r:"Fake news is everywhere online.=網路上到處都是假新聞。|As soon as some people see a post, they share it.=有些人一看到貼文就分享。|But some posts aren't true.=但有些貼文不是真的。|While you read the news, ask: Who wrote this?=看新聞時要問：這是誰寫的？|It's OK to share as long as you check first.=只要先確認，分享就沒關係。",
+ x:"Call me as soon as you arrive.=你一到就打給我。|I listen to music while I study.=我讀書時聽音樂。|You can go as long as you finish your homework.=只要你寫完功課就可以去。|The report was true.=那份報導是真的。",
+ gram:"表示時間和條件的連接詞|#連接詞,意思,例子|as soon as,一…就…,As soon as I wake up I drink water.|as long as,只要,As long as you try it's OK.|while,當…的時候（同時進行）,While I was cooking he called.|when,當…的時候,When I was ten I lived here."},
+{id:'j9b2',g:9,s:'下',n:'L2',t:'I Was So Tired That I Fell Asleep',zt:'抒解壓力・too…to、so…that、either / neither、附和句',ph:'-ax / -ess：relax, stress',
+ w:"too=太|so=如此|that=以致於|either…or=不是…就是|neither…nor=既不…也不|so do I=我也是|neither do I=我也不|stress=壓力|relax=放鬆|worry=擔心|nervous=緊張的|fall asleep=睡著|deep breath=深呼吸|exam=考試|mud=泥巴|curry=咖哩",
+ p:"I was so tired that I fell asleep.=我累到睡著了。|The box is too heavy to carry.=箱子太重了搬不動。|You can either walk or take a bus.=你可以走路或搭公車。|Neither Tom nor Amy was late.=Tom 和 Amy 都沒有遲到。|I like curry. So do I.=我喜歡咖哩。我也是。|I don't like exams. Neither do I.=我不喜歡考試。我也不喜歡。",
+ d:"Joy:I'm so nervous that I can't sleep.=我緊張到睡不著。|Sam:Is it because of the exam?=是因為考試嗎？|Joy:Yes. I'm too worried to relax.=對。我太擔心了沒辦法放鬆。|Sam:Take a deep breath. You can either walk or listen to music.=深呼吸。你可以去散步或聽音樂。",
+ r:"Everyone feels stress sometimes.=每個人有時候都會有壓力。|Some people are so busy that they forget to rest.=有些人忙到忘了休息。|When I feel stress, I either draw or play with blocks.=我有壓力時，不是畫畫就是玩積木。|My friend does that too. So does my dad!=我朋友也這樣做。我爸爸也是！|Neither worrying nor crying helps, but resting does.=擔心和哭都沒用，但休息有用。",
+ x:"It's too hot to go out.=太熱了不能出門。|He ran so fast that he won.=他跑得很快所以贏了。|She can't swim. Neither can I.=她不會游泳。我也不會。|I'm hungry. So am I.=我餓了。我也是。",
+ gram:"too…to 和 so…that|#句型,意思,例子|too + 形容詞 + to V,太…而不能…,too tired to walk|so + 形容詞 + that + 句子,如此…以致於…,so tired that I slept|either A or B,A 或 B 其中一個,either tea or milk|neither A nor B,A 和 B 都不,neither he nor I|附和（肯定）,So + 助動詞 + 主詞,So do I.|附和（否定）,Neither + 助動詞 + 主詞,Neither do I."},
+{id:'j9b3',g:9,s:'下',n:'L3',t:'AI Can Help Us Learn',zt:'人工智慧・片語動詞、名詞子句和動名詞複習',ph:'片語動詞連音：turn_on、pick_up',
+ w:"turn on=打開|turn off=關掉|look up=查（資料）|pick up=撿起；接（人）|put on=穿上|give up=放棄|find out=查出|AI=人工智慧|machine=機器|smart=聰明的|translate=翻譯|question=問題|answer=回答|speaker=喇叭|instrument=樂器|homework=功課",
+ p:"Please turn off the lights.=請把燈關掉。|I look up new words online.=我在網路上查新單字。|Don't give up!=不要放棄！|AI can translate English into Chinese.=人工智慧可以把英文翻成中文。|I think that AI is useful.=我認為人工智慧很有用。|Learning with AI is fun.=用人工智慧學習很好玩。",
+ d:"Dad:Turn on the smart speaker and ask a question.=打開智慧喇叭然後問一個問題。|Ann:Hey, what's the weather like tomorrow?=嘿，明天天氣怎麼樣？|Speaker:It will be sunny tomorrow.=明天會是晴天。|Ann:Wow! It found out the answer so fast.=哇！它好快就查到答案了。",
+ r:"AI is a smart machine.=人工智慧是一種聰明的機器。|It can answer questions and translate words.=它可以回答問題和翻譯單字。|Some people use AI to write music.=有些人用人工智慧寫音樂。|But we still need to think for ourselves.=但我們還是需要自己思考。|Using AI well is a new skill.=好好使用人工智慧是一種新技能。",
+ x:"Put on your jacket.=穿上你的夾克。|Mom picked me up after school.=媽媽放學後來接我。|I don't know how AI works.=我不知道人工智慧怎麼運作。|Let's find out the answer.=我們來找出答案吧。",
+ gram:"片語動詞（動詞 + 小字）|#片語,受詞是名詞,受詞是代名詞（放中間）|turn on,turn on the TV,turn it on|turn off,turn off the light,turn it off|put on,put on your coat,put it on|pick up,pick up the pen,pick it up|look up,look up the word,look it up"},
+{id:'j9b4',g:9,s:'下',n:'L4',t:'Goodbye, Junior High!',zt:'畢業和回憶・使役、感官、連綴、被動總複習',ph:'-ate：graduate, celebrate',
+ w:"graduate=畢業|graduation=畢業典禮|memory=回憶|remember=記得|miss=想念|thank=感謝|classmate=同學|future=未來|keep in touch=保持聯絡|yearbook=畢業紀念冊|letter=信|message=留言|proud=驕傲的|grow up=長大|celebrate=慶祝|wish=祝福",
+ p:"We will graduate next month.=我們下個月要畢業了。|I will miss my classmates.=我會想念我的同學。|My teacher made me love English.=我的老師讓我愛上英文。|I heard my friends singing.=我聽見我的朋友們在唱歌。|The yearbook was made by our class.=畢業紀念冊是我們班做的。|Let's keep in touch!=我們要保持聯絡喔！",
+ d:"Eric:I can't believe we're graduating!=真不敢相信我們要畢業了！|Nina:Me neither. Three years went by so fast.=我也是。三年過得好快。|Eric:Will you write in my yearbook?=你會在我的畢業紀念冊上寫字嗎？|Nina:Of course! Let's keep in touch.=當然！我們要保持聯絡。",
+ r:"Dear Ms. Lin,=親愛的林老師：|Thank you for these three years.=謝謝您這三年。|You let us ask any questions.=您讓我們問任何問題。|You made us feel brave.=您讓我們覺得勇敢。|I will always remember your class.=我會永遠記得您的課。",
+ x:"The party was planned by the students.=派對是學生們計畫的。|I felt proud of myself.=我為自己感到驕傲。|We watched the sun go down.=我們看著太陽下山。|The cake tastes sweet.=蛋糕嚐起來很甜。",
+ gram:"國中文法總整理|#句型,公式,例子|使役動詞,make / let / have + 人 + 原形,Mom let me go.|感官動詞,see / hear + 人 + 原形或 V-ing,I saw him run.|連綴動詞,look / smell / feel + 形容詞,You look happy.|被動語態,be + p.p.,It was made by us.|現在完成式,have / has + p.p.,I have finished."},
+{id:'j9bx',g:9,s:'下',n:'總複習',t:'九年級下學期總複習',zt:'L1–L4 單字和句子一起練',ph:'',mix:'j9b1,j9b2,j9b3,j9b4',w:'',p:'',d:'',r:'',x:''},
+
+];
 /* ---------- 課本單字樂園 ---------- */
 const PUBS={
  h:{name:'何嘉仁',series:'Super Fun',u:BOOK_H,star:true},
- k:{name:'康軒',series:'Wonder World',u:BOOK_K,star:false}};
+ k:{name:'康軒',series:'Wonder World',u:BOOK_K,star:false},
+ j:{name:'國中預習',series:'國一到國三',u:BOOK_J,star:false,grades:[7,8,9]}};
 const GRADES=[3,4,5,6];
 const splitP=s=>String(s||'').split('|').filter(Boolean).map(x=>{const i=x.indexOf('=');return [x.slice(0,i).trim(),x.slice(i+1).trim()]});
 const BKC={};
@@ -3293,7 +3549,7 @@ function unitOf(id){
   if(id[0]==='e'||id[0]==='q'||id[0]==='t'){const m=moeUnit(id);if(m)BKC[id]=m;return m}
   const pub=PUBS[id[0]];const raw=pub&&pub.u.find(u=>u.id===id);if(!raw)return null;
   if(raw.mix){const parts=raw.mix.split(',').map(unitOf).filter(Boolean),seenW=new Set(),seenS=new Set();
-    const M=Object.assign({},raw,{pub:PUBS.h,words:[],pats:[],read:[],x:[],dlg:[],pool:[],pairs:[],parts:parts.map(p=>p.id)});
+    const M=Object.assign({},raw,{pub:PUBS[id[0]]||PUBS.h,words:[],pats:[],read:[],x:[],dlg:[],pool:[],pairs:[],parts:parts.map(p=>p.id)});
     parts.forEach(p=>{p.words.forEach(o=>{if(!seenW.has(o.w)){seenW.add(o.w);M.words.push(o)}});p.pats.forEach(q=>M.pats.push(q));p.pool.forEach(q=>{if(!seenS.has(q.s)){seenS.add(q.s);M.pool.push(q)}});(p.pairs||[]).forEach(q=>M.pairs.push(q))});
     M.x=shuffle(M.pool.slice()).slice(0,4).map(q=>[q.s,q.zh]);return BKC[id]=M}
   const words=splitP(raw.w).map(([w,zh])=>({w:w.replace(/^[*+]/,''),zh,star:w[0]==='*',bonus:w[0]==='+'}));
@@ -3314,7 +3570,7 @@ const BK_ACTS=[
  {k:'f',name:'句子填空',desc:'選出句子裡少掉的單字'}];
 const bkSid=(id,k)=>`bk_${id}_${k}`;
 const bkStars=id=>BK_ACTS.reduce((a,x)=>a+(prog.stars[bkSid(id,x.k)]|0),0);
-const bkSel=()=>{const b=prog.book||{};return {p:PUBS[b.p]||b.p==='q'||b.p==='t'?b.p:b.p==='e'?'q':'h',g:GRADES.includes(b.g)?b.g:5,s:b.s==='下'?'下':'上'}};
+const bkSel=()=>{const b=prog.book||{};const p=PUBS[b.p]||b.p==='q'||b.p==='t'?b.p:b.p==='e'?'q':'h';const gs=PUBS[p]&&PUBS[p].grades||GRADES;return {p,g:gs.includes(b.g)?b.g:(gs===GRADES?5:gs[0]),s:b.s==='下'?'下':'上'}};
 const singles=U=>U.words.map(o=>o.w).filter(w=>/^[A-Za-z'-]+$/.test(w));
 function fillItems(U){
   const STOPW=new Set(['the','to','my','a','an','at','by','on','in','of','and','do','does','is','be','go','get','have','has']);
@@ -3361,7 +3617,7 @@ function bkGoBtn(id){
   if(U&&U.exam&&!$('#bkDict')){const a=document.createElement('a');a.className='stage dictlink';a.id='bkDict';a.href='dictation.html';a.dataset.say='期末聽寫';
     a.innerHTML='<span class="n">✏️</span><span><h4>期末聽寫</h4><p>老師唸 10 個單字和 5 個句子，你寫在作答紙上</p></span>';a.addEventListener('click',()=>{logVisit('英',uLabel(U,id)+'・期末聽寫');save()});b.after(a)}
 }
-const unitLabel=U=>U?(U.tk?`千字王・主題版・${U.zt}`:U.qz?`學校千字王 Level ${U.lv}`:U.moe?'教育部 1,200 字':U.pub&&U.g?`${U.pub.name}・${'一二三四五六'[U.g-1]}年級${U.s||''}`:'我的課文'):'';
+const unitLabel=U=>U?(U.tk?`千字王・主題版・${U.zt}`:U.qz?`學校千字王 Level ${U.lv}`:U.moe?'教育部 1,200 字':U.pub&&U.g?`${U.pub.name}・${'一二三四五六七八九'[U.g-1]}年級${U.s||''}`:'我的課文'):'';
 function bkScope(){
   const sel=bkSel(),pub=PUBS[sel.p];
   if(pub)return {ids:pub.u.filter(u=>u.g===sel.g&&u.s===sel.s).map(u=>u.id)};
@@ -3404,19 +3660,24 @@ function todayCont(){
   const c=w.querySelector('[data-cont]');c.onclick=()=>{location.hash='book/'+c.dataset.cont};
 }
 function renderBookList(){renderBookList0();bkFind()}
+function jhListHTML(sel,units){
+  const G='一二三四五六七八九'[sel.g-1];
+  return `<p class="lead">國中英文預習・${G}年級（國${'一二三'[sel.g-7]}）${sel.s}學期。一週一課慢慢來，從七年級上學期開始。</p>
+   <div class="path">${units.map(u=>{const s=bkStars(u.id);return `<button class="stage" data-u="${u.id}"><span class="n">${bkLabel(u.n)}</span><span><h4 class="en">${u.t}</h4><p>${u.zt}・${unitOf(u.id).words.length} 個單字</p></span><span class="bkst">${s?`${s} / 15 ★`:'開始'}</span></button>`}).join('')}</div>
+   <p class="tip">每課有單字、句型、文法表、對話、短文和 5 關練習，也可以跟 AI 老師練。單元的文法順序照國中課本（康軒、翰林）整理，單字、句子、對話和短文都是另外寫的新內容，不是課本原文。</p>`}
 function renderBookList0(){
   const sel=bkSel();if(sel.p==='t')return renderTkList();if(sel.p==='e'||sel.p==='q')return renderMoeList(sel.p);const pub=PUBS[sel.p];
-  const units=pub.u.filter(u=>u.g===sel.g&&u.s===sel.s);
+  const units=pub.u.filter(u=>u.g===sel.g&&u.s===sel.s);const JH=sel.p==='j';if(!JH){prog.bookNJ={p:sel.p,g:sel.g,s:sel.s}}
   $('#bkTop').innerHTML=`<div class="seg" id="bkPub">${pubBtns(sel.p)}</div>
-   <div class="seg" id="bkG">${GRADES.map(g=>`<button data-g="${g}" class="${g===sel.g?'on':''}">${'一二三四五六'[g-1]}年級</button>`).join('')}</div>
+   <div class="seg" id="bkG">${(pub.grades||GRADES).map(g=>`<button data-g="${g}" class="${g===sel.g?'on':''}">${'一二三四五六七八九'[g-1]}年級</button>`).join('')}</div>
    <div class="seg" id="bkS">${['上','下'].map(s=>`<button data-s="${s}" class="${s===sel.s?'on':''}">${s}學期</button>`).join('')}</div>`;
   const bookSrc=units.some(u=>u.src==='book');
-  $('#bkBody').innerHTML=`<p class="lead">${pub.name} ${pub.series}・${'一二三四五六'[sel.g-1]}年級${sel.s}學期。選一課開始！</p>${units.some(u=>u.exam)?'<div class="exambanner"><b>期末考範圍：課本第 42–74 頁</b>　th、c、g 的發音、天氣、科目、Review 2、農曆新年。先從「期末複習」開始！<br><a class="dictlink2" href="dictation.html">✏️ 期末聽寫</a></div>':''}
+  $('#bkBody').innerHTML=JH?jhListHTML(sel,units):`<p class="lead">${pub.name} ${pub.series}・${'一二三四五六七八九'[sel.g-1]}年級${sel.s}學期。選一課開始！</p>${units.some(u=>u.exam)?'<div class="exambanner"><b>期末考範圍：課本第 42–74 頁</b>　th、c、g 的發音、天氣、科目、Review 2、農曆新年。先從「期末複習」開始！<br><a class="dictlink2" href="dictation.html">✏️ 期末聽寫</a></div>':''}
    <div class="path">${units.map(u=>{const s=bkStars(u.id);return `<button class="stage" data-u="${u.id}"><span class="n">${bkLabel(u.n)}</span><span><h4 class="en">${u.t}${u.exam?'<b class="extag">期末考</b>':''}</h4><p>${u.zt}・${unitOf(u.id).words.length} 個單字</p></span><span class="bkst">${s?`${s} / 15 ★`:'開始'}</span></button>`}).join('')}</div>
-   <p class="tip">${bookSrc?'這學期的單字、句型和文法表是照課本整理的（★ 是課本 Words 的字，✎ 是你自己寫在課本上的字）。對話、短文和寫作題是另外寫的新內容，不是課本原文。':'一、二年級的單字表兩家都還沒找到公開的資料，先從三年級開始。單字和句型是照各校公開的課程計畫整理的，對話和短文是另外寫的新內容，不是課本原文。'}</p>`+renderMyList();
+   <p class="tip">${bookSrc?'這學期的單字、句型和文法表是照課本整理的（★ 是課本 Words 的字，✎ 是你自己寫在課本上的字）。對話、短文和寫作題是另外寫的新內容，不是課本原文。':'一、二年級的單字表兩家都還沒找到公開的資料，先從三年級開始。單字和句型是照各校公開的課程計畫整理的，對話和短文是另外寫的新內容，不是課本原文。'}</p>`+(JH?'':renderMyList());
   $$('#bkBody [data-my]').forEach(b=>b.onclick=()=>{location.hash='book/'+b.dataset.my});
-  $('#myAdd').onclick=()=>editMy(null);
-  const set=(k,v)=>{prog.book=Object.assign(bkSel(),{[k]:v});save();renderBookList()};
+  if($('#myAdd'))$('#myAdd').onclick=()=>editMy(null);
+  const set=(k,v)=>{prog.book=k==='p'&&JH&&v!=='j'&&prog.bookNJ?Object.assign({},prog.bookNJ,{p:v}):Object.assign(bkSel(),{[k]:v});save();renderBookList()};
   $$('#bkPub button').forEach(b=>b.onclick=()=>set('p',b.dataset.p));
   $$('#bkG button').forEach(b=>b.onclick=()=>set('g',+b.dataset.g));
   $$('#bkS button').forEach(b=>b.onclick=()=>set('s',b.dataset.s));
@@ -3428,7 +3689,7 @@ function renderBookUnit(id){
   const U=unitOf(id);if(!U){location.hash='book';return}
   $('#bkTop').innerHTML='';
   const star=U.pub.star&&U.words.some(o=>o.star||o.bonus);
-  $('#bkBody').innerHTML=`<div class="bkhead"><small>${U.pub.name}・${'一二三四五六'[U.g-1]}年級${U.s}・${U.n}</small><h2 class="en">${U.t}</h2><p>${U.zt}${U.ph?`　<span class="tip">這課的發音：<b class="en">${U.ph}</b></span>`:''}${U.exam?'　<b class="extag">期末考範圍</b>':''}</p></div>${U.parts?`<p class="tip">包含：${U.parts.map(p=>`<a href="#book/${p}">${unitOf(p).t}</a>`).join('、')}</p>`:''}
+  $('#bkBody').innerHTML=`<div class="bkhead"><small>${U.pub.name}・${'一二三四五六七八九'[U.g-1]}年級${U.s}・${U.n}</small><h2 class="en">${U.t}</h2><p>${U.zt}${U.ph?`　<span class="tip">這課的發音：<b class="en">${U.ph}</b></span>`:''}${U.exam?'　<b class="extag">期末考範圍</b>':''}</p></div>${U.parts?`<p class="tip">包含：${U.parts.map(p=>`<a href="#book/${p}">${unitOf(p).t}</a>`).join('、')}</p>`:''}
    <button class="stage talk top" id="bkTutor" data-say="跟老師練這課"><span class="n">${petSVG(myPet(),'happy')}</span><span><h4>跟 AI 老師練這課</h4><p>用這課的單字和句型跟老師聊天，寫錯了老師會教你</p></span></button>
    <h3 class="sub">單字 <small>點一下聽</small></h3>${U.words.some(o=>String(o.w).split(/[^A-Za-z']+/).some(sylOf))?'<p class="tip sytip">長單字用 <b>·</b> 分成音節，一段一段唸；畫底線的是一起唸的字母組合。</p>':''}
    <div class="bkwords">${U.words.map((o,i)=>`<button class="bkw" data-i="${i}"><b class="en">${sylHTML(o.w)}${star&&o.star?'<i>★</i>':''}${star&&o.bonus?'<i class="bon">✎</i>':''}</b><small>${o.zh}</small></button>`).join('')}</div>
@@ -4239,7 +4500,7 @@ document.addEventListener('click',e=>{
 /* ---------- 今天的任務 ---------- */
 const MS=[{e:'\u{1F442}',n:'聽單字'},{e:'\u{1F5E3}\uFE0F',n:'唸單字'},{e:'\u270F\uFE0F',n:'拼單字'},{e:'\u{1F4AC}',n:'跟老師說'}];
 const dayKey=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
-const msUnits=()=>{if(prog.msSrc==='moe'&&wSrc()==='t'){const c=tkCur();const us=TK.units.map(u=>u.n).filter(n=>n>=c&&(x=>x.n<x.all)(tkMast(TK.uw[n]||[])));return TK.sets.filter(x=>us.includes(x.unit)).map(x=>'t'+x.id)}if(prog.msSrc==='moe'){const cur=qzLevel(),ls=qzLevels().filter(l=>l>=cur&&(x=>x.n<x.all)(qzMastered(l)));return [...QZ.sets.filter(x=>ls.includes(x.level|0)).sort((a,b)=>(a.level-b.level)).map(x=>'q'+x.id)]}const s=bkSel(),pub=PUBS[s.p]||PUBS.h;return pub.u.filter(u=>u.g===s.g&&u.s===s.s).map(u=>u.id)};
+const msUnits=()=>{if(prog.msSrc==='moe'&&wSrc()==='t'){const c=tkCur();const us=TK.units.map(u=>u.n).filter(n=>n>=c&&(x=>x.n<x.all)(tkMast(TK.uw[n]||[])));return TK.sets.filter(x=>us.includes(x.unit)).map(x=>'t'+x.id)}if(prog.msSrc==='moe'){const cur=qzLevel(),ls=qzLevels().filter(l=>l>=cur&&(x=>x.n<x.all)(qzMastered(l)));return [...QZ.sets.filter(x=>ls.includes(x.level|0)).sort((a,b)=>(a.level-b.level)).map(x=>'q'+x.id)]}const s0=bkSel(),s=s0.p==='j'?(prog.bookNJ&&PUBS[prog.bookNJ.p]?prog.bookNJ:{p:'h',g:5,s:'上'}):s0,pub=PUBS[s.p]||PUBS.h;return pub.u.filter(u=>u.g===s.g&&u.s===s.s).map(u=>u.id)};
 function msPick(after){
   const units=msUnits(),done=prog.msDone||{};if(!units.length)return null;
   const from=after?units.indexOf(after)+1:0;
@@ -4299,7 +4560,7 @@ let msTok=0;
 function renderMission(){
   const m=msState();if(!m){go('');return}
   const U=msU(unitOf(m.u));if(m.step>=4&&!m.done)msComplete(m);
-  $('#msHead').innerHTML=U.moe?`<small>${U.tk?`千字王・主題版・${esc(U.zt)}`:U.qz?`學校千字王・${U.zt}`:`教育部 1,200 字・${U.zt}`}${U.tk?'':`・第 ${U.n} 組`}</small><h2>${U.t}</h2><p>今天 ${U.words.length} 個新字${moeDue().length?`，還有 ${Math.min(moeDue().length,14)} 個字要複習`:''}</p>`:`<small>${U.pub.name}・${'一二三四五六'[U.g-1]}年級${U.s}・${U.n}</small><h2 class="en">${U.t}</h2><p>${U.zt}${U.parts?`　<b>今天練第 ${U.part} 段（共 ${U.parts} 段，${U.words.length} 個字）</b>`:''}</p>`;
+  $('#msHead').innerHTML=U.moe?`<small>${U.tk?`千字王・主題版・${esc(U.zt)}`:U.qz?`學校千字王・${U.zt}`:`教育部 1,200 字・${U.zt}`}${U.tk?'':`・第 ${U.n} 組`}</small><h2>${U.t}</h2><p>今天 ${U.words.length} 個新字${moeDue().length?`，還有 ${Math.min(moeDue().length,14)} 個字要複習`:''}</p>`:`<small>${U.pub.name}・${'一二三四五六七八九'[U.g-1]}年級${U.s}・${U.n}</small><h2 class="en">${U.t}</h2><p>${U.zt}${U.parts?`　<b>今天練第 ${U.part} 段（共 ${U.parts} 段，${U.words.length} 個字）</b>`:''}</p>`;
   $('#msSteps').innerHTML=MS.map((x,i)=>`<li class="${m.done||i<m.step?'ok':i===m.step?'now':''}"><span class="e">${m.done||i<m.step?'\u2705':x.e}</span>${x.n}</li>`).join('');
   const C=$('#msCard');msTok++;const tok=msTok;
   const stopAll=()=>{msTok++;hush();$$('#msCard .on').forEach(e=>e.classList.remove('on'))};
@@ -10649,6 +10910,7 @@ function route(){
   stopPlay();
   if(h!=='tutor')BOOKCTX=null;
   if(h==='family'){show('family');renderFamily()}
+  else if(h==='jh'){const b=prog.book||{};if(b.p!=='j'){const o=bkSel();if(PUBS[o.p])prog.bookNJ=o}prog.book={p:'j',g:b.p==='j'&&[7,8,9].includes(b.g)?b.g:7,s:b.p==='j'&&b.s==='下'?'下':'上'};save();location.replace('#book')}
   else if(h==='book'){show('book');renderBookList()}
   else if(h.startsWith('book/')){show('book');renderBookUnit(h.slice(5));const bu=unitOf(h.slice(5));if(bu){prog.lastU=h.slice(5);if(bu.pub&&bu.g){const pk=Object.keys(PUBS).find(k=>PUBS[k]===bu.pub);if(pk)prog.book=Object.assign(bkSel(),{p:pk,g:bu.g,s:bu.s||'上'})}save()}bkGoBtn(h.slice(5))}
   else if(h==='kids'){show('kids');renderKids()}
