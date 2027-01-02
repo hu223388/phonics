@@ -10944,6 +10944,205 @@ function gameStep(){if(inGameStep())return;try{history.pushState({g:1,i:NAVI},''
 addEventListener('popstate',()=>{if(location.hash!==NAVH)return; // a page change: hashchange handles it
   if(inGameStep())return;const t=LEAVE;LEAVE=null;if(G)gameStop();if(t!=null&&t!==location.hash.slice(1))go(t);else route()});
 addEventListener('hashchange',()=>{navSeen();G=null;RP=null;QB=null;talkH=null;if(!$('#veil').hidden)closeSheet();route()});
+/* WF-BEGIN */
+/* ---------- 單字遊樂場：口訣歌、挖礦拼字、翻牌配對、泡泡聽音（全部原創；沒有打叉，按錯只會輕輕晃一下） ---------- */
+const WF=(()=>{
+const E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const okW=w=>/^[A-Za-z]{2,}$/.test(w||'');
+const meta=w=>{try{return WB(w)||{}}catch(e){return {}}};
+const zh1=z=>String(z||'').split(/[;；/]/)[0].replace(/\[[^\]]*\]/g,'').trim();
+let V=null,S=null,tok=0;
+const body=()=>document.getElementById('wfBody');
+const stop=()=>{tok++;try{hush()}catch(e){}beatStop()};
+/* ---------- 方塊幣：完成一個遊戲 1 個，一天最多 5 個（和積木工坊同一個存錢筒） ---------- */
+const DK=()=>'wfv1:'+ROOT.cur;
+function dayRec(){let d=null;try{d=JSON.parse(localStorage.getItem(DK())||'null')}catch(e){}if(!d||d.d!==isoDay(0))d={d:isoDay(0),n:0,g:0};return d}
+function coinsNow(){try{const e=EZ._S();return Math.max(0,(e.coins|0)-(e.spent|0))}catch(e){return 0}}
+function paint(){const el=V&&V.querySelector('.ezcoins');if(el)el.innerHTML=`<svg class="ezcoin" viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="3" width="18" height="18" rx="4" fill="#d4a017"/><rect x="6" y="6" width="12" height="12" rx="2" fill="#f5c518"/><rect x="8" y="8" width="4" height="4" fill="#fff6c8"/></svg><b>${coinsNow()}</b>`}
+function reward(){const d=dayRec();d.g++;let got=0;if(d.n<5){try{const e=EZ._S();e.coins=(e.coins|0)+1;localStorage.setItem('ezv1:'+ROOT.cur,JSON.stringify(e));d.n++;got=1}catch(e){}}
+  try{localStorage.setItem(DK(),JSON.stringify(d))}catch(e){}paint();document.querySelectorAll('.ezcoins b').forEach(b=>b.textContent=coinsNow());return got}
+const mark=w=>{try{moeMark(w,true)}catch(e){}};
+const visit=n=>{try{logVisit('英','單字遊樂場・'+n);save()}catch(e){}};
+/* ---------- 選字 ---------- */
+function fromWs(ws){return [...new Set(ws)].filter(okW).map(w=>({w,zh:zh1(meta(w).zh)}))}
+function nextSet(kind){
+  let sets=[];try{sets=kind==='q'?QZ.sets.filter(x=>(x.level|0)===qzLevel()):kind==='t'?TK.sets.filter(x=>x.unit===tkCur()):moeSets()}catch(e){}
+  const st=sets.find(x=>x.ws.some(w=>okW(w)&&((moeRec(w)||{}).b|0)<MOE_OK))||sets[0];
+  return st?{title:kind==='t'?'主題版這一組':(st.t||'下一組'),words:fromWs(st.ws)}:null}
+function pools(kind){
+  const out=[];const n=nextSet(kind);if(n&&n.words.length>=3)out.push({k:'n',name:'正在學的這一組',title:n.title,words:n.words.slice(0,8)});
+  let due=[];try{due=moeDue()}catch(e){}due=fromWs(due);if(due.length>=3)out.push({k:'d',name:`今天要複習的字（${due.length}）`,title:'今天要複習的字',words:shuffle(due).slice(0,6)});
+  const m=prog.moe||{},seen=fromWs(Object.keys(m));if(seen.length>=4)out.push({k:'r',name:'我學過的字，隨機 6 個',title:'我學過的字',words:shuffle(seen).slice(0,6)});
+  return out}
+function allPool(){try{return [...new Set((QZ.words||[]).map(o=>o.w))].filter(okW)}catch(e){return []}}
+/* ---------- 外框 ---------- */
+function open(o){
+  o=o||{};shut();
+  V=document.createElement('div');V.className='wf-veil';V.id='wfV';
+  V.innerHTML=`<div class="wf-bar"><button class="wf-x" id="wfBack" aria-label="回上一步">←</button><b id="wfT">單字遊樂場</b><span class="ezcoins" title="方塊幣"></span><button class="wf-x" id="wfClose" aria-label="關掉">✕</button></div><div id="wfBody"></div>`;
+  document.body.appendChild(V);document.body.classList.add('wf-on');paint();
+  try{if(!(history.state&&history.state.wf))history.pushState({g:1,wf:1,i:NAVI},'',location.href)}catch(e){}
+  V.querySelector('#wfClose').onclick=()=>close();
+  V.querySelector('#wfBack').onclick=()=>{if(S&&S.at!=='home'){stop();home()}else close()};
+  S={kind:o.kind||'q',src:null,words:null,title:'',at:'home'};
+  if(o.words&&o.words.length){const ws=o.words.map(x=>x.w||x).filter(okW);S.words=ws.map(w=>({w,zh:zh1((o.words.find(x=>x.w===w)||{}).zh||meta(w).zh)}));S.title=o.title||'這一組';S.fixed=1}
+  else{const p=pools(S.kind);S.ps=p;if(p[0]){S.src=p[0].k;S.words=p[0].words;S.title=p[0].title}}
+  home();
+}
+function shut(){stop();if(V){V.remove();V=null}document.body.classList.remove('wf-on')}
+function close(quiet){const was=!!V;shut();if(!was)return;let back=false;try{back=!!(history.state&&history.state.wf)}catch(e){}
+  if(back){history.back();return}
+  if(!quiet){try{const h=location.hash.slice(1);if(h==='book'||h.startsWith('book/'))route()}catch(e){}}}
+addEventListener('hashchange',()=>{if(V)shut()});
+addEventListener('popstate',()=>{let wf=false;try{wf=!!(history.state&&history.state.wf)}catch(e){}if(V&&!wf){shut()}
+  if(!wf&&!V){try{const h=location.hash.slice(1);if(h==='book'||h.startsWith('book/'))setTimeout(route,0)}catch(e){}}});
+function setT(t){const el=V&&V.querySelector('#wfT');if(el)el.textContent=t}
+const GAMES=[
+ {k:'chant',ic:'🎵',name:'口訣歌',desc:'跟著鼓聲一起唱：拼字、唸字、說中文，還有「換你唱」'},
+ {k:'mine',ic:'⛏️',name:'挖礦拼字',desc:'聽單字，照順序敲開字母方塊，把字裝進礦車'},
+ {k:'mem',ic:'🃏',name:'翻牌配對',desc:'翻兩張牌，英文配中文，配對成功就變金塊'},
+ {k:'bub',ic:'🫧',name:'泡泡聽音',desc:'聽到哪個字，就戳破那顆泡泡'}];
+function home(){
+  S.at='home';setT('單字遊樂場');const b=body();if(!b)return;
+  if(!S.words||S.words.length<3){b.innerHTML=`<div class="wf-wrap"><p class="wf-lead">這一組能玩的字太少了。先回課本選一組字，或先練幾組，再來玩。</p></div>`;return}
+  b.innerHTML=`<div class="wf-wrap"><p class="wf-lead">用 <b>${E(S.title)}</b> 的 ${S.words.length} 個字來玩。點一下字可以先聽一次。</p>
+   <div class="wf-chips">${S.words.map((o,i)=>`<button class="wf-chip" data-i="${i}">${E(o.w)}<small>${E(o.zh)}</small></button>`).join('')}</div>
+   <div class="wf-games">${GAMES.map(g=>`<button class="wf-game" data-g="${g.k}" data-say="${g.name}"><span class="ic">${g.ic}</span><span><h4>${g.name}</h4><p>${g.desc}</p></span></button>`).join('')}</div>
+   ${!S.fixed&&S.ps&&S.ps.length>1?`<p class="wf-hint" style="text-align:left;margin-top:16px">換別的字來玩：</p><div class="wf-pick">${S.ps.map(p=>`<button data-p="${p.k}" class="${p.k===S.src?'on':''}">${E(p.name)}</button>`).join('')}</div>`:''}
+   <p class="wf-hint" style="margin-top:16px">玩完一個遊戲拿 1 個方塊幣，一天最多 5 個。按錯不會扣分，方塊只會晃一下。</p></div>`;
+  b.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{stop();const o=S.words[+x.dataset.i];say(o.w,'en').then(()=>sayMixed(o.zh,sayTok))});
+  b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{stop();({chant,mine,mem,bub})[x.dataset.g]()});
+  b.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{const p=S.ps.find(z=>z.k===x.dataset.p);if(p){S.src=p.k;S.words=p.k==='r'||p.k==='d'?p.words:p.words;S.title=p.title;if(p.k==='r'){S.ps=pools(S.kind);const np=S.ps.find(z=>z.k==='r');if(np)S.words=np.words}home()}});
+}
+function done(name,lines,extra){
+  const got=reward();visit(name);try{confetti(30)}catch(e){}
+  const b=body();b.innerHTML=`<div class="wf-wrap wf-done"><div class="chest">💎</div><h3>${E(name)} 完成了！</h3>${lines||''}<p class="wf-lead">${got?'拿到 1 個方塊幣！':'今天的遊樂場方塊幣拿滿了（一天 5 個），還是可以繼續玩。'}</p>
+   <div class="wf-row"><button class="wf-btn big" id="wfAgain">再玩一次</button><button class="wf-btn" id="wfHome">換一個遊戲</button></div>${extra||''}</div>`;
+  b.querySelector('#wfHome').onclick=()=>{stop();home()};
+  return b.querySelector('#wfAgain');
+}
+/* ---------- 鼓聲（Web Audio 即時合成） ---------- */
+let AC=null,BT=null,BN=0;
+function beatStart(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){return}
+  beatStop();BN=0;const step=()=>{if(!AC)return;const t=AC.currentTime;
+    const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(BN%2?180:120,t);o.frequency.exponentialRampToValueAtTime(45,t+.18);g.gain.setValueAtTime(BN%2?.07:.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.25);
+    const n=AC.createBufferSource(),buf=AC.createBuffer(1,AC.sampleRate*.05,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);n.buffer=buf;const hg=AC.createGain();hg.gain.value=.025;n.connect(hg).connect(AC.destination);n.start(t+.34);
+    BN++;document.querySelectorAll('.wf-beat i').forEach((el,i)=>el.classList.toggle('on',i===BN%4))};
+  step();BT=setInterval(step,680)}
+function beatStop(){if(BT){clearInterval(BT);BT=null}document.querySelectorAll('.wf-beat i').forEach(el=>el.classList.remove('on'))}
+/* ---------- 🎵 口訣歌 ---------- */
+function spellOf(w){const m=meta(w),c=(m.chunks||[]).filter(Boolean);const lw=w.toLowerCase();
+  if(w.length<=5)return {show:w.split('').join(' - '),spk:w.toLowerCase().split('').join(', ')};
+  if(c.length>=2&&c.join('').toLowerCase()===lw)return {show:c.join(' · '),spk:c.join(', ')};
+  return {show:w.split('').join(' - '),spk:lw.split('').join(', ')}}
+function famLine(ws,used){
+  for(const o of ws){const m=meta(o.w);if(!m.family||used.has(m.family))continue;let mates=[];try{mates=((MOE.fam||{})[m.family]||[]).filter(x=>x!==o.w&&okW(x)).slice(0,2)}catch(e){}
+    if(mates.length>=1){used.add(m.family);return {fam:1,show:`<span class="en">${E([o.w,...mates].join(', '))}</span>，都是 <span class="en">${E(m.family)}</span> 一家人！`,seq:[[`${[o.w,...mates].join(', ')}，都是 ${m.family.replace(/^-/,'')} 一家人！`,'mix']]}}}
+  return null}
+function chantLines(){
+  const ws=S.words.slice(0,8),L=[],used=new Set();
+  ws.forEach((o,i)=>{const sp=spellOf(o.w);
+    L.push({w:o.w,zh:o.zh,show:`<span class="en">${E(sp.show)}</span> → <b class="en">${E(o.w)}</b>　${E(o.zh)}`,seq:[[sp.spk,'en'],[o.w,'en'],[o.zh,'zh']]});
+    if(i%2===1){const f=famLine(ws.slice(i-1,i+1),used);if(f)L.push(f)}});
+  L.push({show:`<b class="en">${E(ws.map(o=>o.w).join(', '))}</b>　耶！`,seq:[[ws.map(o=>o.w).join(', '),'en'],['耶！全部唱完了！','zh']]});
+  return L}
+function chant(){
+  S.at='game';setT('🎵 口訣歌');const L=chantLines();
+  const b=body();b.innerHTML=`<div class="wf-wrap"><p class="wf-lead">先聽一次：拼字、唸字、說中文。熟了以後選「換你唱」，中文出來的時候，你大聲說英文。</p>
+   <div class="wf-beat"><i></i><i></i><i></i><i></i></div><div class="wf-big" id="wfBig"></div>
+   <div class="wf-row"><button class="wf-btn big" id="wfSing">▶ 一起唱</button><button class="wf-btn big" id="wfYou">🎤 換你唱</button></div>
+   <div class="wf-lyr">${L.map((l,i)=>`<div class="wf-ln ${l.fam?'fam':''}" data-l="${i}">${l.show}</div>`).join('')}</div></div>`;
+  const big=b.querySelector('#wfBig');
+  const run=async you=>{stop();const my=++tok;beatStart();const rows=b.querySelectorAll('.wf-ln');let sung=0;
+    for(let i=0;i<L.length;i++){if(my!==tok)return;rows.forEach(r=>r.classList.toggle('on',+r.dataset.l===i));rows[i].scrollIntoView({block:'nearest',behavior:'smooth'});const l=L[i];
+      if(you&&l.w){big.innerHTML=`<span style="font-size:.6em">${E(l.zh)}</span>`;await sayMixed(l.zh,sayTok);if(my!==tok)return;big.innerHTML='🎤 換你說！';await wait(1900);if(my!==tok)return;big.innerHTML=E(l.w);await say(l.w,'en');sung++}
+      else{big.innerHTML=l.w?E(l.w):'';for(const [t,lang] of l.seq){if(my!==tok)return;if(lang==='mix')await sayMixed(t,sayTok);else await say(t,lang);await wait(160)}}
+      await wait(250)}
+    beatStop();if(my!==tok)return;
+    const again=done('口訣歌',you?`<p class="wf-lead">你唱了 ${sung} 個字，太厲害了！</p>`:'<p class="wf-lead">下次試試看「換你唱」。</p>');again.onclick=()=>chant()};
+  b.querySelector('#wfSing').onclick=()=>run(false);b.querySelector('#wfYou').onclick=()=>run(true);
+}
+/* ---------- ⛏️ 挖礦拼字 ---------- */
+const kindOf=(t,i,g,w)=>{if(i===g.length-1&&t==='e'&&g.length>=3&&meta(w).pattern==='magic')return 'g';if(/^[aeiou]$/.test(t))return 'v';if(t.length>1)return /[aeiouy]/.test(t)?'t':'d';if(t==='y'&&i>0)return 'v';return 'c'};
+let M=null;
+function mine(){S.at='game';setT('⛏️ 挖礦拼字');M={ws:shuffle(S.words.slice()).slice(0,6),i:0,first:0};mineWord()}
+function mineWord(){
+  const o=M.ws[M.i];const g=graphemes(o.w.toLowerCase());
+  const need=g.map((t,i)=>({t,k:kindOf(t,i,g,o.w)}));
+  const n=Math.max(8,Math.ceil((g.length+3)/4)*4);
+  const pool=[];allPool().slice(0,400).forEach(w=>graphemes(w.toLowerCase()).forEach(t=>pool.push(t)));
+  const extra=[];while(extra.length<n-g.length){const t=pool.length?pool[Math.random()*pool.length|0]:'bcdfghklmnprstw'[Math.random()*15|0];extra.push({t,k:kindOf(t,0,[t,'x','x'],'')})}
+  M.tiles=shuffle([...need.map(x=>({...x})),...extra]).map((x,i)=>({...x,id:i,gone:0}));M.need=need;M.k=0;M.miss=0;M.wmiss=0;
+  const b=body();b.innerHTML=`<div class="wf-wrap"><div class="wf-row"><button class="wf-btn big" id="wfHear">🔊 聽單字</button><span class="wf-lead" style="margin:0">${E(o.zh)}</span><span class="wf-hint">第 ${M.i+1} / ${M.ws.length} 個</span></div>
+   <div class="wf-cart">${need.map((x,i)=>`<span class="wf-slot" data-s="${i}"></span>`).join('')}</div>
+   <div class="wf-grid">${M.tiles.map(x=>`<button class="wf-blk ${x.k==='g'?'s':x.k}" data-t="${x.id}">${E(x.t)}</button>`).join('')}</div>
+   <p class="wf-hint">照聲音的順序，一塊一塊敲開。找不到的時候，正確的方塊會發亮。</p>
+   <div class="wf-key"><span><i style="background:#2f6fd6"></i>子音</span><span><i style="background:#d8453b"></i>母音</span><span><i style="background:#8a4fd1"></i>母音組合</span><span><i style="background:#1f8a8a"></i>子音組合</span><span><i style="background:#d4a017"></i>Magic e</span></div></div>`;
+  const hear=()=>{stop();say(o.w,'en')};b.querySelector('#wfHear').onclick=hear;hear();
+  b.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>tapTile(el,o));
+}
+function tapTile(el,o){
+  const t=M.tiles[+el.dataset.t];if(!t||t.gone||M.k>=M.need.length)return;const want=M.need[M.k];
+  if(t.t===want.t){t.gone=1;el.classList.add('gone');const s=body().querySelector(`[data-s="${M.k}"]`);s.textContent=want.t;s.classList.add(want.k);try{ding(true)}catch(e){}
+    M.k++;M.wmiss=0;body().querySelectorAll('.glow').forEach(x=>x.classList.remove('glow'));
+    if(M.k>=M.need.length){if(!M.miss){mark(o.w);M.first++}const my=++tok;say(o.w,'en').then(()=>wait(500)).then(()=>{if(my!==tok)return;M.i++;if(M.i<M.ws.length)mineWord();else{const a=done('挖礦拼字',`<p class="wf-lead">挖到 ${M.ws.length} 個字${M.first?`，其中 ${M.first} 個一次就挖對`:''}！</p>`);a.onclick=()=>mine()}})}}
+  else{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');M.miss++;M.wmiss++;
+    if(M.wmiss>=2){const x=M.tiles.find(z=>!z.gone&&z.t===want.t);const e2=x&&body().querySelector(`[data-t="${x.id}"]`);if(e2)e2.classList.add('glow');stop();say(o.w,'en')}}
+}
+/* ---------- 🃏 翻牌配對 ---------- */
+let C=null;
+function mem(){
+  S.at='game';setT('🃏 翻牌配對');const ws=shuffle(S.words.slice()).slice(0,6);
+  C={cards:shuffle(ws.flatMap(o=>[{w:o.w,side:'en',txt:o.w},{w:o.w,side:'zh',txt:o.zh}])),up:[],lock:0,flips:0,pairs:0,n:ws.length};
+  const b=body();b.innerHTML=`<div class="wf-wrap"><p class="wf-lead">翻兩張牌：英文配中文。翻到英文會唸給你聽。</p>
+   <div class="wf-mem">${C.cards.map((c,i)=>`<button class="wf-card" data-c="${i}"><span class="bk">🟫</span></button>`).join('')}</div><p class="wf-hint" id="wfFl">翻了 0 次</p></div>`;
+  b.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>flip(el));
+}
+function flip(el){
+  const i=+el.dataset.c,c=C.cards[i];if(C.lock||c.done||C.up.includes(i))return;
+  el.classList.add('up');if(c.side==='en')el.classList.add('en');el.textContent=c.txt;C.up.push(i);C.flips++;
+  stop();if(c.side==='en')say(c.w,'en');else sayMixed(c.txt,sayTok);
+  body().querySelector('#wfFl').textContent=`翻了 ${C.flips} 次`;
+  if(C.up.length<2)return;
+  const [a,b2]=C.up.map(k=>C.cards[k]);const els=C.up.map(k=>body().querySelector(`[data-c="${k}"]`));
+  if(a.w===b2.w&&a.side!==b2.side){a.done=b2.done=1;C.up=[];C.pairs++;setTimeout(()=>{els.forEach(e=>e.classList.add('done'));try{ding(true)}catch(x){}},350);
+    if(C.pairs>=C.n){const my=++tok;setTimeout(()=>{if(my!==tok)return;const ag=done('翻牌配對',`<p class="wf-lead">${C.n} 組全部配好了，翻了 ${C.flips} 次。</p>`);ag.onclick=()=>mem()},1200)}}
+  else{C.lock=1;setTimeout(()=>{els.forEach(e=>{e.classList.remove('up','en');e.innerHTML='<span class="bk">🟫</span>'});C.up=[];C.lock=0},1100)}
+}
+/* ---------- 🫧 泡泡聽音 ---------- */
+let P=null;
+function bub(){S.at='game';setT('🫧 泡泡聽音');P={n:8,i:0,first:0,miss:0,hit:new Set(),missed:new Set()};bubRound()}
+function bubRound(){
+  const ws=S.words;const tgt=ws[P.i%ws.length].w===(P.last||'')?ws[(P.i+1)%ws.length]:ws[Math.random()*ws.length|0];P.last=tgt.w;P.t=tgt;P.wm=0;
+  let others=shuffle(ws.filter(o=>o.w!==tgt.w).map(o=>o.w));if(others.length<3)others=others.concat(shuffle(allPool().filter(w=>w!==tgt.w&&w.length<=9)).slice(0,3-others.length));
+  const opts=shuffle([tgt.w,...others.slice(0,3)]);const lanes=shuffle([0,.333,.667,1]);
+  const b=body();b.innerHTML=`<div class="wf-wrap"><div class="wf-row"><button class="wf-btn big" id="wfHear">🔊 再聽一次</button><span class="wf-hint">第 ${P.i+1} / ${P.n} 顆</span></div>
+   <div class="wf-sky">${opts.map((w,k)=>`<button class="wf-bub" data-w="${E(w)}" style="left:calc((100% - var(--bw)) * ${lanes[k]});animation-duration:${8+k*1.3}s;animation-delay:-${(k*1.7).toFixed(1)}s">${E(w)}</button>`).join('')}</div>
+   <p class="wf-hint">聽到哪個字，就戳破那顆泡泡。</p></div>`;
+  const hear=()=>{stop();say(tgt.w,'en')};b.querySelector('#wfHear').onclick=hear;setTimeout(hear,250);
+  b.querySelectorAll('.wf-bub').forEach(el=>el.onclick=()=>{
+    if(el.classList.contains('pop'))return;
+    if(el.dataset.w===tgt.w){el.style.animationPlayState='paused';el.classList.add('pop');try{ding(true)}catch(e){}if(!P.wm){mark(tgt.w);P.first++}
+      const my=++tok;setTimeout(()=>{if(my!==tok)return;sayMixed(tgt.zh,sayTok);P.i++;if(P.i<P.n)bubRound();else{const a=done('泡泡聽音',`<p class="wf-lead">戳破 ${P.n} 顆泡泡${P.first?`，${P.first} 顆一次就戳對`:''}！</p>`);a.onclick=()=>bub()}},650)}
+    else{el.classList.add('wob');P.wm++;P.miss++;setTimeout(()=>el.classList.remove('wob'),900);stop();say(tgt.w,'en')}});
+}
+return {open,close,_S:()=>S,_pools:pools};
+})();
+window.WF=WF;
+window.__WFT={get prog(){return prog},bkSel:()=>bkSel(),save:()=>save(),QZ,renderBookList:()=>renderBookList(),cur:()=>ROOT.cur};
+/* 入口：課本分頁的單字表和每一組單字頁 */
+(function(){
+  const ent=(txt,sub)=>{const b=document.createElement('button');b.className='stage wf-ent';b.setAttribute('data-say','單字遊樂場');b.innerHTML=`<span class="n" style="font-size:28px">🎮</span><span><h4>${txt}</h4><p>${sub}</p></span>`;return b};
+  const addList=kind=>{try{const bd=document.getElementById('bkBody');if(!bd||bd.querySelector('.wf-ent'))return;const lead=bd.querySelector('.lead');if(!lead)return;
+    const b=ent('單字遊樂場','口訣歌、挖礦拼字、翻牌配對、泡泡聽音，用正在學的字來玩');b.onclick=()=>{try{hush()}catch(e){}WF.open({kind})};lead.parentNode.insertBefore(b,lead)}catch(e){}};
+  if(typeof renderQzList==='function'){const f=renderQzList;renderQzList=function(){const r=f.apply(this,arguments);addList('q');return r}}
+  if(typeof renderTkList==='function'){const f=renderTkList;renderTkList=function(){const r=f.apply(this,arguments);addList('t');return r}}
+  if(typeof renderMoeList==='function'){const f=renderMoeList;renderMoeList=function(k){const r=f.apply(this,arguments);addList(k==='q'?'q':'e');return r}}
+  if(typeof renderMoeUnit==='function'){const f=renderMoeUnit;renderMoeUnit=function(id){const r=f.apply(this,arguments);
+    try{const U=unitOf(id),bd=document.getElementById('bkBody'),h=bd&&bd.querySelector('h3.sub');if(U&&h&&!bd.querySelector('.wf-ent')){const b=ent('用這組字玩遊戲','口訣歌、挖礦拼字、翻牌配對、泡泡聽音');b.onclick=()=>{try{hush()}catch(e){}WF.open({words:U.words,title:U.t||'這一組'})};h.parentNode.insertBefore(b,h)}}catch(e){}
+    return r}}
+})();
+/* WF-END */
 $('#toBook').onclick=()=>{location.hash='book'};$('#toFam').onclick=()=>{location.hash='family'};$('#toFam2').onclick=()=>{location.hash='family'};
 renderLetters();refresh();
 {let picked=false;try{picked=sessionStorage.getItem('phonics-picked')==='1'}catch(e){}
@@ -11233,5 +11432,76 @@ route();
   if(st&&pa&&pa.parentNode===st.parentNode){var h=document.createElement('h2');h.className='ux2set';h.textContent='設定';pa.parentNode.appendChild(h);pa.parentNode.appendChild(st)}
 }catch(e){}})();
 </script>
+<style id="wfCss">
+/* ---------- 單字遊樂場 ---------- */
+body.wf-on{overflow:hidden}
+.wf-veil{position:fixed;inset:0;z-index:9000;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.wf-bar{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:3px solid var(--line);background:var(--card)}
+.wf-bar b{font-size:21px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wf-x{min-width:52px;min-height:48px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;font-weight:700}
+.wf-bar .ezcoins{margin-left:0}
+#wfBody{flex:1;overflow:auto;padding:14px 14px calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.wf-wrap{max-width:760px;margin:0 auto}
+.wf-lead{font-size:19px;margin:4px 0 12px;line-height:1.5}
+.wf-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.wf-chip{font-family:Andika,system-ui,sans-serif;font-size:20px;padding:8px 14px;border-radius:12px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+.wf-chip small{display:block;font-size:14px;color:var(--soft);font-family:inherit}
+.wf-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.wf-game{display:flex;gap:12px;align-items:center;text-align:left;padding:14px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink);min-height:96px}
+.wf-game .ic{font-size:40px;width:56px;text-align:center;flex:none}
+.wf-game h4{margin:0 0 4px;font-size:20px}.wf-game p{margin:0;font-size:15px;color:var(--soft);line-height:1.4}
+.wf-pick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.wf-pick button,.wf-btn{min-height:50px;padding:8px 16px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-size:17px}
+.wf-pick button.on{border-color:#f5c518;background:light-dark(#fff3c4,#3a3a1c)}
+.wf-btn.big{font-size:20px;padding:10px 22px;background:#f5c518;border-color:#d4a017;color:#1d2a30;font-weight:700}
+.wf-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:12px 0}
+/* 口訣歌 */
+.wf-lyr{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.wf-ln{padding:10px 14px;border-radius:14px;background:var(--card);border:3px solid var(--line);font-size:19px;line-height:1.5;transition:transform .2s}
+.wf-ln .en{font-family:Andika,system-ui,sans-serif}
+.wf-ln.on{border-color:#f5c518;transform:scale(1.02);background:light-dark(#fff8da,#2f3a22)}
+.wf-ln.fam{border-style:dashed}
+.wf-big{font-family:Andika,system-ui,sans-serif;font-size:56px;text-align:center;margin:10px 0;min-height:70px}
+.wf-beat{display:flex;gap:8px;justify-content:center;margin:6px 0}
+.wf-beat i{width:18px;height:18px;border-radius:4px;background:var(--line)}
+.wf-beat i.on{background:#f5c518}
+/* 挖礦拼字 */
+.wf-cart{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 14px;min-height:64px}
+.wf-slot{min-width:56px;height:60px;border-radius:8px;border:3px dashed var(--line);display:flex;align-items:center;justify-content:center;font-family:Andika,system-ui,sans-serif;font-size:30px}
+.wf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:460px;margin:0 auto}
+.wf-blk{aspect-ratio:1;border-radius:6px;border:0;font-family:Andika,system-ui,sans-serif;font-size:30px;font-weight:700;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);
+ background:#7b7f86;box-shadow:inset -6px -6px 0 rgba(0,0,0,.28),inset 6px 6px 0 rgba(255,255,255,.22);position:relative}
+.wf-blk::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(0,0,0,.06) 9px 18px);border-radius:6px;pointer-events:none}
+.wf-blk.c{background:#2f6fd6}.wf-blk.v{background:#d8453b}.wf-blk.t{background:#8a4fd1}.wf-blk.d{background:#1f8a8a}.wf-blk.g{background:#d4a017}
+.wf-blk.s{background:#7b7f86}
+.wf-blk.glow{outline:5px solid #f5c518;animation:wfGlow 1s ease-in-out infinite}
+.wf-blk.gone{visibility:hidden}
+.wf-blk.shake{animation:wfShake .35s}
+.wf-slot.c{background:#2f6fd6;color:#fff;border-style:solid}.wf-slot.v{background:#d8453b;color:#fff;border-style:solid}.wf-slot.t{background:#8a4fd1;color:#fff;border-style:solid}.wf-slot.d{background:#1f8a8a;color:#fff;border-style:solid}.wf-slot.g{background:#d4a017;color:#fff;border-style:solid}.wf-slot.s{background:#7b7f86;color:#fff;border-style:solid}
+@keyframes wfShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes wfGlow{50%{outline-color:#fff3a0}}
+.wf-key{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--soft);margin:12px 0 0}
+.wf-key span{display:inline-flex;align-items:center;gap:4px}.wf-key i{width:14px;height:14px;border-radius:3px;display:inline-block}
+/* 翻牌 */
+.wf-mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;margin:0 auto}
+.wf-card{aspect-ratio:3/4;border-radius:14px;border:3px solid var(--line);background:var(--sea,#0b5d6b);color:#fff;font-size:22px;padding:4px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;word-break:break-word}
+.wf-card.up{background:var(--card);color:var(--ink)}
+.wf-card.up.en{font-family:Andika,system-ui,sans-serif;font-size:26px}
+.wf-card.done{background:#f5c518;color:#1d2a30;border-color:#d4a017}
+.wf-card .bk{font-size:30px;opacity:.8}
+/* 泡泡 */
+.wf-sky{--bw:118px;position:relative;height:min(62vh,520px);border-radius:18px;border:3px solid var(--line);overflow:hidden;background:linear-gradient(light-dark(#d9f3ff,#0b3342),light-dark(#f7fcff,#123e4c))}
+.wf-bub{position:absolute;bottom:-130px;width:118px;height:118px;border-radius:50%;border:3px solid rgba(255,255,255,.9);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 10%,rgba(160,220,255,.55) 11% 60%,rgba(120,180,255,.35) 61%);
+ color:#0f2a3a;font-family:Andika,system-ui,sans-serif;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:wfRise linear infinite}
+.wf-bub.pop{animation:wfPop .35s forwards}
+.wf-bub.wob{filter:saturate(.3);opacity:.55}
+@keyframes wfRise{from{transform:translateY(0)}to{transform:translateY(calc(-1 * min(62vh,520px) - 140px))}}
+@keyframes wfPop{to{transform:scale(1.6);opacity:0}}
+.wf-done{text-align:center;padding:20px 0}
+.wf-done .chest{font-size:76px}
+.wf-done h3{font-size:26px;margin:6px 0}
+.wf-hint{text-align:center;font-size:17px;color:var(--soft);margin:6px 0}
+@media (max-width:520px){.wf-blk{font-size:24px}.wf-big{font-size:42px}.wf-card{font-size:18px}.wf-card.up.en{font-size:21px}.wf-bub{width:86px;height:86px;font-size:18px}.wf-sky{--bw:86px}}
+</style>
 </body>
 </html>
